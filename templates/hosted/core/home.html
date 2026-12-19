@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block title %}CareFlow EHR · Explore the demo{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="eyebrow">CAREFLOW / SYNTHETIC CLINIC</div>
+  <h1>One patient record.<br>A connected care team.</h1>
+  <p class="lead">Explore patient registration, clinical documentation, nursing and hospital workflows.</p>
+  <p><strong>DEMO — NOT FOR CLINICAL USE</strong></p>
+  <p><a href="{% url 'login' %}">Staff sign in →</a></p>
+</section>
+{% include "core/demo_roles.html" %}
+{% endblock %}

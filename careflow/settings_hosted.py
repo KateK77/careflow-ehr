@@ -21,3 +21,10 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 if 'whitenoise.middleware.WhiteNoiseMiddleware' not in MIDDLEWARE:
     MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 STORAGES = {'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'}, 'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'}}
+
+# Public shortcuts submit to Django's existing login view; permissions are unchanged.
+from copy import deepcopy
+PUBLIC_DEMO_LOGIN_PASSWORD = os.environ['CAREFLOW_DEMO_PASSWORD']
+TEMPLATES = deepcopy(TEMPLATES)
+TEMPLATES[0]['DIRS'] = [BASE_DIR / 'templates' / 'hosted']
+TEMPLATES[0]['OPTIONS']['context_processors'].append('careflow.core.public_demo.context')

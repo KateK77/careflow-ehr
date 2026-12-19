@@ -1,0 +1,18 @@
+{% if public_demo_accounts %}
+<section aria-label="Demo roles">
+  <h2>Explore a demo role</h2>
+  <p>Choose a role to enter the shared synthetic workspace. No typing required.</p>
+  <div class="login-layout">
+  {% for account in public_demo_accounts %}
+    <form method="post" action="{% url 'login' %}" class="panel">
+      {% csrf_token %}
+      <input type="hidden" name="username" value="{{ account.username }}">
+      <input type="hidden" name="password" value="{{ public_demo_password }}">
+      <button type="submit">Enter {{ account.label }} demo →</button>
+      <p class="muted small">{{ account.username }}</p>
+    </form>
+  {% endfor %}
+  </div>
+  <p class="muted small">Shared demonstration accounts. Use fictional information only.</p>
+</section>
+{% endif %}

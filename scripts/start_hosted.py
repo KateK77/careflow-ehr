@@ -14,4 +14,4 @@ from django.test.utils import override_settings
 with override_settings(DEBUG=True):
     call_command('seed_synthetic')
 
-os.execvp('gunicorn', ['gunicorn', 'careflow.wsgi:application', '--bind', '0.0.0.0:' + os.getenv('PORT', '10000'), '--workers', '1', '--threads', '2', '--timeout', '90', '--access-logfile', '-'])
+os.execvp('gunicorn', ['gunicorn', 'careflow.wsgi_hosted:application', '--bind', '0.0.0.0:' + os.getenv('PORT', '10000'), '--workers', '1', '--threads', '2', '--timeout', '90', '--access-logfile', '-'])

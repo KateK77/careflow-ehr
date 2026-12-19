@@ -15,10 +15,14 @@ class PublicDemoTests(TestCase):
         client = Client(enforce_csrf_checks=True)
         with override_settings(TEMPLATES=templates, PUBLIC_DEMO_LOGIN_PASSWORD='Public-demo-test-2026!'):
             response = client.get('/')
-            self.assertContains(response, 'Enter Physician demo')
-            self.assertNotContains(response, 'Enter Administrator demo')
+            self.assertContains(response, 'physician.demo')
+            self.assertNotContains(response, 'administrator.demo')
             credentials = {'username': user.username, 'password': 'Public-demo-test-2026!'}
             self.assertEqual(client.post('/login/', credentials).status_code, 403)
             response = client.post('/login/', {**credentials, 'csrfmiddlewaretoken': client.cookies['csrftoken'].value})
             self.assertEqual(response.status_code, 302)
             self.assertEqual(int(client.session['_auth_user_id']), user.pk)
+            response = client.get('/login/')
+            self.assertContains(response, 'physician.demo')
+            self.assertNotContains(response, 'administrator.demo')
+            self.assertContains(response, 'Sign in with username and password')

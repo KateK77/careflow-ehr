@@ -20,7 +20,9 @@
     </section>
     <section class="panel">
       <h2>Staff sign in</h2>
-      <p class="muted">Sign in with your account or choose a demo role below.</p>
+      {% include "core/demo_roles.html" %}
+      <details{% if form.errors or not public_demo_accounts %} open{% endif %}>
+      <summary>Sign in with username and password</summary>
       <form method="post">
         {% csrf_token %}{{ form.non_field_errors }}
         {% for field in form %}
@@ -29,11 +31,11 @@
         <input type="hidden" name="next" value="{{ next }}">
         <button type="submit">Sign in to workspace</button>
       </form>
+      </details>
       <p class="muted small">
         Workspace access depends on your assigned roles.
         <a href="{% url 'portal_login' %}">Patient Portal sign in</a>
       </p>
     </section>
   </div>
-{% include "core/demo_roles.html" %}
 {% endblock %}

@@ -1,0 +1,9 @@
+.public-demo-roles { margin: 0 0 1.5rem; }
+.public-demo-roles h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+.public-demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.public-demo-grid form { margin: 0; min-width: 0; }
+.public-demo-grid button { width: 100%; min-height: 76px; padding: .8rem; text-align: left; white-space: normal; }
+.public-demo-grid button strong, .public-demo-grid button span { display: block; }
+.public-demo-grid button span { font-size: .85rem; font-weight: 400; margin-top: .3rem; overflow-wrap: anywhere; }
+.panel details summary { cursor: pointer; padding: .75rem 0; font-weight: 600; }
+@media (max-width: 380px) { .public-demo-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,19 @@
+{% if public_demo_accounts %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/public-demo.css' %}">
+<section class="public-demo-roles" aria-label="Quick sign-in">
+  <h2>Choose a role to sign in</h2>
+  <p>No typing required. Select an account to enter the website.</p>
+  <div class="public-demo-grid">
+  {% for account in public_demo_accounts %}
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      <input type="hidden" name="username" value="{{ account.username }}">
+      <input type="hidden" name="password" value="{{ public_demo_password }}">
+      <button type="submit"><strong>{{ account.label }} →</strong><span>{{ account.username }}</span></button>
+    </form>
+  {% endfor %}
+  </div>
+  <p class="muted small">Shared demonstration accounts. Use fictional information only.</p>
+</section>
+{% endif %}

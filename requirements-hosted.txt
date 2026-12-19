@@ -1,0 +1,5 @@
+-r requirements.txt
+gunicorn>=23,<28
+dj-database-url>=3,<4
+psycopg[binary]>=3,<4
+whitenoise>=6,<7

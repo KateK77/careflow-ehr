@@ -1,0 +1,1 @@
+English translation of the approved request in prompt.md: Agreed. Rebuild on Neon as recommended, retain the old database, and do not lose code, test records, or screenshot evidence. Continue unifying the other websites as well.

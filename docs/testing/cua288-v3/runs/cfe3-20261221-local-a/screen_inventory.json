@@ -1057,6 +1057,30 @@
       ],
       "notice_verdict": "PASS",
       "note": "Ordinary pages retain demo notices. Nurse access to actual unsigned medication draft returns Django DEBUG404; existing error-page inventory limitation retained. Lab submission confirmation has stale copy Collection and results are not implemented although later modules exist. Screenshot145/03 clips exact stale error; original rendered text preserved in145/07."
+    },
+    {
+      "page_type": "Laboratory collection validation/recollection, catalog staleness, numeric validation, publication, withdrawal and context quarantine",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/lab/orders/c7af5eb7-c568-4f8b-89bf-39d81c0d14e4/",
+        "http://127.0.0.1:8015/app/lab/catalog/",
+        "http://127.0.0.1:8015/portal/results/7/",
+        "http://127.0.0.1:8015/portal/results/6/"
+      ],
+      "role_aliases": [
+        "administrator.demo",
+        "physician.demo",
+        "nurse.demo",
+        "lab.demo",
+        "patient2.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-147/03-future-time-rejected.jpg",
+        "evidence/CFE3-149/05-recollected-original-retained.jpg",
+        "evidence/CFE3-158/09-physician-quarantine-notice.jpg",
+        "evidence/CFE3-157/09-patient-list-after-both-withdrawals.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Portal inaccessible-result pages retain demo notice. Previously released withdrawn reports disappear with generic no-reports-have-been-released empty text; detail links correctlyrestricted. Numeric input is a strictJSON textarea; categoricalcatalogschema not sufficiently described to preparevalidfixture. Required orderreview still omitscomponents perexisting141FAIL."
     }
   ]
 }

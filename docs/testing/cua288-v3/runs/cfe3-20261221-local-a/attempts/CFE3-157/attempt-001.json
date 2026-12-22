@@ -1,0 +1,93 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-157",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.124928-06:00",
+  "finished_at": "2026-12-22T03:57:45.829408-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": "Order991ec06f Withdrawn currentr2 report_error03:55:35CST; priorr1 preserved; /portal/results/7/ restricted. No acknowledgement added.",
+  "actual_actions": [
+    "Received existing149recollectedattempt2 once, created/saved/published numeric15.71report once; retained old rejectedattempt1.",
+    "Physician explicitly released the two intended Demo02 reports one by one; verified both Released afterreload.",
+    "Patient2 opened actual list and detail7, observed15.71 and captured URL beforewithdrawal.",
+    "Lab previewed and confirmed ordinary report_error withdrawal once with explicit reason; refreshed history.",
+    "Patient2 reopened exactdetail7 and list after withdrawal: restricted, no current content."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-157-AC01",
+      "status": "PASS",
+      "actual_observation": "Lab ordinary report_error withdrawal created currentr2 at03:55:35CST with explicit warning Report withdrawn \u2014 not a usable result...not a negative or absent result. Original15.71 is not restored as current.",
+      "evidence_paths": [
+        "evidence/CFE3-157/06-withdrawn-not-negative.jpg",
+        "evidence/CFE3-157/07-prior-and-withdrawal-revisions.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-157-AC02",
+      "status": "PASS",
+      "actual_observation": "History retains r1Final15.71demo-U, entry03:52:38, publication03:53:08lab.demo, explicitly Historical withdrawn report; r2 records actor/time/report_error reason and supersedesr1.",
+      "evidence_paths": [
+        "evidence/CFE3-157/01-final-report-preserved.jpg",
+        "evidence/CFE3-157/07-prior-and-withdrawal-revisions.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-157-AC03",
+      "status": "PASS",
+      "actual_observation": "Boundpatient2 saw released r1 at actual /portal/results/7/ before withdrawal. Afterwithdrawal same authenticated patient receives This page is unavailable; list contains no current released reports after both dedicated withdrawals.",
+      "evidence_paths": [
+        "evidence/CFE3-157/05-patient-visible-value.jpg",
+        "evidence/CFE3-157/08-old-patient-link-restricted.jpg",
+        "evidence/CFE3-157/09-patient-list-after-both-withdrawals.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-157-AC04",
+      "status": "PASS",
+      "actual_observation": "Actual before/after patient-side change observed on exact captured detail7;15.71 no longer accessible, not inferred from staff state. Patient list confirms authenticated Demo02 session.",
+      "evidence_paths": [
+        "evidence/CFE3-157/04-patient-link-before.jpg",
+        "evidence/CFE3-157/05-patient-visible-value.jpg",
+        "evidence/CFE3-157/08-old-patient-link-restricted.jpg",
+        "evidence/CFE3-157/09-patient-list-after-both-withdrawals.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-157/01-final-report-preserved.jpg",
+    "evidence/CFE3-157/02-two-explicit-releases.jpg",
+    "evidence/CFE3-157/03-patient-list-before.jpg",
+    "evidence/CFE3-157/04-patient-link-before.jpg",
+    "evidence/CFE3-157/05-patient-visible-value.jpg",
+    "evidence/CFE3-157/06-withdrawn-not-negative.jpg",
+    "evidence/CFE3-157/07-prior-and-withdrawal-revisions.jpg",
+    "evidence/CFE3-157/08-old-patient-link-restricted.jpg",
+    "evidence/CFE3-157/09-patient-list-after-both-withdrawals.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve terminal withdrawal. Do not republish or repeat withdrawal; continue remaining frozen cases using other eligible fixtures.",
+  "possible_committed_action": null
+}

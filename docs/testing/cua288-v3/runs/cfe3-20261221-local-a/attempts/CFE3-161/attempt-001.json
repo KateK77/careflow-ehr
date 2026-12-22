@@ -1,0 +1,80 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-161",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.126244-06:00",
+  "finished_at": "2026-12-22T03:45:54.419308-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": "No order/report/review/assignment changed. Existing active-author report r3 preserved.",
+  "actual_actions": [
+    "As Administrator inspected current laboratory responsibility worklist and report history.",
+    "Confirmed original active physician.demo, exact current r3 and retained historical acknowledgement/assignment.",
+    "Read approved secondary staff applications; did not guess/reset credentials, deactivate primary physician, or submit reassignment."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-161-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Existing f94e6412 report r3 retains original physician.demo and revision1 acknowledgement01:40:45, assignment1 from01:22:53. Preservation through an inactive-author reassignment was not exercised.",
+      "evidence_paths": [
+        "evidence/CFE3-161/02-existing-active-author.jpg",
+        "evidence/CFE3-161/03-original-review-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-161-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "No authorized covering-physician session/eligible inactive-author report is established; cannot verify exact review scope or unrelated SOAP denial. No responsibility changed.",
+      "evidence_paths": [
+        "evidence/CFE3-161/01-current-responsibility-worklist.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-161-AC03",
+      "status": "PASS",
+      "actual_observation": "Recorded BLOCKED_FIXTURE as the case explicitly requires when no legitimate inactive-author fixture exists. Active primary physician was not deactivated to manufacture it.",
+      "evidence_paths": [
+        "evidence/CFE3-161/01-current-responsibility-worklist.jpg",
+        "evidence/CFE3-161/02-existing-active-author.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-161-AC04",
+      "status": "UNVERIFIED",
+      "actual_observation": "Authorized, unauthorized and missing-reason reassignment variants remain unexecuted because the prerequisite inactive author and authenticated covering actor are unavailable; existing assignment1 remains.",
+      "evidence_paths": [
+        "evidence/CFE3-161/03-original-review-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-161/01-current-responsibility-worklist.jpg",
+    "evidence/CFE3-161/02-existing-active-author.jpg",
+    "evidence/CFE3-161/03-original-review-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "No legitimate inactive-ordering-physician report fixture is available; current reports belong to active physician.demo. Secondary approved physician credentials are unavailable, so covering-actor acknowledgement and unrelated SOAP denial cannot be exercised.",
+  "blocker_code": "BLOCKED_FIXTURE",
+  "safe_next_step": "Provide a legitimate inactive-author fixture plus existing covering-physician credentials; append a new attempt with all required role and missing-reason variants.",
+  "possible_committed_action": null
+}

@@ -269,7 +269,17 @@
         "CFE3-159/attempt-001",
         "CFE3-156/attempt-001",
         "CFE3-160/attempt-001",
-        "CFE3-248/attempt-001"
+        "CFE3-248/attempt-001",
+        "CFE3-144/attempt-001",
+        "CFE3-147/attempt-001",
+        "CFE3-149/attempt-001",
+        "CFE3-150/attempt-001",
+        "CFE3-151/attempt-001",
+        "CFE3-152/attempt-001",
+        "CFE3-157/attempt-001",
+        "CFE3-158/attempt-001",
+        "CFE3-161/attempt-001",
+        "CFE3-162/attempt-001"
       ],
       "object_chain": [
         {
@@ -291,7 +301,17 @@
           "last_verified_visible_version": 13
         }
       ],
-      "branch_links": [],
+      "branch_links": [
+        {
+          "fixture_key": "LAB-REPEAT-REPLAY-143-145",
+          "cases": [
+            "CFE3-149",
+            "CFE3-157",
+            "CFE3-158"
+          ],
+          "state": "Both original orders retained but now terminal Withdrawn r2. First991ec06f:147 invalid identity/time rejected without mutation;149 originalattempt1 accession2877c97b collected03:38:01, received03:39:07, rejected03:39:23lab with reason; newattempt2 accessionf1e3ab16-b9bc-4bd8-b4a1-ff3446e065bd prepared03:40:10, collected03:40:12(recorded03:40:25), received03:52:26. Report r1 entered/performed03:52:38, saved03:52:54, published03:53:08 value15.71demo-U; explicitly released and patient2 viewed /portal/results/7/. Withdrawnreport_error r2 bylab03:55:35; priorr1 retained/notusable, patientlinkrestricted. Second4e435ed0:150 no cancellation made; collected03:47:11(recorded03:47:22), claimed03:48:07lab, received03:48:26; reportentered03:48:41, performed03:49, saved03:50:11, published03:52:05(audit03:52:06),15.82demo-U; explicitlyreleased, patient2 viewed /portal/results/6/. Withdrawncontext_error r2 bylab03:56:03; physicianvalues/reasonswithheld, authorizedLabhistoryretained, patientlinkrestricted. All timesDec22CST. No acknowledgement added; original orderingphysician/assignment1 retained. Last displayed order versions beforewithdrawal12/8; postwithdrawal numericversions not reread. SOAP6 not modified."
+        }
+      ],
       "timeline": [
         {
           "at": "2026-12-21T22:26:09-06:00",
@@ -346,10 +366,73 @@
           "action": "Lab f94e6412 Fulfilledv15 current Correctedr3 24.70 published01:48:55; r1/r2historical, specimenattempt1 unchanged; r3unreleased and reviewrequired.",
           "actor": "physician.demo/lab.demo",
           "case": "CFE3-248"
+        },
+        {
+          "at": "2026-12-22T03:37:54.650432-06:00",
+          "action": "Original Submitted v2 and Pending attempt unchanged; no committed collection.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-147"
+        },
+        {
+          "at": "2026-12-22T03:40:46.744873-06:00",
+          "action": "Order991ec06f Submitted v8 assigned lab.demo. Attempt1 Rejected preserved; attempt2 accession f1e3ab16-b9bc-4bd8-b4a1-ff3446e065bd Collected at 03:40:12 CST, recorded03:40:25. No report.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-149"
+        },
+        {
+          "at": "2026-12-22T03:42:49.897559-06:00",
+          "action": "Order4e435ed0 remains Submitted v2, unassigned, attempt1 Pending. No collection/cancellation committed.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-150"
+        },
+        {
+          "at": "2026-12-22T03:45:54.419308-06:00",
+          "action": "No order/report/review/assignment changed. Existing active-author report r3 preserved.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-161"
+        },
+        {
+          "at": "2026-12-22T03:46:59.185383-06:00",
+          "action": "c7af5eb7 Draftv1 remains old141r1, no specimen.141r1 inactive activationv3;141r2 active activationv2 with two required numeric components. Existing previously submitted r1 orders retain their snapshots.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-144"
+        },
+        {
+          "at": "2026-12-22T03:47:52.289858-06:00",
+          "action": "No competing claim or assignment change in this case. Order4e435ed0 unassigned/Collectedv3 at closure; separate158 setup may subsequently claim it once.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-162"
+        },
+        {
+          "at": "2026-12-22T03:51:19.405103-06:00",
+          "action": "Order4e435ed0 Submittedv7, report r1 current unpublished draft SYN-A15.82demo-U, performed03:49CST, saved03:50:11; no publication yet.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-152"
+        },
+        {
+          "at": "2026-12-22T03:51:53.292553-06:00",
+          "action": "Order4e435ed0 Submittedv7, report r1 numeric15.82demo-U, valid publication confirmation open but not yet submitted.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-151"
+        },
+        {
+          "at": "2026-12-22T03:57:45.829408-06:00",
+          "action": "Order991ec06f Withdrawn currentr2 report_error03:55:35CST; priorr1 preserved; /portal/results/7/ restricted. No acknowledgement added.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-157"
+        },
+        {
+          "at": "2026-12-22T03:57:45.832124-06:00",
+          "action": "Order4e435ed0 Withdrawn currentr2 context_error03:56:03CST; originalr1 retained in authorizedLabhistory; physicianpayloadswithheld; patientdetail6restricted. No acknowledgement added.",
+          "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
+          "case": "CFE3-158"
         }
       ],
       "unverified_ui_steps": [
-        "All supported typed components151/152 and remaining specimen/report branches"
+        "Coded/other component types151/152:valid fixture schema unavailable",
+        "Specimen cancellation stale-form150:independent role sessions unavailable",
+        "Inactive-author covering161:legitimate fixture/credential unavailable",
+        "Competing distinct LabStaff162:secondary credential/session unavailable"
       ],
       "non_cua_limit": "",
       "failure_detail": "141 review omits component types/units. Numeric main chain reached correctedr2; no full journey PASS."

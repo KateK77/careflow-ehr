@@ -1,0 +1,37 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-147",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.122331-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

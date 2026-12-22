@@ -1,0 +1,94 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-152",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.124376-06:00",
+  "finished_at": "2026-12-22T03:51:19.405103-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": "Order4e435ed0 Submittedv7, report r1 current unpublished draft SYN-A15.82demo-U, performed03:49CST, saved03:50:11; no publication yet.",
+  "actual_actions": [
+    "On existing4e435ed0 received specimen created current draft once; attempted preview with requiredSYN-A absent: rejected.",
+    "Submitted invalid numeric and wrong unit; retained inputs/no publication inspected.",
+    "Initial performed time copied at displayed receipt-second was rejected on valid value, so corrected to03:49CST and saved once. Initial screenshots03 filename says valid but the time was subsequently found unsuitable; decisive accepted-time checks are06-09.",
+    "Repeated only invalid numeric/unit probes with known accepted timestamp to isolate validation; original saved value/orderv7 unchanged.",
+    "Categorical variant not attempted against a numeric panel; recorded fixture blocker."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-152-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Nonnumeric not-a-number and wrong unit demo-WRONG were each rejected using previously accepted performed09:49UTC and unchanged141r1 snapshot. Unsupported categorical value variant remains unverified because mixed/coded catalog setup returned only a generic definition error.",
+      "evidence_paths": [
+        "evidence/CFE3-152/06-numeric-only-invalid.jpg",
+        "evidence/CFE3-152/07-unit-only-invalid.jpg",
+        "evidence/CFE3-151/02-coded-fixture-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-152-AC02",
+      "status": "PASS",
+      "actual_observation": "Error forms retained confirmed synthetic consent, component code/value and performed2026-12-22T09:49:00+00:00. For wrong-unit check valid15.82 remained in the input; reopened stored draft remains15.82demo-U/v7, no invalid overwrite.",
+      "evidence_paths": [
+        "evidence/CFE3-152/07-unit-only-invalid.jpg",
+        "evidence/CFE3-152/08-valid-performed-time-retained.jpg",
+        "evidence/CFE3-152/09-saved-original-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-152-AC03",
+      "status": "PASS",
+      "actual_observation": "Readable Invalid report snapshot error specifies frozen panel, typed components, exact units and required coverage. After each rejected command report remained current unpublished draft; no publication or extra audit/save appeared.",
+      "evidence_paths": [
+        "evidence/CFE3-152/01-required-component-missing.jpg",
+        "evidence/CFE3-152/05-empty-draft-preserved.jpg",
+        "evidence/CFE3-152/09-saved-original-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-152-AC04",
+      "status": "PASS",
+      "actual_observation": "This saved order's frozen141r1 has one required numeric SYN-A. With it absent, Preview report was rejected before finalization. Corrected to15.82demo-U and accepted performed03:49CST, saved once03:50:11, still unpublished. Required variants for other component types remain unavailable as stated in case blocker.",
+      "evidence_paths": [
+        "evidence/CFE3-152/01-required-component-missing.jpg",
+        "evidence/CFE3-151/03-numeric-draft-persisted.jpg",
+        "evidence/CFE3-152/09-saved-original-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-152/01-required-component-missing.jpg",
+    "evidence/CFE3-152/02-nonnumeric-result-rejected.jpg",
+    "evidence/CFE3-152/03-valid-time-retained.jpg",
+    "evidence/CFE3-152/04-initial-unit-rejection.jpg",
+    "evidence/CFE3-152/05-empty-draft-preserved.jpg",
+    "evidence/CFE3-152/06-numeric-only-invalid.jpg",
+    "evidence/CFE3-152/07-unit-only-invalid.jpg",
+    "evidence/CFE3-152/08-valid-performed-time-retained.jpg",
+    "evidence/CFE3-152/09-saved-original-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Numeric, unit and required-numeric checks executed, but no valid categorical-component fixture could be prepared through the documented catalog UI. Unsupported categorical value variant remains unverified.",
+  "blocker_code": "BLOCKED_FIXTURE",
+  "safe_next_step": "Complete structured preview for151 then publish/release for158 once. Categorical validation needs a valid documented coded catalog fixture in a later attempt.",
+  "possible_committed_action": null
+}

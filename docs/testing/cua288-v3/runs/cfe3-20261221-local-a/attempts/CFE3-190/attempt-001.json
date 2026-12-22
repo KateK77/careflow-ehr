@@ -1,0 +1,58 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-190",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:51:39.556608-06:00",
+  "finished_at": "2026-12-21T23:55:00.034546-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "patient1.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Patient",
+    "FrontDesk"
+  ],
+  "fixture_urls": [],
+  "before_state": "Appointment6 Scheduledv1 Dec22 09:00-09:30CST, request1 Approved. Create a new reschedule request rather than editing existing request.",
+  "after_state": "Request2 Approved; appointment6 Scheduled v2 Dec22 10:00-10:30 CST. Reschedule event frontdesk.demo 2026-12-21 23:52:35 CST. Prior booking time is missing from visible appointment history.",
+  "actual_actions": [
+    "Submitted one reschedule request for appointment6 via patient portal.",
+    "Observed original booking before approval.",
+    "FrontDesk approved request2 once, reloaded request and reopened same appointment."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-190-AC01",
+      "status": "PASS",
+      "actual_observation": "Request2 Pending proposes Dec22 10:00 while appointment6 remains Scheduled v1 Dec22 09:00-09:30 until review.",
+      "evidence_paths": [
+        "evidence/CFE3-190/01-request-pending.jpg",
+        "evidence/CFE3-190/02-original-appointment-before-approval.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-190-AC02",
+      "status": "FAIL",
+      "actual_observation": "Approved request2 moves the same appointment6 to Scheduled v2 Dec22 10:00-10:30. Reopened appointment history records actor/time and Scheduled\u2192Scheduled but no original start/end or request link. Both request1/current selected appointment and request2 display current time; manually typed original time in request reason is not retained structured booking history.",
+      "evidence_paths": [
+        "evidence/CFE3-190/03-approved-request.jpg",
+        "evidence/CFE3-190/04-reopened-appointment-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-190/01-request-pending.jpg",
+    "evidence/CFE3-190/02-original-appointment-before-approval.jpg",
+    "evidence/CFE3-190/03-approved-request.jpg",
+    "evidence/CFE3-190/04-reopened-appointment-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "CFE3-190-AC02: appointment history omits prior start/end time and request linkage.",
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat approval. Dedicated cancellation test may now request cancellation of appointment6.",
+  "possible_committed_action": null
+}

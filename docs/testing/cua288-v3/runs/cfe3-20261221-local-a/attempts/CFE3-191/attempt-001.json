@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-191",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:51:39.557307-06:00",
+  "finished_at": "2026-12-21T23:57:49.003905-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Patient",
+    "FrontDesk"
+  ],
+  "fixture_urls": [],
+  "before_state": "Use appointment6 after intentional reschedule190; cancellation must be a distinct pending request and staff decision.",
+  "after_state": "Request4 Approved; appointment6 Cancelled v3 Dec21 23:57:15 CST, retains Dec22 10:00 interval. Patient sees final outcome. Appointment7 unaffected.",
+  "actual_actions": [
+    "Patient1 submitted one dedicated cancellation request for appointment6.",
+    "Reopened staff booking before approval.",
+    "FrontDesk approved request4 once.",
+    "Reopened cancelled booking and patient request."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-191-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient cancellation request4 Pending; appointment6 remains Scheduled v2 Dec22 10:00-10:30 before staff decision.",
+      "evidence_paths": [
+        "evidence/CFE3-191/01-pending-request.jpg",
+        "evidence/CFE3-191/02-booking-still-scheduled.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-191-AC02",
+      "status": "PASS",
+      "actual_observation": "FrontDesk approval creates Cancelled v3 once; appointment history records Scheduled\u2192Cancelled, Synthetic FrontDesk, Dec21 23:57:15 CST and approval reason. Previous booking/reschedule events retained.",
+      "evidence_paths": [
+        "evidence/CFE3-191/03-approved-request.jpg",
+        "evidence/CFE3-191/04-cancelled-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-191-AC03",
+      "status": "PASS",
+      "actual_observation": "Patient1 reopens request4 and sees Approved, Cancelled appointment, patient reason, staff response and submitted/approved history.",
+      "evidence_paths": [
+        "evidence/CFE3-191/05-patient-final-outcome.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-191/01-pending-request.jpg",
+    "evidence/CFE3-191/02-booking-still-scheduled.jpg",
+    "evidence/CFE3-191/03-approved-request.jpg",
+    "evidence/CFE3-191/04-cancelled-history.jpg",
+    "evidence/CFE3-191/05-patient-final-outcome.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve cancellation/history and do not repeat.",
+  "possible_committed_action": null
+}

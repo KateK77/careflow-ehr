@@ -748,7 +748,11 @@
         "CFE3-185/attempt-001",
         "CFE3-186/attempt-001",
         "CFE3-187/attempt-001",
-        "CFE3-188/attempt-001"
+        "CFE3-188/attempt-001",
+        "CFE3-179/attempt-001",
+        "CFE3-190/attempt-001",
+        "CFE3-191/attempt-001",
+        "CFE3-192/attempt-001"
       ],
       "object_chain": [
         {
@@ -796,6 +800,27 @@
             "http://127.0.0.1:8015/app/appointments/6/"
           ],
           "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "PORTAL-REQUESTS-190-192",
+          "owning_case": "CFE3-190/CFE3-191/CFE3-192",
+          "visible_ids": {
+            "patient": 1,
+            "reschedule_request": 2,
+            "cancel_request": 4,
+            "competing_request": 3,
+            "cancelled_appointment": 6,
+            "scheduled_appointment": 7
+          },
+          "current_state": "Request2Approved Dec21 23:52,request4Approved23:57. Appointment6Cancelledv3. Request3Approved23:55; appointment7Scheduledv1 Dec22 11:00-11:30; stale RejectB denied, single booking.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/portal/requests/2/",
+            "http://127.0.0.1:8015/app/portal/requests/3/",
+            "http://127.0.0.1:8015/app/portal/requests/4/",
+            "http://127.0.0.1:8015/app/appointments/6/",
+            "http://127.0.0.1:8015/app/appointments/7/"
+          ],
+          "setup_method": "CUA"
         }
       ],
       "branch_links": [],
@@ -835,21 +860,173 @@
           "action": "Request1 Approved; appointment6 Scheduledv1 Dec22 09:00-09:30CST, not checked in. Original appointment1 and message threads unchanged.",
           "actor": "patient1.demo/frontdesk.demo",
           "case": "CFE3-188"
+        },
+        {
+          "at": "2026-12-21T23:51:39.555387-06:00",
+          "action": "Read-only; all objects unchanged. Patient1 has Arrived/In-progress and Scheduled/no-visit states, no released lab/statement/visit summary.",
+          "actor": "patient1.demo",
+          "case": "CFE3-179"
+        },
+        {
+          "at": "2026-12-21T23:55:00.034546-06:00",
+          "action": "Request2 Approved; appointment6 Scheduled v2 Dec22 10:00-10:30 CST. Reschedule event frontdesk.demo 2026-12-21 23:52:35 CST. Prior booking time is missing from visible appointment history.",
+          "actor": "patient1.demo/frontdesk.demo",
+          "case": "CFE3-190"
+        },
+        {
+          "at": "2026-12-21T23:57:49.003905-06:00",
+          "action": "Request4 Approved; appointment6 Cancelled v3 Dec21 23:57:15 CST, retains Dec22 10:00 interval. Patient sees final outcome. Appointment7 unaffected.",
+          "actor": "patient1.demo/frontdesk.demo",
+          "case": "CFE3-191"
+        },
+        {
+          "at": "2026-12-21T23:55:58.275055-06:00",
+          "action": "Request3 Approved by frontdesk.demo at23:55 CST; appointment7 Scheduled Dec22 11:00-11:30. Exactly one winning decision and booking. Temporary stale tab closed.",
+          "actor": "patient1.demo/frontdesk.demo",
+          "case": "CFE3-192"
         }
       ],
       "unverified_ui_steps": [
-        "179 complete portal state inventory;180-182 lab release;189 onward request branches; no whole-journey PASS."
+        "180-182 same-patient lab release fixture;189 slot-conflict variants; no full-journey PASS."
       ],
-      "non_cua_limit": ""
+      "non_cua_limit": "",
+      "failure_detail": "190: reschedule history omits original time and request linkage."
     },
     {
       "journey_id": "A-10",
       "status": "NOT_RUN",
-      "case_attempt_refs": [],
-      "object_chain": [],
+      "case_attempt_refs": [
+        "CFE3-193/attempt-001",
+        "CFE3-194/attempt-001",
+        "CFE3-195/attempt-001",
+        "CFE3-196/attempt-001",
+        "CFE3-197/attempt-001",
+        "CFE3-198/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "fixture_key": "BILL-COVERAGE-193",
+          "owning_case": "CFE3-193/CFE3-194",
+          "visible_ids": {
+            "patient": 1,
+            "policy": "SYN-C174A-193-01"
+          },
+          "visible_version": 2,
+          "current_state": "r2 Synthetic payerB Group Inactive Dec22 2026-Jan31 2027; r1 payerA Individual Active Dec21-Dec31 retained. Invalid chronology r3 rejected, no saved successor.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/billing/coverage/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "BILL-CATALOG-195-197",
+          "owning_case": "CFE3-195/CFE3-197",
+          "visible_ids": {
+            "code_A": "SYN-C174A-195-A",
+            "code_B": "SYN-C174A-195-B"
+          },
+          "current_state": "A r2 revised description price50c latest, A r1 original description20c retained; B r1 30c. Fictional dollar currency with integer-cent entry.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/billing/catalog/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "BILL-ENCOUNTER-195",
+          "owning_case": "CFE3-195",
+          "visible_ids": {
+            "patient": 1,
+            "encounter": 2,
+            "SOAP": 2
+          },
+          "visible_version": 2,
+          "current_state": "UI-only prerequisite: SOAP2 draft23:59:59 Dec21; signedv2 by physician.demo Dec22 00:00:14; encounter2Completedv2 00:00:20. Original patient31 SOAP1Signedv4 untouched. Prior medication states retained.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/patients/1/encounters/2/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "BILL-STATEMENT-1",
+          "owning_case": "CFE3-195/CFE3-196/CFE3-197/CFE3-198",
+          "visible_ids": {
+            "patient": 1,
+            "encounter": 2,
+            "statement": 1,
+            "charges": [
+              1,
+              2
+            ]
+          },
+          "visible_version": 4,
+          "current_state": "Releasedv4 Dec22 00:03 CST billing.demo after Finalizedv3 00:01. A r1qty2x20c=40c,B r1qty2x30c=60c,total/balance$1.00. No payments. Patient1 sees exact original snapshots after release.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/billing/encounters/2/",
+            "http://127.0.0.1:8015/portal/billing/statements/1/",
+            "http://127.0.0.1:8015/portal/billing/statements/1/payments/",
+            "http://127.0.0.1:8015/app/billing/payments/1/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "BILL-STATEMENT-2",
+          "owning_case": "CFE3-197",
+          "visible_ids": {
+            "patient": 31,
+            "encounter": 1,
+            "statement": 2,
+            "charge": 3
+          },
+          "visible_version": 1,
+          "current_state": "Separate Draftv1 Dec22 00:02 CST billing.demo. A r2 revised description qty2x50c=$1.00. Not finalized/released.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/billing/encounters/1/"
+          ],
+          "setup_method": "CUA"
+        }
+      ],
       "branch_links": [],
-      "timeline": [],
-      "unverified_ui_steps": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T23:59:11.674319-06:00",
+          "action": "Patient1 policy SYN-C174A-193-01 latest r2 Inactive, r1 retained.",
+          "actor": "billing.demo/administrator.demo/patient1.demo",
+          "case": "CFE3-193"
+        },
+        {
+          "at": "2026-12-21T23:59:11.675187-06:00",
+          "action": "No r3 saved. r2 remains latest.",
+          "actor": "billing.demo/administrator.demo/patient1.demo",
+          "case": "CFE3-194"
+        },
+        {
+          "at": "2026-12-22T00:01:20.300523-06:00",
+          "action": "Statement1 Draft v2 for patient1 encounter2; line1 A r1 qty2 $0.40, line2 B r1 qty2 $0.60; total$1.00. SOAP2 Signed v2; encounter2 Completed v2.",
+          "actor": "billing.demo/administrator.demo/patient1.demo",
+          "case": "CFE3-195"
+        },
+        {
+          "at": "2026-12-22T00:01:40.475069-06:00",
+          "action": "Statement1 Finalized v3 total$1.00; not Released. Finalizer billing.demo at Dec22 00:01 CST.",
+          "actor": "billing.demo/administrator.demo/patient1.demo",
+          "case": "CFE3-196"
+        },
+        {
+          "at": "2026-12-22T00:02:35.170284-06:00",
+          "action": "Catalog A r2 50c latest, r1 20c preserved; statement1 Finalized v3$1.00 unchanged. Statement2 Draft v1 for patient31 encounter1, line3 A r2 qty2$1.00.",
+          "actor": "billing.demo/administrator.demo/patient1.demo",
+          "case": "CFE3-197"
+        },
+        {
+          "at": "2026-12-22T00:03:42.675199-06:00",
+          "action": "Statement1 Released v4, Dec22 00:03 CST billing.demo; total and balance$1.00. No simulated payment made. Statement2 remains Draft v1.",
+          "actor": "billing.demo/administrator.demo/patient1.demo",
+          "case": "CFE3-198"
+        }
+      ],
+      "unverified_ui_steps": [
+        "199 ownership denial,200-208 claims and simulated ledger,252 journey audit; no full-journey PASS."
+      ],
       "non_cua_limit": ""
     },
     {

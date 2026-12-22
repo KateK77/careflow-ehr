@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-195",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:57:49.386304-06:00",
+  "finished_at": "2026-12-22T00:01:20.300523-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo",
+    "administrator.demo",
+    "patient1.demo"
+  ],
+  "roles": [
+    "BillingStaff",
+    "Administrator",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/",
+    "http://127.0.0.1:8015/portal/billing/"
+  ],
+  "before_state": "Dedicated synthetic billing workflow; inspect current UI records before setup. Patient1 demo binding and encounter2 known. No existing billing statement claimed; no real insurance or money.",
+  "after_state": "Statement1 Draft v2 for patient1 encounter2; line1 A r1 qty2 $0.40, line2 B r1 qty2 $0.60; total$1.00. SOAP2 Signed v2; encounter2 Completed v2.",
+  "actual_actions": [
+    "BillingStaff created two fictional catalog r1 entries once: SYN-C174A-195-A price20c and B price30c.",
+    "Physician documented, signed and completed existing synthetic encounter2 as required UI fixture setup.",
+    "BillingStaff opened newly eligible encounter2 and added A qty2 and B qty2 once each.",
+    "Reloaded statement1, verified itemization and total."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-195-AC01",
+      "status": "PASS",
+      "actual_observation": "Statement1 explicitly links Demo01 Synthetic to completed encounter2. UI-only fixture setup created SOAP2, signed it v2 at Dec22 00:00:14 CST, completed encounter2 v2 at00:00:20; prior patient31 encounter1 untouched.",
+      "evidence_paths": [
+        "evidence/CFE3-195/02-encounter-before-setup.jpg",
+        "evidence/CFE3-195/03-completed-encounter-setup.jpg",
+        "evidence/CFE3-195/04-two-itemized-charges.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-195-AC02",
+      "status": "PASS",
+      "actual_observation": "Catalog visibly lists A r1 $0.20 and B r1 $0.30; both revision1 options selected through charge UI. Reopened statement shows A qty2 subtotal$0.40, B qty2 subtotal$0.60, total$1.00. Revision numbers are visible in catalog/selector rather than a separate per-line revision column.",
+      "evidence_paths": [
+        "evidence/CFE3-195/01-catalog-revisions.jpg",
+        "evidence/CFE3-195/04-two-itemized-charges.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-195/01-catalog-revisions.jpg",
+    "evidence/CFE3-195/02-encounter-before-setup.jpg",
+    "evidence/CFE3-195/03-completed-encounter-setup.jpg",
+    "evidence/CFE3-195/04-two-itemized-charges.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Finalize statement1 once for196, then revise catalog for197 and explicitly release for198 after checking absence.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,75 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-198",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:57:49.387158-06:00",
+  "finished_at": "2026-12-22T00:03:42.675199-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo",
+    "administrator.demo",
+    "patient1.demo"
+  ],
+  "roles": [
+    "BillingStaff",
+    "Administrator",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/",
+    "http://127.0.0.1:8015/portal/billing/"
+  ],
+  "before_state": "Dedicated synthetic billing workflow; inspect current UI records before setup. Patient1 demo binding and encounter2 known. No existing billing statement claimed; no real insurance or money.",
+  "after_state": "Statement1 Released v4, Dec22 00:03 CST billing.demo; total and balance$1.00. No simulated payment made. Statement2 remains Draft v1.",
+  "actual_actions": [
+    "Signed in as bound patient1 and observed empty released list after finalization.",
+    "BillingStaff reopened exact statement1, confirmed fictional release, applied once.",
+    "Reloaded staff statement and patient billing list/detail."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-198-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient1 billing list says No released statements while own statement1 is Finalized v3; no guessed patient detail route used.",
+      "evidence_paths": [
+        "evidence/CFE3-196/01-finalized-statement.jpg",
+        "evidence/CFE3-198/01-unreleased-absent.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-198-AC02",
+      "status": "PASS",
+      "actual_observation": "After explicit BillingStaff release, patient1 list shows statement1$1.00. Reopened detail correctly links Demo01 encounter2 and shows both qty2 original r1 lines20c/30c,subtotals40c/60c,total$1.00.",
+      "evidence_paths": [
+        "evidence/CFE3-198/02-explicit-staff-release.jpg",
+        "evidence/CFE3-198/03-patient-released-list.jpg",
+        "evidence/CFE3-198/04-patient-itemization.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-198-AC03",
+      "status": "PASS",
+      "actual_observation": "Finalized v3 at00:01 is separately followed by Released v4 at00:03, billing.demo. Patient visibility changes only after that explicit action.",
+      "evidence_paths": [
+        "evidence/CFE3-196/01-finalized-statement.jpg",
+        "evidence/CFE3-198/01-unreleased-absent.jpg",
+        "evidence/CFE3-198/02-explicit-staff-release.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-196/01-finalized-statement.jpg",
+    "evidence/CFE3-198/01-unreleased-absent.jpg",
+    "evidence/CFE3-198/02-explicit-staff-release.jpg",
+    "evidence/CFE3-198/03-patient-released-list.jpg",
+    "evidence/CFE3-198/04-patient-itemization.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Save this ten-case batch to GitHub before any further tests; then use observed own statement/payment URLs for199.",
+  "possible_committed_action": null
+}

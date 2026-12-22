@@ -783,6 +783,34 @@
       ],
       "notice_verdict": "PASS",
       "note": "Request and appointment statuses separately displayed."
+    },
+    {
+      "page_type": "Coverage revision history",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/billing/coverage/"
+      ],
+      "role_aliases": [
+        "billing.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-194/03-unchanged-revisions-dates.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Synthetic payer and policy notices; two revisions, dates visible after horizontal scroll."
+    },
+    {
+      "page_type": "Released patient itemized statement",
+      "observed_urls": [
+        "http://127.0.0.1:8015/portal/billing/statements/1/"
+      ],
+      "role_aliases": [
+        "patient1.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-198/04-patient-itemization.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Fictitious amounts and synthetic-data notice visible."
     }
   ]
 }

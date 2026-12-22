@@ -982,17 +982,118 @@
         "request": 1,
         "appointment": 6
       },
-      "visible_version": 1,
+      "visible_version": 3,
       "role_aliases_without_passwords": [
         "patient1.demo",
         "frontdesk.demo",
         "physician.demo"
       ],
-      "current_state": "Request1 submitted23:45 Pending with no booking; approvedonce23:46 by frontdesk.demo. Appointment6 booked23:46:15CST, Scheduledv1 Dec22 09:00-09:30CST, Portal request type, not checked in. Prior appointment1 remains Arrived.",
+      "current_state": "Request1Approved. Appointment6 originally Scheduledv1 Dec22 09:00-09:30, rescheduledv2 to10:00 by request2 at23:52:35, cancelledv3 by request4 at23:57:15CST Dec21. History lacks prior interval (190FAIL). Do not repeat decisions.",
       "object_urls": [
         "http://127.0.0.1:8015/portal/requests/1/",
         "http://127.0.0.1:8015/app/portal/requests/1/",
         "http://127.0.0.1:8015/app/appointments/6/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "PORTAL-REQUESTS-190-192",
+      "owning_case": "CFE3-190/CFE3-191/CFE3-192",
+      "visible_ids": {
+        "patient": 1,
+        "reschedule_request": 2,
+        "cancel_request": 4,
+        "competing_request": 3,
+        "cancelled_appointment": 6,
+        "scheduled_appointment": 7
+      },
+      "current_state": "Request2Approved Dec21 23:52,request4Approved23:57. Appointment6Cancelledv3. Request3Approved23:55; appointment7Scheduledv1 Dec22 11:00-11:30; stale RejectB denied, single booking.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/portal/requests/2/",
+        "http://127.0.0.1:8015/app/portal/requests/3/",
+        "http://127.0.0.1:8015/app/portal/requests/4/",
+        "http://127.0.0.1:8015/app/appointments/6/",
+        "http://127.0.0.1:8015/app/appointments/7/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-COVERAGE-193",
+      "owning_case": "CFE3-193/CFE3-194",
+      "visible_ids": {
+        "patient": 1,
+        "policy": "SYN-C174A-193-01"
+      },
+      "visible_version": 2,
+      "current_state": "r2 Synthetic payerB Group Inactive Dec22 2026-Jan31 2027; r1 payerA Individual Active Dec21-Dec31 retained. Invalid chronology r3 rejected, no saved successor.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/coverage/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-CATALOG-195-197",
+      "owning_case": "CFE3-195/CFE3-197",
+      "visible_ids": {
+        "code_A": "SYN-C174A-195-A",
+        "code_B": "SYN-C174A-195-B"
+      },
+      "current_state": "A r2 revised description price50c latest, A r1 original description20c retained; B r1 30c. Fictional dollar currency with integer-cent entry.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/catalog/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-ENCOUNTER-195",
+      "owning_case": "CFE3-195",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "SOAP": 2
+      },
+      "visible_version": 2,
+      "current_state": "UI-only prerequisite: SOAP2 draft23:59:59 Dec21; signedv2 by physician.demo Dec22 00:00:14; encounter2Completedv2 00:00:20. Original patient31 SOAP1Signedv4 untouched. Prior medication states retained.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-STATEMENT-1",
+      "owning_case": "CFE3-195/CFE3-196/CFE3-197/CFE3-198",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "statement": 1,
+        "charges": [
+          1,
+          2
+        ]
+      },
+      "visible_version": 4,
+      "current_state": "Releasedv4 Dec22 00:03 CST billing.demo after Finalizedv3 00:01. A r1qty2x20c=40c,B r1qty2x30c=60c,total/balance$1.00. No payments. Patient1 sees exact original snapshots after release.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/2/",
+        "http://127.0.0.1:8015/portal/billing/statements/1/",
+        "http://127.0.0.1:8015/portal/billing/statements/1/payments/",
+        "http://127.0.0.1:8015/app/billing/payments/1/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-STATEMENT-2",
+      "owning_case": "CFE3-197",
+      "visible_ids": {
+        "patient": 31,
+        "encounter": 1,
+        "statement": 2,
+        "charge": 3
+      },
+      "visible_version": 1,
+      "current_state": "Separate Draftv1 Dec22 00:02 CST billing.demo. A r2 revised description qty2x50c=$1.00. Not finalized/released.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/1/"
       ],
       "setup_method": "CUA"
     }

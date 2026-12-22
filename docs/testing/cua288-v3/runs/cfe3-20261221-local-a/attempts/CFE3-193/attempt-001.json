@@ -1,0 +1,70 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-193",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:57:49.385185-06:00",
+  "finished_at": "2026-12-21T23:59:11.674319-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo",
+    "administrator.demo",
+    "patient1.demo"
+  ],
+  "roles": [
+    "BillingStaff",
+    "Administrator",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/",
+    "http://127.0.0.1:8015/portal/billing/"
+  ],
+  "before_state": "Dedicated synthetic billing workflow; inspect current UI records before setup. Patient1 demo binding and encounter2 known. No existing billing statement claimed; no real insurance or money.",
+  "after_state": "Patient1 policy SYN-C174A-193-01 latest r2 Inactive, r1 retained.",
+  "actual_actions": [
+    "Inspected empty coverage history.",
+    "Saved fictional patient1 policy r1 once.",
+    "Used supported current-revision1 action to save r2 once.",
+    "Reopened history and scrolled right to inspect full dates."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-193-AC01",
+      "status": "PASS",
+      "actual_observation": "Policy SYN-C174A-193-01 retains distinct r1 payer A Individual Active and latest r2 payer B Group Inactive.",
+      "evidence_paths": [
+        "evidence/CFE3-193/01-first-revision.jpg",
+        "evidence/CFE3-193/02-two-revisions.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-193-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened history retains r1 Dec21-Dec31 2026 Active and r2 Dec22 2026-Jan31 2027 Inactive.",
+      "evidence_paths": [
+        "evidence/CFE3-194/03-unchanged-revisions-dates.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-193-AC03",
+      "status": "PASS",
+      "actual_observation": "Page explicitly states all amounts, policies and transactions fictitious; policy SYN- and payer Synthetic required. No real insurance verification action or outcome claimed.",
+      "evidence_paths": [
+        "evidence/CFE3-193/02-two-revisions.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-193/01-first-revision.jpg",
+    "evidence/CFE3-193/02-two-revisions.jpg",
+    "evidence/CFE3-194/03-unchanged-revisions-dates.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve both revisions.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-229",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:56:36.631409-06:00",
+  "finished_at": "2026-12-22T00:57:43.343291-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/inpatient/admissions/"
+  ],
+  "before_state": "Two stays occupy A/B, C free. Separate Demo06 request will be created for intentional same-command replay in actual tabs; Request 3 remains Pending.",
+  "after_state": "Request 4 Admitted / Stay 3 Demo06 Admitted v1, physician.demo, Bed C, hospital.demo at 00:57 CST. A/B/C occupied by Stays 1/2/3 respectively. Request 3 Demo05 remains Pending.",
+  "actual_actions": [
+    "Created one separate Request 4 for Demo06.",
+    "Opened its actual confirmation in two tabs with identical Bed C, attending and confirmation.",
+    "Submitted first once then deliberate stale replay once; inspected error.",
+    "Reopened Stay 3, Request 4 history, capacity and dashboard; closed replay tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-229-AC01",
+      "status": "PASS",
+      "actual_observation": "Two actual tabs held identical admission confirmation for Request 4 / Demo06, Bed C and physician.demo. First created exactly Stay 3 v1; stale second was rejected This record changed. Reload before trying again. Reopened dashboard shows only one Demo06 stay.",
+      "evidence_paths": [
+        "evidence/CFE3-229/01-original-confirmation.jpg",
+        "evidence/CFE3-229/02-held-confirmation.jpg",
+        "evidence/CFE3-229/03-first-admitted.jpg",
+        "evidence/CFE3-229/04-replay-denied.jpg",
+        "evidence/CFE3-229/05-persisted-stay.jpg",
+        "evidence/CFE3-229/06-preserved-history.jpg",
+        "evidence/CFE3-229/07-capacity.jpg",
+        "evidence/CFE3-229/08-no-duplicate-stay.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-229-AC02",
+      "status": "PASS",
+      "actual_observation": "Bed C has one occupied allocation to Stay 3. Request history retains requested 00:56 and one admitted/assigned 00:57 CST event by hospital.demo. Existing Stays 1/2 and A/B allocations remain unchanged; total is three stays.",
+      "evidence_paths": [
+        "evidence/CFE3-229/05-persisted-stay.jpg",
+        "evidence/CFE3-229/06-preserved-history.jpg",
+        "evidence/CFE3-229/07-capacity.jpg",
+        "evidence/CFE3-229/08-no-duplicate-stay.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-229/01-original-confirmation.jpg",
+    "evidence/CFE3-229/02-held-confirmation.jpg",
+    "evidence/CFE3-229/03-first-admitted.jpg",
+    "evidence/CFE3-229/04-replay-denied.jpg",
+    "evidence/CFE3-229/05-persisted-stay.jpg",
+    "evidence/CFE3-229/06-preserved-history.jpg",
+    "evidence/CFE3-229/07-capacity.jpg",
+    "evidence/CFE3-229/08-no-duplicate-stay.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Checkpoint the ten newly closed cases 220-229 before further writes. For CFE3-230 create a fresh available destination through supported facility UI; do not repeat admission.",
+  "possible_committed_action": null
+}

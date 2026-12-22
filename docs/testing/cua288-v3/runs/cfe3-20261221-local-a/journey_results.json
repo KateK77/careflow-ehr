@@ -1169,7 +1169,12 @@
         "CFE3-216/attempt-001",
         "CFE3-217/attempt-001",
         "CFE3-218/attempt-001",
-        "CFE3-219/attempt-001"
+        "CFE3-219/attempt-001",
+        "CFE3-220/attempt-001",
+        "CFE3-221/attempt-001",
+        "CFE3-222/attempt-001",
+        "CFE3-223/attempt-001",
+        "CFE3-224/attempt-001"
       ],
       "object_chain": [
         {
@@ -1200,6 +1205,37 @@
             "http://127.0.0.1:8015/app/imaging/orders/1/",
             "http://127.0.0.1:8015/app/radiology/exams/1/",
             "http://127.0.0.1:8015/app/imaging/orders/1/report/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "IMG-ORDER-2-STALE-222",
+          "owning_case": "CFE3-222/CFE3-223",
+          "visible_ids": {
+            "patient": 1,
+            "encounter": 4,
+            "order": 2,
+            "exam": 2
+          },
+          "current_state": "Signedv2 00:44; scheduled Dec22 14:00; assignedradiology, Completed00:45; studySYN-C174A-222-STUDY. Draft1/Preliminary2/Final3 at00:45. Original findingsA/impressionA retained. Stale draft-saveB rejected after finalization. Missing correction reason and Start on Completed rejected; no new events/revisions. No physician acknowledgement.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/radiology/exams/2/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "IMG-ORDER-3-REPLAY-224",
+          "owning_case": "CFE3-223/CFE3-224",
+          "visible_ids": {
+            "patient": 1,
+            "encounter": 4,
+            "order": 3,
+            "exam": 3
+          },
+          "current_state": "Signedv2 00:46. Blank/past scheduling rejected before any exam transition. Assigned/scheduledDec22 15:00 then Started/Performed/Completed00:48. StudySYN-C174A-224-STUDY. Draft1 at00:48, single Final2 at00:49. Identical held finalization rejected stale. Physician currentFinal2, one unsubmitted acknowledgement control; no duplicate review obligation.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/radiology/exams/3/",
+            "http://127.0.0.1:8015/app/imaging/orders/3/report/"
           ],
           "setup_method": "CUA"
         }
@@ -1253,21 +1289,136 @@
           "action": "Report3Final remains published00:36CST and now acknowledged physician.demo00:37CST. Preliminary2 remains historical.",
           "actor": "physician.demo",
           "case": "CFE3-219"
+        },
+        {
+          "at": "2026-12-22T00:42:57.674398-06:00",
+          "action": "Order1 report4Corrected00:41 acknowledged00:42; final3review00:37retained; no withdrawal.",
+          "actor": "physician.demo/radiology.demo",
+          "case": "CFE3-220"
+        },
+        {
+          "at": "2026-12-22T00:44:03.205499-06:00",
+          "action": "Order1 report5Withdrawn(contexterror)00:43CST; prior identity/reviews preserved, content restricted. OrderSigned/examCompleted remain.",
+          "actor": "radiology.demo/physician.demo",
+          "case": "CFE3-221"
+        },
+        {
+          "at": "2026-12-22T00:46:14.540582-06:00",
+          "action": "Order2Signedv2/examCompleted, reportr3Final00:45CST, r1/r2retained. No physician acknowledgement; no stale tab.",
+          "actor": "physician.demo/radiology.demo",
+          "case": "CFE3-222"
+        },
+        {
+          "at": "2026-12-22T00:48:15.151887-06:00",
+          "action": "Order3Signedv2 Unscheduled/unassigned/no report, ready224setup. Order2Completed/Final3unchanged.",
+          "actor": "physician.demo/radiology.demo",
+          "case": "CFE3-223"
+        },
+        {
+          "at": "2026-12-22T00:51:49.934839-06:00",
+          "action": "Imaging order 3 remains Signed 2; examination Completed; Draft 1 and single Final 2 persist. Final 2 remains unacknowledged. Replay tab closed.",
+          "actor": "physician.demo/radiology.demo",
+          "case": "CFE3-224"
         }
       ],
       "unverified_ui_steps": [
-        "215 requires separate authorized Radiology identity/session;220 onward correction/withdrawal/access branches and253 journey audit remain. No full-journey PASS."
+        "215 distinct authorized radiology identity and253 journey audit remain; no whole-journey PASS."
       ],
       "non_cua_limit": ""
     },
     {
       "journey_id": "A-12",
       "status": "NOT_RUN",
-      "case_attempt_refs": [],
-      "object_chain": [],
+      "case_attempt_refs": [
+        "CFE3-225/attempt-001",
+        "CFE3-226/attempt-001",
+        "CFE3-227/attempt-001",
+        "CFE3-228/attempt-001",
+        "CFE3-229/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "fixture_key": "HOSP-FACILITY-225",
+          "owning_case": "CFE3-225",
+          "visible_ids": {
+            "department": "SYN-C174A-225 Department",
+            "ward": "SYN-C174A-225 Ward",
+            "room": "SYN-C174A-225 Room",
+            "beds": [
+              "SYN-C174A-225 Bed A",
+              "SYN-C174A-225 Bed B",
+              "SYN-C174A-225 Bed C"
+            ]
+          },
+          "current_state": "UI-created department/inpatientward/room and bedsA/B/C. Initially all3Available. At checkpoint164 A/B/C Occupied by Stay1/2/3 respectively; no free bed remains. Create fresh destination through UI for230, not reset existing stays.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/inpatient/facilities/",
+            "http://127.0.0.1:8015/app/inpatient/capacity/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "HOSP-ADMISSIONS-226-229",
+          "owning_case": "CFE3-226/CFE3-227/CFE3-228/CFE3-229",
+          "visible_ids": {
+            "request1": 1,
+            "stay1": 1,
+            "request2": 2,
+            "stay2": 2,
+            "request3": 3,
+            "request4": 4,
+            "stay3": 3
+          },
+          "current_state": "Request1Demo03 requested00:53, admitted00:54 Stay1v1 BedA. Request2Demo04 requested/admitted00:55 Stay2v1 BedB; competitorRequest3Demo05requested00:55 remainsPending/noStay after rejected BedB command. Request4Demo06requested00:56/admitted00:57 Stay3v1 BedC; identical replay rejectedstale, no duplicate. All successful attendingphysician.demo and actorhospital.demo. 226FAIL: pending request cannot independently save attending; attending only supplied with admit/allocate decision.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/inpatient/admissions/",
+            "http://127.0.0.1:8015/app/patients/3/inpatient/admissions/1/",
+            "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/",
+            "http://127.0.0.1:8015/app/patients/4/inpatient/admissions/2/",
+            "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+            "http://127.0.0.1:8015/app/patients/5/inpatient/admissions/3/",
+            "http://127.0.0.1:8015/app/patients/6/inpatient/admissions/4/",
+            "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/"
+          ],
+          "setup_method": "CUA"
+        }
+      ],
       "branch_links": [],
-      "timeline": [],
-      "unverified_ui_steps": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T00:53:40.755172-06:00",
+          "action": "SYN-C174A-225 Department / Ward / Room has Bed A, Bed B and Bed C, all Available; no inpatient stays.",
+          "actor": "hospital.demo",
+          "case": "CFE3-225"
+        },
+        {
+          "at": "2026-12-22T00:54:25.299388-06:00",
+          "action": "Request 1 Pending for Demo03 Synthetic, hospital.demo requested at 00:53 CST; no persisted attending, no stay or bed allocation.",
+          "actor": "hospital.demo",
+          "case": "CFE3-226"
+        },
+        {
+          "at": "2026-12-22T00:55:06.068983-06:00",
+          "action": "Request 1 Admitted; Stay 1 Demo03 Synthetic Admitted v1, attending physician.demo, Bed A, admitted hospital.demo at 00:54 CST; B/C free.",
+          "actor": "hospital.demo",
+          "case": "CFE3-227"
+        },
+        {
+          "at": "2026-12-22T00:56:36.630450-06:00",
+          "action": "Request 2 Admitted / Stay 2 v1 Demo04 in Bed B at 00:55 CST. Request 3 Demo05 Pending with no stay. Stay 1 Demo03 Bed A unchanged; Bed C free.",
+          "actor": "hospital.demo",
+          "case": "CFE3-228"
+        },
+        {
+          "at": "2026-12-22T00:57:43.343291-06:00",
+          "action": "Request 4 Admitted / Stay 3 Demo06 Admitted v1, physician.demo, Bed C, hospital.demo at 00:57 CST. A/B/C occupied by Stays 1/2/3 respectively. Request 3 Demo05 remains Pending.",
+          "actor": "hospital.demo",
+          "case": "CFE3-229"
+        }
+      ],
+      "unverified_ui_steps": [
+        "Transfer/discharge and ED cases230 onward and254 journey audit remain;226 failure retained. No whole-journey PASS."
+      ],
       "non_cua_limit": "UI occupancy observations do not establish simultaneous database atomicity; technical race tests remain outside scope."
     },
     {

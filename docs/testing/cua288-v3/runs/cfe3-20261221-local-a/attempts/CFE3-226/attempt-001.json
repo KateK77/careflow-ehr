@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-226",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:53:40.756084-06:00",
+  "finished_at": "2026-12-22T00:54:25.299388-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/inpatient/admissions/"
+  ],
+  "before_state": "Admission worklist has no requests. Three isolated beds are available. Request creation exposes patient and fictional reason; inspect subsequent detail for attending selection before allocation.",
+  "after_state": "Request 1 Pending for Demo03 Synthetic, hospital.demo requested at 00:53 CST; no persisted attending, no stay or bed allocation.",
+  "actual_actions": [
+    "Created exactly one request for Demo03 Synthetic with CFE3-226 tagged reason.",
+    "Inspected all available request/admission actions; selected attending but did not submit admission or cancel.",
+    "Reopened request, dashboard and capacity board."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-226-AC01",
+      "status": "FAIL",
+      "actual_observation": "Request 1 persisted for intended Demo03 Synthetic / DEMO-0003, but request creation exposes no attending field. Attending selection appears only under Admit Patient together with mandatory bed allocation; available actions are Admit and allocate bed or Cancel request. Selecting physician.demo without admission and reopening leaves attending blank. No UI path persists attending on a pending request.",
+      "evidence_paths": [
+        "evidence/CFE3-226/01-request-baseline.jpg",
+        "evidence/CFE3-226/02-attending-only-in-admission-decision.jpg",
+        "evidence/CFE3-226/03-reopened-pending-request.jpg",
+        "evidence/CFE3-226/04-no-saved-attending.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-226-AC02",
+      "status": "PASS",
+      "actual_observation": "Request 1 remains Pending, dashboard has no stays, and all three beds remain Available.",
+      "evidence_paths": [
+        "evidence/CFE3-226/03-reopened-pending-request.jpg",
+        "evidence/CFE3-226/04-no-saved-attending.jpg",
+        "evidence/CFE3-226/05-no-active-stay.jpg",
+        "evidence/CFE3-226/06-beds-still-free.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-226/01-request-baseline.jpg",
+    "evidence/CFE3-226/02-attending-only-in-admission-decision.jpg",
+    "evidence/CFE3-226/03-reopened-pending-request.jpg",
+    "evidence/CFE3-226/04-no-saved-attending.jpg",
+    "evidence/CFE3-226/05-no-active-stay.jpg",
+    "evidence/CFE3-226/06-beds-still-free.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Pending admission request cannot save or display the intended attending separately from admitting and allocating a bed, contrary to AC01.",
+  "blocker_code": null,
+  "safe_next_step": "Preserve request 1; CFE3-227 may use its independently verified eligible pending state and allocate Bed A once.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,31 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-228",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:55:06.070097-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/inpatient/admissions/",
+    "http://127.0.0.1:8015/app/inpatient/capacity/"
+  ],
+  "before_state": "Only Stay 1 / Bed A is occupied. Beds B/C are available. Separate Demo04 and Demo05 requests will target Bed B in two actual tabs.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

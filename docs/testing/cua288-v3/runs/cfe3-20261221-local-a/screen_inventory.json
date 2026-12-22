@@ -865,6 +865,32 @@
       ],
       "notice_verdict": "PASS",
       "note": "Synthetic-only notices visible; no real imaging/PACS or clinical care used."
+    },
+    {
+      "page_type": "Hospital facilities, capacity, admission request and stay detail",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/inpatient/facilities/",
+        "http://127.0.0.1:8015/app/inpatient/capacity/",
+        "http://127.0.0.1:8015/app/inpatient/admissions/",
+        "http://127.0.0.1:8015/app/patients/3/inpatient/admissions/1/",
+        "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/",
+        "http://127.0.0.1:8015/app/patients/4/inpatient/admissions/2/",
+        "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+        "http://127.0.0.1:8015/app/patients/5/inpatient/admissions/3/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/admissions/4/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/"
+      ],
+      "role_aliases": [
+        "hospital.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-225/02-three-available-beds.jpg",
+        "evidence/CFE3-227/02-stay-details.jpg",
+        "evidence/CFE3-228/06-loser-denied.jpg",
+        "evidence/CFE3-229/06-preserved-history.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Synthetic hospital operations notices visible. All hospital writes were fictional and UI-only."
     }
   ]
 }

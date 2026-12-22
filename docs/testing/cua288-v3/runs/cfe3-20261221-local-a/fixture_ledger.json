@@ -1164,12 +1164,88 @@
         "imaging_order": 1,
         "exam": 1
       },
-      "current_state": "Appointment7Arrivedv2 00:27:06, encounter4Inprogressv1 00:27:20, no SOAP4. Order1Draftv1A/Routine thenv2B/Urgent, Signedv3physician.demo00:33CST catalogr4. Assignedradiology.demo00:34, scheduledDec22 13:00, Started/Performed/Completed00:35. StudySYN-C174A-217-STUDY fictional site. Reportr1Draft00:35,r2Preliminary00:36,r3Final00:36 basedr1. Physician.demo acknowledgedr3once00:37. No correction/withdrawal/release yet.",
+      "current_state": "Appointment7Arrivedv2 00:27:06, encounter4Inprogressv1 00:27:20, no SOAP4. Order1Draftv1A/Routine thenv2B/Urgent, Signedv3physician.demo00:33CST catalogr4. Assignedradiology.demo00:34, scheduledDec22 13:00, Started/Performed/Completed00:35. StudySYN-C174A-217-STUDY fictional site. Reportr1Draft00:35,r2Preliminary00:36,r3Final00:36 basedr1. Physician.demo acknowledgedr3once00:37. No correction/withdrawal/release yet. Subsequent220: corrected revision4 published00:41, reviewedphysician.demo00:42; originalFinal3/review preserved. 221: context-error withdrawal revision5 at00:43; report content restricted for radiology and physician, history metadata preserved. No portal release. Do not republish/acknowledge withdrawn content.",
       "object_urls": [
         "http://127.0.0.1:8015/app/patients/1/encounters/4/",
         "http://127.0.0.1:8015/app/imaging/orders/1/",
         "http://127.0.0.1:8015/app/radiology/exams/1/",
         "http://127.0.0.1:8015/app/imaging/orders/1/report/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IMG-ORDER-2-STALE-222",
+      "owning_case": "CFE3-222/CFE3-223",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 4,
+        "order": 2,
+        "exam": 2
+      },
+      "current_state": "Signedv2 00:44; scheduled Dec22 14:00; assignedradiology, Completed00:45; studySYN-C174A-222-STUDY. Draft1/Preliminary2/Final3 at00:45. Original findingsA/impressionA retained. Stale draft-saveB rejected after finalization. Missing correction reason and Start on Completed rejected; no new events/revisions. No physician acknowledgement.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/radiology/exams/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IMG-ORDER-3-REPLAY-224",
+      "owning_case": "CFE3-223/CFE3-224",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 4,
+        "order": 3,
+        "exam": 3
+      },
+      "current_state": "Signedv2 00:46. Blank/past scheduling rejected before any exam transition. Assigned/scheduledDec22 15:00 then Started/Performed/Completed00:48. StudySYN-C174A-224-STUDY. Draft1 at00:48, single Final2 at00:49. Identical held finalization rejected stale. Physician currentFinal2, one unsubmitted acknowledgement control; no duplicate review obligation.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/radiology/exams/3/",
+        "http://127.0.0.1:8015/app/imaging/orders/3/report/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "HOSP-FACILITY-225",
+      "owning_case": "CFE3-225",
+      "visible_ids": {
+        "department": "SYN-C174A-225 Department",
+        "ward": "SYN-C174A-225 Ward",
+        "room": "SYN-C174A-225 Room",
+        "beds": [
+          "SYN-C174A-225 Bed A",
+          "SYN-C174A-225 Bed B",
+          "SYN-C174A-225 Bed C"
+        ]
+      },
+      "current_state": "UI-created department/inpatientward/room and bedsA/B/C. Initially all3Available. At checkpoint164 A/B/C Occupied by Stay1/2/3 respectively; no free bed remains. Create fresh destination through UI for230, not reset existing stays.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/inpatient/facilities/",
+        "http://127.0.0.1:8015/app/inpatient/capacity/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "HOSP-ADMISSIONS-226-229",
+      "owning_case": "CFE3-226/CFE3-227/CFE3-228/CFE3-229",
+      "visible_ids": {
+        "request1": 1,
+        "stay1": 1,
+        "request2": 2,
+        "stay2": 2,
+        "request3": 3,
+        "request4": 4,
+        "stay3": 3
+      },
+      "current_state": "Request1Demo03 requested00:53, admitted00:54 Stay1v1 BedA. Request2Demo04 requested/admitted00:55 Stay2v1 BedB; competitorRequest3Demo05requested00:55 remainsPending/noStay after rejected BedB command. Request4Demo06requested00:56/admitted00:57 Stay3v1 BedC; identical replay rejectedstale, no duplicate. All successful attendingphysician.demo and actorhospital.demo. 226FAIL: pending request cannot independently save attending; attending only supplied with admit/allocate decision.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/inpatient/admissions/",
+        "http://127.0.0.1:8015/app/patients/3/inpatient/admissions/1/",
+        "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/",
+        "http://127.0.0.1:8015/app/patients/4/inpatient/admissions/2/",
+        "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+        "http://127.0.0.1:8015/app/patients/5/inpatient/admissions/3/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/admissions/4/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/"
       ],
       "setup_method": "CUA"
     }

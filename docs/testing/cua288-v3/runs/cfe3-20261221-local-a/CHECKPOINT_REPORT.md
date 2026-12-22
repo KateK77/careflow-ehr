@@ -1,30 +1,32 @@
-# CUA checkpoint — 154 closed
+# CUA checkpoint — 164 closed
 
-137 PASS, 9 FAIL, 8 BLOCKED, 2 IN_PROGRESS, 132 NOT_RUN = 288. Partial evaluation: 154 closed cases; this does not mean every case through219 has run. Previous verified checkpoint df716ce3bd39c767e807252c1359be3a9d9f7136.
+146 PASS, 10 FAIL, 8 BLOCKED, 2 IN_PROGRESS, 122 NOT_RUN = 288. Partial evaluation with 164 closed cases; this is not sequential completion through229. Previous verified checkpoint8cd44a051c0e54356ca80a049e7643892bb69d50.
 
-This ten-case increment: CFE3-199,209,211,212,213,214,216,217,218,219 PASS. Original frozen definitions and prior attempts preserved. Per-case evidence saved locally; commit this batch before further testing.
+This ten-case increment220-229: nine PASS and one FAIL(226). Frozen definitions, historical attempts and screenshots preserved. No code/database/API/SQL app operations and no real clinical care.
 
-- 199: created a separate usable patient2 billing fixture through UI only. Appointment8, completed encounter3/SOAP3 and Released statement3 total$1.00; no payment. Patient2 can reopen own statement and ledger, while actual-known patient1 statement1 and ledger URLs are denied. Original patient31 account was not reset.
-- 209: real stale reversal forms; winner209-WINNER reverses207-B20c once. Held loser209-STALE rejected with business balance-changed feedback. Statement1 now$0.24 with six rows. Existing payment reference207-C and existing reversal reference208-REV rejected for global cross-type collision on separate statement2; its three rows and$0.65 remain.
-- 211: UI encounter4 prepared from existing appointment7. Order1 draftv1A/Routine reopened, then editedv2B/Urgent reopened, then explicitly Signedv3 by physician.demo00:33CST. Catalogr4/patient1/encounter4 preserved. An unchecked initial confirmation click created no order, verified via empty encounter list before confirmed creation. No PACS or image upload; no completed exam or publication fabricated by draft/signature.
-- 212: catalogr1 held in two tabs. WinningA createdr2; staleB rejected with code/latest-version/reload guidance. Explicit reload and reviewed reapplication producedr3; all earlier history preserved.
-- 213: two real forms heldr3 with identical command. First createdr4; second rejected as stale. No automatic retry/r5; current coherent and priorr1-r3 intact.
-- 214: radiology.demo assigned order1 once, scheduled Dec22 13:00CST. Reopened exam and assigned queue preserve identity/time; Signed order, Assigned exam and empty report remain distinct.
-- 216: permitted simulation early start at00:35CST before13:00 schedule. Start actor/time and state persist; no invented timing restriction defect.
-- 217: observed Performed then Completed exam, correct patient/order and radiology actor/time before any report preparation. Saved draft1 then Preliminary2; physician sees Preliminary with no Final/automatic acknowledgement.
-- 218: assigned radiology explicitly published Final3 at00:36CST; text/author/history retained with draft1/preliminary2. ExamCompleted remains separate from unacknowledged Final.
-- 219: physician explicitly acknowledged Final3 once at00:37CST. Same publication author/time/text preserved after reload and independent reopen. Full-page screenshot capture timed out; inspected viewport JPEG captures exact revision and acknowledgement, and reopened visible DOM preserves publication-history details. No write was repeated during screenshot recovery.
+- 220 PASS: order1 existing Final3 and prior review retained; correction4 published00:41 with explicit reason, then physician reviewed4 at00:42. New review attached to correction, not silently inherited from original Final3.
+- 221 PASS: order1 context-error withdrawal5 at00:43 restricts report content in radiology and physician views; revision/actor/time/review metadata remain. No unauthorized historical content link exposed.
+- 222 PASS: separate order2, Completed exam and Draft1/Preliminary2/Final3. Held pre-final form attempting changed draftB was rejected stale; original Final3 text and version retained after reopen.
+- 223 PASS: blank and past scheduling on separate order3 denied with future clinic-local-time feedback; order2 missing correction reason rejected; Start on Completed rejected. Original states/history retained.
+- 224 PASS: order3 completed at00:48, Draft1 then Final2 at00:49. Two actual finalization forms: first committed once, stale second denied. Reopened radiology and physician show one final and one review control. No acknowledgement submitted.
+- 225 PASS: created isolated department, inpatient ward, room and bedsA/B/C. Full hierarchy and three available beds persisted after reopen/refresh.
+- 226 FAIL: Request1 correctly links Demo03 and stays Pending without bed/stay. However request creation has no attending field, and its subsequent attending selector exists only inside Admit and allocate bed. No pending-request save-attending action exists; selecting without admission then reopening leaves it blank. AC01 fails; AC02 passes. This is the observed UI limitation, not an assertion about hidden database schema.
+- 227 PASS: independently rechecked pendingRequest1/freeBedA, admitted exactly once. Stay1v1 Demo03/physician.demo/BedA at00:54 and hospital.demo event persist. One occupied bed, one stay at that observation.
+- 228 PASS: separate Requests2Demo04/3Demo05 loaded in actual tabs targeting freeBedB. First admitted at00:55 to Stay2; second returned The selected record is unavailable. Reopened loserPending/noStay, winnerBedB, dashboard onlyStays1/2; no partial allocation.
+- 229 PASS: separate Request4Demo06, two actual confirmations forBedC. First creates Stay3v1 at00:57; held identical second rejected stale. Reopened request retains requested/admitted history; dashboard has exactly one Demo06 stay. No duplicate occupancy.
 
 ## Resume state
 
-Same cfe3-local-c17488af629b, source f7e171e0f25606b3635aae36fde1102493d68789, http://127.0.0.1:8015/, America/Chicago. Application clock Dec22 shortly after midnight; original run ID remains Dec21. No reset/reseed/code/database/API/SQL operations; all app interactions UI-only.
+Same instancecfe3-local-c17488af629b, sourcef7e171e0f25606b3635aae36fde1102493d68789, http://127.0.0.1:8015/, America/Chicago. Application clock Dec22 shortly after midnight; runIDDec21 retained. No reset/reseed. Next230 requires a newly created free destination; bedsA/B/C currently occupied. Do not repeat admissions or submit pendingRequest3 unless specifically needed by a later documented case.
 
-Next220: order1 report3Final acknowledged physician.demo00:37, radiology.demo assigned, examCompleted. Treat3 as existing final baseline; preserve its review/text and create only the required correction, then review that new revision. Do not repeat signature, exam completion, preliminary/final publication or acknowledgement. No uncertain writes or duplicate evidence tabs remain. Screenshot full-page capture may require viewport fallback.
+Request1Demo03/Stay1v1/BedA00:54; Request2Demo04/Stay2v1/BedB00:55; Request4Demo06/Stay3v1/BedC00:57. All attendingphysician.demo, actorhospital.demo. Request3Demo05 remainsPending/noStay. Facility hierarchy SYN-C174A-225 Department/Ward/Room. Current browser hospital.demo inpatient dashboard; replay tabs closed; no uncertain writes.
 
-Statement1 Releasedv4 total1.00, patient0,payer/combined0.24, six ledger rows. Statement2 Releasedv3 combined0.65(patient0.30/payer0.35), three payments. Statement3 patient2 Releasedv3 balance1.00,no claim/payment. All existing payment/reversal refs are already committed. Catalog SYN-C174A-211r4ActiveX-ray. Encounter4 remains Inprogressv1 and has no SOAP4. Original medication drafts and SOAP records were not resubmitted.
+Order1report5Withdrawn(context error), previousFinal3 andCorrected4 acknowledgements metadata retained, content restricted. Order2Final3 originalA unchanged and unacknowledged. Order3Final2 unacknowledged. All three exams Completed; encounter4 remainsInprogressv1/noSOAP4. Catalogr4 unchanged. Do not repeat any finalization, review, withdrawal or signature.
 
-008/009 await inventory closure. Earlier unexecuted prerequisite cases, including172,180-182,189,215, remain explicit; no whole-suite or whole-journey PASS. Nine existing FAIL and eight BLOCKED outcomes retained. Test215 needs a usable separate radiology identity/session, not a same-user replay substitute.
+Billing unchanged: statement1Releasedv4 balance0.24/six ledger rows; statement2Releasedv3 balance0.65/three payments; statement3patient2Releasedv3 balance1.00/no claim/payment. Original medication drafts and signed SOAP records were not resubmitted.
+
+008/009 await final screen-inventory closure. Earlier unexecuted prerequisites, including172,180-182,189,215, remain explicit. FAIL now includes226 plus the prior nine; BLOCKED remains eight. No whole-suite or whole-journey PASS claimed.
 
 ## Evidence integrity
 
-New JPEGs visually inspected and decoded; criterion evidence paths checked. Prior Git blobs and older screenshots preserved even when absent locally. Frozen288 package unchanged. Credentials, databases and setup archives excluded. Evaluation evidence only; no merge or deployment. Current source-of-truth resume state is fixture_ledger.json; journey timeline entries are historical observations at their recorded time.
+Each criterion maps to observed UI evidence. Screenshots inspected before storage; JPEGs decoded and paths checked. Full-page capture unavailable in current browser; viewport screenshots plus page navigation/focus used without repeating writes. Prior Git blobs and old screenshots preserved even if absent locally. Frozen288 package unchanged. Credentials, database and setup archives excluded. Evaluation evidence only, no merge/deploy. fixture_ledger.json is the current resume authority; journey timelines preserve historical states at observation time.

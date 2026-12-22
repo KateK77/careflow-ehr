@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-222",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:44:03.206029-06:00",
+  "finished_at": "2026-12-22T00:46:14.540582-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/4/imaging/new/"
+  ],
+  "before_state": "Order1 is withdrawn and must remain untouched. Prepare separate order on existing patient1 encounter4 through UI for stale editable preliminary form versus finalization.",
+  "after_state": "Order2Signedv2/examCompleted, reportr3Final00:45CST, r1/r2retained. No physician acknowledgement; no stale tab.",
+  "actual_actions": [
+    "Prepared separate signedorder2, assignedradiology, scheduled14:00, completed simulated exam with studySYN-C174A-222-STUDY; saved draft1 and preliminary2.",
+    "Held real same-session preliminary edit tab, changed findingsB.",
+    "Published final3 in firsttab; submitted held Save draft revision once; rejected.",
+    "Reopened original history and closed stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-222-AC01",
+      "status": "PASS",
+      "actual_observation": "Separate order2 finalr3 by radiology.demo00:45CST remained unchanged after held preliminary form attempted changed draftB. Explicit This record changed/Reload feedback; no new revision.",
+      "evidence_paths": [
+        "evidence/CFE3-222/02-final-before-stale.jpg",
+        "evidence/CFE3-222/04-conflict-message.jpg",
+        "evidence/CFE3-222/05-reopened-final.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-222-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened Finalr3 preserves original findings/impressionA and prior preliminary2/draft1; stale changed findingsB did not enter history or replace final.",
+      "evidence_paths": [
+        "evidence/CFE3-222/05-reopened-final.jpg",
+        "evidence/CFE3-222/06-original-text-retained.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-222/01-separate-order.jpg",
+    "evidence/CFE3-222/02-final-before-stale.jpg",
+    "evidence/CFE3-222/03-rejected-context.jpg",
+    "evidence/CFE3-222/04-conflict-message.jpg",
+    "evidence/CFE3-222/05-reopened-final.jpg",
+    "evidence/CFE3-222/06-original-text-retained.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Prepare separate repeated-finalization fixture; preserve order2.",
+  "possible_committed_action": null
+}

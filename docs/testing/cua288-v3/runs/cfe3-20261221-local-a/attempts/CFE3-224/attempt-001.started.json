@@ -1,0 +1,32 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-224",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:46:32.609622-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/4/imaging/new/"
+  ],
+  "before_state": "Prepare separate order3 for identical finalization in two real tabs after scheduling validation. Preserve withdrawnorder1 and Finalorder2; no reuse of their committed finalization.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

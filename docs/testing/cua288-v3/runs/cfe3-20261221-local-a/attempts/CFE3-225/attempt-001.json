@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-225",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:52:21.136046-06:00",
+  "finished_at": "2026-12-22T00:53:40.755172-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/inpatient/facilities/"
+  ],
+  "before_state": "Inpatient dashboard has no stays. Facility department list has no records. Separate synthetic facility hierarchy will be created through supported UI.",
+  "after_state": "SYN-C174A-225 Department / Ward / Room has Bed A, Bed B and Bed C, all Available; no inpatient stays.",
+  "actual_actions": [
+    "Confirmed empty facility/stay baseline.",
+    "Created one synthetic department, inpatient ward, room and three uniquely named beds through supported UI, one submit per object.",
+    "Reopened capacity board and refreshed its persistent hierarchy and availability."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-225-AC01",
+      "status": "PASS",
+      "actual_observation": "Beds A, B and C each display the complete SYN-C174A-225 Department / Ward / Room hierarchy selected during UI creation.",
+      "evidence_paths": [
+        "evidence/CFE3-225/02-three-available-beds.jpg",
+        "evidence/CFE3-225/03-reopened-capacity.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-225-AC02",
+      "status": "PASS",
+      "actual_observation": "Capacity board clearly labels all three beds Available and reports 3 available of 3 configured beds.",
+      "evidence_paths": [
+        "evidence/CFE3-225/02-three-available-beds.jpg",
+        "evidence/CFE3-225/03-reopened-capacity.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-225-AC03",
+      "status": "PASS",
+      "actual_observation": "Navigating to the capacity board and reloading retained all three configured beds and correct hierarchy.",
+      "evidence_paths": [
+        "evidence/CFE3-225/02-three-available-beds.jpg",
+        "evidence/CFE3-225/03-reopened-capacity.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-225/01-empty-facility-baseline.jpg",
+    "evidence/CFE3-225/02-three-available-beds.jpg",
+    "evidence/CFE3-225/03-reopened-capacity.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Create separate admission requests through UI; preserve facility records.",
+  "possible_committed_action": null
+}

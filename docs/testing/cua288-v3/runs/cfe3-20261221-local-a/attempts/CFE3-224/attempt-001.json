@@ -1,0 +1,62 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-224",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:46:32.609622-06:00",
+  "finished_at": "2026-12-22T00:51:49.934839-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/4/imaging/new/"
+  ],
+  "before_state": "Prepare separate order3 for identical finalization in two real tabs after scheduling validation. Preserve withdrawnorder1 and Finalorder2; no reuse of their committed finalization.",
+  "after_state": "Imaging order 3 remains Signed 2; examination Completed; Draft 1 and single Final 2 persist. Final 2 remains unacknowledged. Replay tab closed.",
+  "actual_actions": [
+    "Completed separate signed order 3 examination through the assigned radiology UI and saved Draft 1.",
+    "Held identical finalization forms in two actual tabs, committed first once and submitted the deliberately stale second once as specified.",
+    "Inspected denial, reopened the winning radiology record, then inspected physician current publication and review control without acknowledging."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-224-AC01",
+      "status": "PASS",
+      "actual_observation": "Two real tabs held report revision 1 for order 3. The first Publish final created revision 2 at 00:49 CST. The held second finalization was rejected: This record changed. Reload before trying again. Reopening showed exactly Draft 1 and Final 2; physician publication history contained only Final 2.",
+      "evidence_paths": [
+        "evidence/CFE3-224/01-replay-denied.jpg",
+        "evidence/CFE3-224/02-persisted-final.jpg",
+        "evidence/CFE3-224/03-physician-current-final.jpg",
+        "evidence/CFE3-224/04-single-review-obligation.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-224-AC02",
+      "status": "PASS",
+      "actual_observation": "The physician view reopened with one current Final 2 publication and one acknowledgement control. No second publication or duplicate review obligation was visible. No acknowledgement was submitted.",
+      "evidence_paths": [
+        "evidence/CFE3-224/03-physician-current-final.jpg",
+        "evidence/CFE3-224/04-single-review-obligation.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-224/01-replay-denied.jpg",
+    "evidence/CFE3-224/02-persisted-final.jpg",
+    "evidence/CFE3-224/03-physician-current-final.jpg",
+    "evidence/CFE3-224/04-single-review-obligation.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue CFE3-225 facility hierarchy; do not republish or acknowledge order 3.",
+  "possible_committed_action": null
+}

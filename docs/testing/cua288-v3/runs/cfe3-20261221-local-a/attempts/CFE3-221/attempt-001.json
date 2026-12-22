@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-221",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:43:13.743196-06:00",
+  "finished_at": "2026-12-22T00:44:03.205499-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "radiology.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "RadiologyStaff",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/radiology/exams/1/",
+    "http://127.0.0.1:8015/app/imaging/orders/1/report/"
+  ],
+  "before_state": "Order1 final publication chain has r3Final acknowledged00:37, currentr4Corrected acknowledged00:42; radiology.demo assigned, examCompleted. Use supported withdrawal of this published final/corrected chain; preserve earlier text/reviews as audit history.",
+  "after_state": "Order1 report5Withdrawn(contexterror)00:43CST; prior identity/reviews preserved, content restricted. OrderSigned/examCompleted remain.",
+  "actual_actions": [
+    "Assigned radiology selected Withdraw report/Context error with synthetic reason and confirmed once.",
+    "Reloaded restricted radiology current/history.",
+    "Reopened actual physician publication URL and inspected current restriction and historical labels; no historical detail URL offered."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-221-AC01",
+      "status": "PASS",
+      "actual_observation": "Context-error withdrawal r5 restricts all report content in assigned radiology history; responsible physician current report says withdrawn/content unavailable with no findings or review action.",
+      "evidence_paths": [
+        "evidence/CFE3-221/02-radiology-restriction.jpg",
+        "evidence/CFE3-221/03-reason-history.jpg",
+        "evidence/CFE3-221/04-physician-restricted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-221-AC02",
+      "status": "PASS",
+      "actual_observation": "Radiology history retains r5Withdrawn00:43CST basedr4 and explicit Context error reason, priorr1-r4 identity/author/time and old physician reviews. Physician publication-history labels remain, with no separate historical detail links exposed.",
+      "evidence_paths": [
+        "evidence/CFE3-221/03-reason-history.jpg",
+        "evidence/CFE3-221/04-physician-restricted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-221-AC03",
+      "status": "PASS",
+      "actual_observation": "Status is explicitly Withdrawn/context restriction. OrderSigned and examCompleted remain independent; no normal/negative interpretation replaces withdrawn findings.",
+      "evidence_paths": [
+        "evidence/CFE3-221/01-withdrawn-context.jpg",
+        "evidence/CFE3-221/04-physician-restricted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-221/01-withdrawn-context.jpg",
+    "evidence/CFE3-221/02-radiology-restriction.jpg",
+    "evidence/CFE3-221/03-reason-history.jpg",
+    "evidence/CFE3-221/04-physician-restricted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Prepare separate eligible fixtures for stale finalization tests; preserve withdrawn order1.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-284",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "finished_at": "2026-12-22T12:13:41.187Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+    "http://127.0.0.1:8015/app/ed/"
+  ],
+  "before_state": "P9 ED visit3 Provider v4, ED Room A. Preserved genuine Move to observation form in same authenticated physician session.",
+  "after_state": "Discharged v5 at 2026-12-22 06:07 CST by physician.demo; one discharge event, original earlier timeline retained, room released. Old observation action rejected with record-changed error.",
+  "actual_actions": [
+    "Loaded old observation form before discharge.",
+    "Discharged once in another tab.",
+    "Submitted old observation action once.",
+    "Reopened visit and ED board."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-284-AC01",
+      "status": "PASS",
+      "actual_observation": "Discharged v5 actor/time remain authoritative. Board shows Unassigned or released.",
+      "evidence_paths": [
+        "evidence/CFE3-284/04-history-reopened.jpg",
+        "evidence/CFE3-284/05-room-released.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-284-AC02",
+      "status": "PASS",
+      "actual_observation": "Same-session old Move to observation form receives explicit record-changed error; no observation transition or history overwrite.",
+      "evidence_paths": [
+        "evidence/CFE3-284/03-stale-observation-denied.jpg",
+        "evidence/CFE3-284/04-history-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-284/01-old-observation-context.jpg",
+    "evidence/CFE3-284/02-ED-discharged-v5.jpg",
+    "evidence/CFE3-284/03-stale-observation-denied.jpg",
+    "evidence/CFE3-284/04-history-reopened.jpg",
+    "evidence/CFE3-284/05-room-released.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all successful writes. Continue only unfinished frozen cases. Never replay an uncertain submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps America/Chicago."
+}

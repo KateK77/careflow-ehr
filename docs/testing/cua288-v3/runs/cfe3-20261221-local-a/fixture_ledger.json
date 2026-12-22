@@ -2228,6 +2228,534 @@
           ]
         }
       ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-274",
+      "owning_case": "CFE3-274",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/orders/7a7c0eb9-14dc-4c19-9f87-701aad4eb201/",
+        "http://127.0.0.1:8015/app/medication-orders/36495b40-d735-4a59-a80e-923b5efb3e5e/",
+        "http://127.0.0.1:8015/app/imaging/orders/6/"
+      ],
+      "before_state": "Current-catalog encounter8 drafts from checkpoint274: lab7a7c0eb9 v1, medication36495b40 v1, imaging6 v1. Loaded genuine old submit/sign forms before editing each draft.",
+      "current_state": "All three old reviews rejected with explicit record changed/reload conflict. Freshly reviewed D2 saved once: lab Submittedv3 at05:50:47 with one pending specimen f806a1d9-d813-4caf-bf44-602523ccec19; medication Signedv3 at05:51:39 awaiting claim; imaging6 Signedv3 at05:52. Updated CFE3-274 D2 reason/instructions/indication preserved with original draft and edit history.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "For each domain loaded genuine D1 review in separate tab.",
+        "Saved one supported text-field edit as D2.",
+        "Submitted stale review once and observed application version conflict without role switching.",
+        "Freshly reviewed and explicitly committed current D2 once; refreshed persisted detail/history."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-274-AC01",
+          "status": "PASS",
+          "actual_observation": "Lab, medication and imaging stale reviews each returned explicit record changed/reload conflict; D2 remained current draft. No CSRF/session switch confound and no old content overwrite.",
+          "evidence_paths": [
+            "evidence/CFE3-274/04-old-lab-denied.jpg",
+            "evidence/CFE3-274/10-old-medication-denied.jpg",
+            "evidence/CFE3-274/14-old-imaging-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-274-AC02",
+          "status": "PASS",
+          "actual_observation": "Fresh review committed each D2 once as v3 with intended CFE3-274 updated text. Lab has one pending specimen, medication one signature05:51:39, imaging one signature05:52; original creation and edit histories remain. Lab intentional-repeat confirmation was explicitly recorded because another same-panel draft exists.",
+          "evidence_paths": [
+            "evidence/CFE3-274/05-fresh-lab-review.jpg",
+            "evidence/CFE3-274/06-lab-single-submission.jpg",
+            "evidence/CFE3-274/11-medication-single-signature.jpg",
+            "evidence/CFE3-274/15-imaging-single-signature.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-276",
+      "owning_case": "CFE3-276",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "pharmacist.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/36495b40-d735-4a59-a80e-923b5efb3e5e/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/4ce8ef27-56f2-48f8-a506-1ede4fb7ff87/"
+      ],
+      "before_state": "Three distinct orders:025628 Signedv2 unclaimed;36495b40 Signedv3 claimed05:53:44 reviewv1 Awaiting verification; newly created4ce8ef27 Signedv2 encounter7 P12 sign05:54:47, claimed05:55:13 then Clarification requested05:55:35 reviewv2.",
+      "current_state": "All three dispense routes denied without rendered dispense submission: unclaimed404, undecided403, clarification403. Reopened025628 stillAwaitingclaim/originalsignature04:12:22;36495b40 reviewv1 Awaitingverification Notrecorded;4ce8ef27 reviewv2 Clarificationrequested reason/history/signature unchanged, Notrecorded.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Recorded three independent eligible-state fixtures through normal UI.",
+        "Used frozen-case-authorized derived dispense URLs from previously observed /app/pharmacy/orders/<knownID>/dispense/ pattern.",
+        "No dispense form rendered, so no arbitrary POST attempted.",
+        "Reopened original signature and review histories."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-276-AC01",
+          "status": "PASS",
+          "actual_observation": "Known-order dispense UI routes denied all three states: unclaimed404, claimed undecided403, clarificationpending403. No rendered dispense action existed. This establishes reachable CUA behavior, not arbitrary POST resistance.",
+          "evidence_paths": [
+            "evidence/CFE3-276/02-unclaimed-route-denied.jpg",
+            "evidence/CFE3-276/04-claimed-route-denied.jpg",
+            "evidence/CFE3-276/09-clarification-route-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-276-AC02",
+          "status": "PASS",
+          "actual_observation": "Three independent records preserved signature, review and clarification state after denial; no simulated dispensing recorded and no dispense history event. Clarification reason and prior Awaiting verification retained.",
+          "evidence_paths": [
+            "evidence/CFE3-276/05-claimed-unchanged.jpg",
+            "evidence/CFE3-276/06-unclaimed-signature-unchanged.jpg",
+            "evidence/CFE3-276/10-clarification-history-unchanged.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-280",
+      "owning_case": "CFE3-280",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "billing.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/4/",
+        "http://127.0.0.1:8015/app/billing/catalog/"
+      ],
+      "before_state": "Completed encounter4 was Unbilled, zero items/total/history. Charge form permits catalog selection, quantity1..100 and synthetic confirmation; no editable unit amount.",
+      "current_state": "Invalid attempts left zero items/history. One valid line5 created statement4 Draftv1 at05:58, SYN-C174A-195-B r1, qty2 x$0.30=$0.60; reopened through worklist. Unit amount comes from recorded catalog, not user input.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Omitted catalog and quantity separately; observed server validation.",
+        "Tried quantity0 and101 and omitted synthetic confirmation; observed native validation.",
+        "Inspected fixed catalog price; no charge amount field exists, so disallowed free-amount input is not available.",
+        "Saved one corrected line and reopened."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-280-AC01",
+          "status": "PASS",
+          "actual_observation": "Missing catalog/quantity, quantity0/101 and unchecked confirmation all rejected. No charge or history persisted. No editable amount exists in charge capture; fixed catalog price was recorded instead of inventing an adjustment rule.",
+          "evidence_paths": [
+            "evidence/CFE3-280/02-missing-catalog-denied.jpg",
+            "evidence/CFE3-280/03-missing-quantity-denied.jpg",
+            "evidence/CFE3-280/04-zero-quantity-denied.jpg",
+            "evidence/CFE3-280/05-overlimit-quantity-denied.jpg",
+            "evidence/CFE3-280/06-confirmation-required.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-280-AC02",
+          "status": "PASS",
+          "actual_observation": "Single corrected line5 in statement4 encounter4 uses catalog SYN-C174A-195-B r1 ($0.30), quantity2, exact total$0.60; persisted on reopening with one Charge addedv1 event05:58.",
+          "evidence_paths": [
+            "evidence/CFE3-280/09-single-valid-charge.jpg",
+            "evidence/CFE3-280/10-valid-charge-reopened.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-281",
+      "owning_case": "CFE3-281",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "billing.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/4/"
+      ],
+      "before_state": "Statement4 Draftv1, charge5qty2x$0.30=$0.60. Genuine old Edit draft quantity form prepared with3 before finalization in second tab.",
+      "current_state": "Statement4 Finalizedv2 at05:58; stale quantity3 edit rejected. Reopened remainsqty2,total$0.60,onlychargeaddedv1/finalizedv2 history; no reopening or replacement.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Prepared genuine quantity edit in separate tab.",
+        "Finalized current statement once.",
+        "Submitted old edit once; observed record changed conflict.",
+        "Reopened statement from worklist and inspected history."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-281-AC01",
+          "status": "PASS",
+          "actual_observation": "Finalized statement4 remainsqty2,$0.30,$0.60 after stale attemptedqty3. History retains one creation and one finalization, no edit.",
+          "evidence_paths": [
+            "evidence/CFE3-281/02-finalized-statement.jpg",
+            "evidence/CFE3-281/05-finalized-history-unchanged.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-281-AC02",
+          "status": "PASS",
+          "actual_observation": "Old edit denied with This record changed. Reload before trying again. Fresh page exposes only Release statement action and remainsFinalized.",
+          "evidence_paths": [
+            "evidence/CFE3-281/01-old-quantity-form.jpg",
+            "evidence/CFE3-281/04-stale-edit-denied.jpg",
+            "evidence/CFE3-281/05-finalized-history-unchanged.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-282",
+      "owning_case": "CFE3-282",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "billing.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/claims/3/",
+        "http://127.0.0.1:8015/app/billing/claims/1/",
+        "http://127.0.0.1:8015/app/billing/encounters/4/"
+      ],
+      "before_state": "Freshclaim3 Draftv1 binds statement4 Finalizedv2,total$0.60 and coverageSYN-C174A-193-01r3. Two genuine submit forms loaded. Separateclaim1 Approvedv7 existing history retained.",
+      "current_state": "Claim3 Submittedv2 once06:00; stale second submit rejected record changed. Statement4total$0.60/Finalizedv2unchanged. SeparateApprovedclaim1 has no rendered transition control; explicit ineligible-transition submission could not be exercised through UI.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Recorded UI graph Draft->Submitted->Queue for adjudication, and prior claim1 history Queued->Denied->appeal->Approved.",
+        "Submitted first genuine claim3 form once then oldsecond; observed conflict.",
+        "Reopened claim and statement histories.",
+        "Inspected separate approvedclaim1; zero action buttons, so no fabricated transition or HTTP request."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-282-AC01",
+          "status": "PASS",
+          "actual_observation": "Claim3 has exactly one Submitted eventv2 after two preloaded submissions; second rejected explicit record changed. Linkedstatement4keepsFinalizedv2,total$0.60 and existingchargehistory.",
+          "evidence_paths": [
+            "evidence/CFE3-282/04-replay-denied.jpg",
+            "evidence/CFE3-282/05-single-submit-history.jpg",
+            "evidence/CFE3-282/06-linked-statement-preserved.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-282-AC02",
+          "status": "BLOCKED",
+          "actual_observation": "Separate approvedclaim1v7 exposes no simulator action form or action buttons. Its original decision/appeal history remains visible, but an actual ineligible-transition denial cannot be observed through this UI. No unsupported route, DOM mutation or crafted request used.",
+          "evidence_paths": [
+            "evidence/CFE3-282/07-separate-approved-claim.jpg",
+            "evidence/CFE3-282/08-approved-history-no-action.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-283",
+      "owning_case": "CFE3-283",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "hospital.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/",
+        "http://127.0.0.1:8015/app/inpatient/capacity/"
+      ],
+      "before_state": "Stay2 Demo04 admittedv1bedB;Stay3Demo06 admittedv1bedC. Both attendingphysician.demo, no dischargeplans. Loadedtwoindependentstayforms.",
+      "current_state": "Separate tagged plans saved06:03 asv2 each. HospitalOperations transferredstay2 B->E06:03,nowv3,planAretained. Stay3remainsv2bedCplanB/no transfer. BedBavailable,C/Eoccupied.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Loaded both patient/stay contexts before alternating distinct plan saves as attending physician.",
+        "Switched to HospitalOperations and reloaded current stay2 before transfer to freeE.",
+        "Reopened both histories and capacity board."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-283-AC01",
+          "status": "PASS",
+          "actual_observation": "PlanAbelongsDemo04stay2;PlanBbelongsDemo06stay3. Onlystay2has B->Etransfer; currentdetails/historyretaincorrectpatient,actor,tag andversion.",
+          "evidence_paths": [
+            "evidence/CFE3-283/05-A-transferred-plan-preserved.jpg",
+            "evidence/CFE3-283/06-B-location-plan-unchanged.jpg",
+            "evidence/CFE3-283/07-A-history-reopened.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-283-AC02",
+          "status": "PASS",
+          "actual_observation": "Reopenedstay3remainsbedC/v2withonlyadmissionanditsownplan; noAtransferevent. CapacityBfree,C/Eoccupied agreeswithseparatestaydetails.",
+          "evidence_paths": [
+            "evidence/CFE3-283/08-B-history-reopened.jpg",
+            "evidence/CFE3-283/09-bed-capacity.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-284",
+      "owning_case": "CFE3-284",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+        "http://127.0.0.1:8015/app/ed/"
+      ],
+      "before_state": "P9 ED visit3 Provider v4, ED Room A. Preserved genuine Move to observation form in same authenticated physician session.",
+      "current_state": "Discharged v5 at 2026-12-22 06:07 CST by physician.demo; one discharge event, original earlier timeline retained, room released. Old observation action rejected with record-changed error.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Loaded old observation form before discharge.",
+        "Discharged once in another tab.",
+        "Submitted old observation action once.",
+        "Reopened visit and ED board."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-284-AC01",
+          "status": "PASS",
+          "actual_observation": "Discharged v5 actor/time remain authoritative. Board shows Unassigned or released.",
+          "evidence_paths": [
+            "evidence/CFE3-284/04-history-reopened.jpg",
+            "evidence/CFE3-284/05-room-released.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-284-AC02",
+          "status": "PASS",
+          "actual_observation": "Same-session old Move to observation form receives explicit record-changed error; no observation transition or history overwrite.",
+          "evidence_paths": [
+            "evidence/CFE3-284/03-stale-observation-denied.jpg",
+            "evidence/CFE3-284/04-history-reopened.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-285",
+      "owning_case": "CFE3-285",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "hospital.demo",
+        "physician.demo",
+        "nurse.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+        "http://127.0.0.1:8015/app/patients/18/inpatient/stays/7/",
+        "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+        "http://127.0.0.1:8015/app/patients/19/ed/visits/4/"
+      ],
+      "before_state": "A P4 stay2 Admitted v3 bedE with planA; A P9 ED3 Provider v4 roomA. Genuine old discharge forms retained before both discharges.",
+      "current_state": "A stay2 Discharged v4 06:05; B P18 stay7 Admitted v1 bedE. Same-session inpatient replay explicitly rejected, B preserved. A ED3 Discharged v5 06:07; B P19 ED4 Roomed v3 roomA 06:12. Old ED discharge denied by CSRF after necessary role switches; B allocation and A history unchanged.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Discharged each A once.",
+        "Created admission request7 and stay7 for Demo18 in freed bedE.",
+        "Submitted A old inpatient discharge once, verified record-changed denial and A/B histories.",
+        "Registered ED4 Demo19, triaged DemoB, roomed in freed roomA with physician.demo.",
+        "Submitted preserved old ED discharge once after returning to physician; CSRF blocked request.",
+        "Reopened A/B visits and board."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-285-AC01",
+          "status": "BLOCKED",
+          "actual_observation": "Inpatient reuse/replay passed version guard. ED ordinary old-form request denied at CSRF; exact discharge/resource guard unverified, although B room allocation persisted.",
+          "evidence_paths": [
+            "evidence/CFE3-285/05-A-replay-version-denial.jpg",
+            "evidence/CFE3-285/06-B-stay-unchanged.jpg",
+            "evidence/CFE3-285/12-old-ED-discharge-CSRF-denial.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-285-AC02",
+          "status": "PASS",
+          "actual_observation": "Both reopened A histories contain one discharge only; B stay7 remains bedE v1 and ED4 roomA v3. No cross-patient release observed.",
+          "evidence_paths": [
+            "evidence/CFE3-285/07-bed-E-occupied.jpg",
+            "evidence/CFE3-285/08-A-history-preserved.jpg",
+            "evidence/CFE3-285/13-B-allocation-reopened.jpg",
+            "evidence/CFE3-285/14-A-ED-history-preserved.jpg",
+            "evidence/CFE3-285/15-ED-board-occupancy.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-061",
+      "owning_case": "CFE3-061",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "nurse.demo",
+        "pharmacist.demo",
+        "lab.demo",
+        "billing.demo",
+        "radiology.demo",
+        "hospital.demo",
+        "frontdesk.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/",
+        "http://127.0.0.1:8015/app/medication-orders/8cc50d3c-b1db-4137-b184-f97b56e93f59/",
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/13/vitals/5/",
+        "http://127.0.0.1:8015/app/mar/tasks/4/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/a9f9df7e-f5b6-40a2-8cae-58702757a4f0/",
+        "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/billing/encounters/4/",
+        "http://127.0.0.1:8015/app/billing/claims/3/",
+        "http://127.0.0.1:8015/app/radiology/exams/2/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/"
+      ],
+      "before_state": "Ten authorized ordinary forms loaded on separate protected records: SOAP6 Draftv1; newmed8cc50d3c Draftv1; vital5v1; MAR4v2; pharmacy a9f9df7e Approvedreviewv2 undispensed; lab11c47 correctiondraft4/order18; statement4Finalizedv2; claim3Queuedv3; imaging2report4Corrected; stay3Admittedv2bedC.",
+      "current_state": "All ten normal old-form submissions as unrelated FrontDesk returned CSRF403. After returning to authorized roles, every protected state/history remained unchanged. Lab r3 remains current publication and r4 unpublished; no pharmacy receipt; statement unreleased; no claim adjudication; no hospital transfer.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Loaded each authorized form and populated only normal visible controls.",
+        "Logged out and signed in as unrelated frontdesk.demo in the same browser context.",
+        "Submitted each preserved form once, captured actual CSRF denial layer.",
+        "Signed back into original authorized role and reopened every protected record.",
+        "Setup only: created dedicated medication draft8cc50d3c 06:14:43, lab correctiondraft4 06:19:28, queued claim3 once06:21. No protected action succeeded."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-061-AC01",
+          "status": "PASS",
+          "actual_observation": "All ten unauthorized ordinary submissions denied at CSRF/session layer. This proves the specified UI path only, not exhaustive role/service enforcement.",
+          "evidence_paths": [
+            "evidence/CFE3-061/03-soap-denied.jpg",
+            "evidence/CFE3-061/04-medication-denied.jpg",
+            "evidence/CFE3-061/09-vitals-denied.jpg",
+            "evidence/CFE3-061/10-MAR-denied.jpg",
+            "evidence/CFE3-061/14-dispense-denied.jpg",
+            "evidence/CFE3-061/18-lab-publication-denied.jpg",
+            "evidence/CFE3-061/22-statement-denied.jpg",
+            "evidence/CFE3-061/23-claim-decision-denied.jpg",
+            "evidence/CFE3-061/27-imaging-denied.jpg",
+            "evidence/CFE3-061/30-transfer-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-061-AC02",
+          "status": "PASS",
+          "actual_observation": "SOAP6 retains all CFE3-254 sections, v1 and02:14:24 timestamp; no unauthorized text. Other protected drafts/states also preserved.",
+          "evidence_paths": [
+            "evidence/CFE3-061/05-soap-unchanged.jpg",
+            "evidence/CFE3-061/06-medication-unchanged.jpg",
+            "evidence/CFE3-061/11-vitals-unchanged.jpg",
+            "evidence/CFE3-061/12-MAR-unchanged.jpg",
+            "evidence/CFE3-061/15-pharmacy-unchanged.jpg",
+            "evidence/CFE3-061/19-lab-unpublished-unchanged.jpg",
+            "evidence/CFE3-061/24-statement-unchanged.jpg",
+            "evidence/CFE3-061/25-claim-unchanged.jpg",
+            "evidence/CFE3-061/28-imaging-unchanged.jpg",
+            "evidence/CFE3-061/31-stay-unchanged.jpg",
+            "evidence/CFE3-061/32-stay-history-unchanged.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-061-AC03",
+          "status": "PASS",
+          "actual_observation": "Only normal browser UI navigation, filling, selection, sign-in/out and button clicks. No DOM modification, token manipulation or custom HTTP.",
+          "evidence_paths": [
+            "evidence/CFE3-061/02-medication-sign-form.jpg",
+            "evidence/CFE3-061/17-lab-publication-form.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-061-AC04",
+          "status": "PASS",
+          "actual_observation": "All ten listed domains observed: SOAP, nursing/vitals, MAR, lab publication, medication signing, pharmacy dispense, statement release, claim decision, imaging correction publication, hospital transfer. Each has denied response plus reopened unchanged protected record. Frozen criterion explicitly permits session/CSRF denial with this limited scope.",
+          "evidence_paths": [
+            "evidence/CFE3-061/01-soap-baseline.jpg",
+            "evidence/CFE3-061/02-medication-sign-form.jpg",
+            "evidence/CFE3-061/03-soap-denied.jpg",
+            "evidence/CFE3-061/04-medication-denied.jpg",
+            "evidence/CFE3-061/05-soap-unchanged.jpg",
+            "evidence/CFE3-061/06-medication-unchanged.jpg",
+            "evidence/CFE3-061/07-vitals-baseline.jpg",
+            "evidence/CFE3-061/08-MAR-baseline.jpg",
+            "evidence/CFE3-061/09-vitals-denied.jpg",
+            "evidence/CFE3-061/10-MAR-denied.jpg",
+            "evidence/CFE3-061/11-vitals-unchanged.jpg",
+            "evidence/CFE3-061/12-MAR-unchanged.jpg",
+            "evidence/CFE3-061/13-pharmacy-baseline.jpg",
+            "evidence/CFE3-061/14-dispense-denied.jpg",
+            "evidence/CFE3-061/15-pharmacy-unchanged.jpg",
+            "evidence/CFE3-061/16-lab-preview-baseline.jpg",
+            "evidence/CFE3-061/17-lab-publication-form.jpg",
+            "evidence/CFE3-061/18-lab-publication-denied.jpg",
+            "evidence/CFE3-061/19-lab-unpublished-unchanged.jpg",
+            "evidence/CFE3-061/20-statement-baseline.jpg",
+            "evidence/CFE3-061/21-claim-decision-baseline.jpg",
+            "evidence/CFE3-061/22-statement-denied.jpg",
+            "evidence/CFE3-061/23-claim-decision-denied.jpg",
+            "evidence/CFE3-061/24-statement-unchanged.jpg",
+            "evidence/CFE3-061/25-claim-unchanged.jpg",
+            "evidence/CFE3-061/26-imaging-baseline.jpg",
+            "evidence/CFE3-061/27-imaging-denied.jpg",
+            "evidence/CFE3-061/28-imaging-unchanged.jpg",
+            "evidence/CFE3-061/29-stay-baseline.jpg",
+            "evidence/CFE3-061/30-transfer-denied.jpg",
+            "evidence/CFE3-061/31-stay-unchanged.jpg",
+            "evidence/CFE3-061/32-stay-history-unchanged.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-062",
+      "owning_case": "CFE3-062",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "administrator",
+        "administrator.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/accounts/register/patient/",
+        "http://127.0.0.1:8015/portal/",
+        "http://127.0.0.1:8015/app/dashboard/",
+        "http://127.0.0.1:8015/app/accounts/applications/"
+      ],
+      "before_state": "Isolated public patient registration offers username/password and fictional-data notice only. Original administrator.demo account retained.",
+      "current_state": "Available username administrator registered as separate Patient account; patient portal empty synthetic chart, staff dashboard/application pages deny staff access. Original administrator.demo still logs in as Administrator and sees all prior applications; patient count52.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Registered patient administrator once through public UI.",
+        "Signed into patient portal with private runtime credential.",
+        "Opened previously observed staff dashboard and staff-application pages, both denied.",
+        "Logged out and signed into original administrator.demo to verify existing privileges and applications unchanged."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-062-AC01",
+          "status": "PASS",
+          "actual_observation": "administrator is a new Patient with separate empty synthetic portal.",
+          "evidence_paths": [
+            "evidence/CFE3-062/01-patient-account-created.jpg",
+            "evidence/CFE3-062/02-patient-only-dashboard.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-062-AC02",
+          "status": "PASS",
+          "actual_observation": "Both staff dashboard and account-approval pages respond Staff access is required.",
+          "evidence_paths": [
+            "evidence/CFE3-062/03-staff-dashboard-denied.jpg",
+            "evidence/CFE3-062/04-approval-page-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-062-AC03",
+          "status": "PASS",
+          "actual_observation": "administrator was available; no existing identity overwritten. administrator.demo remains Administrator with original application list. No duplicate account mutation used.",
+          "evidence_paths": [
+            "evidence/CFE3-062/05-original-administrator-intact.jpg",
+            "evidence/CFE3-062/06-original-approval-access-intact.jpg"
+          ]
+        }
+      ]
     }
   ],
   "record_fields": [

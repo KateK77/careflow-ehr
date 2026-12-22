@@ -7,7 +7,8 @@
       "case_attempt_refs": [
         "CFE3-063/attempt-001",
         "CFE3-073/attempt-001",
-        "CFE3-254/attempt-001"
+        "CFE3-254/attempt-001",
+        "CFE3-062/attempt-001"
       ],
       "object_chain": [
         {
@@ -39,6 +40,13 @@
           "action": "Patient2demographicsv3; appointment10Arrivedv2; Encounter6Inprogressv1; SOAP Draftv1 created02:14:24 remainsunsigned. Statement3Releasedv3 total1.00 onepaymentSYN-C174A-254-PAY10c, balance0.90. Currentphysician.demo.",
           "actor": "frontdesk.demo/physician.demo/billing.demo",
           "case": "CFE3-254"
+        },
+        {
+          "at": "2026-12-22T12:26:42.864Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-062",
+          "actor": "administrator/administrator.demo",
+          "action": "Available username administrator registered as separate Patient account; patient portal empty synthetic chart, staff dashboard/application pages deny staff access. Original administrator.demo still logs in as Administrator and sees all prior applications; patient count52."
         }
       ],
       "unverified_ui_steps": [
@@ -384,7 +392,8 @@
         "CFE3-162/attempt-001",
         "CFE3-269/attempt-001",
         "CFE3-270/attempt-001",
-        "CFE3-272/attempt-001"
+        "CFE3-272/attempt-001",
+        "CFE3-274/attempt-001"
       ],
       "object_chain": [
         {
@@ -553,6 +562,13 @@
           "action": "11c47f7cFulfilledv14, r2Final04:20:49lab.demo values27.20/27.21, no acknowledgement or release. r1Abandoned/attempt1Rejected preserved. Only main tab open as lab.demo.",
           "actor": "physician.demo/nurse.demo/lab.demo",
           "case": "CFE3-272"
+        },
+        {
+          "at": "2026-12-22T11:52:48.680Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-274",
+          "actor": "physician.demo",
+          "action": "All three old reviews rejected with explicit record changed/reload conflict. Freshly reviewed D2 saved once: lab Submittedv3 at05:50:47 with one pending specimen f806a1d9-d813-4caf-bf44-602523ccec19; medication Signedv3 at05:51:39 awaiting claim; imaging6 Signedv3 at05:52. Updated CFE3-274 D2 reason/instructions/indication preserved with original draft and edit history."
         }
       ],
       "unverified_ui_steps": [
@@ -793,7 +809,9 @@
       "status": "NOT_RUN",
       "case_attempt_refs": [
         "CFE3-169/attempt-001",
-        "CFE3-176/attempt-001"
+        "CFE3-176/attempt-001",
+        "CFE3-274/attempt-001",
+        "CFE3-276/attempt-001"
       ],
       "object_chain": [
         {
@@ -845,6 +863,20 @@
           "action": "All three objects unchanged; approved fixture remains undispensed.",
           "actor": "physician.demo/pharmacist.demo",
           "case": "CFE3-176"
+        },
+        {
+          "at": "2026-12-22T11:52:48.680Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-274",
+          "actor": "physician.demo",
+          "action": "All three old reviews rejected with explicit record changed/reload conflict. Freshly reviewed D2 saved once: lab Submittedv3 at05:50:47 with one pending specimen f806a1d9-d813-4caf-bf44-602523ccec19; medication Signedv3 at05:51:39 awaiting claim; imaging6 Signedv3 at05:52. Updated CFE3-274 D2 reason/instructions/indication preserved with original draft and edit history."
+        },
+        {
+          "at": "2026-12-22T11:56:06.025Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-276",
+          "actor": "physician.demo/pharmacist.demo",
+          "action": "All three dispense routes denied without rendered dispense submission: unclaimed404, undecided403, clarification403. Reopened025628 stillAwaitingclaim/originalsignature04:12:22;36495b40 reviewv1 Awaitingverification Notrecorded;4ce8ef27 reviewv2 Clarificationrequested reason/history/signature unchanged, Notrecorded."
         }
       ],
       "unverified_ui_steps": [
@@ -920,7 +952,9 @@
         "CFE3-134/attempt-001",
         "CFE3-139/attempt-001",
         "CFE3-137/attempt-001",
-        "CFE3-246/attempt-001"
+        "CFE3-246/attempt-001",
+        "CFE3-280/attempt-001",
+        "CFE3-281/attempt-001"
       ],
       "object_chain": [
         {
@@ -1017,6 +1051,20 @@
           "action": "Encounter 5 In progress v1; SOAP 5 Signed v2 unchanged. Medication 752b5506 Signed v2, pharmacy Approved review v3, six units dispensed once. MAR task 4 Administered v2 with v1 preserved.",
           "actor": "nurse.demo/physician.demo",
           "case": "CFE3-246"
+        },
+        {
+          "at": "2026-12-22T11:59:22.859Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-280",
+          "actor": "billing.demo",
+          "action": "Invalid attempts left zero items/history. One valid line5 created statement4 Draftv1 at05:58, SYN-C174A-195-B r1, qty2 x$0.30=$0.60; reopened through worklist. Unit amount comes from recorded catalog, not user input."
+        },
+        {
+          "at": "2026-12-22T11:59:22.859Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-281",
+          "actor": "billing.demo",
+          "action": "Statement4 Finalizedv2 at05:58; stale quantity3 edit rejected. Reopened remainsqty2,total$0.60,onlychargeaddedv1/finalizedv2 history; no reopening or replacement."
         }
       ],
       "unverified_ui_steps": [
@@ -1046,7 +1094,8 @@
         "CFE3-181/attempt-001",
         "CFE3-182/attempt-001",
         "CFE3-052/attempt-001",
-        "CFE3-189/attempt-001"
+        "CFE3-189/attempt-001",
+        "CFE3-282/attempt-001"
       ],
       "object_chain": [
         {
@@ -1250,6 +1299,13 @@
           "case": "CFE3-189",
           "actor": "patient2.demo/frontdesk.demo",
           "action": "Bothapprovalattemptsrejectconflict.7and8remainPendingwithsoleSubmittedhistory.19unchangedv1/time/history;20unchangedv1;fullDec23agendaexact5expectedbookings,nopartialnew/replacement. Existingrequest6untouched."
+        },
+        {
+          "at": "2026-12-22T12:01:47.634Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-282",
+          "actor": "billing.demo",
+          "action": "Claim3 Submittedv2 once06:00; stale second submit rejected record changed. Statement4total$0.60/Finalizedv2unchanged. SeparateApprovedclaim1 has no rendered transition control; explicit ineligible-transition submission could not be exercised through UI."
         }
       ],
       "unverified_ui_steps": [
@@ -1281,7 +1337,8 @@
         "CFE3-210/attempt-001",
         "CFE3-199/attempt-001",
         "CFE3-209/attempt-001",
-        "CFE3-252/attempt-001"
+        "CFE3-252/attempt-001",
+        "CFE3-274/attempt-001"
       ],
       "object_chain": [
         {
@@ -1524,6 +1581,13 @@
           "action": "Statement1 remainsReleasedv4 total1.00; sevenledgerrows withnewSYN-C174A-252-REV70c at02:17CST; payer/combined0.94,patient0. Claim1Approvedv7 andAppeal1v3 unchanged. patient1.demo signedin.",
           "actor": "billing.demo/patient1.demo",
           "case": "CFE3-252"
+        },
+        {
+          "at": "2026-12-22T11:52:48.680Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-274",
+          "actor": "physician.demo",
+          "action": "All three old reviews rejected with explicit record changed/reload conflict. Freshly reviewed D2 saved once: lab Submittedv3 at05:50:47 with one pending specimen f806a1d9-d813-4caf-bf44-602523ccec19; medication Signedv3 at05:51:39 awaiting claim; imaging6 Signedv3 at05:52. Updated CFE3-274 D2 reason/instructions/indication preserved with original draft and edit history."
         }
       ],
       "unverified_ui_steps": [
@@ -1550,7 +1614,9 @@
         "CFE3-223/attempt-001",
         "CFE3-224/attempt-001",
         "CFE3-253/attempt-001",
-        "CFE3-215/attempt-001"
+        "CFE3-215/attempt-001",
+        "CFE3-283/attempt-001",
+        "CFE3-285/attempt-001"
       ],
       "object_chain": [
         {
@@ -1707,6 +1773,20 @@
           "action": "All imaging assignments and reports unchanged; no new order or assignment created for an unexecutable race.",
           "actor": "administrator.demo/radiology.demo",
           "case": "CFE3-215"
+        },
+        {
+          "at": "2026-12-22T12:04:29.274Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-283",
+          "actor": "physician.demo/hospital.demo",
+          "action": "Separate tagged plans saved06:03 asv2 each. HospitalOperations transferredstay2 B->E06:03,nowv3,planAretained. Stay3remainsv2bedCplanB/no transfer. BedBavailable,C/Eoccupied."
+        },
+        {
+          "at": "2026-12-22T12:13:41.188Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-285",
+          "actor": "hospital.demo/physician.demo/nurse.demo",
+          "action": "A stay2 Discharged v4 06:05; B P18 stay7 Admitted v1 bedE. Same-session inpatient replay explicitly rejected, B preserved. A ED3 Discharged v5 06:07; B P19 ED4 Roomed v3 roomA 06:12. Old ED discharge denied by CSRF after necessary role switches; B allocation and A history unchanged."
         }
       ],
       "unverified_ui_steps": [
@@ -1738,7 +1818,9 @@
         "CFE3-242/attempt-001",
         "CFE3-243/attempt-001",
         "CFE3-244/attempt-001",
-        "CFE3-247/attempt-001"
+        "CFE3-247/attempt-001",
+        "CFE3-284/attempt-001",
+        "CFE3-285/attempt-001"
       ],
       "object_chain": [
         {
@@ -1950,6 +2032,20 @@
           "action": "Stay 6 Discharged v4; beds E/F free. Encounter 5 In progress v1 and SOAP 5 Signed v2 unchanged.",
           "actor": "hospital.demo/physician.demo",
           "case": "CFE3-247"
+        },
+        {
+          "at": "2026-12-22T12:13:41.187Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-284",
+          "actor": "physician.demo",
+          "action": "Discharged v5 at 2026-12-22 06:07 CST by physician.demo; one discharge event, original earlier timeline retained, room released. Old observation action rejected with record-changed error."
+        },
+        {
+          "at": "2026-12-22T12:13:41.188Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-285",
+          "actor": "hospital.demo/physician.demo/nurse.demo",
+          "action": "A stay2 Discharged v4 06:05; B P18 stay7 Admitted v1 bedE. Same-session inpatient replay explicitly rejected, B preserved. A ED3 Discharged v5 06:07; B P19 ED4 Roomed v3 roomA 06:12. Old ED discharge denied by CSRF after necessary role switches; B allocation and A history unchanged."
         }
       ],
       "unverified_ui_steps": [
@@ -1968,7 +2064,8 @@
         "CFE3-090/attempt-001",
         "CFE3-091/attempt-001",
         "CFE3-092/attempt-001",
-        "CFE3-261/attempt-001"
+        "CFE3-261/attempt-001",
+        "CFE3-061/attempt-001"
       ],
       "object_chain": [],
       "branch_links": [],
@@ -2018,6 +2115,13 @@
           "case": "CFE3-261",
           "actor": "visitor:cfe.c174a.261/administrator.demo",
           "action": "Sameapplication23 remainsNursePendingv1withsoleoriginalregistrationevent; duplicatePhysicianapplicationrejected; originalpasswordgetsPendingguidance and dashboardrequireslogin."
+        },
+        {
+          "at": "2026-12-22T12:24:50.587Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-061",
+          "actor": "physician.demo/nurse.demo/pharmacist.demo/lab.demo/billing.demo/radiology.demo/hospital.demo/frontdesk.demo",
+          "action": "All ten normal old-form submissions as unrelated FrontDesk returned CSRF403. After returning to authorized roles, every protected state/history remained unchanged. Lab r3 remains current publication and r4 unpublished; no pharmacy receipt; statement unreleased; no claim adjudication; no hospital transfer."
         }
       ],
       "unverified_ui_steps": [],

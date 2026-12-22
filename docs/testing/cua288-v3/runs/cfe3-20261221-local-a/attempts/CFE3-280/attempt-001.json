@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-280",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "finished_at": "2026-12-22T11:59:22.859Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/encounters/4/",
+    "http://127.0.0.1:8015/app/billing/catalog/"
+  ],
+  "before_state": "Completed encounter4 was Unbilled, zero items/total/history. Charge form permits catalog selection, quantity1..100 and synthetic confirmation; no editable unit amount.",
+  "after_state": "Invalid attempts left zero items/history. One valid line5 created statement4 Draftv1 at05:58, SYN-C174A-195-B r1, qty2 x$0.30=$0.60; reopened through worklist. Unit amount comes from recorded catalog, not user input.",
+  "actual_actions": [
+    "Omitted catalog and quantity separately; observed server validation.",
+    "Tried quantity0 and101 and omitted synthetic confirmation; observed native validation.",
+    "Inspected fixed catalog price; no charge amount field exists, so disallowed free-amount input is not available.",
+    "Saved one corrected line and reopened."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-280-AC01",
+      "status": "PASS",
+      "actual_observation": "Missing catalog/quantity, quantity0/101 and unchecked confirmation all rejected. No charge or history persisted. No editable amount exists in charge capture; fixed catalog price was recorded instead of inventing an adjustment rule.",
+      "evidence_paths": [
+        "evidence/CFE3-280/02-missing-catalog-denied.jpg",
+        "evidence/CFE3-280/03-missing-quantity-denied.jpg",
+        "evidence/CFE3-280/04-zero-quantity-denied.jpg",
+        "evidence/CFE3-280/05-overlimit-quantity-denied.jpg",
+        "evidence/CFE3-280/06-confirmation-required.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-280-AC02",
+      "status": "PASS",
+      "actual_observation": "Single corrected line5 in statement4 encounter4 uses catalog SYN-C174A-195-B r1 ($0.30), quantity2, exact total$0.60; persisted on reopening with one Charge addedv1 event05:58.",
+      "evidence_paths": [
+        "evidence/CFE3-280/09-single-valid-charge.jpg",
+        "evidence/CFE3-280/10-valid-charge-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-280/01-empty-baseline.jpg",
+    "evidence/CFE3-280/02-missing-catalog-denied.jpg",
+    "evidence/CFE3-280/03-missing-quantity-denied.jpg",
+    "evidence/CFE3-280/04-zero-quantity-denied.jpg",
+    "evidence/CFE3-280/05-overlimit-quantity-denied.jpg",
+    "evidence/CFE3-280/06-confirmation-required.jpg",
+    "evidence/CFE3-280/07-no-invalid-charge.jpg",
+    "evidence/CFE3-280/08-catalog-price-source.jpg",
+    "evidence/CFE3-280/09-single-valid-charge.jpg",
+    "evidence/CFE3-280/10-valid-charge-reopened.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all successful writes. Continue only unfinished frozen cases. Never replay an uncertain submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps America/Chicago."
+}

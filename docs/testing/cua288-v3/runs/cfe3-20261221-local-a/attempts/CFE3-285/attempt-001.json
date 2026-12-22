@@ -1,0 +1,85 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-285",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "finished_at": "2026-12-22T12:13:41.188Z",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "hospital.demo",
+    "physician.demo",
+    "nurse.demo"
+  ],
+  "roles": [
+    "HospitalOperations",
+    "Physician",
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+    "http://127.0.0.1:8015/app/patients/18/inpatient/stays/7/",
+    "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+    "http://127.0.0.1:8015/app/patients/19/ed/visits/4/"
+  ],
+  "before_state": "A P4 stay2 Admitted v3 bedE with planA; A P9 ED3 Provider v4 roomA. Genuine old discharge forms retained before both discharges.",
+  "after_state": "A stay2 Discharged v4 06:05; B P18 stay7 Admitted v1 bedE. Same-session inpatient replay explicitly rejected, B preserved. A ED3 Discharged v5 06:07; B P19 ED4 Roomed v3 roomA 06:12. Old ED discharge denied by CSRF after necessary role switches; B allocation and A history unchanged.",
+  "actual_actions": [
+    "Discharged each A once.",
+    "Created admission request7 and stay7 for Demo18 in freed bedE.",
+    "Submitted A old inpatient discharge once, verified record-changed denial and A/B histories.",
+    "Registered ED4 Demo19, triaged DemoB, roomed in freed roomA with physician.demo.",
+    "Submitted preserved old ED discharge once after returning to physician; CSRF blocked request.",
+    "Reopened A/B visits and board."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-285-AC01",
+      "status": "BLOCKED",
+      "actual_observation": "Inpatient reuse/replay passed version guard. ED ordinary old-form request denied at CSRF; exact discharge/resource guard unverified, although B room allocation persisted.",
+      "evidence_paths": [
+        "evidence/CFE3-285/05-A-replay-version-denial.jpg",
+        "evidence/CFE3-285/06-B-stay-unchanged.jpg",
+        "evidence/CFE3-285/12-old-ED-discharge-CSRF-denial.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-285-AC02",
+      "status": "PASS",
+      "actual_observation": "Both reopened A histories contain one discharge only; B stay7 remains bedE v1 and ED4 roomA v3. No cross-patient release observed.",
+      "evidence_paths": [
+        "evidence/CFE3-285/07-bed-E-occupied.jpg",
+        "evidence/CFE3-285/08-A-history-preserved.jpg",
+        "evidence/CFE3-285/13-B-allocation-reopened.jpg",
+        "evidence/CFE3-285/14-A-ED-history-preserved.jpg",
+        "evidence/CFE3-285/15-ED-board-occupancy.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-285/09-old-ED-discharge-form.jpg",
+    "evidence/CFE3-285/01-old-stay-discharge-form.jpg",
+    "evidence/CFE3-285/02-A-stay-discharged.jpg",
+    "evidence/CFE3-285/03-B-stay-admitted-bed-E.jpg",
+    "evidence/CFE3-285/04-A-stale-replay-context.jpg",
+    "evidence/CFE3-285/05-A-replay-version-denial.jpg",
+    "evidence/CFE3-285/06-B-stay-unchanged.jpg",
+    "evidence/CFE3-285/07-bed-E-occupied.jpg",
+    "evidence/CFE3-285/08-A-history-preserved.jpg",
+    "evidence/CFE3-285/10-B-ED-arrival.jpg",
+    "evidence/CFE3-285/11-B-room-A-allocation.jpg",
+    "evidence/CFE3-285/12-old-ED-discharge-CSRF-denial.jpg",
+    "evidence/CFE3-285/13-B-allocation-reopened.jpg",
+    "evidence/CFE3-285/14-A-ED-history-preserved.jpg",
+    "evidence/CFE3-285/15-ED-board-occupancy.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": "SHARED_SESSION_CSRF_MASKS_ED_RESOURCE_GUARD",
+  "blocker_detail": "Legitimate ED registration, triage/rooming, and discharge require separate roles in the single connected session. Login rotates CSRF. Old form denied before exact resource-discharge handler. No token editing/custom request used.",
+  "safe_next_step": "Preserve all successful writes. Continue only unfinished frozen cases. Never replay an uncertain submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps America/Chicago."
+}

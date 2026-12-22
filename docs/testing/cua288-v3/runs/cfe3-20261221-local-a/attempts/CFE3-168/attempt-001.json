@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-168",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:50:46.863000-06:00",
+  "finished_at": "2026-12-21T22:52:04.746987-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/2/"
+  ],
+  "before_state": "Patient1 Demo01 Synthetic DEMO-0001 appointment1 newly Arrivedv2 at22:49:50, encounter2 In progressv1 started22:50:31; no existing medication on patient1. Dedicated new order will support MAR context; patient31 original medication unchanged.",
+  "after_state": "Orderae3449ff Signedv2 at22:51:21; Awaiting claim. Encounter2 In progressv1; originalpatient31 objects unchanged.",
+  "actual_actions": [
+    "Created separate patient1 encounter2 and medication draft through authorized UI.",
+    "Opened two genuine signing forms, signed first, submitted obsolete second once.",
+    "Reopened signed order and inspected pharmacist queue."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-168-AC01",
+      "status": "PASS",
+      "actual_observation": "Two genuine signing reviews were opened before first signing. First signed at22:51:21CST; stale second returned visible 'This record changed. Reload before trying again.' Reopened order is Signedv2 with one signature event and original draft event. Error is preserved as visible-DOM text; screenshot of stale page top does not show the below-fold alert.",
+      "evidence_paths": [
+        "evidence/CFE3-168/03-single-signature-history.jpg",
+        "evidence/CFE3-168/05-visible-stale-response.txt"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-168-AC02",
+      "status": "PASS",
+      "actual_observation": "Pharmacist unclaimed queue contains exactly one new ae3449ff requisition; originalcbff02d0 remains separately assigned and dispensed.",
+      "evidence_paths": [
+        "evidence/CFE3-168/04-single-pharmacy-work-item.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-168/01-genuine-second-review.jpg",
+    "evidence/CFE3-168/02-stale-response-top.jpg",
+    "evidence/CFE3-168/03-single-signature-history.jpg",
+    "evidence/CFE3-168/04-single-pharmacy-work-item.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Claim ae3449ff once and prepare clarification/dispense for MAR. Do not sign again.",
+  "possible_committed_action": null
+}

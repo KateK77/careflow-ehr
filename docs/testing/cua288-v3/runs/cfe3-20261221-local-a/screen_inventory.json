@@ -722,6 +722,35 @@
         "evidence/CFE3-159/02-current-acknowledged.jpg"
       ],
       "notice_verdict": "PASS"
+    },
+    {
+      "page_type": "MAR administration form",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/2/mar/2/record/"
+      ],
+      "role_aliases": [
+        "nurse.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-134/02-visible-form-controls.txt"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Visible DOM includes DEMO notice; form has fictional-data consent but no patient-verification control."
+    },
+    {
+      "page_type": "MAR correction history",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/mar/tasks/2/"
+      ],
+      "role_aliases": [
+        "nurse.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-137/02-current-correction.jpg",
+        "evidence/CFE3-137/03-original-event-retained.jpg"
+      ],
+      "notice_verdict": "UNVERIFIED",
+      "note": "Screenshots focus on appended/original history; banner outside viewport."
     }
   ]
 }

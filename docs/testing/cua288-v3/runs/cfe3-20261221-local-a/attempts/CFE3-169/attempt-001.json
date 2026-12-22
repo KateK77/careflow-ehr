@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-169",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:58:44.453253-06:00",
+  "finished_at": "2026-12-21T23:00:17.019378-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/2/"
+  ],
+  "before_state": "Needseparateunclaimedorder; existingae3449ffSignedv2dispensed/MARcorrectedv2 mustnotbecancelled. Preparetaggedneworderinencounter2.",
+  "after_state": "Order e9a57e3a Cancelledv3 at22:59:42, signature22:59:14 preserved. No dispense; other signed orders unchanged.",
+  "actual_actions": [
+    "Created separate tagged order e9a57e3a in encounter2.",
+    "Signed once; inspected pharmacist unclaimed queue without claiming.",
+    "Cancelled through physician UI with reason; reopened order and pharmacy queue."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-169-AC01",
+      "status": "PASS",
+      "actual_observation": "Independent order e9a57e3a was cancelled at22:59:42CST by physician.demo; reopened Cancelledv3 retains synthetic reason.",
+      "evidence_paths": [
+        "evidence/CFE3-169/02-signature-and-cancellation-retained.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-169-AC02",
+      "status": "PASS",
+      "actual_observation": "Original signature22:59:14 and signedv2 event remain alongside draftv1 and cancelledv3 history.",
+      "evidence_paths": [
+        "evidence/CFE3-169/02-signature-and-cancellation-retained.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-169-AC03",
+      "status": "PASS",
+      "actual_observation": "Before cancellation pharmacist queue displayed e9a57e3a; after cancellation reopened queue has no unclaimed requisitions. Original two dispensed orders remain assigned.",
+      "evidence_paths": [
+        "evidence/CFE3-169/01-unclaimed-before-cancel.jpg",
+        "evidence/CFE3-169/03-removed-from-unclaimed-queue.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-169/01-unclaimed-before-cancel.jpg",
+    "evidence/CFE3-169/02-signature-and-cancellation-retained.jpg",
+    "evidence/CFE3-169/03-removed-from-unclaimed-queue.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Checkpoint ten new closed cases. Preserve all existing state; remaining170/172/174/176 require separate lifecycle fixtures.",
+  "possible_committed_action": null
+}

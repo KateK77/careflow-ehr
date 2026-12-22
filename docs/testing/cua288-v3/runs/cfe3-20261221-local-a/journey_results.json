@@ -260,7 +260,8 @@
         "CFE3-155/attempt-001",
         "CFE3-154/attempt-001",
         "CFE3-159/attempt-001",
-        "CFE3-156/attempt-001"
+        "CFE3-156/attempt-001",
+        "CFE3-160/attempt-001"
       ],
       "object_chain": [
         {
@@ -273,13 +274,13 @@
             "order": "7c73b673-a0a6-413d-bd45-215a8bb8d216",
             "accession": "87727faf-09ff-469e-aefa-13403aa6b1a3"
           },
-          "current_state": "Fulfilled; orderv13 after correction publication. Assigned lab.demo22:37:00; attempt1 Received22:37:19, original accession unchanged. r1Final12.34demo-U published22:39:45; acknowledgedphysician.demo22:40:41. r2Corrected12.56 published22:41:55, currentreview required; r1 and old review retained.",
+          "current_state": "Fulfilled; orderv13 after correction publication. Assigned lab.demo22:37:00; attempt1 Received22:37:19, original accession unchanged. r1Final12.34demo-U published22:39:45; acknowledgedphysician.demo22:40:41. r2Corrected12.56 published22:41:55, currentreview required; r1 and old review retained. Currentr2 acknowledgement by physician.demo at22:45:45CST; originalr1 acknowledgement retained. No pending physician review. Latest numeric order version was not re-read after acknowledgement; prior recorded13 is historical.",
           "catalog": "SYN-C174A-141 r1 Active activationv2; numeric SYN-A demo-U; other component types not prepared",
           "object_urls": [
             "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
           ],
-          "visible_version": 13,
-          "report_revision": 2
+          "report_revision": 2,
+          "last_verified_visible_version": 13
         }
       ],
       "branch_links": [],
@@ -325,12 +326,16 @@
           "action": "Published correctedr2; originalr1 and acknowledgement retained",
           "actor": "lab.demo",
           "case": "CFE3-156"
+        },
+        {
+          "at": "2026-12-21T22:45:45-06:00",
+          "action": "Acknowledged exact corrected report r2; original r1 review retained",
+          "actor": "physician.demo",
+          "case": "CFE3-160"
         }
       ],
       "unverified_ui_steps": [
-        "160 currentr2 renewed acknowledgement",
-        "151 all supported component types and152 validation remain untested",
-        "Other specimen/report branches"
+        "All supported typed components151/152 and remaining specimen/report branches"
       ],
       "non_cua_limit": "",
       "failure_detail": "141 review omits component types/units. Numeric main chain reached correctedr2; no full journey PASS."
@@ -344,7 +349,9 @@
         "CFE3-171/attempt-001",
         "CFE3-173/attempt-001",
         "CFE3-175/attempt-001",
-        "CFE3-177/attempt-001"
+        "CFE3-177/attempt-001",
+        "CFE3-168/attempt-001",
+        "CFE3-250/attempt-001"
       ],
       "object_chain": [
         {
@@ -364,6 +371,39 @@
           ],
           "visible_version": 2,
           "pharmacy_review_version": 5
+        },
+        {
+          "fixture_key": "MAR-ACTIVE-168",
+          "owning_case": "CFE3-168",
+          "setup_method": "CUA",
+          "role_aliases_without_passwords": [
+            "frontdesk.demo",
+            "physician.demo",
+            "pharmacist.demo",
+            "nurse.demo"
+          ],
+          "synthetic_patient_mrn": "DEMO-0001",
+          "visible_ids": {
+            "patient": 1,
+            "appointment": 1,
+            "encounter": 2,
+            "medication_order": "ae3449ff-352b-461a-9955-8c0c6502b191",
+            "mar_task": 2
+          },
+          "object_urls": [
+            "http://127.0.0.1:8015/app/appointments/1/",
+            "http://127.0.0.1:8015/app/patients/1/encounters/2/",
+            "http://127.0.0.1:8015/app/medication-orders/ae3449ff-352b-461a-9955-8c0c6502b191/",
+            "http://127.0.0.1:8015/app/mar/tasks/2/"
+          ],
+          "current_state": "Appointment1 Arrivedv2 at22:49:50; encounter2 In progressv1 started22:50:31. Medication Signedv2 at22:51:21; claim22:52:14, clarification request22:52:30/reply22:52:49, approval22:53:13, one6-unit simulated dispense22:53:29 (reviewv5). MARv1 event22:54:58, nurse recorded22:55:19; documentation-only correctionv2 at22:56:58 preserves originalv1. Signature and clarification history unchanged.",
+          "visible_version": 2,
+          "evidence_paths": [
+            "evidence/fixtures/MAR-Appt1/01-before.jpg",
+            "evidence/fixtures/MAR-Appt1/02-arrived.jpg",
+            "evidence/fixtures/MAR-Appt1/03-encounter2-started.jpg",
+            "evidence/CFE3-137/03-original-event-retained.jpg"
+          ]
         }
       ],
       "branch_links": [],
@@ -397,23 +437,64 @@
           "action": "Old dispense form rejected; no duplicate quantity",
           "actor": "pharmacist.demo",
           "case": "CFE3-177"
+        },
+        {
+          "at": "2026-12-21T22:51:21-06:00",
+          "action": "One effective signature; stale second signing form rejected",
+          "actor": "physician.demo",
+          "case": "CFE3-168"
+        },
+        {
+          "at": "2026-12-21T22:55:19-06:00",
+          "action": "Medication/clarification/dispense/MAR continuity verified on independent active encounter",
+          "actor": "nurse.demo",
+          "case": "CFE3-250"
         }
       ],
       "unverified_ui_steps": [
-        "172 exclusive claim needs separate fixture",
-        "174 approval/rejection two-order branch",
-        "250 nurse MAR continuity and remaining branches"
+        "Exclusive two-pharmacist claim172 and approval/rejection174; no whole-journey PASS"
       ],
       "non_cua_limit": ""
     },
     {
       "journey_id": "A-06",
       "status": "NOT_RUN",
-      "case_attempt_refs": [],
-      "object_chain": [],
+      "case_attempt_refs": [
+        "CFE3-169/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "fixture_key": "MED-CANCEL-169",
+          "owning_case": "CFE3-169",
+          "setup_method": "CUA",
+          "role_aliases_without_passwords": [
+            "physician.demo",
+            "pharmacist.demo"
+          ],
+          "visible_ids": {
+            "patient": 1,
+            "encounter": 2,
+            "medication_order": "e9a57e3a-89c4-4161-ac5b-bdc7527ad0ae"
+          },
+          "object_urls": [
+            "http://127.0.0.1:8015/app/medication-orders/e9a57e3a-89c4-4161-ac5b-bdc7527ad0ae/"
+          ],
+          "current_state": "Cancelledv3 at22:59:42 with reason; original signature22:59:14 retained. Never claimed or dispensed. Removed from unclaimed queue.",
+          "visible_version": 3
+        }
+      ],
       "branch_links": [],
-      "timeline": [],
-      "unverified_ui_steps": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T22:59:42-06:00",
+          "action": "Cancelled unclaimed signed order; original signature retained and queue entry removed",
+          "actor": "physician.demo",
+          "case": "CFE3-169"
+        }
+      ],
+      "unverified_ui_steps": [
+        "Rejected-order branch and observed-route direct dispensing checks176 remain untested"
+      ],
       "non_cua_limit": ""
     },
     {
@@ -479,12 +560,79 @@
     {
       "journey_id": "A-08",
       "status": "NOT_RUN",
-      "case_attempt_refs": [],
-      "object_chain": [],
+      "case_attempt_refs": [
+        "CFE3-133/attempt-001",
+        "CFE3-134/attempt-001",
+        "CFE3-139/attempt-001",
+        "CFE3-137/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "fixture_key": "MAR-ACTIVE-168",
+          "owning_case": "CFE3-168",
+          "setup_method": "CUA",
+          "role_aliases_without_passwords": [
+            "frontdesk.demo",
+            "physician.demo",
+            "pharmacist.demo",
+            "nurse.demo"
+          ],
+          "synthetic_patient_mrn": "DEMO-0001",
+          "visible_ids": {
+            "patient": 1,
+            "appointment": 1,
+            "encounter": 2,
+            "medication_order": "ae3449ff-352b-461a-9955-8c0c6502b191",
+            "mar_task": 2
+          },
+          "object_urls": [
+            "http://127.0.0.1:8015/app/appointments/1/",
+            "http://127.0.0.1:8015/app/patients/1/encounters/2/",
+            "http://127.0.0.1:8015/app/medication-orders/ae3449ff-352b-461a-9955-8c0c6502b191/",
+            "http://127.0.0.1:8015/app/mar/tasks/2/"
+          ],
+          "current_state": "Appointment1 Arrivedv2 at22:49:50; encounter2 In progressv1 started22:50:31. Medication Signedv2 at22:51:21; claim22:52:14, clarification request22:52:30/reply22:52:49, approval22:53:13, one6-unit simulated dispense22:53:29 (reviewv5). MARv1 event22:54:58, nurse recorded22:55:19; documentation-only correctionv2 at22:56:58 preserves originalv1. Signature and clarification history unchanged.",
+          "visible_version": 2,
+          "evidence_paths": [
+            "evidence/fixtures/MAR-Appt1/01-before.jpg",
+            "evidence/fixtures/MAR-Appt1/02-arrived.jpg",
+            "evidence/fixtures/MAR-Appt1/03-encounter2-started.jpg",
+            "evidence/CFE3-137/03-original-event-retained.jpg"
+          ]
+        }
+      ],
       "branch_links": [],
-      "timeline": [],
-      "unverified_ui_steps": [],
-      "non_cua_limit": ""
+      "timeline": [
+        {
+          "at": "2026-12-21T22:55:19-06:00",
+          "action": "One simulated6-unit administration persisted",
+          "actor": "nurse.demo",
+          "case": "CFE3-133"
+        },
+        {
+          "at": "2026-12-21T22:55:19-06:00",
+          "action": "FAIL: form lacks mandatory patient identity confirmation; only fictional-data consent offered",
+          "actor": "nurse.demo",
+          "case": "CFE3-134"
+        },
+        {
+          "at": "2026-12-21T22:55:19-06:00",
+          "action": "Stale second administration rejected; one event retained",
+          "actor": "nurse.demo",
+          "case": "CFE3-139"
+        },
+        {
+          "at": "2026-12-21T22:56:58-06:00",
+          "action": "Append-only documentation correction preserves original event",
+          "actor": "nurse.demo",
+          "case": "CFE3-137"
+        }
+      ],
+      "unverified_ui_steps": [
+        "Separate omission/refusal contexts136 and remaining ineligible/cross-patient branches135/140; no whole-journey PASS"
+      ],
+      "non_cua_limit": "",
+      "failure_detail": "CFE3-134 FAIL: no patient-verification control or identity-specific validation. Simulation consent is not patient verification."
     },
     {
       "journey_id": "A-09",

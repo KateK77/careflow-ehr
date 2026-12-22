@@ -1,0 +1,30 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-132",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:56:36.756098-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/"
+  ],
+  "before_state": "Patient1 appointment1 Arrivedv2 encounter2 In progressv1. No rooming record at encounter creation. Will prepare dedicated nursing record through UI, then hold two edit forms.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

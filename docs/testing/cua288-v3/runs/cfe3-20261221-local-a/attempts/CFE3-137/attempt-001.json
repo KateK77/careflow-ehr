@@ -1,0 +1,74 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-137",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:56:36.755056-06:00",
+  "finished_at": "2026-12-21T22:57:27.691320-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/mar/tasks/2/"
+  ],
+  "before_state": "Task2 Administeredv1 one6-unit event22:54:58 recorded22:55:19. Detail offers Correct MAR documentation; must inspect every correction/void option before selecting.",
+  "after_state": "Task2 Administeredv2 corrected22:56:58;v1retained. No secondadministration/dispense.",
+  "actual_actions": [
+    "Inventoried task and correction form offered actions.",
+    "Applied documentation correction with syntheticreason.",
+    "Reopened same task and verified bothversions."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-137-AC01",
+      "status": "PASS",
+      "actual_observation": "Reopened task2 retains originalv1 eventtime22:54:58, recordednurse.demo22:55:19,6units and exactoriginalnote as Superseded record.",
+      "evidence_paths": [
+        "evidence/CFE3-137/03-original-event-retained.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-137-AC02",
+      "status": "PASS",
+      "actual_observation": "Newv2 Effective record Correction recordsnurse.demo22:56:58 and explicitcorrectionreason; originaleventtime/quantityretained.",
+      "evidence_paths": [
+        "evidence/CFE3-137/02-current-correction.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-137-AC03",
+      "status": "PASS",
+      "actual_observation": "Both versions visible simultaneously; no deletion or overwritten original.",
+      "evidence_paths": [
+        "evidence/CFE3-137/02-current-correction.jpg",
+        "evidence/CFE3-137/03-original-event-retained.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-137-AC04",
+      "status": "PASS",
+      "actual_observation": "UI inventory found one correction action (Correct MAR documentation/Record correction) and no separate Void/Delete command on task or form. Correction supports outcome selections Administered/Held/Refused/Omitted; exercised the single offered append-only correction action preservingAdministered and revisingnotes. Exception outcome workflows remain separate136 tests, not claimed here; no unsupportedvoid requirement invented.",
+      "evidence_paths": [
+        "evidence/CFE3-137/01-offered-correction-form.jpg",
+        "evidence/CFE3-137/02-current-correction.jpg",
+        "evidence/CFE3-137/03-original-event-retained.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-137/01-offered-correction-form.jpg",
+    "evidence/CFE3-137/02-current-correction.jpg",
+    "evidence/CFE3-137/03-original-event-retained.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve correction; proceed to nursing stale record case132.",
+  "possible_committed_action": null
+}

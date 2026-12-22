@@ -1,0 +1,205 @@
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "CF CareFlow EHR":
+    - /url: /app/dashboard/
+    - generic: CF
+    - text: CareFlow
+    - strong: EHR
+  - generic: 3.0 Preview
+  - generic: DEMO — NOT FOR CLINICAL USE
+  - strong: Synthetic Physician
+  - generic: Physician
+  - button "Sign out"
+- complementary:
+  - generic: YOUR WORKSPACE
+  - navigation "Main navigation":
+    - generic: PATIENT ACCESS
+    - link "Dashboard":
+      - /url: /app/dashboard/
+    - link "Patients":
+      - /url: /app/patients/
+    - link "Schedule":
+      - /url: /app/schedule/
+    - link "Patient check-in":
+      - /url: /app/check-in/
+    - generic: CLINICAL CARE
+    - link "Physician workspace":
+      - /url: /app/physician/
+    - link "Laboratory catalog":
+      - /url: /app/lab/catalog/
+    - link "Medication Catalog":
+      - /url: /app/medications/catalog/
+    - generic: DIAGNOSTICS & PHARMACY
+    - link "Laboratory workspace":
+      - /url: /app/lab/workspace/
+    - link "Laboratory review":
+      - /url: /app/lab/results/
+    - generic: HOSPITAL OPERATIONS
+    - link "Inpatient Workspace":
+      - /url: /app/inpatient/
+    - link "ED Tracking Board":
+      - /url: /app/ed/
+    - generic: PATIENT COMMUNICATION
+    - link "Patient result releases":
+      - /url: /app/portal/releases/
+    - link "Patient messages":
+      - /url: /app/portal/messages/
+  - strong: Local demonstration
+  - text: Synthetic data. Real workflows.
+  - text: CareFlow EHR 3.0 preview
+- main:
+  - generic: SYNTHETIC PATIENT CHART
+  - heading "Demo01 Synthetic" [level=1]
+  - strong: DEMO-0001
+  - text: 55 years · Female
+  - text: DOB 1971-02-02
+  - text: "Encounter #2"
+  - generic: In progress
+  - navigation "Chart navigation":
+    - link "Worklist":
+      - /url: /app/physician/
+    - link "Chart overview":
+      - /url: /app/patients/1/chart/
+    - link "Demographics":
+      - /url: /app/patients/1/
+    - link "Appointments":
+      - /url: /app/patients/1/chart/#appointments
+    - link "Encounters":
+      - /url: /app/patients/1/chart/#encounters
+    - link "Clinical notes":
+      - /url: /app/patients/1/chart/#notes
+    - link "Medical history":
+      - /url: /app/patients/1/history/medical/
+    - link "Problems":
+      - /url: /app/patients/1/history/problems/
+    - link "Allergies":
+      - /url: /app/patients/1/history/allergies/
+    - link "Medications":
+      - /url: /app/patients/1/history/medications/
+    - link "Medication orders":
+      - /url: /app/patients/1/medication-orders/
+    - link "Patient MAR":
+      - /url: /app/patients/1/mar/
+    - link "Nursing flowsheet":
+      - /url: /app/patients/1/nursing/flowsheet/
+    - link "Laboratory orders":
+      - /url: /app/patients/1/lab-orders/
+    - link "Encounter diagnoses":
+      - /url: /app/patients/1/encounters/2/diagnoses/
+  - heading "Medication Order" [level=1]
+  - paragraph: Signed · Version 2 · Author physician.demo
+  - term: Medication
+  - definition: Synthetic CFE3-163 fictional tablet · SYN-C174A-163 revision 1
+  - term: Form and strength
+  - definition: Demo tablet · 10 demo units
+  - term: Proposed dose
+  - definition: 2 demo units
+  - term: Route
+  - definition: Oral (simulated)
+  - term: Frequency
+  - definition: Daily
+  - term: Duration
+  - definition: 3 days
+  - term: Quantity
+  - definition: 6 simulated units
+  - term: Instructions
+  - definition: CFE3-168 / MAR handoff fixture. Fictional demo units only; no real treatment. Independent encounter2.
+  - paragraph: Signed by physician.demo on 2026-12-21 22:51:21 CST
+  - paragraph: "Pharmacy verification: Awaiting claim"
+  - link "Cancel order":
+    - /url: /app/medication-orders/ae3449ff-352b-461a-9955-8c0c6502b191/cancel/
+  - heading "Order history" [level=2]
+  - list:
+    - strong: Medication draft created
+    - text: · physician.demo · 2026-12-21 22:51:01 CST
+    - generic "Order version 1"
+    - strong: Medication order signed
+    - text: · physician.demo · 2026-12-21 22:51:21 CST
+    - generic "Order version 2"
+  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview
+
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "CF CareFlow EHR":
+    - /url: /app/dashboard/
+    - generic: CF
+    - text: CareFlow
+    - strong: EHR
+  - generic: 3.0 Preview
+  - generic: DEMO — NOT FOR CLINICAL USE
+  - strong: Synthetic Physician
+  - generic: Physician
+  - button "Sign out"
+- complementary:
+  - generic: YOUR WORKSPACE
+  - navigation "Main navigation":
+    - generic: PATIENT ACCESS
+    - link "Dashboard":
+      - /url: /app/dashboard/
+    - link "Patients":
+      - /url: /app/patients/
+    - link "Schedule":
+      - /url: /app/schedule/
+    - link "Patient check-in":
+      - /url: /app/check-in/
+    - generic: CLINICAL CARE
+    - link "Physician workspace":
+      - /url: /app/physician/
+    - link "Laboratory catalog":
+      - /url: /app/lab/catalog/
+    - link "Medication Catalog":
+      - /url: /app/medications/catalog/
+    - generic: DIAGNOSTICS & PHARMACY
+    - link "Laboratory workspace":
+      - /url: /app/lab/workspace/
+    - link "Laboratory review":
+      - /url: /app/lab/results/
+    - generic: HOSPITAL OPERATIONS
+    - link "Inpatient Workspace":
+      - /url: /app/inpatient/
+    - link "ED Tracking Board":
+      - /url: /app/ed/
+    - generic: PATIENT COMMUNICATION
+    - link "Patient result releases":
+      - /url: /app/portal/releases/
+    - link "Patient messages":
+      - /url: /app/portal/messages/
+  - strong: Local demonstration
+  - text: Synthetic data. Real workflows.
+  - text: CareFlow EHR 3.0 preview
+- main:
+  - heading "Review and sign medication order" [level=1]
+  - paragraph: Synthetic medication workflow
+  - paragraph:
+    - strong: Demo01 Synthetic
+    - text: "· MRN DEMO-0001 · Encounter #2"
+  - term: Medication
+  - definition: Synthetic CFE3-163 fictional tablet · SYN-C174A-163 revision 1
+  - term: Form and strength
+  - definition: Demo tablet · 10 demo units
+  - term: Proposed dose
+  - definition: 2 demo units
+  - term: Route
+  - definition: Oral (simulated)
+  - term: Frequency
+  - definition: Daily
+  - term: Duration
+  - definition: 3 days
+  - term: Quantity
+  - definition: 6 simulated units
+  - term: Instructions
+  - definition: CFE3-168 / MAR handoff fixture. Fictional demo units only; no real treatment. Independent encounter2.
+  - paragraph: "Historical allergy assessment: Not reviewed. This information provides no medication clearance."
+  - alert:
+    - strong: "Please review the following:"
+    - list:
+      - listitem: This record changed. Reload before trying again.
+  - generic: "I confirm this action uses fictional medication data:"
+  - checkbox "I confirm this action uses fictional medication data:" [checked]
+  - button "Sign synthetic order"
+  - paragraph:
+    - link "Return to order":
+      - /url: /app/medication-orders/ae3449ff-352b-461a-9955-8c0c6502b191/
+  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview

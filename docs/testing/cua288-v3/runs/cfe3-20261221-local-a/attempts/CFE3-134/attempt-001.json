@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-134",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:46:04.062622-06:00",
+  "finished_at": "2026-12-21T22:56:26.847924-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/mar/"
+  ],
+  "before_state": "Medicationcbff02d0 Signedv2 with clarification history; pharmacyreviewv5 Approved and one6-unit simulated dispense22:35:30. No nursing MAR event has been performed in this run.",
+  "after_state": "Task2 Administeredv1:6 simulated units, event22:54:58, recordednurse.demo22:55:19; old second form rejected; signature22:51:21 and clarification22:52:30/22:52:49 unchanged.",
+  "actual_actions": [
+    "Prepared independent encounter2/orderae3449ff through staff UI; inspected original signed and dispensed objects.",
+    "Verified patient identity visually, exercised offered form and reopened persisted MAR/history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-134-AC01",
+      "status": "FAIL",
+      "actual_observation": "No patient identity-confirmation field exists. The only checkbox confirms fictional medication data. Leaving that unchecked prevented submission, but checking it alone allowed administration without any required patient-verification interaction.",
+      "evidence_paths": [
+        "evidence/CFE3-134/01-unchecked-confirmation.jpg",
+        "evidence/CFE3-134/02-visible-form-controls.txt",
+        "evidence/CFE3-139/02-single-event-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-134-AC02",
+      "status": "FAIL",
+      "actual_observation": "Native error says check this box to proceed for fictional-data consent; no readable identity-confirmation error/control is offered.",
+      "evidence_paths": [
+        "evidence/CFE3-134/01-unchecked-confirmation.jpg",
+        "evidence/CFE3-134/02-visible-form-controls.txt",
+        "evidence/CFE3-139/02-single-event-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-134-AC03",
+      "status": "UNVERIFIED",
+      "actual_observation": "Fictional-data checkbox was initially unchecked; cannot establish non-autoselected identity confirmation because that control is absent.",
+      "evidence_paths": [
+        "evidence/CFE3-134/01-unchecked-confirmation.jpg",
+        "evidence/CFE3-134/02-visible-form-controls.txt",
+        "evidence/CFE3-139/02-single-event-persisted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-134/01-unchecked-confirmation.jpg",
+    "evidence/CFE3-139/02-single-event-persisted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "C-19 requires recorded patient verification; MAR form only requires fictional-data consent and accepts administration without a patient-verification control. Do not conflate simulation consent with identity verification.",
+  "blocker_code": null,
+  "safe_next_step": "Preserve task2; only documented append-only correction may change it. No repeat administration or dispensing.",
+  "possible_committed_action": null
+}

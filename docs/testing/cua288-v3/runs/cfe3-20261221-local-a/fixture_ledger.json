@@ -792,13 +792,13 @@
         "order": "7c73b673-a0a6-413d-bd45-215a8bb8d216",
         "accession": "87727faf-09ff-469e-aefa-13403aa6b1a3"
       },
-      "current_state": "Fulfilled; orderv13 after correction publication. Assigned lab.demo22:37:00; attempt1 Received22:37:19, original accession unchanged. r1Final12.34demo-U published22:39:45; acknowledgedphysician.demo22:40:41. r2Corrected12.56 published22:41:55, currentreview required; r1 and old review retained.",
+      "current_state": "Fulfilled; orderv13 after correction publication. Assigned lab.demo22:37:00; attempt1 Received22:37:19, original accession unchanged. r1Final12.34demo-U published22:39:45; acknowledgedphysician.demo22:40:41. r2Corrected12.56 published22:41:55, currentreview required; r1 and old review retained. Currentr2 acknowledgement by physician.demo at22:45:45CST; originalr1 acknowledgement retained. No pending physician review. Latest numeric order version was not re-read after acknowledgement; prior recorded13 is historical.",
       "catalog": "SYN-C174A-141 r1 Active activationv2; numeric SYN-A demo-U; other component types not prepared",
       "object_urls": [
         "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
       ],
-      "visible_version": 13,
-      "report_revision": 2
+      "report_revision": 2,
+      "last_verified_visible_version": 13
     },
     {
       "fixture_key": "A05-MED-163",
@@ -817,6 +817,77 @@
       ],
       "visible_version": 2,
       "pharmacy_review_version": 5
+    },
+    {
+      "fixture_key": "MAR-ACTIVE-168",
+      "owning_case": "CFE3-168",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo",
+        "physician.demo",
+        "pharmacist.demo",
+        "nurse.demo"
+      ],
+      "synthetic_patient_mrn": "DEMO-0001",
+      "visible_ids": {
+        "patient": 1,
+        "appointment": 1,
+        "encounter": 2,
+        "medication_order": "ae3449ff-352b-461a-9955-8c0c6502b191",
+        "mar_task": 2
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/1/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/2/",
+        "http://127.0.0.1:8015/app/medication-orders/ae3449ff-352b-461a-9955-8c0c6502b191/",
+        "http://127.0.0.1:8015/app/mar/tasks/2/"
+      ],
+      "current_state": "Appointment1 Arrivedv2 at22:49:50; encounter2 In progressv1 started22:50:31. Medication Signedv2 at22:51:21; claim22:52:14, clarification request22:52:30/reply22:52:49, approval22:53:13, one6-unit simulated dispense22:53:29 (reviewv5). MARv1 event22:54:58, nurse recorded22:55:19; documentation-only correctionv2 at22:56:58 preserves originalv1. Signature and clarification history unchanged.",
+      "visible_version": 2,
+      "evidence_paths": [
+        "evidence/fixtures/MAR-Appt1/01-before.jpg",
+        "evidence/fixtures/MAR-Appt1/02-arrived.jpg",
+        "evidence/fixtures/MAR-Appt1/03-encounter2-started.jpg",
+        "evidence/CFE3-137/03-original-event-retained.jpg"
+      ]
+    },
+    {
+      "fixture_key": "NURSING-132",
+      "owning_case": "CFE3-132",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "nurse.demo"
+      ],
+      "visible_ids": {
+        "patient": 1,
+        "appointment": 1,
+        "encounter": 2,
+        "assessment": 2
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/"
+      ],
+      "current_state": "Assessmentv2; observed22:57, created22:57:39, winning editA22:58:06. StaleeditB rejected; no additional update. Readiness remains Not marked ready.",
+      "visible_version": 2
+    },
+    {
+      "fixture_key": "MED-CANCEL-169",
+      "owning_case": "CFE3-169",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "pharmacist.demo"
+      ],
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "medication_order": "e9a57e3a-89c4-4161-ac5b-bdc7527ad0ae"
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/e9a57e3a-89c4-4161-ac5b-bdc7527ad0ae/"
+      ],
+      "current_state": "Cancelledv3 at22:59:42 with reason; original signature22:59:14 retained. Never claimed or dispensed. Removed from unclaimed queue.",
+      "visible_version": 3
     }
   ],
   "record_fields": [

@@ -1,0 +1,58 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-237",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:06:55.817248-06:00",
+  "finished_at": "2026-12-22T01:07:37.824412-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/7/ed/visits/1/"
+  ],
+  "before_state": "EDVisit1Demo07Waitingv1, triagePending, no room/clinician. Switch to authorized nurse for supported synthetic triage.",
+  "after_state": "EDVisit1Triagev2DemoB nurse.demo01:07, no room/clinician.",
+  "actual_actions": [
+    "Nurse selected supportedDemoB, entered synthetic observation and confirmed once.",
+    "Applied Record fictional triage once; refreshed and inspected timeline."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-237-AC01",
+      "status": "PASS",
+      "actual_observation": "Visit1Demo07 persistsTriagev2, DemoB, exact synthetic observation. Timeline Waiting-to-Triage nurse.demo01:07CST; arrival unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-237/01-triage-v2.jpg",
+        "evidence/CFE3-237/02-reopened-triage.jpg",
+        "evidence/CFE3-237/03-observation-and-actor.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-237-AC02",
+      "status": "PASS",
+      "actual_observation": "UI displays only entered fictional observation and demo triage label; no treatment recommendation or clinical advice generated.",
+      "evidence_paths": [
+        "evidence/CFE3-237/01-triage-v2.jpg",
+        "evidence/CFE3-237/02-reopened-triage.jpg",
+        "evidence/CFE3-237/03-observation-and-actor.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-237/01-triage-v2.jpg",
+    "evidence/CFE3-237/02-reopened-triage.jpg",
+    "evidence/CFE3-237/03-observation-and-actor.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "238 test missing triage label against independently verified currentTriagev2; preserve valid observation.",
+  "possible_committed_action": null
+}

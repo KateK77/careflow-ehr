@@ -1,32 +1,30 @@
-# CUA checkpoint — 164 closed
+# CUA checkpoint — 174 closed
 
-146 PASS, 10 FAIL, 8 BLOCKED, 2 IN_PROGRESS, 122 NOT_RUN = 288. Partial evaluation with 164 closed cases; this is not sequential completion through229. Previous verified checkpoint8cd44a051c0e54356ca80a049e7643892bb69d50.
+156 PASS,10 FAIL,8 BLOCKED,2 IN_PROGRESS,112 NOT_RUN =288. This is partial, nonsequential coverage, not completion of every case through239. Previous verified checkpoint4659c07b0fcce79e9976f671e0556f0ce7cf54bd.
 
-This ten-case increment220-229: nine PASS and one FAIL(226). Frozen definitions, historical attempts and screenshots preserved. No code/database/API/SQL app operations and no real clinical care.
+This increment:CFE3-230 through239 all PASS. Frozen suite remains unchanged. Every application action was CUA; no app code/database/API/SQL operations.
 
-- 220 PASS: order1 existing Final3 and prior review retained; correction4 published00:41 with explicit reason, then physician reviewed4 at00:42. New review attached to correction, not silently inherited from original Final3.
-- 221 PASS: order1 context-error withdrawal5 at00:43 restricts report content in radiology and physician views; revision/actor/time/review metadata remain. No unauthorized historical content link exposed.
-- 222 PASS: separate order2, Completed exam and Draft1/Preliminary2/Final3. Held pre-final form attempting changed draftB was rejected stale; original Final3 text and version retained after reopen.
-- 223 PASS: blank and past scheduling on separate order3 denied with future clinic-local-time feedback; order2 missing correction reason rejected; Start on Completed rejected. Original states/history retained.
-- 224 PASS: order3 completed at00:48, Draft1 then Final2 at00:49. Two actual finalization forms: first committed once, stale second denied. Reopened radiology and physician show one final and one review control. No acknowledgement submitted.
-- 225 PASS: created isolated department, inpatient ward, room and bedsA/B/C. Full hierarchy and three available beds persisted after reopen/refresh.
-- 226 FAIL: Request1 correctly links Demo03 and stays Pending without bed/stay. However request creation has no attending field, and its subsequent attending selector exists only inside Admit and allocate bed. No pending-request save-attending action exists; selecting without admission then reopening leaves it blank. AC01 fails; AC02 passes. This is the observed UI limitation, not an assertion about hidden database schema.
-- 227 PASS: independently rechecked pendingRequest1/freeBedA, admitted exactly once. Stay1v1 Demo03/physician.demo/BedA at00:54 and hospital.demo event persist. One occupied bed, one stay at that observation.
-- 228 PASS: separate Requests2Demo04/3Demo05 loaded in actual tabs targeting freeBedB. First admitted at00:55 to Stay2; second returned The selected record is unavailable. Reopened loserPending/noStay, winnerBedB, dashboard onlyStays1/2; no partial allocation.
-- 229 PASS: separate Request4Demo06, two actual confirmations forBedC. First creates Stay3v1 at00:57; held identical second rejected stale. Reopened request retains requested/admitted history; dashboard has exactly one Demo06 stay. No duplicate occupancy.
+-230: created fresh freeBedD and moved Stay1Demo03 fromA toD once,v2 at01:01. Original bed released; complete previous/new location, actorhospital.demo/time/reason preserved.
+-231: occupiedBedB is excluded from originStay1 destination options; only freeA offered. Executed frozen inspect-denial branch without fabricating a POST. Reopened both occupants and capacity unchanged; no partial release. Visible-options artifact supplements screenshot because native dropdown popup is not captured.
+-232: added freeBedE. Two actual forms held Stay1v2inD for valid destinationsA/E. First D-to-A createdv3 at01:03; stale D-to-E denied. WinningA occupied, oldD and attemptedE available; no orphan occupancy or extra event. Semantic B/C in frozen steps map to physicalA/E, recorded explicitly.
+-233: owning physician saved synthetic plan/summary only,v4 at01:04. Reopened exact plan/history; stay remainedAdmitted andAoccupied. HospitalOperations then offered explicit discharge.
+-234: HospitalOperations explicitly discharged Stay1once at01:05,v5; AAvailable. Original admission/two transfers/physicianplan/final documentation all retained.
+-235: actual stale discharge form held before234, submitted once afterward; rejectedstale. One effective discharge, no reoccupation, coherent history. No additional transfer was submitted.
+-236: one Demo07EDvisit registered viaHospitalOperations at01:06,Walk-in,Waitingv1. ReopenedWaitingfilter anddetail show correct identity/time, no room/clinician assigned.
+-237: nurse recorded supportedDemoB plus exact synthetic observation once at01:07,Triagev2. Reopened fields and actor/time persist; no generated treatment advice.
+-238: missinglabel submitted on independently verifiedTriagev2. Readable Select a fictional triage label; originalv2/DemoB/observation/history and unassigned room retained.
+-239: UI-created separateEmergencyward andtwo rooms. Nurse explicitly assigned freeRoomA andphysician.demo at01:09,Roomedv3. Assigned physician explicitly beganreview01:09,Providerv4. Reopened board/detail/history preserve patient,room,clinician and both transition actors/times. No observation/discharge submitted.
 
 ## Resume state
 
-Same instancecfe3-local-c17488af629b, sourcef7e171e0f25606b3635aae36fde1102493d68789, http://127.0.0.1:8015/, America/Chicago. Application clock Dec22 shortly after midnight; runIDDec21 retained. No reset/reseed. Next230 requires a newly created free destination; bedsA/B/C currently occupied. Do not repeat admissions or submit pendingRequest3 unless specifically needed by a later documented case.
+Instancecfe3-local-c17488af629b,sourcef7e171e0f25606b3635aae36fde1102493d68789,http://127.0.0.1:8015/,America/Chicago. Original runIDDec21 retained; app clockDec22~01:10. No reset/reseed. Currentbrowserphysician.demo,EDVisit1Provider v4. FormMove to observation selected butunchecked/unsubmitted; do not replay Begin provider review. Next240 requires another eligible EDvisit to inspect occupiedRoomA conflict. Two emergencyrooms exist: SYN-C174A-239 ED Room A(occupiedVisit1Demo07) andRoomB(free),underEmergency239/Department225.
 
-Request1Demo03/Stay1v1/BedA00:54; Request2Demo04/Stay2v1/BedB00:55; Request4Demo06/Stay3v1/BedC00:57. All attendingphysician.demo, actorhospital.demo. Request3Demo05 remainsPending/noStay. Facility hierarchy SYN-C174A-225 Department/Ward/Room. Current browser hospital.demo inpatient dashboard; replay tabs closed; no uncertain writes.
+InpatientStay1Demo03Dischargedv5 at01:05hospital.demo; A/D/Efree. Stay2Demo04Admittedv1BedB; Stay3Demo06Admittedv1BedC. Request3Demo05Pending/noStay. Preserve completed discharge/transferhistory; no repeatwrites. Facility225Department/Ward/Room andfivebeds; Dtag230,Etag232. CFE3-226FAILretained: pendingrequest cannot independently save attending.
 
-Order1report5Withdrawn(context error), previousFinal3 andCorrected4 acknowledgements metadata retained, content restricted. Order2Final3 originalA unchanged and unacknowledged. Order3Final2 unacknowledged. All three exams Completed; encounter4 remainsInprogressv1/noSOAP4. Catalogr4 unchanged. Do not repeat any finalization, review, withdrawal or signature.
+Imaging unchanged: order1report5Withdrawncontext-error,priorFinal3/Corrected4reviewmetadata retained/contentrestricted. Order2Final3Aunacknowledged; order3Final2unacknowledged. All examsCompleted,encounter4Inprogressv1/noSOAP4,catalogr4. Billing unchanged: statement1balance0.24/sixrows,statement2balance0.65/threepayments,statement3patient2balance1.00/no claim/payment. Original medicationdrafts andsignedSOAP not resubmitted.
 
-Billing unchanged: statement1Releasedv4 balance0.24/six ledger rows; statement2Releasedv3 balance0.65/three payments; statement3patient2Releasedv3 balance1.00/no claim/payment. Original medication drafts and signed SOAP records were not resubmitted.
-
-008/009 await final screen-inventory closure. Earlier unexecuted prerequisites, including172,180-182,189,215, remain explicit. FAIL now includes226 plus the prior nine; BLOCKED remains eight. No whole-suite or whole-journey PASS claimed.
+008/009awaitinventoryclosure. EarlierNOT_RUNprerequisitesincluding172,180-182,189,215remainexplicit. TenFAIL/eightBLOCKEDretained. No whole-suite/whole-journey PASS claimed. Replaytabsclosed; no uncertain writes.
 
 ## Evidence integrity
 
-Each criterion maps to observed UI evidence. Screenshots inspected before storage; JPEGs decoded and paths checked. Full-page capture unavailable in current browser; viewport screenshots plus page navigation/focus used without repeating writes. Prior Git blobs and old screenshots preserved even if absent locally. Frozen288 package unchanged. Credentials, database and setup archives excluded. Evaluation evidence only, no merge/deploy. fixture_ledger.json is the current resume authority; journey timelines preserve historical states at observation time.
+Each criterion has actual observations and evidence paths. New viewportJPEGs visually inspected/decoded; no repeatedwrites to recover screenshots. PriorGitblobs/screenshots retained even when missing locally. Frozen288validatorchecks packageintegrity only, not app behavior. Credentials,databases andsetuparchives excluded. Evidence-only branch; no merge/deploy. fixture_ledger.json is current resume authority; journey timelines retain historic observations.

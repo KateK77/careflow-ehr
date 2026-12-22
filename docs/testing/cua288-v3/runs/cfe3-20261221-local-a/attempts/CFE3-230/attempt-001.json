@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-230",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:01:23.418782-06:00",
+  "finished_at": "2026-12-22T01:02:22.277622-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/",
+    "http://127.0.0.1:8015/app/inpatient/facilities/bed/"
+  ],
+  "before_state": "Stay1 Demo03 Admittedv1 BedA; Stay2/3 occupyB/C. UI setup will add fresh BedD in existing isolated hierarchy; use Stay1 only after reconciling current state.",
+  "after_state": "Stay1Demo03 Admittedv2 BedD; BedAfree; B/C remainStays2/3. TransferA-to-D01:01CSThospital.demo retained.",
+  "actual_actions": [
+    "Created fresh synthetic BedD via existing isolated hierarchy UI.",
+    "Reconciled Stay1v1 inA and availableD, transferred once with tagged reason.",
+    "Inspected movement history, capacity and reopenedStay1."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-230-AC01",
+      "status": "PASS",
+      "actual_observation": "Stay1 Demo03 moved from A to newly created free D once; reopened v2 points to D. Capacity shows A Available and D Occupied, B/C unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-230/01-free-destination.jpg",
+        "evidence/CFE3-230/02-original-bed-a.jpg",
+        "evidence/CFE3-230/03-transfer-response.jpg",
+        "evidence/CFE3-230/04-both-locations-history.jpg",
+        "evidence/CFE3-230/05-original-released.jpg",
+        "evidence/CFE3-230/06-reopened-stay.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-230-AC02",
+      "status": "PASS",
+      "actual_observation": "Movement history retains original A allocation and transfer previousBedA/allocatedBedD, hospital.demo at2026-12-22 01:01CST, with exact CFE3-230 reason.",
+      "evidence_paths": [
+        "evidence/CFE3-230/04-both-locations-history.jpg",
+        "evidence/CFE3-230/06-reopened-stay.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-230/01-free-destination.jpg",
+    "evidence/CFE3-230/02-original-bed-a.jpg",
+    "evidence/CFE3-230/03-transfer-response.jpg",
+    "evidence/CFE3-230/04-both-locations-history.jpg",
+    "evidence/CFE3-230/05-original-released.jpg",
+    "evidence/CFE3-230/06-reopened-stay.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-231 inspect occupied destinations without forcing hidden options.",
+  "possible_committed_action": null
+}

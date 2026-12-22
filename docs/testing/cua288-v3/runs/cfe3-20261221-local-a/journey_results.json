@@ -1334,7 +1334,17 @@
         "CFE3-226/attempt-001",
         "CFE3-227/attempt-001",
         "CFE3-228/attempt-001",
-        "CFE3-229/attempt-001"
+        "CFE3-229/attempt-001",
+        "CFE3-230/attempt-001",
+        "CFE3-231/attempt-001",
+        "CFE3-232/attempt-001",
+        "CFE3-233/attempt-001",
+        "CFE3-234/attempt-001",
+        "CFE3-235/attempt-001",
+        "CFE3-236/attempt-001",
+        "CFE3-237/attempt-001",
+        "CFE3-238/attempt-001",
+        "CFE3-239/attempt-001"
       ],
       "object_chain": [
         {
@@ -1381,6 +1391,24 @@
             "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/"
           ],
           "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "ED-VISIT-1-236-239",
+          "owning_case": "CFE3-236/CFE3-237/CFE3-238/CFE3-239",
+          "visible_ids": {
+            "patient": 7,
+            "visit": 1,
+            "ward": "SYN-C174A-239 Emergency",
+            "roomA": "SYN-C174A-239 ED Room A",
+            "roomB": "SYN-C174A-239 ED Room B"
+          },
+          "current_state": "Single Visit1Demo07Synthetic/DEMO-0007, Waitingv1arrived01:06hospital.demoWalk-in, Triagev2DemoB01:07nurse.demo exact237synthetic observation.238missinglabel denied, no state/historychange. Roomedv3toRoomA/physician.demo01:09nurse.demo; Providerv4at01:09physician.demo. RoomAoccupied/RoomBfree. No observation/discharge/admission yet. Current physician form Move to observation selected but unchecked/unsubmitted.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
+            "http://127.0.0.1:8015/app/ed/",
+            "http://127.0.0.1:8015/app/inpatient/facilities/room/"
+          ],
+          "setup_method": "CUA"
         }
       ],
       "branch_links": [],
@@ -1414,10 +1442,70 @@
           "action": "Request 4 Admitted / Stay 3 Demo06 Admitted v1, physician.demo, Bed C, hospital.demo at 00:57 CST. A/B/C occupied by Stays 1/2/3 respectively. Request 3 Demo05 remains Pending.",
           "actor": "hospital.demo",
           "case": "CFE3-229"
+        },
+        {
+          "at": "2026-12-22T01:02:22.277622-06:00",
+          "action": "Stay1Demo03 Admittedv2 BedD; BedAfree; B/C remainStays2/3. TransferA-to-D01:01CSThospital.demo retained.",
+          "actor": "hospital.demo",
+          "case": "CFE3-230"
+        },
+        {
+          "at": "2026-12-22T01:02:57.904247-06:00",
+          "action": "No writes. Stay1v2 BedD/Stay2v1 BedB unchanged; Aavailable, B/C/Doccupied.",
+          "actor": "hospital.demo",
+          "case": "CFE3-231"
+        },
+        {
+          "at": "2026-12-22T01:04:04.078901-06:00",
+          "action": "Stay1Demo03 Admittedv3 BedA; D/Efree; B/C unchanged. Successful D-to-A01:03CSThospital.demo; stale E no event.",
+          "actor": "hospital.demo",
+          "case": "CFE3-232"
+        },
+        {
+          "at": "2026-12-22T01:04:58.624922-06:00",
+          "action": "Stay1Demo03Admittedv4 BedA; CFE3-233plan savedphysician.demo01:04CST. HospitalOperations now offers explicit Confirm discharge and release bed.",
+          "actor": "physician.demo",
+          "case": "CFE3-233"
+        },
+        {
+          "at": "2026-12-22T01:05:59.536266-06:00",
+          "action": "Stay1Demo03Dischargedv5 01:05hospital.demo; BedAfree, physicianplan and all movement history retained.",
+          "actor": "hospital.demo",
+          "case": "CFE3-234"
+        },
+        {
+          "at": "2026-12-22T01:05:59.536831-06:00",
+          "action": "Stay1stillDischargedv5, one discharge01:05; Aavailable; all history coherent.",
+          "actor": "hospital.demo",
+          "case": "CFE3-235"
+        },
+        {
+          "at": "2026-12-22T01:06:55.815845-06:00",
+          "action": "EDVisit1Demo07Waitingv1 arrived01:06hospital.demo; no room/clinician/triage.",
+          "actor": "hospital.demo",
+          "case": "CFE3-236"
+        },
+        {
+          "at": "2026-12-22T01:07:37.824412-06:00",
+          "action": "EDVisit1Triagev2DemoB nurse.demo01:07, no room/clinician.",
+          "actor": "nurse.demo",
+          "case": "CFE3-237"
+        },
+        {
+          "at": "2026-12-22T01:08:18.148650-06:00",
+          "action": "EDVisit1Triagev2 unchanged; no238event/room/clinician.",
+          "actor": "nurse.demo",
+          "case": "CFE3-238"
+        },
+        {
+          "at": "2026-12-22T01:10:03.141212-06:00",
+          "action": "EDVisit1Demo07 Providerv4, DemoB triage, assigned physician.demo, ED RoomA occupied; roomB free. Last transition01:09CST. Current form Move to observation selected but unchecked/unsubmitted.",
+          "actor": "hospital.demo/nurse.demo/physician.demo",
+          "case": "CFE3-239"
         }
       ],
       "unverified_ui_steps": [
-        "Transfer/discharge and ED cases230 onward and254 journey audit remain;226 failure retained. No whole-journey PASS."
+        "240 onward room conflict/observation/disposition branches and254journey audit remain.226FAILretained; no whole-journey PASS."
       ],
       "non_cua_limit": "UI occupancy observations do not establish simultaneous database atomicity; technical race tests remain outside scope."
     },

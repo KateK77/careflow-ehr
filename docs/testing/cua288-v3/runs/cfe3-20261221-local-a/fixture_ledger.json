@@ -1217,7 +1217,7 @@
           "SYN-C174A-225 Bed C"
         ]
       },
-      "current_state": "UI-created department/inpatientward/room and bedsA/B/C. Initially all3Available. At checkpoint164 A/B/C Occupied by Stay1/2/3 respectively; no free bed remains. Create fresh destination through UI for230, not reset existing stays.",
+      "current_state": "Department225/InpatientWard225/Room225 preserved. AddedBedD(SYN-C174A-230) andBedE(SYN-C174A-232) throughUI. CurrentA/D/EAvailable; BOccupiedStay2Demo04; COccupiedStay3Demo06. Five configuredbeds. EmergencyWard239 andRoomA/B separately configured.",
       "object_urls": [
         "http://127.0.0.1:8015/app/inpatient/facilities/",
         "http://127.0.0.1:8015/app/inpatient/capacity/"
@@ -1236,7 +1236,7 @@
         "request4": 4,
         "stay3": 3
       },
-      "current_state": "Request1Demo03 requested00:53, admitted00:54 Stay1v1 BedA. Request2Demo04 requested/admitted00:55 Stay2v1 BedB; competitorRequest3Demo05requested00:55 remainsPending/noStay after rejected BedB command. Request4Demo06requested00:56/admitted00:57 Stay3v1 BedC; identical replay rejectedstale, no duplicate. All successful attendingphysician.demo and actorhospital.demo. 226FAIL: pending request cannot independently save attending; attending only supplied with admit/allocate decision.",
+      "current_state": "Request1Demo03 requested00:53, admitted00:54 Stay1v1 BedA. Request2Demo04 requested/admitted00:55 Stay2v1 BedB; competitorRequest3Demo05requested00:55 remainsPending/noStay after rejected BedB command. Request4Demo06requested00:56/admitted00:57 Stay3v1 BedC; identical replay rejectedstale, no duplicate. All successful attendingphysician.demo and actorhospital.demo. 226FAIL: pending request cannot independently save attending; attending only supplied with admit/allocate decision. Later230: Stay1movedA-to-Dv2 at01:01;232winningD-to-Av3 at01:03, staleD-to-E rejected andD/Efree.233physicianplan savedv4 at01:04.234single dischargev5 at01:05hospital.demo;Afree;235stale discharge rejected. Stay1 nowDischarged, not active. Stays2/3 remainAdmittedv1B/C. Request3 remainsPending/noStay.",
       "object_urls": [
         "http://127.0.0.1:8015/app/inpatient/admissions/",
         "http://127.0.0.1:8015/app/patients/3/inpatient/admissions/1/",
@@ -1246,6 +1246,24 @@
         "http://127.0.0.1:8015/app/patients/5/inpatient/admissions/3/",
         "http://127.0.0.1:8015/app/patients/6/inpatient/admissions/4/",
         "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "ED-VISIT-1-236-239",
+      "owning_case": "CFE3-236/CFE3-237/CFE3-238/CFE3-239",
+      "visible_ids": {
+        "patient": 7,
+        "visit": 1,
+        "ward": "SYN-C174A-239 Emergency",
+        "roomA": "SYN-C174A-239 ED Room A",
+        "roomB": "SYN-C174A-239 ED Room B"
+      },
+      "current_state": "Single Visit1Demo07Synthetic/DEMO-0007, Waitingv1arrived01:06hospital.demoWalk-in, Triagev2DemoB01:07nurse.demo exact237synthetic observation.238missinglabel denied, no state/historychange. Roomedv3toRoomA/physician.demo01:09nurse.demo; Providerv4at01:09physician.demo. RoomAoccupied/RoomBfree. No observation/discharge/admission yet. Current physician form Move to observation selected but unchecked/unsubmitted.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
+        "http://127.0.0.1:8015/app/ed/",
+        "http://127.0.0.1:8015/app/inpatient/facilities/room/"
       ],
       "setup_method": "CUA"
     }

@@ -891,6 +891,27 @@
       ],
       "notice_verdict": "PASS",
       "note": "Synthetic hospital operations notices visible. All hospital writes were fictional and UI-only."
+    },
+    {
+      "page_type": "Inpatient transfer/discharge and ED waiting/triage/room/provider states",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
+        "http://127.0.0.1:8015/app/ed/",
+        "http://127.0.0.1:8015/app/inpatient/facilities/room/",
+        "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/"
+      ],
+      "role_aliases": [
+        "hospital.demo",
+        "nurse.demo",
+        "physician.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-234/05-complete-history.jpg",
+        "evidence/CFE3-238/01-required-label-error.jpg",
+        "evidence/CFE3-239/05-provider-event-history.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Synthetic hospital operations and demo notices retained. No real treatment advice generated."
     }
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-102",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:30:05.418602-06:00",
+  "finished_at": "2026-12-21T21:24:09.914869-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/note/"
+  ],
+  "before_state": "Note1Draftv2;Plan101v2,S/O/A099v1. Open same genuineform in two tabs,saveAthenattemptstaleB;plannednegative notaccidentalretry.",
+  "after_state": "Note1 Draft v3; marker A Plan retained; stale B rejected. Encounter1 In progress v1. No lab or medication orders yet.",
+  "actual_actions": [
+    "Reconciled original v2 after reload without submitting.",
+    "Opened two genuine v2 forms. Saved A once, then deliberately submitted stale B as required by frozen102.",
+    "Inspected readable rejection, returned without saving, refreshed original and compared all SOAP fields and history. Closed stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-102-AC01",
+      "status": "PASS",
+      "actual_observation": "Saved marker A once from the first v2 form, producing Draft v3 at 21:23:12 CST. Stale marker B did not overwrite it.",
+      "evidence_paths": [
+        "evidence/CFE3-102/04-persisted-v3.jpg",
+        "evidence/CFE3-102/05-marker-a-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-102-AC02",
+      "status": "PASS",
+      "actual_observation": "Stale Save returned: The note changed or is signed. Reload before retrying.",
+      "evidence_paths": [
+        "evidence/CFE3-102/02-stale-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-102-AC03",
+      "status": "PASS",
+      "actual_observation": "Refreshed original and returned from stale form without saving: marker A remains, S/O/A retain099 markers, history has one new Plan update at21:23:12 and original creation/update events.",
+      "evidence_paths": [
+        "evidence/CFE3-102/01-resume-v2-baseline.jpg",
+        "evidence/CFE3-102/03-history-winner-only.jpg",
+        "evidence/CFE3-102/04-persisted-v3.jpg",
+        "evidence/CFE3-102/05-marker-a-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-102/01-resume-v2-baseline.jpg",
+    "evidence/CFE3-102/02-stale-rejected.jpg",
+    "evidence/CFE3-102/03-history-winner-only.jpg",
+    "evidence/CFE3-102/04-persisted-v3.jpg",
+    "evidence/CFE3-102/05-marker-a-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "141/142 lab order and163/165 medication order before sign/completion for A07.",
+  "possible_committed_action": null
+}

@@ -130,7 +130,8 @@
         "CFE3-115/attempt-001",
         "CFE3-099/attempt-001",
         "CFE3-100/attempt-001",
-        "CFE3-101/attempt-001"
+        "CFE3-101/attempt-001",
+        "CFE3-102/attempt-001"
       ],
       "object_chain": [
         {
@@ -159,7 +160,7 @@
             2
           ],
           "soap_note": 1,
-          "soap_note_version": 2
+          "soap_note_version": 3
         }
       ],
       "branch_links": [],
@@ -226,7 +227,6 @@
         }
       ],
       "unverified_ui_steps": [
-        "102 stale draft conflict",
         "103/106/107 sign/completion after linked lab/medication orders",
         "131 latest observation branch"
       ],
@@ -234,13 +234,36 @@
     },
     {
       "journey_id": "A-04",
-      "status": "NOT_RUN",
-      "case_attempt_refs": [],
-      "object_chain": [],
+      "status": "FAIL_UI",
+      "case_attempt_refs": [
+        "CFE3-141/attempt-001",
+        "CFE3-142/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "fixture_key": "A04-LAB-141",
+          "owning_case": "CFE3-141",
+          "setup_method": "CUA",
+          "visible_ids": {
+            "patient": 31,
+            "encounter": 1,
+            "order": "7c73b673-a0a6-413d-bd45-215a8bb8d216",
+            "accession": "87727faf-09ff-469e-aefa-13403aa6b1a3"
+          },
+          "current_state": "Order7c73b673-a0a6-413d-bd45-215a8bb8d216 Submittedv3, pending specimen87727faf-09ff-469e-aefa-13403aa6b1a3 attempt1. No collection/receipt/processing.",
+          "catalog": "SYN-C174A-141 r1 Active activationv2; numeric SYN-A demo-U; other component types not prepared",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+          ]
+        }
+      ],
       "branch_links": [],
       "timeline": [],
-      "unverified_ui_steps": [],
-      "non_cua_limit": ""
+      "unverified_ui_steps": [
+        "146/148/151/154/159/156/160 and branches; do not process before encounter completion forA07"
+      ],
+      "non_cua_limit": "",
+      "failure_detail": "141 component type/unit missing from order review. Remaining chain unexecuted."
     },
     {
       "journey_id": "A-05",

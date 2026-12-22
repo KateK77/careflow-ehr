@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-253",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:50:07.855323-06:00",
+  "finished_at": "2026-12-22T01:52:08.417093-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Radiology"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/4/"
+  ],
+  "before_state": "Patient1 encounter4 Completedv2 with SOAP4 Signedv2 at01:24:03. Existing imaging orders2/3 have completed exams and unrevised current final publications since prior tests. Select a verified eligible baseline report, explicitly acknowledge baseline, then create one tagged correction and acknowledge its exact new revision; preserve SOAP.",
+  "after_state": "Imagingorder3 Correctedrevision3 published/acknowledged01:51 CST; Finalrevision2 acknowledgement01:50 preserved. SOAP4Signedv2 and encounter4Completedv2 unchanged.",
+  "actual_actions": [
+    "Read signed SOAP and current eligible first-published imaging baseline (actualrevision2).",
+    "Acknowledged baseline once and reopened.",
+    "Radiology published one tagged correction revision3 with reason.",
+    "Physician explicitly acknowledged new revision3 once; reopened history and original SOAP."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-253-AC01",
+      "status": "PASS",
+      "actual_observation": "Baseline publication for this case is imaging order3 Final revision2 (the first published version; revision1 was Draft). Physician acknowledged it at01:50 CST. Radiology published tagged Corrected revision3 once at01:51 with explicit reason. Old revision2 and its acknowledgement remain; revision3 offered fresh review and was separately acknowledged01:51. Reopened publication history shows both acknowledgements, no duplicate publication.",
+      "evidence_paths": [
+        "evidence/CFE3-253/03-original-report-ack.jpg",
+        "evidence/CFE3-253/04-correction-published.jpg",
+        "evidence/CFE3-253/05-both-revisions-acknowledged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-253-AC02",
+      "status": "PASS",
+      "actual_observation": "Patient1 encounter4 remains Completedv2 and SOAP4 Signed read-only v2. Before and after, created01:23:51, updated/signed01:24:03 CST Dec22 by physician.demo. All four exact CFE3-245 S/O/A/P texts unchanged after correction and new review.",
+      "evidence_paths": [
+        "evidence/CFE3-253/01-soap-metadata-before.jpg",
+        "evidence/CFE3-253/02-soap-content-before.jpg",
+        "evidence/CFE3-253/06-soap-metadata-after.jpg",
+        "evidence/CFE3-253/07-soap-content-after.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-253/01-soap-metadata-before.jpg",
+    "evidence/CFE3-253/02-soap-content-before.jpg",
+    "evidence/CFE3-253/03-original-report-ack.jpg",
+    "evidence/CFE3-253/04-correction-published.jpg",
+    "evidence/CFE3-253/05-both-revisions-acknowledged.jpg",
+    "evidence/CFE3-253/06-soap-metadata-after.jpg",
+    "evidence/CFE3-253/07-soap-content-after.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat imaging correction/review. Continue frozen cases; two cases closed since checkpoint184.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,70 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-260",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:56:39.220325-06:00",
+  "finished_at": "2026-12-22T01:57:43.566206-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/"
+  ],
+  "before_state": "No CFE3-260 action yet. Use one reversible tagged demographic contact edit on an existing synthetic patient; save object URL/checkpoint before submission, then recover from a fresh browser view without retry.",
+  "after_state": "Patient1 demographic v2 with tagged contact email; identity and MRN unchanged. Single update audit preserved.",
+  "actual_actions": [
+    "Read original demographic v1 and saved pre-submit checkpoint.",
+    "Submitted one tagged reversible email edit through UI.",
+    "Paused before recording success, opened saved URL in a new browser tab, and inspected current record and one audit event.",
+    "Did not repeat submission; closed temporary recovery tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-260-AC01",
+      "status": "PASS",
+      "actual_observation": "Saved a durable pre-submit checkpoint for patient 1 / DEMO-0001 v1, submitted the tagged contact-email change exactly once, and paused without recording success. A new browser tab opened the saved object URL and recovered v2 with cfe.c174a.260@example.invalid and one Email update by Synthetic FrontDesk at 2026-12-22 01:57:11 CST. No resubmission occurred.",
+      "evidence_paths": [
+        "attempts/CFE3-260/recovery-checkpoint.json",
+        "evidence/CFE3-260/01-original-before-submit.jpg",
+        "evidence/CFE3-260/02-recovery-fresh-view.jpg",
+        "evidence/CFE3-260/03-recovery-single-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-260-AC02",
+      "status": "PASS",
+      "actual_observation": "The saved recovery rule requires BLOCKED_UNCERTAIN_COMMIT if current state cannot establish the outcome. Recovery was unambiguous: the unique tag, one version increment and one audit event established the committed action; no uncertain state was treated as success or retried.",
+      "evidence_paths": [
+        "attempts/CFE3-260/recovery-checkpoint.json",
+        "evidence/CFE3-260/03-recovery-single-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-260-AC03",
+      "status": "PASS",
+      "actual_observation": "The original baseline and fresh-view recovery are separately labeled, and the durable pre-submit checkpoint remains unchanged as an audit artifact.",
+      "evidence_paths": [
+        "evidence/CFE3-260/01-original-before-submit.jpg",
+        "evidence/CFE3-260/02-recovery-fresh-view.jpg",
+        "attempts/CFE3-260/recovery-checkpoint.json"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-260/01-original-before-submit.jpg",
+    "evidence/CFE3-260/02-recovery-fresh-view.jpg",
+    "evidence/CFE3-260/03-recovery-single-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-263 may deliberately change this optional contact email; do not replay CFE3-260.",
+  "possible_committed_action": null
+}

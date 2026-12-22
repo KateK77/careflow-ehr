@@ -965,7 +965,7 @@
         "physician.demo",
         "patient2.demo"
       ],
-      "current_state": "Thread1 patient23:41, physician23:42; thread2 patient23:42, physician23:43. Exactly two entries each; both read by patient and physician. Stale distinct replyB rejected; patient2 denied thread1. No duplicate sends.",
+      "current_state": "Thread1 patient23:41, physician23:42; thread2 patient23:42, physician23:43. Exactly two entries each; both read by patient and physician. Stale distinct replyB rejected; patient2 denied thread1. No duplicate sends. Later258: thread1 now three messages; physician appended one literal harmless-markup message at Dec22 01:52. Thread2 remains two. Do not resend.",
       "object_urls": [
         "http://127.0.0.1:8015/portal/messages/1/",
         "http://127.0.0.1:8015/portal/messages/2/",
@@ -1197,7 +1197,7 @@
         "order": 3,
         "exam": 3
       },
-      "current_state": "Signedv2 00:46. Blank/past scheduling rejected before any exam transition. Assigned/scheduledDec22 15:00 then Started/Performed/Completed00:48. StudySYN-C174A-224-STUDY. Draft1 at00:48, single Final2 at00:49. Identical held finalization rejected stale. Physician currentFinal2, one unsubmitted acknowledgement control; no duplicate review obligation.",
+      "current_state": "Signedv2 00:46. Blank/past scheduling rejected before any exam transition. Assigned/scheduledDec22 15:00 then Started/Performed/Completed00:48. StudySYN-C174A-224-STUDY. Draft1 at00:48, single Final2 at00:49. Identical held finalization rejected stale. Physician currentFinal2, one unsubmitted acknowledgement control; no duplicate review obligation. Later253: Finalr2 acknowledged01:50 CST; tagged Correctedr3 published01:51 and independently acknowledged01:51. SOAP4/encounter4 unchanged. No repeat review.",
       "object_urls": [
         "http://127.0.0.1:8015/app/radiology/exams/3/",
         "http://127.0.0.1:8015/app/imaging/orders/3/report/"
@@ -1303,7 +1303,7 @@
         "med245": "2d015226-7149-438f-b7a6-8d0709b6fa24",
         "med246": "752b5506-d6db-4c38-a18f-0072c30a5c96"
       },
-      "current_state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes.",
+      "current_state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes. Later248: lab current Corrected r3 24.70, published01:48:55, Fulfilledv15; r3unreleased/reviewrequired; original specimen/order provenance unchanged. r2 is now historical.",
       "object_urls": [
         "http://127.0.0.1:8015/app/patients/1/encounters/4/",
         "http://127.0.0.1:8015/app/patients/1/encounters/5/",
@@ -1311,6 +1311,51 @@
         "http://127.0.0.1:8015/app/patients/1/inpatient/stays/6/",
         "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
         "http://127.0.0.1:8015/portal/results/4/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "CONTACT-260-263",
+      "owning_case": "CFE3-260/CFE3-263",
+      "visible_ids": {
+        "patientA": 1,
+        "patientB": 2
+      },
+      "current_state": "Patient1 DEMO-0001: v1 originalemail -> v2 tagged260email at01:57:11 (recovered in fresh tab without retry) -> v3 shared263email01:57:53 -> v4 blank01:58:17. Patient2 DEMO-0002 v2 shared263email01:58:07. Existing patient1.demo/patient2.demo login and distinct own chart/statement bindings verified; patient2 denied actual patient1 statement. No credential changes.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/",
+        "http://127.0.0.1:8015/app/patients/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IDENTITY-EDIT-264",
+      "owning_case": "CFE3-264",
+      "visible_ids": {
+        "edited_patient": 50,
+        "comparison_patient": 46
+      },
+      "current_state": "Patient50 CUA-C174A-070 nowv2 CuaExact Original DOB1993-06-07 Male; one confirmed update02:00:13. Before confirmation fresh view retainedoriginalCuaDistinct Identity DOB1996-10-11v1. Patient46 CUA-C174A-067 unchangedv1 same name/DOBFemale. Separatecharts, no merge. Original070 outcome remains historical baseline.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/50/",
+        "http://127.0.0.1:8015/app/patients/46/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "DIAGNOSES-265",
+      "owning_case": "CFE3-265",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 5,
+        "diagnosis3": 3,
+        "diagnosis4": 4
+      },
+      "current_state": "Diagnosis3 createdPrimary02:01:54 then demotedSecondaryv2 at02:02:57, codeSYN-C174A-265-P. Diagnosis4 createdSecondary02:02:09; contenteditv2 at02:02:25 labelCFE3-265 revised fictional secondary description/codeSYN-C174A-265-S2; promotedPrimaryv3 at02:02:59. Exactlytwo diagnoses andonePrimary, optionalproblemblank(no options). Encounter5 Inprogressv1 andSOAP5 Signedv2 unchanged. No repeatcreation/edits.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/3/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/4/"
       ],
       "setup_method": "CUA"
     }

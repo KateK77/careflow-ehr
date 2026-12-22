@@ -1,0 +1,61 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-259",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:53:05.085095-06:00",
+  "finished_at": "2026-12-22T01:53:33.935410-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "visitor"
+  ],
+  "roles": [
+    "Visitor"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/login/"
+  ],
+  "before_state": "Frozen FIXTURE_PLAN explicitly forbids guessed rate-limit thresholds and requires documented login/signup thresholds plus owner-approved total cap. Available run context supplies neither endpoint threshold nor total cap. Read normal login guidance only; no threshold-finding attempts.",
+  "after_state": "Rate-limit behavior unverified; no new test accounts or throttle attempts for259.",
+  "actual_actions": [
+    "Checked frozen fixture prerequisites and available run context.",
+    "Read ordinary staff sign-in and signup guidance without submitting credentials/applications for this case.",
+    "Stopped threshold test before any attempt because required thresholds/cap are unknown."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-259-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Documented endpoint thresholds and owner-approved total attempt cap absent from supplied run context. Normal staff login/signup guidance provides credential rules but no throttle threshold or recovery interval. No threshold-finding login/signup attempts made.",
+      "evidence_paths": [
+        "evidence/CFE3-259/01-login-guidance.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-259-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "No throttled state observed; no assertion about traceback/partial-account behavior at threshold. Ordinary read-only pages displayed normally.",
+      "evidence_paths": [
+        "evidence/CFE3-259/01-login-guidance.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-259-AC03",
+      "status": "PASS",
+      "actual_observation": "Applied frozen rule: unknown thresholds/cap require BLOCKED_ENV, not guessed attempt counts or PASS.",
+      "evidence_paths": [
+        "evidence/CFE3-259/01-login-guidance.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-259/01-login-guidance.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Missing documented endpoint thresholds and owner-approved total attempt cap.",
+  "blocker_code": "BLOCKED_ENV",
+  "safe_next_step": "Resume only with documented login/signup thresholds, recovery rules and owner-approved total cap. Other normal CUA cases may continue.",
+  "possible_committed_action": null
+}

@@ -942,6 +942,31 @@
       ],
       "notice_verdict": "PASS",
       "note": "Synthetic demo notices retained. CFE3-247 unsaved screenshot loss transparently recorded; read-only current-state recovery completed."
+    },
+    {
+      "page_type": "Patient login, demographic recovery/duplicate review, diagnosis edits and unit wording",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/1/",
+        "http://127.0.0.1:8015/app/patients/2/",
+        "http://127.0.0.1:8015/app/patients/50/",
+        "http://127.0.0.1:8015/app/patients/46/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/3/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/4/"
+      ],
+      "role_aliases": [
+        "frontdesk.demo",
+        "physician.demo",
+        "patient1.demo",
+        "patient2.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-262/05-valid-patient-dashboard.jpg",
+        "evidence/CFE3-264/04-confirmation-unchecked.jpg",
+        "evidence/CFE3-265/08-final-two-records-one-primary.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Synthetic demo notices retained. Patient portals identify names rather than MRNs; bindings cross-checked against staff MRNs and actual own encounter/statement."
     }
   ]
 }

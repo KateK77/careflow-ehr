@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-264",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:59:28.000773-06:00",
+  "finished_at": "2026-12-22T02:00:48.013740-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/"
+  ],
+  "before_state": "Use two distinct existing synthetic MRNs outside the observed duplicate trigger. The fixture ledger documents the sufficient trigger from CFE3-068: exact first name, last name and DOB. No wider detector algorithm is assumed. Inspect candidates through directory first.",
+  "after_state": "Patient50/CUA-C174A-070 now v2 CuaExact Original DOB1993-06-07, Male; patient46/CUA-C174A-067 remains v1, Female. Same name/DOB but separate charts.",
+  "actual_actions": [
+    "Read two distinct-MRN baseline patients and the documented exact-name/DOB trigger.",
+    "Submitted patient50 identity edit without duplicate confirmation; inspected unchecked warning and fresh unchanged patient50.",
+    "Explicitly confirmed the separate synthetic patient and saved once.",
+    "Refreshed patient50, read update audit, and reopened unchanged patient46."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-264-AC01",
+      "status": "PASS",
+      "actual_observation": "Changing patient50 first/last name and DOB to patient46's exact combination triggered a potential duplicate warning linking patient46 and an initially unchecked explicit duplicate-review checkbox. A fresh read before confirmation showed patient50 still v1 with its original identity.",
+      "evidence_paths": [
+        "evidence/CFE3-264/03-duplicate-warning.jpg",
+        "evidence/CFE3-264/04-confirmation-unchecked.jpg",
+        "evidence/CFE3-264/05-a-uncommitted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-264-AC02",
+      "status": "PASS",
+      "actual_observation": "After one explicit confirmation, patient50 became v2 CuaExact Original, DOB1993-06-07, retaining MRN CUA-C174A-070 and Male. The update audit at 02:00:13 CST names Synthetic FrontDesk and exactly First name, Last name, Date of birth. Patient46 remained v1 CUA-C174A-067, Female, with original registration audit; no merge or unreviewed commit occurred.",
+      "evidence_paths": [
+        "evidence/CFE3-264/06-a-confirmed-update.jpg",
+        "evidence/CFE3-264/07-a-update-audit.jpg",
+        "evidence/CFE3-264/08-b-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-264/01-b-baseline.jpg",
+    "evidence/CFE3-264/02-a-baseline.jpg",
+    "evidence/CFE3-264/03-duplicate-warning.jpg",
+    "evidence/CFE3-264/04-confirmation-unchecked.jpg",
+    "evidence/CFE3-264/05-a-uncommitted.jpg",
+    "evidence/CFE3-264/06-a-confirmed-update.jpg",
+    "evidence/CFE3-264/07-a-update-audit.jpg",
+    "evidence/CFE3-264/08-b-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve both records and audit; do not repeat identity update.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-248",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:47:39.798819-06:00",
+  "finished_at": "2026-12-22T01:49:52.035999-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "lab.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Laboratory"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
+    "http://127.0.0.1:8015/app/lab/processing/f94e6412-0359-46fc-8d6b-3caf446cb5b0/"
+  ],
+  "before_state": "Lab order f94e6412-0359-46fc-8d6b-3caf446cb5b0 current Corrected r2 24.60 demo-U, patient-released and not yet reviewed; r1 acknowledged. Record current submitted-order snapshot and received specimen before one further correction r3.",
+  "after_state": "Lab f94e6412 Fulfilledv15 current Correctedr3 24.70 published01:48:55; r1/r2historical, specimenattempt1 unchanged; r3unreleased and reviewrequired.",
+  "actual_actions": [
+    "Recorded author, catalog revision and original specimen attempt through UI.",
+    "Created one correction draft, changed synthetic result24.60->24.70, retained performed time, previewed and published once.",
+    "Reopened report history and processing record; compared source/collection fields and independent states."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-248-AC01",
+      "status": "PASS",
+      "actual_observation": "One r3 correction draft created 2026-12-22 01:48:36 CST and published 01:48:55 by lab.demo. New current Corrected r3 SYN-A24.70 demo-U supersedes r2; r1/r2 preserved historical.",
+      "evidence_paths": [
+        "evidence/CFE3-248/04-report-revisions.jpg",
+        "evidence/CFE3-248/07-r3-current.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-248-AC02",
+      "status": "PASS",
+      "actual_observation": "Original order f94e6412 author physician.demo and initial submission01:22:53, catalog CFE3-141/SYN-C174A-141 r1, patient Demo01/encounter4 unchanged. Exactly one Received specimen attempt remains accession3f0b470d-d843-431b-b1c8-93767061d1d0, collected01:25:13 by nurse.demo, received01:25:44 by lab.demo; performed01:25:57 retained in preview. Order version12->15 reflects correction workflow, not replaced author/catalog/collection.",
+      "evidence_paths": [
+        "evidence/CFE3-248/01-author-before.jpg",
+        "evidence/CFE3-248/02-catalog-before.jpg",
+        "evidence/CFE3-248/03-specimen-before.jpg",
+        "evidence/CFE3-248/05-author-after.jpg",
+        "evidence/CFE3-248/06-specimen-after.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-248-AC03",
+      "status": "PASS",
+      "actual_observation": "Order remains Fulfilled and encounter4 Completed while report changes to r3; specimen remains Received, same one attempt. r1 acknowledgement remains historical and Current report review required persists. No new collection, order submission or acknowledgement performed.",
+      "evidence_paths": [
+        "evidence/CFE3-248/05-author-after.jpg",
+        "evidence/CFE3-248/06-specimen-after.jpg",
+        "evidence/CFE3-248/07-r3-current.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-248/01-author-before.jpg",
+    "evidence/CFE3-248/02-catalog-before.jpg",
+    "evidence/CFE3-248/03-specimen-before.jpg",
+    "evidence/CFE3-248/04-report-revisions.jpg",
+    "evidence/CFE3-248/05-author-after.jpg",
+    "evidence/CFE3-248/06-specimen-after.jpg",
+    "evidence/CFE3-248/07-r3-current.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve r3; do not repeat correction/publication. Continue remaining frozen cases.",
+  "possible_committed_action": null
+}

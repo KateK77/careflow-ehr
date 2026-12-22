@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-262",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:53:05.086211-06:00",
+  "finished_at": "2026-12-22T01:56:39.218435-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "cfe.c174a.262.unused"
+  ],
+  "roles": [
+    "Patient",
+    "Unauthenticated"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/portal/login/",
+    "http://127.0.0.1:8015/portal/results/"
+  ],
+  "before_state": "Known patient1.demo and private runtime credential valid earlier; protected own page /portal/results/. Plan exactly one wrong-password attempt and one unused-username attempt, then valid login; do not seek rate-limit threshold.",
+  "after_state": "patient1.demo is signed in; no account or clinical object was created or changed.",
+  "actual_actions": [
+    "Attempted exactly one wrong-password login and one unused-username login through the patient login form.",
+    "After each rejection opened the known protected results page.",
+    "Signed in once with the existing valid patient1.demo credentials."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-262-AC01",
+      "status": "PASS",
+      "actual_observation": "One wrong-password attempt for patient1.demo and one unused-username attempt both returned the generic credential error. After each, opening the known /portal/results/ page redirected to /portal/login/?next=/portal/results/ with no protected values.",
+      "evidence_paths": [
+        "evidence/CFE3-262/01-wrong-password-rejected.jpg",
+        "evidence/CFE3-262/02-protected-page-denied-after-wrong-password.jpg",
+        "evidence/CFE3-262/03-unused-username-rejected.jpg",
+        "evidence/CFE3-262/04-protected-page-denied-after-unknown-user.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-262-AC02",
+      "status": "PASS",
+      "actual_observation": "The unchanged correct credentials signed patient1.demo into the Demo01 Synthetic dashboard, with the known 16:00 portal-request encounter In progress and own medication/history rows. The application was available and the patient binding remained intact.",
+      "evidence_paths": [
+        "evidence/CFE3-262/05-valid-patient-dashboard.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-262/01-wrong-password-rejected.jpg",
+    "evidence/CFE3-262/02-protected-page-denied-after-wrong-password.jpg",
+    "evidence/CFE3-262/03-unused-username-rejected.jpg",
+    "evidence/CFE3-262/04-protected-page-denied-after-unknown-user.jpg",
+    "evidence/CFE3-262/05-valid-patient-dashboard.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue frozen cases without repeating these invalid attempts.",
+  "possible_committed_action": null
+}

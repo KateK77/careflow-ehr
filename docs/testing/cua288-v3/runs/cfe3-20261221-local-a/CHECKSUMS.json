@@ -1,5 +1,5 @@
 {
-  "CHECKPOINT_REPORT.md": "1dc1481892f71e7df049dcea73b2e56865e3135747db913a26dbd1ef5b6fefb1",
+  "CHECKPOINT_REPORT.md": "e44c8ec7b47bde76167efedcede80ffd7faa65a75e75ae078182b59b89f8f11c",
   "attempts/CFE3-001/attempt-001.json": "eb8c0b330c8693ee7f1a47760817b811d47c50a206ebf1d4b1e13a7abd78df28",
   "attempts/CFE3-001/attempt-001.started.json": "5ad76a642b1b7cb8080d44eb11a7c94e3ea0f7894c46d571766984ebcaf3da7b",
   "attempts/CFE3-002/attempt-001.json": "cc0bf823534a005efef8f93f9676e41dadf4465cff7dc19e076bed165463d43c",
@@ -172,7 +172,7 @@
   "batches/closed-060.md": "7bcbfaf84c057243831eee3695661c69146a71c96e693f9a7d4a46671d794004",
   "batches/closed-068.md": "e84d031ab21281db1882255c9458be742137aec93fc1d1b403a0fd2a530a24f0",
   "batches/closed-080.md": "4072f34c52d23d1e29140b04720d02b125857bdb29e82e1731a67ea8db1b3aea",
-  "checkpoint.json": "5702d5d628550aa8a03fe56c7b1fe13ce0074de5ea66b445d3697fc0c3a57062",
+  "checkpoint.json": "442824ac88a98ebd4a99257811cb32ad70b659084c866e2c7a835487c22289ca",
   "evidence/CFE3-003/01-mobile-patient-appointments.jpg": "ce8c5094448c7ca6a7a7a885756b08ffaf765a7d6e7c41a1ab8adc6d382d6cd2",
   "evidence/CFE3-003/02-tool-context-unscrolled-table.jpg": "628e103e510447087281cf2926b6902e5e51275fbab96617b2587f4ff296e74e",
   "evidence/CFE3-003/03-mobile-landing.jpg": "c4321e7bb42d011c2bb3789c323b87fdec43d8408f2e94afa9498e049be6a9f1",
@@ -541,9 +541,9 @@
   "evidence/public/staff-role-observation.json": "865997b2a3a89b9c3c757f41441f38262556fa2cf9a3e120d499677c322cab52",
   "evidence/registration/first-five-directory.jpg": "baf18e9c884a9963a8f45a4e2ec41429af6f2d304bc313318637454d598c9a4e",
   "evidence/registration/negative-cases-count-34.jpg": "8b54bf2726949acacf25d43a1461c38be079c9461d71667d9a956d5035ad1d2b",
-  "fixture_ledger.json": "bd6522a171c9d20c1b54e898dbb76e6fcd2391be3fe300899f912d485fb7ddcf",
-  "journey_results.json": "7d99a9369cdedbe4ae27881ae0d880eb64a87c6eca4823331a72449e1e5f2e51",
-  "results.jsonl": "4aaf3fac86f8ad505a8e9dee12f7195e3e287264d39ad8902519c882bfa02137",
+  "fixture_ledger.json": "e9d7598807149d515b0d1feaee51bfb7724cd529e43df2d18002c01a59e88995",
+  "journey_results.json": "f1e6e1be30aac0fa58f2d316aad2521582690860b6a73be910943b688cf11683",
+  "results.jsonl": "c31b05fa73f8ece03434b5c3af267db230927fb70b5aac93bc9208d11859fe2f",
   "run_metadata.json": "4841877090e1f7a22c3f5c6949f8f060fb5b30612a42dee5ead4c415286a1c0b",
   "screen_inventory.json": "572e2a29992e5cb2367942bc94070b4ad219c54184b5dd5e6eaa8e11c8c351b9",
   "tools/journal.py": "5a9c97b6cdc0add1ee0528ee9e9bb8d6b00628f379d2ad2d4d10f70fca0ab546",
@@ -564,5 +564,11 @@
   "evidence/CFE3-102/04-persisted-v3.jpg": "48428d5c4a8e24e239f0d23fdf9a083d94332f9e7ad44a2665d0f2009f1d554d",
   "evidence/CFE3-102/03-history-winner-only.jpg": "975ab1004985b24e45f38bd7f682391ff1ac56e9e9b1374b27b2f50685068816",
   "evidence/CFE3-102/05-marker-a-preserved.jpg": "a6f11f8b5e72d13937dc771f77805ebdf2939d3f13bbfc32d0e18f8afd4038b9",
-  "evidence/CFE3-102/01-resume-v2-baseline.jpg": "76dd9a3511300a759afafabcee12051c58cec5e31abf2a8785d07aa1d6718631"
+  "evidence/CFE3-102/01-resume-v2-baseline.jpg": "76dd9a3511300a759afafabcee12051c58cec5e31abf2a8785d07aa1d6718631",
+  "batches/closed-084.md": "e44c8ec7b47bde76167efedcede80ffd7faa65a75e75ae078182b59b89f8f11c",
+  "attempts/CFE3-163/attempt-001.json": "ea49465463645cffc88b6e8333b0ecfb5d925d9319066902cbbd45db569e4724",
+  "attempts/CFE3-163/attempt-001.started.json": "5d6be05d308e8967aa36c1302b2d663b5b58537e6a9e8f692768f51409328cb5",
+  "evidence/CFE3-163/03-instructions-history.jpg": "8d49b99d2255e226e492d698a77e40572db83bd75eca089a3d22f96807e02266",
+  "evidence/CFE3-163/01-presubmit-guidance.jpg": "1184e036864d629f5bb68c53616c4a379c85091cde2305fc90746e94c6f2e82e",
+  "evidence/CFE3-163/02-reopened-draft.jpg": "dcd7f5a8c1fdee71535f8248eceb29e8e7467faf30fd80cd7310c96f87e6144d"
 }

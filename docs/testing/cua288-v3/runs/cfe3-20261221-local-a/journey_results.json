@@ -267,12 +267,33 @@
     },
     {
       "journey_id": "A-05",
-      "status": "NOT_RUN",
-      "case_attempt_refs": [],
-      "object_chain": [],
+      "status": "IN_PROGRESS",
+      "case_attempt_refs": [
+        "CFE3-163/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "fixture_key": "A05-MED-163",
+          "owning_case": "CFE3-163",
+          "setup_method": "CUA",
+          "visible_ids": {
+            "patient": 31,
+            "encounter": 1,
+            "order": "cbff02d0-d2e8-46f8-9e4d-b416a231661b",
+            "catalog": 1
+          },
+          "current_state": "Medication order cbff02d0-d2e8-46f8-9e4d-b416a231661b Draftv1, not signed. SOAPnote1Draftv3; lab order Submittedv3 Pending specimen. Encounter1 In progress.",
+          "catalog": "SYN-C174A-163r1 Active; Demo tablet10demo units; Oral simulated Daily",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/medication-orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
+          ]
+        }
+      ],
       "branch_links": [],
       "timeline": [],
-      "unverified_ui_steps": [],
+      "unverified_ui_steps": [
+        "165/171/172/173/174/175 and250"
+      ],
       "non_cua_limit": ""
     },
     {

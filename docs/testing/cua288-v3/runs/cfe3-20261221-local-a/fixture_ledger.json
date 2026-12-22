@@ -796,6 +796,22 @@
       "object_urls": [
         "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
       ]
+    },
+    {
+      "fixture_key": "A05-MED-163",
+      "owning_case": "CFE3-163",
+      "setup_method": "CUA",
+      "visible_ids": {
+        "patient": 31,
+        "encounter": 1,
+        "order": "cbff02d0-d2e8-46f8-9e4d-b416a231661b",
+        "catalog": 1
+      },
+      "current_state": "Medication order cbff02d0-d2e8-46f8-9e4d-b416a231661b Draftv1, not signed. SOAPnote1Draftv3; lab order Submittedv3 Pending specimen. Encounter1 In progress.",
+      "catalog": "SYN-C174A-163r1 Active; Demo tablet10demo units; Oral simulated Daily",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
+      ]
     }
   ],
   "record_fields": [

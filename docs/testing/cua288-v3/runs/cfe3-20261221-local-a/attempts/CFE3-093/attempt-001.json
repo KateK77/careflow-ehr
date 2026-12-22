@@ -1,0 +1,73 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-093",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:19:03.712Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/schedule/",
+    "http://127.0.0.1:8015/app/appointments/17/"
+  ],
+  "before_state": "Same free physician.demo interval reviewed in two independent tabs for Demo15 and Demo16, Dec22 23:45–Dec23 00:15 America/Chicago.",
+  "after_state": "Appointment17 Demo15 Scheduledv1 booked05:17:21; second Demo16 confirmation rejected; filtered Dec22 agenda forDemo16 empty; next-day agenda has only17 crossing midnight.",
+  "actual_actions": [
+    "Preparedtwo distinct reviewedbookingsbefore eitherconfirmation;confirmedwinnerthenloser;reopenedwinnerandfiltered/fullagendas."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-093-AC01",
+      "status": "PASS",
+      "actual_observation": "Exactly one booking17 persisted after sequential confirmations from two preloaded reviews; sole booking history05:17:21.",
+      "evidence_paths": [
+        "evidence/CFE3-093/04-winner-saved.jpg",
+        "evidence/CFE3-093/06-winner-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-093-AC02",
+      "status": "PASS",
+      "actual_observation": "Losing form says The physician is unavailable during this interval. Choose another time.",
+      "evidence_paths": [
+        "evidence/CFE3-093/02-winner-reviewed.jpg",
+        "evidence/CFE3-093/03-loser-reviewed.jpg",
+        "evidence/CFE3-093/05-loser-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-093-AC03",
+      "status": "PASS",
+      "actual_observation": "No Demo16 appointment onDec22; fullDec23 agenda before094 contains17 andexisting16 only. No partial second booking.",
+      "evidence_paths": [
+        "evidence/CFE3-093/07-no-losing-booking.jpg",
+        "evidence/CFE3-093/08-next-day-single-winner.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-093/01-baseline-calendar.jpg",
+    "evidence/CFE3-093/02-winner-reviewed.jpg",
+    "evidence/CFE3-093/03-loser-reviewed.jpg",
+    "evidence/CFE3-093/04-winner-saved.jpg",
+    "evidence/CFE3-093/05-loser-rejected.jpg",
+    "evidence/CFE3-093/06-winner-history.jpg",
+    "evidence/CFE3-093/07-no-losing-booking.jpg",
+    "evidence/CFE3-093/08-next-day-single-winner.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps are America/Chicago."
+}

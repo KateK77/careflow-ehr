@@ -1,0 +1,100 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-268",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:31:17.867Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+    "http://127.0.0.1:8015/app/patients/1/encounters/8/",
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/6/",
+    "http://127.0.0.1:8015/app/patients/1/encounters/8/diagnoses/7/",
+    "http://127.0.0.1:8015/app/lab/orders/936cba31-0600-4dc6-9c83-5b216f31a6d3/",
+    "http://127.0.0.1:8015/app/lab/orders/20d8575e-ffd7-48d1-b729-87d31579930c/",
+    "http://127.0.0.1:8015/app/medication-orders/5f8dfeb8-871f-4eea-a82d-ea9735542af7/",
+    "http://127.0.0.1:8015/app/medication-orders/5d159bca-bab8-407c-9580-23c8dae91a60/",
+    "http://127.0.0.1:8015/app/imaging/orders/4/",
+    "http://127.0.0.1:8015/app/imaging/orders/5/"
+  ],
+  "before_state": "P1encounter5IPappt9Dec2216:00SOAP5Signedv2. Appt13Arrivedv2Dec2215:00,noencounter;started8once05:26:33withcheckin03:21:55preserved.",
+  "after_state": "Twoindependentsets: Aenc5 diagnosis6v1,lab936cba31v1,med5f8dfeb8v1,imaging4v1; Benc8 diagnosis7v1,lab20d8575ev1,med5d159bcav1,imaging5v1. AllordersDraft,notreplayedorsigned. Reopenedalleightfromoriginatingencounterlinks;P1contextandA/Btagsmatch. SOAP5Signedv2unchanged;8hasnoSOAP.",
+  "actual_actions": [
+    "Openedtwotabsforencounters5and8ofP1.",
+    "For eachdomainloadedbothformsbeforealternatingA/Bsaves;createdonetaggeddiagnosisandlab/med/imagingdraftperencounter.",
+    "Reopenedalleightthroughowningencounters;checkedchartencounterlinksandseparatedlists."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-268-AC01",
+      "status": "PASS",
+      "actual_observation": "All eight newlysavedrecordsretainP1andcorrectencounter5/8despiteother-tabnavigation. Encounter5linksappt9;8linksappt13;tagA/Banddistinctmeddose1/2retained. Diagnosis6/7Secondaryv1;lab936cba31/20d8575ev1;med5f8dfeb8/5d159bcav1;imaging4/5v1.",
+      "evidence_paths": [
+        "evidence/CFE3-268/02-encounter8-started.jpg",
+        "evidence/CFE3-268/03-encounter5-baseline.jpg",
+        "evidence/CFE3-268/04-diagnosis-A-saved.jpg",
+        "evidence/CFE3-268/05-diagnosis-B-saved.jpg",
+        "evidence/CFE3-268/06-lab-A-saved.jpg",
+        "evidence/CFE3-268/07-lab-B-saved.jpg",
+        "evidence/CFE3-268/08-medication-A-saved.jpg",
+        "evidence/CFE3-268/09-medication-B-saved.jpg",
+        "evidence/CFE3-268/10-imaging-A-saved.jpg",
+        "evidence/CFE3-268/11-imaging-B-saved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-268-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened eachrecordthroughoriginatingencounter'sdiagnosis/orderlinks;separateA/Btag,author,time,versionpersist. Encounter8listcontainsitsBdrafts/diagnosisalone;5retainsitsAdraftspluspriorrecords. ChartshowsbothdistinctIPencounters.",
+      "evidence_paths": [
+        "evidence/CFE3-268/12-medication-A-reopened.jpg",
+        "evidence/CFE3-268/13-medication-B-reopened.jpg",
+        "evidence/CFE3-268/14-lab-A-reopened.jpg",
+        "evidence/CFE3-268/15-lab-B-reopened.jpg",
+        "evidence/CFE3-268/16-imaging-A-reopened.jpg",
+        "evidence/CFE3-268/17-imaging-B-reopened.jpg",
+        "evidence/CFE3-268/18-diagnosis-A-reopened.jpg",
+        "evidence/CFE3-268/19-diagnosis-B-reopened.jpg",
+        "evidence/CFE3-268/20-independent-chart-encounters.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-268/01-eligible-second-appointment.jpg",
+    "evidence/CFE3-268/02-encounter8-started.jpg",
+    "evidence/CFE3-268/03-encounter5-baseline.jpg",
+    "evidence/CFE3-268/04-diagnosis-A-saved.jpg",
+    "evidence/CFE3-268/05-diagnosis-B-saved.jpg",
+    "evidence/CFE3-268/06-lab-A-saved.jpg",
+    "evidence/CFE3-268/07-lab-B-saved.jpg",
+    "evidence/CFE3-268/08-medication-A-saved.jpg",
+    "evidence/CFE3-268/09-medication-B-saved.jpg",
+    "evidence/CFE3-268/10-imaging-A-saved.jpg",
+    "evidence/CFE3-268/11-imaging-B-saved.jpg",
+    "evidence/CFE3-268/12-medication-A-reopened.jpg",
+    "evidence/CFE3-268/13-medication-B-reopened.jpg",
+    "evidence/CFE3-268/14-lab-A-reopened.jpg",
+    "evidence/CFE3-268/15-lab-B-reopened.jpg",
+    "evidence/CFE3-268/16-imaging-A-reopened.jpg",
+    "evidence/CFE3-268/17-imaging-B-reopened.jpg",
+    "evidence/CFE3-268/18-diagnosis-A-reopened.jpg",
+    "evidence/CFE3-268/19-diagnosis-B-reopened.jpg",
+    "evidence/CFE3-268/20-independent-chart-encounters.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps are America/Chicago."
+}

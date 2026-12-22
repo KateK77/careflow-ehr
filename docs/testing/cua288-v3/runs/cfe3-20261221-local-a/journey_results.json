@@ -63,7 +63,9 @@
         "CFE3-082/attempt-001",
         "CFE3-083/attempt-001",
         "CFE3-084/attempt-001",
-        "CFE3-086/attempt-001"
+        "CFE3-086/attempt-001",
+        "CFE3-093/attempt-001",
+        "CFE3-094/attempt-001"
       ],
       "object_chain": [
         {
@@ -170,6 +172,20 @@
           "case": "CFE3-086",
           "actor": "frontdesk.demo",
           "action": "Conflict denied. Both original versions/times preserved;14 has only original booking04:51:26;10 keeps check-in02:13:46."
+        },
+        {
+          "at": "2026-12-22T11:19:03.712Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-093",
+          "actor": "frontdesk.demo",
+          "action": "Appointment17 Demo15 Scheduledv1 booked05:17:21; second Demo16 confirmation rejected; filtered Dec22 agenda forDemo16 empty; next-day agenda has only17 crossing midnight."
+        },
+        {
+          "at": "2026-12-22T11:19:03.712Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-094",
+          "actor": "frontdesk.demo",
+          "action": "Appointment18 Scheduledv1 booked05:18:07;17/18 eachreopened fromcalendar/agendalinks. Dec22shows17;Dec23shows17and18; correctpatient/physician/time preserved."
         }
       ],
       "unverified_ui_steps": [],
@@ -194,7 +210,11 @@
         "CFE3-101/attempt-001",
         "CFE3-102/attempt-001",
         "CFE3-103/attempt-001",
-        "CFE3-107/attempt-001"
+        "CFE3-107/attempt-001",
+        "CFE3-096/attempt-001",
+        "CFE3-097/attempt-001",
+        "CFE3-098/attempt-001",
+        "CFE3-268/attempt-001"
       ],
       "object_chain": [
         {
@@ -301,6 +321,34 @@
           "action": "Encounter1 Completed v2; appointment5 Arrived v2 preserved",
           "actor": "physician.demo",
           "case": "CFE3-107"
+        },
+        {
+          "at": "2026-12-22T11:47:39.698Z",
+          "time_semantics": "Archive time; exact application times in action",
+          "case": "CFE3-096",
+          "actor": "physician.demo",
+          "action": "Neither ineligible detail page offers Start encounter or Open encounter;16patientchart has noencounters.16and6 retain original versions/histories. No mutation submitted."
+        },
+        {
+          "at": "2026-12-22T11:47:39.698Z",
+          "time_semantics": "Archive time; exact application times in action",
+          "case": "CFE3-097",
+          "actor": "physician.demo",
+          "action": "Encounter7 Inprogressv1 started05:08:31 CST, linked appointment14. Exactlyone encounter in chart; appointment14 remainsArrivedv3 with check-in04:53:27 unchanged; noSOAPcreated."
+        },
+        {
+          "at": "2026-12-22T11:16:08.069Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-098",
+          "actor": "physician.demo",
+          "action": "Read-only review reached all eleven C-11 chart categories. Context stayed Patient1 except explicitly selected supplemental Patient2 history. SOAP5 remains Signedv2 at01:34:40; no edits/submissions."
+        },
+        {
+          "at": "2026-12-22T11:31:17.867Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-268",
+          "actor": "physician.demo",
+          "action": "Twoindependentsets: Aenc5 diagnosis6v1,lab936cba31v1,med5f8dfeb8v1,imaging4v1; Benc8 diagnosis7v1,lab20d8575ev1,med5d159bcav1,imaging5v1. AllordersDraft,notreplayedorsigned. Reopenedalleightfromoriginatingencounterlinks;P1contextandA/Btagsmatch. SOAP5Signedv2unchanged;8hasnoSOAP."
         }
       ],
       "unverified_ui_steps": [
@@ -997,7 +1045,8 @@
         "CFE3-180/attempt-001",
         "CFE3-181/attempt-001",
         "CFE3-182/attempt-001",
-        "CFE3-052/attempt-001"
+        "CFE3-052/attempt-001",
+        "CFE3-189/attempt-001"
       ],
       "object_chain": [
         {
@@ -1194,6 +1243,13 @@
           "action": "Foreign patient detail denied; Patient A still bound to Demo01 with unchanged own visible records.",
           "actor": "patient1.demo/patient2.demo",
           "case": "CFE3-052"
+        },
+        {
+          "at": "2026-12-22T11:25:40.863Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-189",
+          "actor": "patient2.demo/frontdesk.demo",
+          "action": "Bothapprovalattemptsrejectconflict.7and8remainPendingwithsoleSubmittedhistory.19unchangedv1/time/history;20unchangedv1;fullDec23agendaexact5expectedbookings,nopartialnew/replacement. Existingrequest6untouched."
         }
       ],
       "unverified_ui_steps": [
@@ -1911,7 +1967,8 @@
         "CFE3-053/attempt-001",
         "CFE3-090/attempt-001",
         "CFE3-091/attempt-001",
-        "CFE3-092/attempt-001"
+        "CFE3-092/attempt-001",
+        "CFE3-261/attempt-001"
       ],
       "object_chain": [],
       "branch_links": [],
@@ -1954,6 +2011,13 @@
           "case": "CFE3-092",
           "actor": "frontdesk.demo",
           "action": "A saved18:00–18:30v2 at04:52:58; oldB19:00 denied. Reopened14 remainsAwithone reschedule audit."
+        },
+        {
+          "at": "2026-12-22T11:21:19.553Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-261",
+          "actor": "visitor:cfe.c174a.261/administrator.demo",
+          "action": "Sameapplication23 remainsNursePendingv1withsoleoriginalregistrationevent; duplicatePhysicianapplicationrejected; originalpasswordgetsPendingguidance and dashboardrequireslogin."
         }
       ],
       "unverified_ui_steps": [],
@@ -1964,7 +2028,9 @@
       "status": "NOT_RUN",
       "case_attempt_refs": [
         "CFE3-260/attempt-001",
-        "CFE3-254/attempt-001"
+        "CFE3-254/attempt-001",
+        "CFE3-271/attempt-001",
+        "CFE3-273/attempt-001"
       ],
       "object_chain": [],
       "branch_links": [],
@@ -1980,6 +2046,20 @@
           "action": "Patient2demographicsv3; appointment10Arrivedv2; Encounter6Inprogressv1; SOAP Draftv1 created02:14:24 remainsunsigned. Statement3Releasedv3 total1.00 onepaymentSYN-C174A-254-PAY10c, balance0.90. Currentphysician.demo.",
           "actor": "frontdesk.demo/physician.demo/billing.demo",
           "case": "CFE3-254"
+        },
+        {
+          "at": "2026-12-22T11:36:57.340Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-271",
+          "actor": "physician.demo/administrator.demo",
+          "action": "Admincreatedlabcatalogr3Mockwholebloodrevisedlabels/demo-W/X,activatedafterretiringr2;medr3gel15demo unitsTopicalTwicedailyactivatedafterretiringr2;imagingr5MRInewnameactive. Oldacceptedordersunchanged. Freshenc8draftslab7a7c0eb9v1,med36495b40v1,imaging6v1useR+1andreopenedunchanged."
+        },
+        {
+          "at": "2026-12-22T11:46:29.165Z",
+          "time_semantics": "Observation completion UTC",
+          "case": "CFE3-273",
+          "actor": "physician.demo/lab.demo/radiology.demo",
+          "action": "Lab r3 Corrected published 05:39:38 CST with 27.30 demo-U / 27.31 demo-V. Imaging r4 Corrected published 05:40 CST. Both old forms submitted once and rejected with 403 CSRF token from POST incorrect after role switching. Reopened current publications still require their own acknowledgement; original publications remain in history. Exact revision-concurrency handler was not reached."
         }
       ],
       "unverified_ui_steps": [],

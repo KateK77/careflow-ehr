@@ -1,0 +1,76 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-273",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:46:29.165Z",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "physician.demo",
+    "lab.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "LabTechnician",
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+    "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/acknowledge/",
+    "http://127.0.0.1:8015/app/imaging/orders/2/report/"
+  ],
+  "before_state": "Two genuine physician acknowledgement forms loaded before corrections: laboratory order 11c47f7c-5ce1-4127-b332-dd646b7f124d, current r2 Final, order v14, assignment 1; imaging order 2, current r3 Final. Neither had an acknowledgement.",
+  "after_state": "Lab r3 Corrected published 05:39:38 CST with 27.30 demo-U / 27.31 demo-V. Imaging r4 Corrected published 05:40 CST. Both old forms submitted once and rejected with 403 CSRF token from POST incorrect after role switching. Reopened current publications still require their own acknowledgement; original publications remain in history. Exact revision-concurrency handler was not reached.",
+  "actual_actions": [
+    "Loaded both old physician forms before any correction.",
+    "Published one lab correction and one imaging correction through the responsible role UI.",
+    "Returned to physician and submitted each original form once.",
+    "Reopened both current reports read-only and verified no acknowledgement and retained publication history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-273-AC01",
+      "status": "BLOCKED",
+      "actual_observation": "Both genuine old forms were denied and did not acknowledge a newer report. However switching roles in the shared browser session rotated CSRF protection; both requests stopped at CSRF verification before the application revision guard. Do not infer a successful version-concurrency test from this denial.",
+      "evidence_paths": [
+        "evidence/CFE3-273/01-old-lab-acknowledgement.jpg",
+        "evidence/CFE3-273/02-old-imaging-acknowledgement.jpg",
+        "evidence/CFE3-273/06-old-lab-csrf-denial.jpg",
+        "evidence/CFE3-273/07-old-imaging-csrf-denial.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-273-AC02",
+      "status": "PASS",
+      "actual_observation": "Read-only reopening shows lab r3 current with no acknowledgements and r2 historical values unchanged. Imaging r4 still displays an unchecked review confirmation and Acknowledge report; publication history retains r3 Final and r2 Preliminary. No fresh acknowledgement was submitted.",
+      "evidence_paths": [
+        "evidence/CFE3-273/08-current-imaging-unacknowledged.jpg",
+        "evidence/CFE3-273/09-current-lab-unacknowledged.jpg",
+        "evidence/CFE3-273/10-imaging-history-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-273/01-old-lab-acknowledgement.jpg",
+    "evidence/CFE3-273/02-old-imaging-acknowledgement.jpg",
+    "evidence/CFE3-273/03-correction-publication-form.jpg",
+    "evidence/CFE3-273/04-lab-correction-published.jpg",
+    "evidence/CFE3-273/05-imaging-correction-published.jpg",
+    "evidence/CFE3-273/06-old-lab-csrf-denial.jpg",
+    "evidence/CFE3-273/07-old-imaging-csrf-denial.jpg",
+    "evidence/CFE3-273/08-current-imaging-unacknowledged.jpg",
+    "evidence/CFE3-273/09-current-lab-unacknowledged.jpg",
+    "evidence/CFE3-273/10-imaging-history-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": "SHARED_SESSION_CSRF_MASKS_STALE_VERSION_CHECK",
+  "blocker_detail": "Independent simultaneously authenticated role sessions are needed to distinguish the exact application revision guard from CSRF rejection. No token manipulation, backend requests or repeat publication was used.",
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps are America/Chicago."
+}

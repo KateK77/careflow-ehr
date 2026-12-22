@@ -1,0 +1,9 @@
+{
+  "test_id": "CFE3-273",
+  "status": "STARTED",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "source_commit": "a821ccb71638da561944899af12634e2b330ac66",
+  "before_state": "Read frozen case and checkpoint264. Use existing fixture ledger; inspect individual baseline before writes.",
+  "actor_aliases": [],
+  "note": "Executor unavailable; write evidence directly to authorized GitHub evaluation branch every ten closed cases, with interim backups as needed."
+}

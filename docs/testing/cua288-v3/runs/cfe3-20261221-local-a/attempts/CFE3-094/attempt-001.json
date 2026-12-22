@@ -1,0 +1,72 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-094",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:19:03.712Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/schedule/",
+    "http://127.0.0.1:8015/app/appointments/17/",
+    "http://127.0.0.1:8015/app/appointments/18/"
+  ],
+  "before_state": "Clinic timezoneAmerica/Chicago established byserverstartup and schedulingUI;17 crossesDec22 23:45–Dec23 00:15. FreeDec23 00:30–01:00 chosen forDemo16.",
+  "after_state": "Appointment18 Scheduledv1 booked05:18:07;17/18 eachreopened fromcalendar/agendalinks. Dec22shows17;Dec23shows17and18; correctpatient/physician/time preserved.",
+  "actual_actions": [
+    "Createdone taggedafter-midnightbooking;comparedbothclinicdays;reopenedeachviaobservedUIlinks."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-094-AC01",
+      "status": "PASS",
+      "actual_observation": "Configured America/Chicago used as oracle.17startsDec22 23:45endsDec23 00:15;18startsDec23 00:30ends01:00. Calendar carries17 ontoDec23 as explicitly documented.",
+      "evidence_paths": [
+        "evidence/CFE3-094/01-local-time-review.jpg",
+        "evidence/CFE3-094/03-next-day-agenda.jpg",
+        "evidence/CFE3-094/05-prior-day-agenda.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-094-AC02",
+      "status": "PASS",
+      "actual_observation": "Agenda/calendar links open17Demo15and18Demo16, bothSyntheticPhysician withtheir distinct correct intervals.",
+      "evidence_paths": [
+        "evidence/CFE3-094/04-reopened-after-midnight.jpg",
+        "evidence/CFE3-094/06-reopened-crossing-midnight.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-094-AC03",
+      "status": "PASS",
+      "actual_observation": "Review anddetail labelAmerica/Chicago/CST; comparison usesconfiguredclinicdatesandinputvalues, nothost/browsertimezone.",
+      "evidence_paths": [
+        "evidence/CFE3-094/01-local-time-review.jpg",
+        "evidence/CFE3-094/02-second-booking-saved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-094/01-local-time-review.jpg",
+    "evidence/CFE3-094/02-second-booking-saved.jpg",
+    "evidence/CFE3-094/03-next-day-agenda.jpg",
+    "evidence/CFE3-094/04-reopened-after-midnight.jpg",
+    "evidence/CFE3-094/05-prior-day-agenda.jpg",
+    "evidence/CFE3-094/06-reopened-crossing-midnight.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps are America/Chicago."
+}

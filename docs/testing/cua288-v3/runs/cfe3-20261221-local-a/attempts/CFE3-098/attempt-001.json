@@ -1,0 +1,94 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-098",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:16:08.069Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/chart/",
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/#soap",
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/",
+    "http://127.0.0.1:8015/app/patients/1/nursing/flowsheet/",
+    "http://127.0.0.1:8015/app/patients/2/history/medical/"
+  ],
+  "before_state": "Patient1 chart has encounters2/4 Completed,5 In progress; SOAP5 Signedv2; assessment3 appointment9; vital5 appointment13 with HR76 and pain2. Existing histories/orders preserved.",
+  "after_state": "Read-only review reached all eleven C-11 chart categories. Context stayed Patient1 except explicitly selected supplemental Patient2 history. SOAP5 remains Signedv2 at01:34:40; no edits/submissions.",
+  "actual_actions": [
+    "Opened overview, encounters, clinical notes and SOAP5, medical history, problems, allergies, medication history, medication orders, nursing flowsheet, laboratory orders and encounter diagnoses.",
+    "Inspected observation/source metadata and absent measurement labels; supplemented empty Patient1 histories with populated Patient2 history lists."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-098-AC01",
+      "status": "PASS",
+      "actual_observation": "All eleven C-11 categories reachable as physician within persistent Patient1 context, with encounter5 clearly identified for SOAP and diagnoses. Existing populated Patient2 histories also accessible under explicit Patient2 banner.",
+      "evidence_paths": [
+        "evidence/CFE3-098/01-chart-overview.jpg",
+        "evidence/CFE3-098/10-medication-orders.jpg",
+        "evidence/CFE3-098/11-laboratory-orders.jpg",
+        "evidence/CFE3-098/12-clinical-notes.jpg",
+        "evidence/CFE3-098/14-encounter-diagnoses.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-098-AC02",
+      "status": "PASS",
+      "actual_observation": "Latest chart assessment identifies appointment9/03:18/Nurse, distinct from vital5 appointment13/03:21 observation and03:22:13 recording. Flowsheet preserves Patient reported source and units. SOAP shows author, created01:34:28, updated/signed01:34:40/v2. History lists show sources, review and last update; lab orders show ordering physician and time.",
+      "evidence_paths": [
+        "evidence/CFE3-098/02-chart-nursing-sources.jpg",
+        "evidence/CFE3-098/03-vital-panel-source.jpg",
+        "evidence/CFE3-098/05-flow-values.jpg",
+        "evidence/CFE3-098/13-signed-soap-preserved.jpg",
+        "evidence/CFE3-098/15-patient2-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-098-AC03",
+      "status": "PASS",
+      "actual_observation": "Vital5 shows HR76 and pain2; missing BP, respiration, temperature, SpO2, height,weight explicitly Not recorded. Encounter5 has no encounter-accessible vital observations rather than borrowing appointment13 values. Empty Patient1 histories say no recorded history does not establish absence; allergy Unknown retained.",
+      "evidence_paths": [
+        "evidence/CFE3-098/03-vital-panel-source.jpg",
+        "evidence/CFE3-098/05-flow-values.jpg",
+        "evidence/CFE3-098/06-medical-history-empty.jpg",
+        "evidence/CFE3-098/08-allergy-unknown.jpg",
+        "evidence/CFE3-098/09-medication-history-empty.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-098/01-chart-overview.jpg",
+    "evidence/CFE3-098/02-chart-nursing-sources.jpg",
+    "evidence/CFE3-098/03-vital-panel-source.jpg",
+    "evidence/CFE3-098/04-flowsheet.jpg",
+    "evidence/CFE3-098/05-flow-values.jpg",
+    "evidence/CFE3-098/06-medical-history-empty.jpg",
+    "evidence/CFE3-098/07-problems-empty.jpg",
+    "evidence/CFE3-098/08-allergy-unknown.jpg",
+    "evidence/CFE3-098/09-medication-history-empty.jpg",
+    "evidence/CFE3-098/10-medication-orders.jpg",
+    "evidence/CFE3-098/11-laboratory-orders.jpg",
+    "evidence/CFE3-098/12-clinical-notes.jpg",
+    "evidence/CFE3-098/13-signed-soap-preserved.jpg",
+    "evidence/CFE3-098/14-encounter-diagnoses.jpg",
+    "evidence/CFE3-098/15-patient2-history.jpg",
+    "evidence/CFE3-098/16-patient2-problems.jpg",
+    "evidence/CFE3-098/17-patient2-medication-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps are America/Chicago."
+}

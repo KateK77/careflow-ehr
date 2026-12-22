@@ -1,0 +1,60 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-214",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:33:59.388124-06:00",
+  "finished_at": "2026-12-22T00:35:02.178752-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/imaging/orders/1/"
+  ],
+  "before_state": "Verified UI imaging order 1 Signed v3 on Demo01 Synthetic patient 1 encounter 4; catalog SYN-C174A-211 r4. No report published. Assignment and exam not yet changed.",
+  "after_state": "Order 1 Signed; exam Assigned to radiology.demo, scheduled 2026-12-22 13:00 CST; no report.",
+  "actual_actions": [
+    "Opened signed unassigned work as radiology.demo.",
+    "Confirmed Assign to me once; reopened.",
+    "Scheduled future clinic-local examination once; reopened exam and queue."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-214-AC01",
+      "status": "PASS",
+      "actual_observation": "Order 1 assigned to radiology.demo at Dec 22 00:34 CST; scheduled Dec 22 13:00 CST. Reopened exam and My examinations queue show same assignment/time.",
+      "evidence_paths": [
+        "evidence/CFE3-214/02-assigned.jpg",
+        "evidence/CFE3-214/03-scheduled.jpg",
+        "evidence/CFE3-214/04-assigned-queue.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-214-AC02",
+      "status": "PASS",
+      "actual_observation": "Order Signed remains distinct from exam Assigned/Scheduled, and Report revisions remains empty. Assignment/scheduling histories separately identify actor/time.",
+      "evidence_paths": [
+        "evidence/CFE3-214/03-scheduled.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-214/01-unassigned.jpg",
+    "evidence/CFE3-214/02-assigned.jpg",
+    "evidence/CFE3-214/03-scheduled.jpg",
+    "evidence/CFE3-214/04-assigned-queue.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Verify explicitly permitted early simulation start.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-213",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:28:44.950754-06:00",
+  "finished_at": "2026-12-22T00:32:21.676510-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo"
+  ],
+  "roles": [
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/imaging/catalog/"
+  ],
+  "before_state": "SYN-C174A-211 currentr3, three prior revisions. Prepare identical intended r4 name update in two real same-session administrator tabs, both explicit current3.",
+  "after_state": "Catalog SYN-C174A-211 current r4 Active X-ray; r1-r3 preserved. No r5.",
+  "actual_actions": [
+    "Opened two real browser tabs at revision 3.",
+    "Submitted identical update once per held form, as required by the frozen replay test.",
+    "Reopened original catalog; closed replay tab without any retry."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-213-AC01",
+      "status": "PASS",
+      "actual_observation": "Two UI forms loaded at catalog revision 3 submitted the identical code/name/modality/active update. First created revision 4; second was rejected as stale. Reopened history contains only one revision 4.",
+      "evidence_paths": [
+        "evidence/CFE3-213/01-first-r4.jpg",
+        "evidence/CFE3-213/02-replay-outcome.jpg",
+        "evidence/CFE3-213/03-reopened-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-213-AC02",
+      "status": "PASS",
+      "actual_observation": "The second form remained on a stale-revision error with explicit reload guidance; no automatic revision 5 or retry appeared.",
+      "evidence_paths": [
+        "evidence/CFE3-213/02-replay-outcome.jpg",
+        "evidence/CFE3-213/03-reopened-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-213-AC03",
+      "status": "PASS",
+      "actual_observation": "Current SYN-C174A-211 revision 4 remains Active/X-ray, named Synthetic CFE3-213 coherent imaging study; revisions 1-3 remain visible.",
+      "evidence_paths": [
+        "evidence/CFE3-213/03-reopened-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-213/01-first-r4.jpg",
+    "evidence/CFE3-213/02-replay-outcome.jpg",
+    "evidence/CFE3-213/03-reopened-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Resume CFE3-211 order creation using verified catalog r4.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-212",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:27:58.960834-06:00",
+  "finished_at": "2026-12-22T00:28:44.545026-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo"
+  ],
+  "roles": [
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/imaging/catalog/"
+  ],
+  "before_state": "Imaging catalog SYN-C174A-211 r1 Active X-ray, fictional study name. No imaging orders yet. Administrator can enter explicit current revision; open two real forms at r1.",
+  "after_state": "SYN-C174A-211 r3 Active X-ray, nameSynthetic CFE3-212 stale intended B; r1/r2 preserved.",
+  "actual_actions": [
+    "Loaded two real administrator tabs at catalogr1.",
+    "Saved A from current1\u2192r2; submitted distinct held B atcurrent1, rejected.",
+    "Explicitly reloaded latest catalog, reapplied B withcurrent2, savedonce and reopened.",
+    "Closed stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-212-AC01",
+      "status": "PASS",
+      "actual_observation": "Stale form identifies SYN-C174A-211, submitted current revision1 and latest revision2 with explicit stale message.",
+      "evidence_paths": [
+        "evidence/CFE3-212/02-specific-conflict-guidance.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-212-AC02",
+      "status": "PASS",
+      "actual_observation": "Conflict provides Reload the imaging catalog link and instructions to review latest entry and reapply changes before saving; latest r2 history visible.",
+      "evidence_paths": [
+        "evidence/CFE3-212/02-specific-conflict-guidance.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-212-AC03",
+      "status": "PASS",
+      "actual_observation": "Rejected stale B did not replace winning A r2 or create r3 automatically.",
+      "evidence_paths": [
+        "evidence/CFE3-212/01-winning-r2.jpg",
+        "evidence/CFE3-212/02-specific-conflict-guidance.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-212-AC04",
+      "status": "PASS",
+      "actual_observation": "Explicitly followed reload link, entered current2 and reapplied intended B once. Reopened history contains exactly r1,r2A,r3B.",
+      "evidence_paths": [
+        "evidence/CFE3-212/03-explicit-reapply-r3.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-212/01-winning-r2.jpg",
+    "evidence/CFE3-212/02-specific-conflict-guidance.jpg",
+    "evidence/CFE3-212/03-explicit-reapply-r3.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Use current3 for identical-command replay test; never repeat stale command automatically.",
+  "possible_committed_action": null
+}

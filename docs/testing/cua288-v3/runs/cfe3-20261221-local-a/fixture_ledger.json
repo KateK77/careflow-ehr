@@ -1072,7 +1072,7 @@
         ]
       },
       "visible_version": 4,
-      "current_state": "Releasedv4, total$1.00; full-approval allocation payer1.00/patient0.00. Payments207-A0.10,B0.20,C0.70 settled exactly0.00, then208-REV reversedA0.10, then210-A paid0.06. Current payer/combined0.04, patient0.00. Five ledger rows. Stale210-B and foreign205-GLOBAL rejected. Original snapshot unchanged.",
+      "current_state": "Releasedv4 total1.00; current patient0,payer/combined0.24. Six ledger rows: payments207-A10c/B20c/C70c, reversal208-REV10c ofA, payment210-A6c, reversal209-WINNER20c ofB. Stale209-STALE rejected; no duplicate. Original snapshots unchanged.",
       "object_urls": [
         "http://127.0.0.1:8015/app/billing/encounters/2/",
         "http://127.0.0.1:8015/portal/billing/statements/1/",
@@ -1117,10 +1117,59 @@
     {
       "fixture_key": "BILL-LEDGER-203-210",
       "owning_case": "CFE3-203/CFE3-204/CFE3-205/CFE3-206/CFE3-207/CFE3-208/CFE3-210",
-      "current_state": "Statement1payments SYN-C174A-207-A10c/B20c/C70c, reversalSYN-C174A-208-REV10c ofA, paymentSYN-C174A-210-A6c. Statement2payments SYN-C174A-203-PATIENT10c/PAYER20c, SYN-C174A-205-GLOBAL5c. Every listed reference already committed once. 208FAIL: no visible original-payment link/reason in history. Do not reuse references except explicit frozen collision tests.",
+      "current_state": "Statement1payments SYN-C174A-207-A10c/B20c/C70c, reversalSYN-C174A-208-REV10c ofA, paymentSYN-C174A-210-A6c. Statement2payments SYN-C174A-203-PATIENT10c/PAYER20c, SYN-C174A-205-GLOBAL5c. Every listed reference already committed once. 208FAIL: no visible original-payment link/reason in history. Do not reuse references except explicit frozen collision tests. CFE3-209 added SYN-C174A-209-WINNER20c reversal of207-B once at00:22CST. Held209-STALE20c rejected business balance conflict. Cross-type global references207-C and208-REV rejected on statement2; statement2 three rows/balance0.65 unchanged.",
       "object_urls": [
         "http://127.0.0.1:8015/app/billing/payments/1/",
         "http://127.0.0.1:8015/app/billing/payments/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-SECOND-OWNER-199",
+      "owning_case": "CFE3-199",
+      "visible_ids": {
+        "patient": 2,
+        "appointment": 8,
+        "encounter": 3,
+        "SOAP": 3,
+        "statement": 3,
+        "charge": 4
+      },
+      "current_state": "UI setup: appointment8 Dec22 12:00-12:30 Arrivedv2 00:24:08; encounter3Completedv2 00:25:02; SOAP3Signedv2 00:24:56. Statement3 A r2qty2x50c total1.00 Finalizedv2/Releasedv3 00:25 billing.demo. No claim/payment. Patient2 own statement and ledger accessible; actual foreign statement1 and ledger denied.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/3/",
+        "http://127.0.0.1:8015/portal/billing/statements/3/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IMG-CATALOG-211-213",
+      "owning_case": "CFE3-211/CFE3-212/CFE3-213",
+      "visible_ids": {
+        "code": "SYN-C174A-211"
+      },
+      "current_state": "r4ActiveX-ray Synthetic CFE3-213 coherent imaging study; r1 original211, r2winning212A, r3explicitly reapplied212B preserved. Stale212B rejected then manually reviewed/reapplied to r3. Identical213 held-r3 command rejected after first createdr4; no r5.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/imaging/catalog/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IMG-ORDER-EXAM-REPORT-1",
+      "owning_case": "CFE3-211/CFE3-214/CFE3-216/CFE3-217/CFE3-218/CFE3-219",
+      "visible_ids": {
+        "patient": 1,
+        "appointment": 7,
+        "encounter": 4,
+        "imaging_order": 1,
+        "exam": 1
+      },
+      "current_state": "Appointment7Arrivedv2 00:27:06, encounter4Inprogressv1 00:27:20, no SOAP4. Order1Draftv1A/Routine thenv2B/Urgent, Signedv3physician.demo00:33CST catalogr4. Assignedradiology.demo00:34, scheduledDec22 13:00, Started/Performed/Completed00:35. StudySYN-C174A-217-STUDY fictional site. Reportr1Draft00:35,r2Preliminary00:36,r3Final00:36 basedr1. Physician.demo acknowledgedr3once00:37. No correction/withdrawal/release yet.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+        "http://127.0.0.1:8015/app/imaging/orders/1/",
+        "http://127.0.0.1:8015/app/radiology/exams/1/",
+        "http://127.0.0.1:8015/app/imaging/orders/1/report/"
       ],
       "setup_method": "CUA"
     }

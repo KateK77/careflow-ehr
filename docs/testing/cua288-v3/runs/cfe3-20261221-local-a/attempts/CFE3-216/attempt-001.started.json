@@ -1,0 +1,30 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-216",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:35:02.179132-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "radiology.demo"
+  ],
+  "roles": [
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/radiology/exams/1/"
+  ],
+  "before_state": "Order 1 signed on patient1 encounter4, assigned radiology.demo; exam scheduled 2026-12-22 13:00 CST, current UI history 00:34 CST; no exam start/report yet.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

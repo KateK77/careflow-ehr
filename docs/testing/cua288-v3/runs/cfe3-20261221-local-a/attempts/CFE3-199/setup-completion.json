@@ -1,0 +1,21 @@
+{
+  "note": "Continuation superseding the earlier setup-progress snapshot without modifying it. Completed UI-only fixture and ownership checks are recorded in attempt-001.json.",
+  "final_fixture": {
+    "fixture_key": "BILL-SECOND-OWNER-199",
+    "owning_case": "CFE3-199",
+    "visible_ids": {
+      "patient": 2,
+      "appointment": 8,
+      "encounter": 3,
+      "SOAP": 3,
+      "statement": 3,
+      "charge": 4
+    },
+    "current_state": "UI setup: appointment8 Dec22 12:00-12:30 Arrivedv2 00:24:08; encounter3Completedv2 00:25:02; SOAP3Signedv2 00:24:56. Statement3 A r2qty2x50c total1.00 Finalizedv2/Releasedv3 00:25 billing.demo. No claim/payment. Patient2 own statement and ledger accessible; actual foreign statement1 and ledger denied.",
+    "object_urls": [
+      "http://127.0.0.1:8015/app/billing/encounters/3/",
+      "http://127.0.0.1:8015/portal/billing/statements/3/"
+    ],
+    "setup_method": "CUA"
+  }
+}

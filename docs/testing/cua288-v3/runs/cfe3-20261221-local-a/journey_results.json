@@ -911,7 +911,9 @@
         "CFE3-206/attempt-001",
         "CFE3-207/attempt-001",
         "CFE3-208/attempt-001",
-        "CFE3-210/attempt-001"
+        "CFE3-210/attempt-001",
+        "CFE3-199/attempt-001",
+        "CFE3-209/attempt-001"
       ],
       "object_chain": [
         {
@@ -1019,6 +1021,24 @@
             "http://127.0.0.1:8015/app/billing/payments/2/"
           ],
           "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "BILL-SECOND-OWNER-199",
+          "owning_case": "CFE3-199",
+          "visible_ids": {
+            "patient": 2,
+            "appointment": 8,
+            "encounter": 3,
+            "SOAP": 3,
+            "statement": 3,
+            "charge": 4
+          },
+          "current_state": "UI setup: appointment8 Dec22 12:00-12:30 Arrivedv2 00:24:08; encounter3Completedv2 00:25:02; SOAP3Signedv2 00:24:56. Statement3 A r2qty2x50c total1.00 Finalizedv2/Releasedv3 00:25 billing.demo. No claim/payment. Patient2 own statement and ledger accessible; actual foreign statement1 and ledger denied.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/billing/encounters/3/",
+            "http://127.0.0.1:8015/portal/billing/statements/3/"
+          ],
+          "setup_method": "CUA"
         }
       ],
       "branch_links": [],
@@ -1078,22 +1098,10 @@
           "case": "CFE3-202"
         },
         {
-          "at": "2026-12-22T00:17:19.235750-06:00",
-          "action": "Statement 2 Released v3, patient balance $0.30, payer $0.40, combined $0.70; two payments preserved.",
-          "actor": "billing.demo",
-          "case": "CFE3-203"
-        },
-        {
           "at": "2026-12-22T00:14:24.404566-06:00",
           "action": "Statement 1 remains Released v4, combined and payer balance $1.00, no payments. All three invalid references rejected.",
           "actor": "billing.demo",
           "case": "CFE3-204"
-        },
-        {
-          "at": "2026-12-22T00:18:37.373139-06:00",
-          "action": "Statement 2 combined $0.65 ($0.30 patient/$0.35 payer), original GLOBAL reference once. Statement 1 $0.10 unchanged.",
-          "actor": "billing.demo",
-          "case": "CFE3-205"
         },
         {
           "at": "2026-12-22T00:15:29.239402-06:00",
@@ -1108,20 +1116,44 @@
           "case": "CFE3-207"
         },
         {
+          "at": "2026-12-22T00:17:19.235750-06:00",
+          "action": "Statement 2 Released v3, patient balance $0.30, payer $0.40, combined $0.70; two payments preserved.",
+          "actor": "billing.demo",
+          "case": "CFE3-203"
+        },
+        {
           "at": "2026-12-22T00:17:54.041723-06:00",
           "action": "Statement 1 now Partially paid, payer/combined outstanding $0.10. Four ledger rows: three original payments and reversal SYN-C174A-208-REV. No visible original-link/reason in reversal history.",
           "actor": "billing.demo",
           "case": "CFE3-208"
         },
         {
+          "at": "2026-12-22T00:18:37.373139-06:00",
+          "action": "Statement 2 combined $0.65 ($0.30 patient/$0.35 payer), original GLOBAL reference once. Statement 1 $0.10 unchanged.",
+          "actor": "billing.demo",
+          "case": "CFE3-205"
+        },
+        {
           "at": "2026-12-22T00:19:21.256640-06:00",
           "action": "Statement 1 balance $0.04, five ledger rows including A once, B rejected with no entry. No stale tabs remain.",
           "actor": "billing.demo",
           "case": "CFE3-210"
+        },
+        {
+          "at": "2026-12-22T00:23:19.516098-06:00",
+          "action": "Statement1 six ledger rows, payer/combined0.24,209-WINNER reverses207-B once. Statement2 unchanged0.65 with three payments. No stale tabs.",
+          "actor": "billing.demo",
+          "case": "CFE3-209"
+        },
+        {
+          "at": "2026-12-22T00:26:42.288211-06:00",
+          "action": "Patient2 owns Released statement3v3 total/outstanding$1.00; no payments or claim. SOAP3Signedv2/encounter3Completedv2 retained. Foreign statement1/ledger denied; own accessible.",
+          "actor": "patient1.demo/patient2.demo",
+          "case": "CFE3-199"
         }
       ],
       "unverified_ui_steps": [
-        "199 second usable owner released statement fixture;209 reversal replay/global uniqueness;252 journey audit. No full-journey PASS."
+        "252 journey audit;208 recorded UI failure. No full-journey PASS."
       ],
       "non_cua_limit": "",
       "failure_detail": "208 reversal history lacks original payment relationship."
@@ -1129,11 +1161,103 @@
     {
       "journey_id": "A-11",
       "status": "NOT_RUN",
-      "case_attempt_refs": [],
-      "object_chain": [],
+      "case_attempt_refs": [
+        "CFE3-211/attempt-001",
+        "CFE3-212/attempt-001",
+        "CFE3-213/attempt-001",
+        "CFE3-214/attempt-001",
+        "CFE3-216/attempt-001",
+        "CFE3-217/attempt-001",
+        "CFE3-218/attempt-001",
+        "CFE3-219/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "fixture_key": "IMG-CATALOG-211-213",
+          "owning_case": "CFE3-211/CFE3-212/CFE3-213",
+          "visible_ids": {
+            "code": "SYN-C174A-211"
+          },
+          "current_state": "r4ActiveX-ray Synthetic CFE3-213 coherent imaging study; r1 original211, r2winning212A, r3explicitly reapplied212B preserved. Stale212B rejected then manually reviewed/reapplied to r3. Identical213 held-r3 command rejected after first createdr4; no r5.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/imaging/catalog/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "IMG-ORDER-EXAM-REPORT-1",
+          "owning_case": "CFE3-211/CFE3-214/CFE3-216/CFE3-217/CFE3-218/CFE3-219",
+          "visible_ids": {
+            "patient": 1,
+            "appointment": 7,
+            "encounter": 4,
+            "imaging_order": 1,
+            "exam": 1
+          },
+          "current_state": "Appointment7Arrivedv2 00:27:06, encounter4Inprogressv1 00:27:20, no SOAP4. Order1Draftv1A/Routine thenv2B/Urgent, Signedv3physician.demo00:33CST catalogr4. Assignedradiology.demo00:34, scheduledDec22 13:00, Started/Performed/Completed00:35. StudySYN-C174A-217-STUDY fictional site. Reportr1Draft00:35,r2Preliminary00:36,r3Final00:36 basedr1. Physician.demo acknowledgedr3once00:37. No correction/withdrawal/release yet.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+            "http://127.0.0.1:8015/app/imaging/orders/1/",
+            "http://127.0.0.1:8015/app/radiology/exams/1/",
+            "http://127.0.0.1:8015/app/imaging/orders/1/report/"
+          ],
+          "setup_method": "CUA"
+        }
+      ],
       "branch_links": [],
-      "timeline": [],
-      "unverified_ui_steps": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T00:28:44.545026-06:00",
+          "action": "SYN-C174A-211 r3 Active X-ray, nameSynthetic CFE3-212 stale intended B; r1/r2 preserved.",
+          "actor": "administrator.demo",
+          "case": "CFE3-212"
+        },
+        {
+          "at": "2026-12-22T00:32:21.676510-06:00",
+          "action": "Catalog SYN-C174A-211 current r4 Active X-ray; r1-r3 preserved. No r5.",
+          "actor": "administrator.demo",
+          "case": "CFE3-213"
+        },
+        {
+          "at": "2026-12-22T00:35:02.177071-06:00",
+          "action": "Order 1 Signed v3 on encounter 4, latest draft B/Urgent and r4 snapshot preserved. CFE3-214 subsequently assigned and scheduled without report creation.",
+          "actor": "physician.demo/frontdesk.demo/administrator.demo",
+          "case": "CFE3-211"
+        },
+        {
+          "at": "2026-12-22T00:35:02.178752-06:00",
+          "action": "Order 1 Signed; exam Assigned to radiology.demo, scheduled 2026-12-22 13:00 CST; no report.",
+          "actor": "physician.demo/radiology.demo",
+          "case": "CFE3-214"
+        },
+        {
+          "at": "2026-12-22T00:35:28.701989-06:00",
+          "action": "Exam1 Started00:35CST; scheduled13:00CST; no report revisions.",
+          "actor": "radiology.demo",
+          "case": "CFE3-216"
+        },
+        {
+          "at": "2026-12-22T00:36:29.415979-06:00",
+          "action": "Exam1Completed; report r1Draft/r2Preliminary; no Final or physician acknowledgement.",
+          "actor": "radiology.demo/physician.demo",
+          "case": "CFE3-217"
+        },
+        {
+          "at": "2026-12-22T00:37:03.903108-06:00",
+          "action": "Report3Final00:36CST; previous draft/preliminary retained; no physician review yet.",
+          "actor": "radiology.demo/physician.demo",
+          "case": "CFE3-218"
+        },
+        {
+          "at": "2026-12-22T00:38:26.732227-06:00",
+          "action": "Report3Final remains published00:36CST and now acknowledged physician.demo00:37CST. Preliminary2 remains historical.",
+          "actor": "physician.demo",
+          "case": "CFE3-219"
+        }
+      ],
+      "unverified_ui_steps": [
+        "215 requires separate authorized Radiology identity/session;220 onward correction/withdrawal/access branches and253 journey audit remain. No full-journey PASS."
+      ],
       "non_cua_limit": ""
     },
     {

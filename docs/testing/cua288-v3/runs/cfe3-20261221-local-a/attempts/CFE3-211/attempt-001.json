@@ -1,0 +1,87 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-211",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:26:49.923953-06:00",
+  "finished_at": "2026-12-22T00:35:02.177071-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "frontdesk.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Physician",
+    "FrontDesk",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/7/"
+  ],
+  "before_state": "No imaging fixture yet. Existing patient1 appointment7 is Scheduled Dec22 11:00, no encounter. Will use UI-only arrival/start as separate imaging encounter; preserve completed encounters1-3 and signed notes.",
+  "after_state": "Order 1 Signed v3 on encounter 4, latest draft B/Urgent and r4 snapshot preserved. CFE3-214 subsequently assigned and scheduled without report creation.",
+  "actual_actions": [
+    "Prepared UI encounter 4 from existing appointment 7; prepared fictional catalog and tracked r1-r4 changes.",
+    "An initial unchecked confirmation click created no order; reopened encounter confirmed empty imaging list before the confirmed creation.",
+    "Saved draft once with confirmation; reopened v1; changed indication and priority and reopened v2.",
+    "Reviewed and signed once; reopened v3, patient history and empty publication; inspected radiology state."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-211-AC01",
+      "status": "PASS",
+      "actual_observation": "Order 1 on Demo01 Synthetic/DEMO-0001 encounter 4 retains SYN-C174A-211 catalog r4, X-ray, revised indication B and Urgent priority.",
+      "evidence_paths": [
+        "evidence/CFE3-211/04-revised-draft-v2.jpg",
+        "evidence/CFE3-211/05-signed-v3.jpg",
+        "evidence/CFE3-214/02-assigned.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-211-AC02",
+      "status": "PASS",
+      "actual_observation": "Signed v3, physician.demo, 2026-12-22 00:33 CST displayed with Order signed history; both prior Draft saved events retained.",
+      "evidence_paths": [
+        "evidence/CFE3-211/05-signed-v3.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-211-AC03",
+      "status": "PASS",
+      "actual_observation": "Creation, draft edit and signature completed using fictional metadata only; no PACS/image upload was requested.",
+      "evidence_paths": [
+        "evidence/CFE3-211/03-draft-v1.jpg",
+        "evidence/CFE3-211/05-signed-v3.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-211-AC04",
+      "status": "PASS",
+      "actual_observation": "Reopened v1 draft A/Routine and revised v2 draft B/Urgent before signing; v3 matches reviewed v2. No report/publication followed signature. Radiology showed unassigned/unscheduled, then assigned but not completed, with no report revisions; history has only draft/sign/assignment actions.",
+      "evidence_paths": [
+        "evidence/CFE3-211/03-draft-v1.jpg",
+        "evidence/CFE3-211/04-revised-draft-v2.jpg",
+        "evidence/CFE3-211/05-signed-v3.jpg",
+        "evidence/CFE3-211/07-no-publication.jpg",
+        "evidence/CFE3-214/02-assigned.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-211/01-appointment-arrived.jpg",
+    "evidence/CFE3-211/02-catalog-r1.jpg",
+    "evidence/CFE3-211/03-draft-v1.jpg",
+    "evidence/CFE3-211/04-revised-draft-v2.jpg",
+    "evidence/CFE3-211/05-signed-v3.jpg",
+    "evidence/CFE3-211/06-patient-history.jpg",
+    "evidence/CFE3-211/07-no-publication.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue assigned examination workflow.",
+  "possible_committed_action": null
+}

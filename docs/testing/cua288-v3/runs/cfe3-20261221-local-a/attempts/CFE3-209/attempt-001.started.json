@@ -1,0 +1,31 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-209",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:22:07.311438-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/",
+    "http://127.0.0.1:8015/app/billing/payments/2/"
+  ],
+  "before_state": "Statement1 five ledger rows combined0.04; original207-B20c and207-C70c are unreversed. Statement2 three payments combined0.65;203-PATIENT10c and203-PAYER20c unreversed,205-GLOBAL5c unique. Reversal208-REV exists on statement1. Two real tabs will target207-B, then separate statement2 payments will test cross-statement payment and reversal reference collisions.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

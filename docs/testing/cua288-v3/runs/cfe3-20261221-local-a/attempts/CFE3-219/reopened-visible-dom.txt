@@ -1,0 +1,70 @@
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "CF CareFlow EHR":
+    - /url: /app/dashboard/
+    - generic: CF
+    - text: CareFlow
+    - strong: EHR
+  - generic: 3.0 Preview
+  - generic: DEMO — NOT FOR CLINICAL USE
+  - strong: Synthetic Physician
+  - generic: Physician
+  - button "Sign out"
+- complementary:
+  - generic: YOUR WORKSPACE
+  - navigation "Main navigation":
+    - generic: PATIENT ACCESS
+    - link "Dashboard":
+      - /url: /app/dashboard/
+    - link "Patients":
+      - /url: /app/patients/
+    - link "Schedule":
+      - /url: /app/schedule/
+    - link "Patient check-in":
+      - /url: /app/check-in/
+    - generic: CLINICAL CARE
+    - link "Physician workspace":
+      - /url: /app/physician/
+    - link "Laboratory catalog":
+      - /url: /app/lab/catalog/
+    - link "Medication Catalog":
+      - /url: /app/medications/catalog/
+    - generic: DIAGNOSTICS & PHARMACY
+    - link "Laboratory workspace":
+      - /url: /app/lab/workspace/
+    - link "Laboratory review":
+      - /url: /app/lab/results/
+    - generic: HOSPITAL OPERATIONS
+    - link "Inpatient Workspace":
+      - /url: /app/inpatient/
+    - link "ED Tracking Board":
+      - /url: /app/ed/
+    - generic: PATIENT COMMUNICATION
+    - link "Patient result releases":
+      - /url: /app/portal/releases/
+    - link "Patient messages":
+      - /url: /app/portal/messages/
+  - strong: Local demonstration
+  - text: Synthetic data. Real workflows.
+  - text: CareFlow EHR 3.0 preview
+- main:
+  - 'heading "Imaging report · Order #1" [level=1]'
+  - paragraph:
+    - text: Demo01 Synthetic · Synthetic CFE3-213 coherent imaging study ·
+    - link "Imaging order":
+      - /url: /app/imaging/orders/1/
+  - heading "Current publication" [level=2]
+  - paragraph: Revision 3 · Final · radiology.demo · 2026-12-22 00:36 CST
+  - paragraph: Fictional study SYN-C174A-217-STUDY · Synthetic demonstration site CFE3-217
+  - heading "Findings" [level=3]
+  - paragraph: CFE3-217 synthetic findings A. Fictional test metadata only; no diagnostic image reviewed.
+  - heading "Impression" [level=3]
+  - paragraph: CFE3-217 synthetic preliminary impression A. Not for clinical use.
+  - paragraph: Acknowledged by physician.demo · 2026-12-22 00:37 CST
+  - heading "Publication history" [level=2]
+  - list:
+    - listitem: Revision 3 · Final · 2026-12-22 00:36 CST · Acknowledged
+    - listitem: Revision 2 · Preliminary · 2026-12-22 00:36 CST
+  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview
+Error: Timed out after 5000ms waiting for CDP command Page.captureScreenshot.

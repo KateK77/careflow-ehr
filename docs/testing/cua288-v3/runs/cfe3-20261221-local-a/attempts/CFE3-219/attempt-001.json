@@ -1,0 +1,55 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-219",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:37:03.903941-06:00",
+  "finished_at": "2026-12-22T00:38:26.732227-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/imaging/orders/1/report/"
+  ],
+  "before_state": "Responsible physician viewing order1 report revision3Final by radiology.demo00:36CST; no acknowledgement; history includes r2Preliminary.",
+  "after_state": "Report3Final remains published00:36CST and now acknowledged physician.demo00:37CST. Preliminary2 remains historical.",
+  "actual_actions": [
+    "Reviewed current final3 and checked explicit review confirmation; acknowledged once.",
+    "Reloaded same report and independently reopened in a temporary browser tab; both show same persisted review.",
+    "Full-page screenshot timed out; viewport screenshot captured and inspected, with reopened visible DOM retained. No acknowledgement resubmission."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-219-AC01",
+      "status": "PASS",
+      "actual_observation": "Reopened exact report revision3Final shows Acknowledged by physician.demo,2026-12-22 00:37CST. Visible publication-history DOM labels revision3 Acknowledged; r2Preliminary remains.",
+      "evidence_paths": [
+        "evidence/CFE3-219/01-reopened-acknowledgement.jpg",
+        "attempts/CFE3-219/reopened-visible-dom.txt"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-219-AC02",
+      "status": "PASS",
+      "actual_observation": "Final revision3 by radiology.demo at00:36CST, fictional study identifier, findings and impression unchanged after physician acknowledgement00:37CST.",
+      "evidence_paths": [
+        "evidence/CFE3-218/02-awaiting-physician-review.jpg",
+        "evidence/CFE3-219/01-reopened-acknowledgement.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-219/01-reopened-acknowledgement.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Checkpoint154 now; then CFE3-220 correction with fresh review.",
+  "possible_committed_action": null
+}

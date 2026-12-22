@@ -842,6 +842,29 @@
       ],
       "notice_verdict": "PASS",
       "note": "Synthetic money and no real payment details; integer cents and simulation confirmation."
+    },
+    {
+      "page_type": "Fictional imaging catalog, order, radiology examination and publication review",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/imaging/catalog/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+        "http://127.0.0.1:8015/app/imaging/orders/1/",
+        "http://127.0.0.1:8015/app/radiology/exams/1/",
+        "http://127.0.0.1:8015/app/imaging/orders/1/report/"
+      ],
+      "role_aliases": [
+        "administrator.demo",
+        "physician.demo",
+        "radiology.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-213/03-reopened-history.jpg",
+        "evidence/CFE3-211/05-signed-v3.jpg",
+        "evidence/CFE3-217/02-completed-before-report.jpg",
+        "evidence/CFE3-219/01-reopened-acknowledgement.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Synthetic-only notices visible; no real imaging/PACS or clinical care used."
     }
   ]
 }

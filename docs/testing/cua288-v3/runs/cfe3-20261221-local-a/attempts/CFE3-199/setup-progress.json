@@ -1,0 +1,13 @@
+{
+  "method": "CUA",
+  "patient": 2,
+  "appointment": 8,
+  "encounter": 3,
+  "SOAP": 3,
+  "state": "Appointment8 Arrivedv2 Dec22 00:24:08;SOAP3Signedv2 00:24:56;encounter3Completedv2 00:25:02. No statement yet.",
+  "urls": [
+    "http://127.0.0.1:8015/app/appointments/8/",
+    "http://127.0.0.1:8015/app/patients/2/encounters/3/"
+  ],
+  "safe_next": "Never recreate appointment, note or encounter. Continue billing worklist."
+}

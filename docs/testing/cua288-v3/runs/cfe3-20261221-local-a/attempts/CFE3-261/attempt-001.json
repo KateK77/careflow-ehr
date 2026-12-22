@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-261",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:21:19.553Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "visitor:cfe.c174a.261",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/staff/",
+    "http://127.0.0.1:8015/login/",
+    "http://127.0.0.1:8015/app/accounts/applications/23/"
+  ],
+  "before_state": "Fresh Nurse application23 cfe.c174a.261 Pendingv1 registeredDec22 05:19; originalprivatepassword runtimeonly. Admin baseline read withoutreviewmutation.",
+  "after_state": "Sameapplication23 remainsNursePendingv1withsoleoriginalregistrationevent; duplicatePhysicianapplicationrejected; originalpasswordgetsPendingguidance and dashboardrequireslogin.",
+  "actual_actions": [
+    "SubmittedfreshNurseapplication;readoriginaladminenrollment.",
+    "AttemptedduplicateusernamewithPhysicianroleanddifferentprivatepassword.",
+    "Loggedinwithoriginalpassword;confirmedpendingwithoutauthentication;reopenedadminlist/detail."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-261-AC01",
+      "status": "PASS",
+      "actual_observation": "Duplicate returned This username is unavailable. Choose another. OriginalrequestedNurse/Pendingv1/application23/sole05:19registrationretained;originalpasswordstillrecognizedwithpendingguidance.",
+      "evidence_paths": [
+        "evidence/CFE3-261/02-original-pending-nurse.jpg",
+        "evidence/CFE3-261/03-duplicate-rejected.jpg",
+        "evidence/CFE3-261/04-original-password-pending.jpg",
+        "evidence/CFE3-261/07-unchanged-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-261-AC02",
+      "status": "PASS",
+      "actual_observation": "Originalcredentials showawaitingAdministratorapproval, noauthenticatedstaffshell; protecteddashboardredirectstologin. AdminlistshowsoneusernameNursePending, historyonlyoriginalregistration,norolegrant.",
+      "evidence_paths": [
+        "evidence/CFE3-261/04-original-password-pending.jpg",
+        "evidence/CFE3-261/05-unauthenticated-dashboard.jpg",
+        "evidence/CFE3-261/06-one-enrollment.jpg",
+        "evidence/CFE3-261/07-unchanged-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-261/01-submitted.jpg",
+    "evidence/CFE3-261/02-original-pending-nurse.jpg",
+    "evidence/CFE3-261/03-duplicate-rejected.jpg",
+    "evidence/CFE3-261/04-original-password-pending.jpg",
+    "evidence/CFE3-261/05-unauthenticated-dashboard.jpg",
+    "evidence/CFE3-261/06-one-enrollment.jpg",
+    "evidence/CFE3-261/07-unchanged-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps are America/Chicago."
+}

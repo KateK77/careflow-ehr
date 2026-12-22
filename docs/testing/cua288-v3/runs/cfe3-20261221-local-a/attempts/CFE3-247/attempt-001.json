@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-247",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:37:08.646949-06:00",
+  "finished_at": "2026-12-22T01:40:26.016080-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Hospital",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+    "http://127.0.0.1:8015/app/inpatient/"
+  ],
+  "before_state": "Patient Demo01 has active encounter 5 v1, SOAP 5 Signed v2 at 2026-12-22 01:34:40 CST with four CFE3-246 synthetic sections; no inpatient stay. Existing beds A-D occupied; E free. Prepare one tagged admission and extra free destination bed through Hospital UI, then record admitted baseline.",
+  "after_state": "Stay 6 Discharged v4; beds E/F free. Encounter 5 In progress v1 and SOAP 5 Signed v2 unchanged.",
+  "actual_actions": [
+    "Created tagged bed F and admission request 6, admitted once to free bed E.",
+    "Read admitted encounter/SOAP baseline before transfer.",
+    "Transferred E to F once; physician saved discharge plan; Hospital confirmed discharge once.",
+    "Reopened stay and original encounter to compare identity, note and movement history.",
+    "Evidence-store reset lost five unsaved screenshots. Recovered current-state screenshots using read-only navigation; retained surviving earlier SOAP baseline; no application writes replayed."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-247-AC01",
+      "status": "PASS",
+      "actual_observation": "Tagged admission request 6 created stay 6 on bed E at 01:37 CST. Hospital transferred E to new bed F once at 01:38 (v2), physician documented discharge plan (v3), Hospital discharged once (v4), bed Released. Reopened history preserves admission, transfer, plan and discharge actors/reasons. Current-state screenshots were recovered read-only following evidence-store reset; no action repeated.",
+      "evidence_paths": [
+        "evidence/CFE3-247/01-recovered-stay-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-247-AC02",
+      "status": "PASS",
+      "actual_observation": "Admitted baseline was observed before transfer: encounter 5 In progress v1 started 01:31:13, SOAP 5 Signed read-only v2 created 01:34:28 and signed/updated 01:34:40 CST. After discharge all IDs, timestamps and four CFE3-246 sections remain identical. Original admitted-baseline screenshot bytes were lost on evidence-store reset; surviving pre-admission SOAP baseline and recovered post-discharge screenshots corroborate live DOM comparison.",
+      "evidence_paths": [
+        "evidence/CFE3-246/01-soap-signed-baseline.jpg",
+        "evidence/CFE3-246/05-soap-content-unchanged.jpg",
+        "evidence/CFE3-247/02-recovered-original-encounter.jpg",
+        "evidence/CFE3-247/03-recovered-soap.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-247/01-recovered-stay-history.jpg",
+    "evidence/CFE3-247/02-recovered-original-encounter.jpg",
+    "evidence/CFE3-247/03-recovered-soap.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat inpatient actions. Continue lab revision release independence.",
+  "possible_committed_action": null
+}

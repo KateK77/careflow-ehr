@@ -1,0 +1,145 @@
+{
+  "run_id": null,
+  "journeys": [
+    {
+      "journey_id": "A-01",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-02",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-03",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-04",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-05",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-06",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-07",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-08",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-09",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-10",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-11",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-12",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": "UI occupancy observations do not establish simultaneous database atomicity; technical race tests remain outside scope."
+    },
+    {
+      "journey_id": "A-13",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": "UI forms/direct URL navigation do not certify arbitrary crafted POST, CSRF internals or full backend transactional correctness."
+    },
+    {
+      "journey_id": "A-14",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": "Database-file integrity comparisons are non-CUA and excluded. Even if this UI subset passes, full A-14 and full V3-A09 must not be labeled fully verified."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-200",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:07:47.476040-06:00",
+  "finished_at": "2026-12-22T00:08:57.361501-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/claims/",
+    "http://127.0.0.1:8015/app/billing/claims/new/1/",
+    "http://127.0.0.1:8015/app/billing/claims/new/2/"
+  ],
+  "before_state": "BillingStaff mock claims worklist has no claims. Statement1 Releasedv4 patient1 total$1.00; statement2 now Finalizedv2 patient31 total$1.00 (00:07 CST UI fixture setup), no payments.",
+  "after_state": "Claim1 Submittedv2, coverage r3, statement1. No payment. Separate patient31 policy SYN-C174A-202-P31 r1Active also prepared for202; statement2 Finalizedv2.",
+  "actual_actions": [
+    "Prepared active coverage r3 for patient1; prior r1/r2 retained.",
+    "Created one mock draft selecting r3.",
+    "Submitted once to internal simulator, reloaded exact claim1."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-200-AC01",
+      "status": "PASS",
+      "actual_observation": "Mock claim1 Submitted to simulator v2; history retains Draft created v1 and Submitted v2, billing.demo Dec22 00:08 CST.",
+      "evidence_paths": [
+        "evidence/CFE3-200/02-draft-claim.jpg",
+        "evidence/CFE3-200/03-submitted-claim.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-200-AC02",
+      "status": "PASS",
+      "actual_observation": "UI explicitly calls workflow internal simulator with fictitious amounts/policies/transactions. No external payer or money action was used; conclusion limited to CUA-visible workflow.",
+      "evidence_paths": [
+        "evidence/CFE3-200/03-submitted-claim.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-200-AC03",
+      "status": "PASS",
+      "actual_observation": "Claim1 links encounter2 statement1 and retains A40c+B60c,total$1.00, coverage SYN-C174A-193-01 r3. Inactive r2 correctly offered no eligible creation form; active r3 prepared viaUI.",
+      "evidence_paths": [
+        "evidence/CFE3-200/01-active-coverage-setup.jpg",
+        "evidence/CFE3-200/02-draft-claim.jpg",
+        "evidence/CFE3-200/03-submitted-claim.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-200/01-active-coverage-setup.jpg",
+    "evidence/CFE3-200/02-draft-claim.jpg",
+    "evidence/CFE3-200/03-submitted-claim.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Queue claim1 once then test missing denial reason, denial and appeal for201; preserve original claim history.",
+  "possible_committed_action": null
+}

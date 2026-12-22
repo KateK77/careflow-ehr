@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-281",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "finished_at": "2026-12-22T11:59:22.859Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/encounters/4/"
+  ],
+  "before_state": "Statement4 Draftv1, charge5qty2x$0.30=$0.60. Genuine old Edit draft quantity form prepared with3 before finalization in second tab.",
+  "after_state": "Statement4 Finalizedv2 at05:58; stale quantity3 edit rejected. Reopened remainsqty2,total$0.60,onlychargeaddedv1/finalizedv2 history; no reopening or replacement.",
+  "actual_actions": [
+    "Prepared genuine quantity edit in separate tab.",
+    "Finalized current statement once.",
+    "Submitted old edit once; observed record changed conflict.",
+    "Reopened statement from worklist and inspected history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-281-AC01",
+      "status": "PASS",
+      "actual_observation": "Finalized statement4 remainsqty2,$0.30,$0.60 after stale attemptedqty3. History retains one creation and one finalization, no edit.",
+      "evidence_paths": [
+        "evidence/CFE3-281/02-finalized-statement.jpg",
+        "evidence/CFE3-281/05-finalized-history-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-281-AC02",
+      "status": "PASS",
+      "actual_observation": "Old edit denied with This record changed. Reload before trying again. Fresh page exposes only Release statement action and remainsFinalized.",
+      "evidence_paths": [
+        "evidence/CFE3-281/01-old-quantity-form.jpg",
+        "evidence/CFE3-281/04-stale-edit-denied.jpg",
+        "evidence/CFE3-281/05-finalized-history-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-281/01-old-quantity-form.jpg",
+    "evidence/CFE3-281/02-finalized-statement.jpg",
+    "evidence/CFE3-281/03-denied-context.jpg",
+    "evidence/CFE3-281/04-stale-edit-denied.jpg",
+    "evidence/CFE3-281/05-finalized-history-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all successful writes. Continue only unfinished frozen cases. Never replay an uncertain submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps America/Chicago."
+}

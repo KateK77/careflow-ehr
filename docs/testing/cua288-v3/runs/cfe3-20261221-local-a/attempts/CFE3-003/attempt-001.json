@@ -1,0 +1,113 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-003",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T14:53:59.563138-06:00",
+  "finished_at": "2026-12-21T16:13:53.828669-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "anonymous"
+  ],
+  "roles": [
+    "Visitor"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/",
+    "http://127.0.0.1:8015/portal/appointments/",
+    "http://127.0.0.1:8015/app/dashboard/",
+    "http://127.0.0.1:8015/app/patients/",
+    "http://127.0.0.1:8015/app/patients/1/edit/",
+    "http://127.0.0.1:8015/accounts/register/patient/",
+    "http://127.0.0.1:8015/accounts/register/staff/"
+  ],
+  "before_state": "Patient signup blank and unsubmitted. Public form inspection; staff/patient shells pending login.",
+  "after_state": "Administrator on Demo01 demographic summary; unchanged v1. Viewport reset. No uncertain writes.",
+  "actual_actions": [
+    "Inspected landing, patient appointment history, Administrator menu/directory and demographic edit at390x844.",
+    "Traversed both account forms and demographic required controls with keyboard; no save/registration submitted.",
+    "Used supported table ArrowRight to observe internal scrolling; recorded identity disappearance at scrollLeft320.",
+    "Cancelled untouched demographic form, checked original v1, restored normal viewport."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-003-AC01",
+      "status": "PASS",
+      "actual_observation": "At390x844, public portals, wrapped patient menu, horizontally contained staff menu, signup controls and demographic save/cancel remained reachable. Keyboard navigation opened Patients and focused required form controls.",
+      "evidence_paths": [
+        "evidence/CFE3-003/01-mobile-patient-appointments.jpg",
+        "evidence/CFE3-003/03-mobile-landing.jpg",
+        "evidence/CFE3-004/02-patient-consent-focus.jpg",
+        "evidence/CFE3-004/03-patient-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/04-staff-role-focus.jpg",
+        "evidence/CFE3-004/05-staff-consent-focus.jpg",
+        "evidence/CFE3-004/06-staff-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/08-staff-navigation-focus.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-003-AC02",
+      "status": "FAIL",
+      "actual_observation": "No page-wide overflow: document width375/390 at390px viewport. Patient directory region was309px wide with800px content. Actual keyboard scrolling to scrollLeft320 moved both patient-name and MRN columns out of view; only DOB/age/sex/contact were visible, so patient identity was not retained as required. Patient appointment container separately measured329px with752px content. Mouse/DOM scroll gestures timed out and are retained as tool-context evidence, not successful scroll observations.",
+      "evidence_paths": [
+        "evidence/CFE3-003/01-mobile-patient-appointments.jpg",
+        "evidence/CFE3-003/04-directory-table-arrow-scroll.jpg",
+        "evidence/CFE3-003/06-directory-scrollbar-context.jpg",
+        "evidence/CFE3-003/07-directory-identity-outside-visible-columns.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-003-AC03",
+      "status": "PASS",
+      "actual_observation": "Demo notice remained present and readable at the top of landing, patient shell, staff shell and both registration forms. Normal vertical scrolling can move header out of viewport; no missing notice was observed.",
+      "evidence_paths": [
+        "evidence/CFE3-003/01-mobile-patient-appointments.jpg",
+        "evidence/CFE3-003/03-mobile-landing.jpg",
+        "evidence/CFE3-004/02-patient-consent-focus.jpg",
+        "evidence/CFE3-004/03-patient-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/04-staff-role-focus.jpg",
+        "evidence/CFE3-004/05-staff-consent-focus.jpg",
+        "evidence/CFE3-004/06-staff-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/08-staff-navigation-focus.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-003-AC04",
+      "status": "PASS",
+      "actual_observation": "Patient directory overflow was confined to its table container. Grouped demographic identity/contact/required-consent sections and both account forms fit the narrow page. Tab reached MRN, first/last name, date segments, sex, consent and submit controls; no extra record was submitted. Cancel returned Demo01 unchanged v1 with no registration changes.",
+      "evidence_paths": [
+        "evidence/CFE3-003/04-directory-table-arrow-scroll.jpg",
+        "evidence/CFE3-003/08-demographic-required-fields.jpg",
+        "evidence/CFE3-003/09-demographic-consent-submit-unmodified.jpg",
+        "evidence/CFE3-004/02-patient-consent-focus.jpg",
+        "evidence/CFE3-004/03-patient-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/04-staff-role-focus.jpg",
+        "evidence/CFE3-004/05-staff-consent-focus.jpg",
+        "evidence/CFE3-004/06-staff-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/08-staff-navigation-focus.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-003/01-mobile-patient-appointments.jpg",
+    "evidence/CFE3-003/03-mobile-landing.jpg",
+    "evidence/CFE3-003/04-directory-table-arrow-scroll.jpg",
+    "evidence/CFE3-003/06-directory-scrollbar-context.jpg",
+    "evidence/CFE3-003/07-directory-identity-outside-visible-columns.jpg",
+    "evidence/CFE3-003/08-demographic-required-fields.jpg",
+    "evidence/CFE3-003/09-demographic-consent-submit-unmodified.jpg",
+    "evidence/CFE3-004/02-patient-consent-focus.jpg",
+    "evidence/CFE3-004/03-patient-submit-focus-unsubmitted.jpg",
+    "evidence/CFE3-004/04-staff-role-focus.jpg",
+    "evidence/CFE3-004/05-staff-consent-focus.jpg",
+    "evidence/CFE3-004/06-staff-submit-focus-unsubmitted.jpg",
+    "evidence/CFE3-004/08-staff-navigation-focus.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "At narrow width, horizontal patient-directory scrolling hides both patient name and MRN, violating identity-retention criterion AC02.",
+  "blocker_code": null,
+  "safe_next_step": "Continue frozen cases and preserve mobile defect evidence.",
+  "possible_committed_action": null
+}

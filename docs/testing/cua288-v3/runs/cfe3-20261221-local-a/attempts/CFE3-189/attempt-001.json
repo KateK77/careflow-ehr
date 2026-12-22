@@ -1,0 +1,96 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-189",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:25:40.863Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient2.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Patient",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/19/",
+    "http://127.0.0.1:8015/app/appointments/20/",
+    "http://127.0.0.1:8015/portal/requests/7/",
+    "http://127.0.0.1:8015/portal/requests/8/",
+    "http://127.0.0.1:8015/app/portal/requests/7/",
+    "http://127.0.0.1:8015/app/portal/requests/8/"
+  ],
+  "before_state": "Createddedicatedappointment19P2Scheduledv1Dec23 11:00–11:30/booked05:21:45. Patient2newrequest7Pending05:22andreschedrequest8Pending05:23targetfreeDec23 10:00–10:30. ThenFrontDeskbooked20P17inthatinterval05:23:52.",
+  "after_state": "Bothapprovalattemptsrejectconflict.7and8remainPendingwithsoleSubmittedhistory.19unchangedv1/time/history;20unchangedv1;fullDec23agendaexact5expectedbookings,nopartialnew/replacement. Existingrequest6untouched.",
+  "actual_actions": [
+    "Createdindependentoriginalappointment;submittednewandreschedrequestswhileintervalfree;bookedcompetingpatientafterbothrequests.",
+    "AttemptedApproveonceforeachrequest;readconflicterrors;reopenedrequests,originalappointment,occupyingappointmentandfullagenda."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-189-AC01",
+      "status": "PASS",
+      "actual_observation": "Bothnewandrescheduleapprovalsshowphysicianunavailableduringinterval;noapprovalcommits.",
+      "evidence_paths": [
+        "evidence/CFE3-189/07-new-approval-rejected.jpg",
+        "evidence/CFE3-189/08-reschedule-approval-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-189-AC02",
+      "status": "PASS",
+      "actual_observation": "FullDec23agendaonly17,18,16,20,19;only20at10:00andoriginal19at11:00. NoP2new/partial/replacementbooking.",
+      "evidence_paths": [
+        "evidence/CFE3-189/10-occupying-booking-preserved.jpg",
+        "evidence/CFE3-189/11-no-partial-bookings.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-189-AC03",
+      "status": "PASS",
+      "actual_observation": "Reopened7and8stillPending,soleSubmittedhistory05:22and05:23;nofalseApprovedresponse.",
+      "evidence_paths": [
+        "evidence/CFE3-189/12-new-request-still-pending.jpg",
+        "evidence/CFE3-189/13-original-link-retained.jpg",
+        "evidence/CFE3-189/14-reschedule-history-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-189-AC04",
+      "status": "PASS",
+      "actual_observation": "Resched8retainsselectedoriginal11:00Scheduled;19remainsv1withsolebooked05:21:45history. New-request7andresched8denialsseparatelyobserved.",
+      "evidence_paths": [
+        "evidence/CFE3-189/02-original-history.jpg",
+        "evidence/CFE3-189/09-original-history-unchanged.jpg",
+        "evidence/CFE3-189/13-original-link-retained.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-189/01-original-appointment.jpg",
+    "evidence/CFE3-189/02-original-history.jpg",
+    "evidence/CFE3-189/03-new-request-pending.jpg",
+    "evidence/CFE3-189/04-reschedule-pending.jpg",
+    "evidence/CFE3-189/05-new-request-reopened.jpg",
+    "evidence/CFE3-189/06-interval-occupied-later.jpg",
+    "evidence/CFE3-189/07-new-approval-rejected.jpg",
+    "evidence/CFE3-189/08-reschedule-approval-rejected.jpg",
+    "evidence/CFE3-189/09-original-history-unchanged.jpg",
+    "evidence/CFE3-189/10-occupying-booking-preserved.jpg",
+    "evidence/CFE3-189/11-no-partial-bookings.jpg",
+    "evidence/CFE3-189/12-new-request-still-pending.jpg",
+    "evidence/CFE3-189/13-original-link-retained.jpg",
+    "evidence/CFE3-189/14-reschedule-history-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps are America/Chicago."
+}

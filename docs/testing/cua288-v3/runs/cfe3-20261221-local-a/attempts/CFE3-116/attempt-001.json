@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-116",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:48:12.094627-06:00",
+  "finished_at": "2026-12-22T02:58:12.226536-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/chart/"
+  ],
+  "before_state": "Inspect patient 2 encounter 6 and own problem selector against known patient 31 problems 1/2. Create only necessary tagged same-patient fixture.",
+  "after_state": "Patient2 encounter6 diagnosis5 Secondary v1 linked problem3. Problem3 later resolved by CFE3-124; foreign problem2 untouched.",
+  "actual_actions": [
+    "Read empty own problem list and created one tagged own problem.",
+    "Compared actual foreign problem record in separate read-only tab.",
+    "Inspected full native selector; foreign record absent.",
+    "Saved own linkage once and reopened; closed auxiliary tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-116-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient 2 encounter 6 diagnosis form offers only blank and its own problem 3. Known other-patient problem 2 CFE3-111 synthetic uncoded problem is absent from the entire native selector; no foreign link offered. Actual other-patient URL /patients/31/history/problems/2/ displays Synthetic Visitor, PORTAL-B9E0754E074A46199970; this observed identity is recorded without assuming prior alias.",
+      "evidence_paths": [
+        "evidence/CFE3-116/03-foreign-patient-context.jpg",
+        "evidence/CFE3-116/04-own-only-selector.jpg",
+        "evidence/CFE3-116/05-selected-own-problem.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-116-AC02",
+      "status": "PASS",
+      "actual_observation": "Own problem 3 selected through supported dropdown and saved once as diagnosis 5 Secondary v1 at 02:56:58 CST. Same URL reopened with correct own-patient problem link.",
+      "evidence_paths": [
+        "evidence/CFE3-116/05-selected-own-problem.jpg",
+        "evidence/CFE3-116/06-reopened-own-link.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-116-AC03",
+      "status": "PASS",
+      "actual_observation": "Used rendered native dropdown and read its entire option text. No option, DOM, request or database mutation performed; no unsupported foreign selection manufactured.",
+      "evidence_paths": [
+        "evidence/CFE3-116/04-own-only-selector.jpg",
+        "evidence/CFE3-116/05-selected-own-problem.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-116/01-own-problem-baseline.jpg",
+    "evidence/CFE3-116/02-foreign-problem-baseline.jpg",
+    "evidence/CFE3-116/03-foreign-patient-context.jpg",
+    "evidence/CFE3-116/04-own-only-selector.jpg",
+    "evidence/CFE3-116/05-selected-own-problem.jpg",
+    "evidence/CFE3-116/06-reopened-own-link.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not recreate diagnosis5 or problem3.",
+  "possible_committed_action": null
+}

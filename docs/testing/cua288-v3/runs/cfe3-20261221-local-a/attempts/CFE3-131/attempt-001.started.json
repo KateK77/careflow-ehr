@@ -1,0 +1,35 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-131",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:09:10.511155-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/",
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/"
+  ],
+  "before_state": "Reconcile nursing fixtures first. Patient31 appointment5 assessment1v1 and vital panels1/2/3v1; Patient1 appointment1 assessment2v2. Patient1 appointments7/9 Arrived and encounter5 In progress; Patient2 appointments8/10 Arrived, encounter6 In progress. Patient10/11 appointments11/12 Arrivedv2 no encounters. Existing SOAP and MAR immutable unless dedicated case requires change.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

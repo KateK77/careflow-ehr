@@ -1,0 +1,35 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-254",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:12:37.302199-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "physician.demo",
+    "billing.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Physician",
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/",
+    "http://127.0.0.1:8015/app/billing/encounters/3/"
+  ],
+  "before_state": "Resume194 verified commit6193dfa. Patient1 Encounter5Inprogressv1/SOAP5Signedv2 unchanged. Prepare four tagged persistence fixtures on existing patient2: optional demographic phone edit, new nonconflicting appointment, a new unsigned SOAP draft, and one simulated payment on released statement3. Existing records will not be replayed.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

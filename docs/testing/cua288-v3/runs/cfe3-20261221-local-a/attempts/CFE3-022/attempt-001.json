@@ -1,0 +1,57 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-022",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:10:38.952900-06:00",
+  "finished_at": "2026-12-21T15:11:13.880504-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.022a",
+    "cfe.c174a.022b"
+  ],
+  "roles": [
+    "Visitor"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "34 charts; signup has native required fields. No022 submission.",
+  "after_state": "Both submits blocked by required-field validation.",
+  "actual_actions": [
+    "Attempted blank password using022a.",
+    "Attempted blank confirmation using022b.",
+    "Inspected native prompts before any valid submission."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-022-AC01",
+      "status": "PASS",
+      "actual_observation": "Fresh names022a/022b used for separate variants. Blank Password and blank Confirm password each focused the respective required control and displayed Please fill out this field.",
+      "evidence_paths": [
+        "evidence/CFE3-022/01-password-required.jpg",
+        "evidence/CFE3-022/02-confirmation-required.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-022-AC02",
+      "status": "PASS",
+      "actual_observation": "Both native validation checks retained the unsubmitted signup form; neither reached success or an authenticated account. No valid form was submitted.",
+      "evidence_paths": [
+        "evidence/CFE3-022/01-password-required.jpg",
+        "evidence/CFE3-022/02-confirmation-required.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-022/01-password-required.jpg",
+    "evidence/CFE3-022/02-confirmation-required.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve evidence; no accounts to retry.",
+  "possible_committed_action": null
+}

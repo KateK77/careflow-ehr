@@ -1,0 +1,314 @@
+{
+  "suite_id": "careflow-ehr-v3-independent-cua-288",
+  "execution_policy": "Required UI journey continuity; reuse case evidence; no extra test IDs or duplicate denominator.",
+  "journeys": [
+    {
+      "id": "A-01",
+      "description": "Authenticated clinical registration and edit",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-063",
+        "CFE3-073",
+        "CFE3-254",
+        "CFE3-256"
+      ],
+      "additional_cases_or_branches": [],
+      "continuity_requirement": "Reuse the newly created fictional patient and MRN; prove create -> edit -> fresh-session reopening and matching actor/audit. Never replace account registration with this clinical record flow.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-02",
+      "description": "Booking through arrival",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-077",
+        "CFE3-081",
+        "CFE3-085",
+        "CFE3-087",
+        "CFE3-088",
+        "CFE3-089"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-084"
+      ],
+      "continuity_requirement": "Use one patient and physician. Preserve the cancelled original appointment, then follow the distinct rebooking ID to arrival; the conflict attempt must target this physician/interval, not an unrelated fixture.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-03",
+      "description": "Nursing through signed completed encounter",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-125",
+        "CFE3-126",
+        "CFE3-095",
+        "CFE3-109",
+        "CFE3-113",
+        "CFE3-099",
+        "CFE3-103",
+        "CFE3-106",
+        "CFE3-107"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-131",
+        "CFE3-114",
+        "CFE3-115"
+      ],
+      "continuity_requirement": "Nursing precedes physician review on the arrived appointment. Trace patient/appointment/encounter/note IDs, history and one-primary state. A distinct companion appointment may supply latest-vital provenance for CFE3-131; label the source explicitly.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-04",
+      "description": "Laboratory collection, publication and revision review",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-141",
+        "CFE3-142",
+        "CFE3-146",
+        "CFE3-148",
+        "CFE3-151",
+        "CFE3-154",
+        "CFE3-159",
+        "CFE3-156",
+        "CFE3-160"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-149",
+        "CFE3-157",
+        "CFE3-158",
+        "CFE3-248",
+        "CFE3-273"
+      ],
+      "continuity_requirement": "Follow one order -> collection attempt -> publication -> acknowledgement -> correction. Use documented separate terminal branches for withdrawal/context-error and specimen rejection; keep their order/specimen/revision identities explicit instead of attempting incompatible transitions on one record.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-05",
+      "description": "Medication clarification to simulated dispense",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-163",
+        "CFE3-165",
+        "CFE3-171",
+        "CFE3-172",
+        "CFE3-173",
+        "CFE3-174",
+        "CFE3-175"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-250"
+      ],
+      "continuity_requirement": "The same signed medication order must cross unclaimed queue, pharmacist claim, clarification/reply, approval and dispense. Use the approval branch of CFE3-174; rejection is a separate order.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-06",
+      "description": "Cancellation/rejection prevent dispensing",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-165",
+        "CFE3-169",
+        "CFE3-176"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-174"
+      ],
+      "continuity_requirement": "Use two clearly linked branches: signed-unclaimed order cancelled with original signature retained, and a separately rejected claimed order. Both denial URLs refer to known existing objects.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-07",
+      "description": "Post-completion laboratory/pharmacy processing",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-142",
+        "CFE3-165",
+        "CFE3-103",
+        "CFE3-107",
+        "CFE3-245"
+      ],
+      "additional_cases_or_branches": [],
+      "continuity_requirement": "Orders must exist before encounter completion, while actual downstream specimen/result and pharmacy processing occurs after it. Reuse the corresponding A-04/A-05 actions where this timing is satisfied; do not run them again just for another score.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-08",
+      "description": "Administration and append-only exceptions",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-133",
+        "CFE3-137",
+        "CFE3-246"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-136"
+      ],
+      "continuity_requirement": "Trace medication/dispense -> MAR event -> supported correction/void on that event. Omission/refusal use their own eligible branches. Link the signed SOAP baseline compared after the change.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-09",
+      "description": "Patient release, messages and requests",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-179",
+        "CFE3-180",
+        "CFE3-181",
+        "CFE3-183",
+        "CFE3-187",
+        "CFE3-188"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-052",
+        "CFE3-182",
+        "CFE3-185",
+        "CFE3-190",
+        "CFE3-191",
+        "CFE3-249",
+        "CFE3-251",
+        "CFE3-277",
+        "CFE3-279"
+      ],
+      "continuity_requirement": "Reuse Patient A binding for appointments, medication information, released result, conversation and requests; use Patient B only as the foreign-object control. Preserve release/approval timing instead of inferring it from seeded final states.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-10",
+      "description": "Coverage through released financial ledger",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-193",
+        "CFE3-195",
+        "CFE3-196",
+        "CFE3-200",
+        "CFE3-201",
+        "CFE3-202",
+        "CFE3-203",
+        "CFE3-208",
+        "CFE3-198",
+        "CFE3-252"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-199",
+        "CFE3-207"
+      ],
+      "continuity_requirement": "Trace the same patient/encounter/coverage -> itemized statement -> claim/denial/appeal -> supported decision -> payment/reversal -> released patient view. Full versus partial decision and decimal fixture may branch into different statements; label branches and do not pretend all events refer to one statement.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-11",
+      "description": "Imaging exam to corrected report",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-211",
+        "CFE3-214",
+        "CFE3-216",
+        "CFE3-217",
+        "CFE3-218",
+        "CFE3-219",
+        "CFE3-220"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-221",
+        "CFE3-253",
+        "CFE3-273"
+      ],
+      "continuity_requirement": "Follow one signed order -> assigned scheduled exam -> recorded completion -> preliminary/final report -> acknowledgement -> correction/new acknowledgement. Context-error withdrawal may be a terminal branch with its own preserved history.",
+      "non_cua_limit": "",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-12",
+      "description": "Inpatient and ED occupancy handoffs",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-226",
+        "CFE3-227",
+        "CFE3-230",
+        "CFE3-233",
+        "CFE3-234"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-236",
+        "CFE3-237",
+        "CFE3-239",
+        "CFE3-241",
+        "CFE3-242",
+        "CFE3-243",
+        "CFE3-247",
+        "CFE3-283",
+        "CFE3-284",
+        "CFE3-285"
+      ],
+      "continuity_requirement": "Use one stay for admission/transfer/planning/discharge. Use one ED visit for triage/rooming/provider/observation/discharge and another for ED-to-inpatient admission. Verify each released/reallocated resource and cross-module patient linkage.",
+      "non_cua_limit": "UI occupancy observations do not establish simultaneous database atomicity; technical race tests remain outside scope.",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-13",
+      "description": "Authorization, stale state and repeated UI commands",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-053",
+        "CFE3-061",
+        "CFE3-081",
+        "CFE3-092",
+        "CFE3-090",
+        "CFE3-255",
+        "CFE3-260"
+      ],
+      "additional_cases_or_branches": [
+        "CFE3-267",
+        "CFE3-268",
+        "CFE3-269",
+        "CFE3-274"
+      ],
+      "continuity_requirement": "Each negative/replay observation must identify the genuine original form/object, current actor and unchanged winner. This is a connected evidence ledger across eligible domain fixtures, not a forced clinical lifecycle.",
+      "non_cua_limit": "UI forms/direct URL navigation do not certify arbitrary crafted POST, CSRF internals or full backend transactional correctness.",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    },
+    {
+      "id": "A-14",
+      "description": "Preservation within browser-observable scope",
+      "required_for_ui_scope": true,
+      "main_chain": [
+        "CFE3-124",
+        "CFE3-245",
+        "CFE3-246",
+        "CFE3-247",
+        "CFE3-248",
+        "CFE3-253",
+        "CFE3-254",
+        "CFE3-260"
+      ],
+      "additional_cases_or_branches": [],
+      "continuity_requirement": "Attach before/after visible content/version/signing/publication baselines for protected records and record legitimate concurrent user changes honestly.",
+      "non_cua_limit": "Database-file integrity comparisons are non-CUA and excluded. Even if this UI subset passes, full A-14 and full V3-A09 must not be labeled fully verified.",
+      "initial_status": "NOT_RUN",
+      "counts_as_additional_test": false
+    }
+  ]
+}

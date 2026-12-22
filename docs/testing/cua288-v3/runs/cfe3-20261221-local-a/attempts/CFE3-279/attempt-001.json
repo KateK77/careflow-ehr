@@ -1,0 +1,74 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-279",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:27:05.505856-06:00",
+  "finished_at": "2026-12-22T02:36:54.010311-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/portal/requests/",
+    "http://127.0.0.1:8015/portal/appointments/"
+  ],
+  "before_state": "Patient1 own appointments 1/6/7/9 and own requests include existing request 5 linked appointment9. Patient2 appointment10 Arrived v2, encounter6 In progress v1, SOAP draft v1; earlier appointment2 exists. Will obtain actual Patient2 request/action routes before any cross-owner navigation; no prior successful action will be replayed.",
+  "after_state": "Request6 Pending, one Submitted event, appointment2 still Scheduled. Patient1 original requests1\u20135 unchanged.",
+  "actual_actions": [
+    "Read Patient2 appointments and empty request list.",
+    "Observed reschedule and cancellation entry routes and own eligible selector.",
+    "Submitted one tagged Pending cancellation request6, refreshed.",
+    "As Patient1 opened actual foreign detail and both entry routes; inspected scoped selectors and own request list/form.",
+    "Reauthenticated Patient2 and reopened list and request6 history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-279-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient2 own reschedule/cancel forms offer only its Scheduled Dec21 16:48 appointment2. Created pending cancellation request6 as an independent foreign fixture and captured actual detail URL. Patient1 receives This page is unavailable at request6; the same observed reschedule/cancel entry URLs expose empty appointment selectors, never Patient2's appointment. No genuine foreign-target action is offered, so none was forced.",
+      "evidence_paths": [
+        "evidence/CFE3-279/02-patientB-reschedule-selector.jpg",
+        "evidence/CFE3-279/04-patientB-request-reopened.jpg",
+        "evidence/CFE3-279/05-patientA-foreign-request-denied.jpg",
+        "evidence/CFE3-279/06-patientA-reschedule-scoped.jpg",
+        "evidence/CFE3-279/07-patientA-cancellation-scoped.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-279-AC02",
+      "status": "PASS",
+      "actual_observation": "Patient1 list retains its five existing Approved requests and its own new-request form is usable with clinician/time/duration/reason controls. Reauthenticated Patient2 list has exactly its one Pending request6; detail retains one Submitted event by patient2.demo at 02:35 CST and target appointment remains Scheduled. No foreign request, approval, cancellation or scheduling change occurred.",
+      "evidence_paths": [
+        "evidence/CFE3-279/08-patientA-own-five-requests.jpg",
+        "evidence/CFE3-279/09-patientA-own-request-form.jpg",
+        "evidence/CFE3-279/10-patientB-single-request-unchanged.jpg",
+        "evidence/CFE3-279/11-patientB-request-history-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-279/01-patientB-appointments-baseline.jpg",
+    "evidence/CFE3-279/02-patientB-reschedule-selector.jpg",
+    "evidence/CFE3-279/03-patientB-request-created.jpg",
+    "evidence/CFE3-279/04-patientB-request-reopened.jpg",
+    "evidence/CFE3-279/05-patientA-foreign-request-denied.jpg",
+    "evidence/CFE3-279/06-patientA-reschedule-scoped.jpg",
+    "evidence/CFE3-279/07-patientA-cancellation-scoped.jpg",
+    "evidence/CFE3-279/08-patientA-own-five-requests.jpg",
+    "evidence/CFE3-279/09-patientA-own-request-form.jpg",
+    "evidence/CFE3-279/10-patientB-single-request-unchanged.jpg",
+    "evidence/CFE3-279/11-patientB-request-history-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not resubmit or approve request6. Archive the ten newly closed cases before further testing.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-277",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:33:45.969265-06:00",
+  "finished_at": "2026-12-22T02:36:54.007632-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "physician.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/history/medications/",
+    "http://127.0.0.1:8015/portal/medications/"
+  ],
+  "before_state": "Patient1 has populated signed/cancelled medication orders including 752b5506 Signed v2/review v3 dispensed6, f8bebadc Draft v1, and other approved/rejected/dispensed historical orders. Patient2 has no orders in encounter6; inspect existing medication history first and prepare one distinct fictional history statement if absent. Patient portal exposes a Medications navigation link; actual detail route must be observed, never guessed.",
+  "after_state": "Patient2 history statement1 v1 Historical recorded Dec22 02:34:13 CST. Patient1 orders unchanged; no prescribing/dispensing action.",
+  "actual_actions": [
+    "Read Patient2 empty staff medication history.",
+    "Created one synthetic Historical patient-reported statement and refreshed detail v1.",
+    "Signed in as Patient2 then Patient1; compared populated medication views to staff records.",
+    "Inspected actual rendered links; no portal medication detail URL is available."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-277-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient1 portal list contains six existing signed/cancelled orders whose names, dose 2 demo units and pharmacy states match authorized staff order history: three dispensed, one approved, one rejected, one cancelled. Unsigned draft f8bebadc is excluded. Patient2 has one newly recorded distinct patient-reported Historical statement at staff history1 v1 and its matching portal row; no orders fabricated. Staff-only order/audit fields were not assumed patient-visible.",
+      "evidence_paths": [
+        "evidence/CFE3-277/01-patientB-staff-history-reopened.jpg",
+        "evidence/CFE3-277/02-patientB-portal-populated.jpg",
+        "evidence/CFE3-277/03-patientA-portal-own-information.jpg",
+        "evidence/CFE3-277/04-patientA-six-orders-no-foreign-history.jpg",
+        "evidence/CFE3-256/04-medication-version-payloads.jpg",
+        "evidence/CFE3-256/05-pharmacy-dispense-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-277-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "List-level isolation observed: Patient1 does not see Patient2 CFE3-277 history, and Patient2 does not see Patient1 six orders. Both accounts use /portal/medications/ with no medication detail links or patient-specific detail route exposed. Required direct foreign patient-detail check remains UNVERIFIED; no guessed URL/generic 404 substituted as authorization proof.",
+      "evidence_paths": [
+        "evidence/CFE3-277/02-patientB-portal-populated.jpg",
+        "evidence/CFE3-277/04-patientA-six-orders-no-foreign-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-277/01-patientB-staff-history-reopened.jpg",
+    "evidence/CFE3-277/02-patientB-portal-populated.jpg",
+    "evidence/CFE3-277/03-patientA-portal-own-information.jpg",
+    "evidence/CFE3-277/04-patientA-six-orders-no-foreign-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Patient medication page exposes only a scoped list, not an actual patient medication detail URL. Required foreign-detail navigation cannot be performed without inventing a route.",
+  "blocker_code": "BLOCKED_EVIDENCE",
+  "safe_next_step": "Preserve statement1. If an authorized observable patient-detail route is supplied, resume only the direct-object variant with a new attempt.",
+  "possible_committed_action": null
+}

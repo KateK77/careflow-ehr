@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-205",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:17:54.481952-06:00",
+  "finished_at": "2026-12-22T00:18:37.373139-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/",
+    "http://127.0.0.1:8015/app/billing/payments/2/"
+  ],
+  "before_state": "Statement 1 outstanding $0.10 payer; statement 2 outstanding $0.70 ($0.30 patient/$0.40 payer). No SYN-C174A-205-GLOBAL payment exists. Use fresh reference on statement 2 then deliberate collision on statement 1.",
+  "after_state": "Statement 2 combined $0.65 ($0.30 patient/$0.35 payer), original GLOBAL reference once. Statement 1 $0.10 unchanged.",
+  "actual_actions": [
+    "Posted one fresh five-cent payer payment to statement 2.",
+    "Intentionally attempted the same reference once on statement 1 as the frozen collision test.",
+    "Reopened both ledgers without replaying forms."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-205-AC01",
+      "status": "PASS",
+      "actual_observation": "After posting fresh SYN-C174A-205-GLOBAL for five cents on statement 2, the same reference with otherwise valid five-cent payer amount on statement 1 was rejected: Use a unique fictional transaction reference.",
+      "evidence_paths": [
+        "evidence/CFE3-205/01-original-payment.jpg",
+        "evidence/CFE3-205/02-foreign-ledger-collision-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-205-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened statement 2 ledger retains exactly one original five-cent entry, with combined $0.65 balance.",
+      "evidence_paths": [
+        "evidence/CFE3-205/04-original-remains-once.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-205-AC03",
+      "status": "PASS",
+      "actual_observation": "Reopened collision target statement 1 retains four prior rows and $0.10 outstanding; no duplicate reference or extra payment appears.",
+      "evidence_paths": [
+        "evidence/CFE3-205/03-target-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-205/01-original-payment.jpg",
+    "evidence/CFE3-205/02-foreign-ledger-collision-rejected.jpg",
+    "evidence/CFE3-205/03-target-unchanged.jpg",
+    "evidence/CFE3-205/04-original-remains-once.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Use fresh references for stale-form payment checks.",
+  "possible_committed_action": null
+}

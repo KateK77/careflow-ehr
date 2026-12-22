@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-227",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:54:25.300216-06:00",
+  "finished_at": "2026-12-22T00:55:06.068983-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/3/inpatient/admissions/1/",
+    "http://127.0.0.1:8015/app/inpatient/capacity/"
+  ],
+  "before_state": "Independently verified Request 1 for Demo03 Synthetic is Pending, no stays exist, and SYN-C174A-225 Bed A is available. Attending physician.demo is offered for admission.",
+  "after_state": "Request 1 Admitted; Stay 1 Demo03 Synthetic Admitted v1, attending physician.demo, Bed A, admitted hospital.demo at 00:54 CST; B/C free.",
+  "actual_actions": [
+    "Rechecked independently eligible pending Request 1 and available Bed A.",
+    "Selected Bed A and physician.demo, confirmed fictional action and applied admission once.",
+    "Opened Stay 1, refreshed, checked capacity and dashboard."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-227-AC01",
+      "status": "PASS",
+      "actual_observation": "Exactly one Stay 1 persists as Admitted v1 for Demo03 Synthetic; Bed A is Occupied, B/C Available; dashboard shows one stay.",
+      "evidence_paths": [
+        "evidence/CFE3-227/01-admitted-history.jpg",
+        "evidence/CFE3-227/02-stay-details.jpg",
+        "evidence/CFE3-227/03-reopened-stay.jpg",
+        "evidence/CFE3-227/04-bed-occupied.jpg",
+        "evidence/CFE3-227/05-single-stay.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-227-AC02",
+      "status": "PASS",
+      "actual_observation": "Stay identifies DEMO-0003, attending physician.demo, full Bed A hierarchy and admission time 2026-12-22 00:54 CST. Request history identifies hospital.demo for requested and admitted events and the allocated bed.",
+      "evidence_paths": [
+        "evidence/CFE3-227/01-admitted-history.jpg",
+        "evidence/CFE3-227/02-stay-details.jpg",
+        "evidence/CFE3-227/03-reopened-stay.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-227/01-admitted-history.jpg",
+    "evidence/CFE3-227/02-stay-details.jpg",
+    "evidence/CFE3-227/03-reopened-stay.jpg",
+    "evidence/CFE3-227/04-bed-occupied.jpg",
+    "evidence/CFE3-227/05-single-stay.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "For CFE3-228 create two separate pending requests targeting free Bed B; leave Stay 1 unchanged.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-223",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:46:32.608957-06:00",
+  "finished_at": "2026-12-22T00:48:15.151887-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/4/imaging/new/",
+    "http://127.0.0.1:8015/app/radiology/exams/2/"
+  ],
+  "before_state": "Prepare separate order3 scheduling fixture. Existing order2Final is separate lifecycle fixture; only attempt out-of-order transition if actually exposed by supported form. No hidden form changes.",
+  "after_state": "Order3Signedv2 Unscheduled/unassigned/no report, ready224setup. Order2Completed/Final3unchanged.",
+  "actual_actions": [
+    "Prepared separate order3Signedv2; attempted empty/past schedule through UI and inspected Unscheduled queue.",
+    "On separate order2, missing correction reason rejected; selected Start examination from actually exposed error-form dropdown.",
+    "Observed lifecycle rejection and reopened through workspace for persisted state."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-223-AC01",
+      "status": "PASS",
+      "actual_observation": "Order3 missing and past Dec21 01:00 schedule values rejected with Enter a future clinic-local examination time; queue remains Unscheduled. On separate Completed/Finalorder2, missing correction reason exposed full action dropdown; selecting actual Start examination is rejected unavailable in current state. Reopened original Completed exam and Final text/history unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-223/01-missing-time.jpg",
+        "evidence/CFE3-223/02-past-time.jpg",
+        "evidence/CFE3-223/04-unscheduled-queue.jpg",
+        "evidence/CFE3-223/05-transition-denied.jpg",
+        "evidence/CFE3-223/06-completed-preserved.jpg",
+        "evidence/CFE3-223/07-publication-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-223-AC02",
+      "status": "PASS",
+      "actual_observation": "Invalid scheduled-time input is distinct from allowed early start of a valid future scheduled exam; early-start permission already observed in216 and preserved here without defect.",
+      "evidence_paths": [
+        "evidence/CFE3-216/01-started-before-scheduled.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-223-AC03",
+      "status": "PASS",
+      "actual_observation": "Observed lifecycle: signed/unassigned\u2192assigned\u2192scheduled\u2192started\u2192performed\u2192completed\u2192draft/preliminary/final. Normal completed-report form offers correction/withdrawal; error-rendered form exposes broader actions but rejects illegal restart. No hidden controls/API manipulation.",
+      "evidence_paths": [
+        "evidence/CFE3-223/04-unscheduled-queue.jpg",
+        "evidence/CFE3-223/05-transition-denied.jpg",
+        "evidence/CFE3-223/06-completed-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-223/01-missing-time.jpg",
+    "evidence/CFE3-223/02-past-time.jpg",
+    "evidence/CFE3-223/03-order-unchanged.jpg",
+    "evidence/CFE3-223/04-unscheduled-queue.jpg",
+    "evidence/CFE3-223/05-transition-denied.jpg",
+    "evidence/CFE3-223/06-completed-preserved.jpg",
+    "evidence/CFE3-223/07-publication-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-224 genuine repeated finalization on order3.",
+  "possible_committed_action": null
+}

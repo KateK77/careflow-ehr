@@ -1,0 +1,83 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-257",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:20:10.689233-06:00",
+  "finished_at": "2026-12-22T02:28:03.985141-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "billing.demo",
+    "hospital.demo"
+  ],
+  "roles": [
+    "Physician",
+    "BillingStaff",
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/7/",
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/",
+    "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
+    "http://127.0.0.1:8015/app/billing/payments/1/",
+    "http://127.0.0.1:8015/app/patients/1/inpatient/stays/6/"
+  ],
+  "before_state": "Recorded environment timezoneAmerica/Chicago. Use persisted Dec21/22 near-midnight fixtureevents and known appointment/nursing/lab/ledger/hospitaltimes; distinguish observation, scheduled andrecorded/actiontimestamps. Readonly.",
+  "after_state": "All fixtures unchanged; SOAP6 Draft v1, encounter6 In progress v1. Timestamp observations agree with America/Chicago.",
+  "actual_actions": [
+    "Read appointment7 history spanning local midnight.",
+    "Read nursing assessment2 and lab f94e specimen/report/audit times.",
+    "Read stay6 and statement1 ledger.",
+    "Read encounter6 empty nursing section; no mutation."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-257-AC01",
+      "status": "PASS",
+      "actual_observation": "Configured America/Chicago matches CST in appointment, nursing, lab and hospital UI. Appointment 7 booking Dec21 23:55:23 and arrival Dec22 00:27:06 retain the midnight date boundary; its scheduled time is Dec22 11:00. Ledger records Dec22 12:15\u201312:22 a.m. and 2:17 a.m. consistent with recorded local execution times, although its display omits a timezone suffix. No cross-module UTC/local date shift observed.",
+      "evidence_paths": [
+        "evidence/CFE3-257/01-midnight-appointment-history.jpg",
+        "evidence/CFE3-257/03-nursing-action-times.jpg",
+        "evidence/CFE3-257/04-specimen-observation-time.jpg",
+        "evidence/CFE3-257/05-hospital-event-times.jpg",
+        "evidence/CFE3-256/06-billing-reversal-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-257-AC02",
+      "status": "PASS",
+      "actual_observation": "Nursing observation 22:57:00 is distinguished from recorded 22:57:39 and corrected 22:58:06 on Dec21. Lab collection observed 01:25:13 differs from audit collection action 01:25:26; report entered/published times are separate (r3 01:48:36/01:48:55). Hospital admission/transfer/discharge events and ledger Recorded column identify action times.",
+      "evidence_paths": [
+        "evidence/CFE3-257/02-nursing-observation-baseline.jpg",
+        "evidence/CFE3-257/03-nursing-action-times.jpg",
+        "evidence/CFE3-257/04-specimen-observation-time.jpg",
+        "evidence/CFE3-256/02-lab-published-revisions.jpg",
+        "evidence/CFE3-257/05-hospital-event-times.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-257-AC03",
+      "status": "PASS",
+      "actual_observation": "Patient2 encounter6 displays no rooming assessment and no vital-sign observations, without inferred observation times; real encounter and draft-note times remain separately identified. Internal timestamp storage is outside CUA scope and not claimed verified.",
+      "evidence_paths": [
+        "evidence/CFE3-257/06-missing-observations-have-no-time.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-257/01-midnight-appointment-history.jpg",
+    "evidence/CFE3-257/02-nursing-observation-baseline.jpg",
+    "evidence/CFE3-257/03-nursing-action-times.jpg",
+    "evidence/CFE3-257/04-specimen-observation-time.jpg",
+    "evidence/CFE3-257/05-hospital-event-times.jpg",
+    "evidence/CFE3-257/06-missing-observations-have-no-time.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue remaining authorization and failed-command cases; do not replay existing writes.",
+  "possible_committed_action": null
+}

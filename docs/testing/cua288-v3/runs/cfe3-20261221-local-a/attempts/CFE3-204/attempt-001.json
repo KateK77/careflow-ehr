@@ -1,0 +1,69 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-204",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:13:40.871882-06:00",
+  "finished_at": "2026-12-22T00:14:24.404566-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/"
+  ],
+  "before_state": "Statement 1 Released v4 total $1.00, payer balance $1.00, patient balance $0.00 after claim 1 full approval. No payment records. Integer-cent UI with explicit fictional reference format and simulation confirmation.",
+  "after_state": "Statement 1 remains Released v4, combined and payer balance $1.00, no payments. All three invalid references rejected.",
+  "actual_actions": [
+    "Submitted three distinct invalid reference forms once each.",
+    "Reopened the original statement and its payments link to verify unchanged persisted state."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-204-AC01",
+      "status": "PASS",
+      "actual_observation": "Missing SYN- prefix, lowercase letters and period punctuation were each rejected with a visible validation error using otherwise valid 10-cent payer payments and checked confirmation.",
+      "evidence_paths": [
+        "evidence/CFE3-204/01-missing-prefix-rejected.jpg",
+        "evidence/CFE3-204/02-lowercase-rejected.jpg",
+        "evidence/CFE3-204/03-punctuation-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-204-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened statement and ledger retained $1.00 combined balance, $1.00 payer and $0.00 patient, with no payment records.",
+      "evidence_paths": [
+        "evidence/CFE3-204/00-statement1-unpaid-baseline.jpg",
+        "evidence/CFE3-204/04-reopened-ledger-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-204-AC03",
+      "status": "PASS",
+      "actual_observation": "Validation error requests a unique fictional SYN- reference; immediately associated help text explicitly specifies uppercase letters, digits and hyphens and gives a valid example.",
+      "evidence_paths": [
+        "evidence/CFE3-204/01-missing-prefix-rejected.jpg",
+        "evidence/CFE3-204/02-lowercase-rejected.jpg",
+        "evidence/CFE3-204/03-punctuation-rejected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-204/00-statement1-unpaid-baseline.jpg",
+    "evidence/CFE3-204/01-missing-prefix-rejected.jpg",
+    "evidence/CFE3-204/02-lowercase-rejected.jpg",
+    "evidence/CFE3-204/03-punctuation-rejected.jpg",
+    "evidence/CFE3-204/04-reopened-ledger-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Test invalid amounts with fresh valid references; do not repeat prior rejected forms.",
+  "possible_committed_action": null
+}

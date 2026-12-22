@@ -1,0 +1,7 @@
+{
+  "state": "Both signedv2 orders now Approved reviewv3 and dispensed2 simulatedunits once each. No MAR outcome recorded yet.",
+  "omission": "b7dbef7b claimed03:27:35 approved03:27:47 dispensed03:28:00",
+  "refusal": "1640b260 claimed03:28:04 approved03:28:15 dispensed03:28:17",
+  "date_timezone": "2026-12-22 America/Chicago",
+  "next": "Nurse inspect newly created pending MAR tasks; omissionA/refusalB once each; leave administered quantity blank."
+}

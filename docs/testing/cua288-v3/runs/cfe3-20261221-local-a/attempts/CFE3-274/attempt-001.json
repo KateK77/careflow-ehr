@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-274",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "finished_at": "2026-12-22T11:52:48.680Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/7a7c0eb9-14dc-4c19-9f87-701aad4eb201/",
+    "http://127.0.0.1:8015/app/medication-orders/36495b40-d735-4a59-a80e-923b5efb3e5e/",
+    "http://127.0.0.1:8015/app/imaging/orders/6/"
+  ],
+  "before_state": "Current-catalog encounter8 drafts from checkpoint274: lab7a7c0eb9 v1, medication36495b40 v1, imaging6 v1. Loaded genuine old submit/sign forms before editing each draft.",
+  "after_state": "All three old reviews rejected with explicit record changed/reload conflict. Freshly reviewed D2 saved once: lab Submittedv3 at05:50:47 with one pending specimen f806a1d9-d813-4caf-bf44-602523ccec19; medication Signedv3 at05:51:39 awaiting claim; imaging6 Signedv3 at05:52. Updated CFE3-274 D2 reason/instructions/indication preserved with original draft and edit history.",
+  "actual_actions": [
+    "For each domain loaded genuine D1 review in separate tab.",
+    "Saved one supported text-field edit as D2.",
+    "Submitted stale review once and observed application version conflict without role switching.",
+    "Freshly reviewed and explicitly committed current D2 once; refreshed persisted detail/history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-274-AC01",
+      "status": "PASS",
+      "actual_observation": "Lab, medication and imaging stale reviews each returned explicit record changed/reload conflict; D2 remained current draft. No CSRF/session switch confound and no old content overwrite.",
+      "evidence_paths": [
+        "evidence/CFE3-274/04-old-lab-denied.jpg",
+        "evidence/CFE3-274/10-old-medication-denied.jpg",
+        "evidence/CFE3-274/14-old-imaging-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-274-AC02",
+      "status": "PASS",
+      "actual_observation": "Fresh review committed each D2 once as v3 with intended CFE3-274 updated text. Lab has one pending specimen, medication one signature05:51:39, imaging one signature05:52; original creation and edit histories remain. Lab intentional-repeat confirmation was explicitly recorded because another same-panel draft exists.",
+      "evidence_paths": [
+        "evidence/CFE3-274/05-fresh-lab-review.jpg",
+        "evidence/CFE3-274/06-lab-single-submission.jpg",
+        "evidence/CFE3-274/11-medication-single-signature.jpg",
+        "evidence/CFE3-274/15-imaging-single-signature.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-274/01-old-lab-review.jpg",
+    "evidence/CFE3-274/02-old-lab-confirmation.jpg",
+    "evidence/CFE3-274/03-lab-v2-draft.jpg",
+    "evidence/CFE3-274/04-old-lab-denied.jpg",
+    "evidence/CFE3-274/05-fresh-lab-review.jpg",
+    "evidence/CFE3-274/06-lab-single-submission.jpg",
+    "evidence/CFE3-274/07-old-medication-review.jpg",
+    "evidence/CFE3-274/08-medication-v2-draft.jpg",
+    "evidence/CFE3-274/09-medication-denial-context.jpg",
+    "evidence/CFE3-274/10-old-medication-denied.jpg",
+    "evidence/CFE3-274/11-medication-single-signature.jpg",
+    "evidence/CFE3-274/12-old-imaging-form.jpg",
+    "evidence/CFE3-274/13-imaging-v2-draft.jpg",
+    "evidence/CFE3-274/14-old-imaging-denied.jpg",
+    "evidence/CFE3-274/15-imaging-single-signature.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all successful writes. Continue only unfinished frozen cases. Never replay an uncertain submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps America/Chicago."
+}

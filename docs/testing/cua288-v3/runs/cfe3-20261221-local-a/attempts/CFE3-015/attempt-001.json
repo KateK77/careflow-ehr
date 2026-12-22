@@ -1,0 +1,60 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-015",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:08:09.799890-06:00",
+  "finished_at": "2026-12-21T15:10:12.741045-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.015.aaaaaaaaaaaaaaaaaaaaaaaaaaz"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "34 charts. A fresh41-character username will be entered through ordinary signup UI.",
+  "after_state": "Rejected signup(s), no visible chart increase; Administrator reviewing count34.",
+  "actual_actions": [
+    "Submitted case-specific invalid value(s) through visible signup controls.",
+    "Inspected and captured each validation response.",
+    "Reconciled unchanged Administrator patient count34."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-015-AC01",
+      "status": "PASS",
+      "actual_observation": "Full41-character input produced at-most40 error explicitly stating41; no silent truncation. Signup form was reopened cleanly.",
+      "evidence_paths": [
+        "evidence/CFE3-015/02-length-error.jpg",
+        "evidence/CFE3-015/03-truncated-login-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-015-AC02",
+      "status": "PASS",
+      "actual_observation": "The40-character prefix login was denied and patient count remained34 after negative submissions; no substitute or additional chart was visible.",
+      "evidence_paths": [
+        "evidence/CFE3-015/02-length-error.jpg",
+        "evidence/CFE3-015/03-truncated-login-denied.jpg",
+        "evidence/CFE3-014/05-count-after.jpg",
+        "evidence/registration/negative-cases-count-34.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-015/02-length-error.jpg",
+    "evidence/CFE3-015/03-truncated-login-denied.jpg",
+    "evidence/registration/negative-cases-count-34.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat completed rejection variants.",
+  "possible_committed_action": null
+}

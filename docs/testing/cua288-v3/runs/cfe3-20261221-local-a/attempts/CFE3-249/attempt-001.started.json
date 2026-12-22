@@ -1,0 +1,34 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-249",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:40:26.017635-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "lab.demo",
+    "patient1.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Laboratory",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/"
+  ],
+  "before_state": "Patient1 lab order f94e6412-0359-46fc-8d6b-3caf446cb5b0 Final r1 24.50 demo-U published 01:26:33 CST, unreviewed/unreleased; encounter 4 Completed. Prepare explicit r1 release/ack before r2 correction.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

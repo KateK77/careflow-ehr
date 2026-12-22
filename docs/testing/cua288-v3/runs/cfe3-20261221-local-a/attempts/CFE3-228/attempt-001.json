@@ -1,0 +1,83 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-228",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:55:06.070097-06:00",
+  "finished_at": "2026-12-22T00:56:36.630450-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/inpatient/admissions/",
+    "http://127.0.0.1:8015/app/inpatient/capacity/"
+  ],
+  "before_state": "Only Stay 1 / Bed A is occupied. Beds B/C are available. Separate Demo04 and Demo05 requests will target Bed B in two actual tabs.",
+  "after_state": "Request 2 Admitted / Stay 2 v1 Demo04 in Bed B at 00:55 CST. Request 3 Demo05 Pending with no stay. Stay 1 Demo03 Bed A unchanged; Bed C free.",
+  "actual_actions": [
+    "Created separate Requests 2 and 3 for Demo04 and Demo05 with CFE3-228 tags.",
+    "Held both real forms targeting Bed B with physician.demo and confirmation checked.",
+    "Submitted contender A once, then deliberately stale B once as specified.",
+    "Reopened losing request, winning stay, capacity and dashboard; closed stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-228-AC01",
+      "status": "PASS",
+      "actual_observation": "Two real pending admissions selected the same available Bed B. Request 2 / Demo04 succeeded once, creating Stay 2 v1; Request 3 / Demo05 failed. Only Stay 2 occupies Bed B.",
+      "evidence_paths": [
+        "evidence/CFE3-228/03-contender-b-confirmed.jpg",
+        "evidence/CFE3-228/04-contender-a-confirmed.jpg",
+        "evidence/CFE3-228/05-winner-admitted.jpg",
+        "evidence/CFE3-228/06-loser-denied.jpg",
+        "evidence/CFE3-228/07-loser-still-pending.jpg",
+        "evidence/CFE3-228/08-winner-stay.jpg",
+        "evidence/CFE3-228/09-capacity.jpg",
+        "evidence/CFE3-228/10-no-loser-stay.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-228-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened Request 3 remained Pending with only its requested event and no Stay link. Dashboard contains only pre-existing Stay 1 and winning Stay 2; capacity shows A/B Occupied and C Available.",
+      "evidence_paths": [
+        "evidence/CFE3-228/07-loser-still-pending.jpg",
+        "evidence/CFE3-228/08-winner-stay.jpg",
+        "evidence/CFE3-228/09-capacity.jpg",
+        "evidence/CFE3-228/10-no-loser-stay.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-228-AC03",
+      "status": "PASS",
+      "actual_observation": "Stale competing submission returned The selected record is unavailable. No server crash or partial admission was visible.",
+      "evidence_paths": [
+        "evidence/CFE3-228/06-loser-denied.jpg",
+        "evidence/CFE3-228/07-loser-still-pending.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-228/01-contender-b-before.jpg",
+    "evidence/CFE3-228/02-contender-a-before.jpg",
+    "evidence/CFE3-228/03-contender-b-confirmed.jpg",
+    "evidence/CFE3-228/04-contender-a-confirmed.jpg",
+    "evidence/CFE3-228/05-winner-admitted.jpg",
+    "evidence/CFE3-228/06-loser-denied.jpg",
+    "evidence/CFE3-228/07-loser-still-pending.jpg",
+    "evidence/CFE3-228/08-winner-stay.jpg",
+    "evidence/CFE3-228/09-capacity.jpg",
+    "evidence/CFE3-228/10-no-loser-stay.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-229 uses a new Demo06 request for Bed C; do not retry Request 3.",
+  "possible_committed_action": null
+}

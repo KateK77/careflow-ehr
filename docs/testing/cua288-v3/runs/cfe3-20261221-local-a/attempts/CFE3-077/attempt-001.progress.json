@@ -1,0 +1,55 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-077",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:05:33.422496-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/4/",
+    "http://127.0.0.1:8015/app/patients/31/"
+  ],
+  "before_state": "A-02 mainjourney will use patient42CUA-C174A-063v2 and authorized seedphysician. Patient42 noappointments as060reconciliation. Book futureclinic-local slot after reviewing current schedule;retain cancelledoriginal then distinctrebooking forA-02.",
+  "after_state": "CONFIRMED COMMIT: appointment4 exists. Do not book again. Persistence refresh/agenda/reopen pending.",
+  "actual_actions": [
+    "Before booking, changedmainjourneyfixturefrom42to31foractualportalbinding;42unchangedA-01.",
+    "Read existing3appointments anddurationbounds5-240step5.",
+    "Reviewed31/physician.demo/2026-12-21 18:30CST/30minutes/CUA A02visit.",
+    "ClickedConfirmonce; observedAppointment4Scheduledv1andbookingaudit17:07:07CSTFrontDesk."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-077-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": null,
+      "evidence_paths": []
+    },
+    {
+      "criterion_id": "CFE3-077-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": null,
+      "evidence_paths": []
+    },
+    {
+      "criterion_id": "CFE3-077-AC03",
+      "status": "UNVERIFIED",
+      "actual_observation": null,
+      "evidence_paths": []
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Read-only refresh andagenda comparison; neverrepeatconfirmation.",
+  "possible_committed_action": null
+}

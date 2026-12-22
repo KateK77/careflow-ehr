@@ -1,0 +1,40 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-029",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:23:36.029130-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "cfe.c174a.029.phys",
+    "cfe.c174a.029.nurse",
+    "cfe.c174a.029.front",
+    "cfe.c174a.029.lab",
+    "cfe.c174a.029.pharm",
+    "cfe.c174a.029.bill",
+    "cfe.c174a.029.rad",
+    "cfe.c174a.029.hosp",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/",
+    "http://127.0.0.1:8015/accounts/register/staff/"
+  ],
+  "before_state": "Staff account application queue shows No staff applications yet, Page1of1. All8 names fresh and unsubmitted.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

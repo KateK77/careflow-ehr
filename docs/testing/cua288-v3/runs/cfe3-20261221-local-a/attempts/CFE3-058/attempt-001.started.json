@@ -1,0 +1,40 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-058",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.151161-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo",
+    "lab.demo",
+    "pharmacist.demo",
+    "billing.demo",
+    "radiology.demo",
+    "hospital.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Authorized synthetic role sessions"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

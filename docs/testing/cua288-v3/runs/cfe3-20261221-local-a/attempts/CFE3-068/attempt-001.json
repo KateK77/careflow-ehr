@@ -1,0 +1,61 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-068",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:49:01.134504-06:00",
+  "finished_at": "2026-12-21T16:52:03.215545-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/47/"
+  ],
+  "before_state": "46patients. Fresh originalMRNCUA-C174A-068; second form changes only MRN letter case to cua-c174a-068; preserve identity so only MRN case varies.",
+  "after_state": "Patient47CUA-C174A-068 unchangedv1;47patients.",
+  "actual_actions": [
+    "Created/refreshed original47.",
+    "Submitted one new form varying MRNlettercase only.",
+    "Recorded MRN-field collision and duplicate warning without confirming or resubmitting.",
+    "Reopened unique directory result."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-068-AC01",
+      "status": "PASS",
+      "actual_observation": "OriginalCUA-C174A-068 followed by lowercasecua-c174a-068 in otherwise identical new form returned explicit MRN-field error 'A patient with this MRN already exists.' Potential identity warning also appeared.",
+      "evidence_paths": [
+        "evidence/CFE3-068/02-lowercase-input.jpg",
+        "evidence/CFE3-068/04-mrn-field-error.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-068-AC02",
+      "status": "PASS",
+      "actual_observation": "Lowercase directory search returned exactly originalpatient47. Reopened record retainedv1, name/DOB/Other and original16:49:32audit; no extra visible record. Database-boundary verification remains out of CUA scope.",
+      "evidence_paths": [
+        "evidence/CFE3-068/05-one-original-in-directory.jpg",
+        "evidence/CFE3-068/06-original-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-068/01-original-persisted.jpg",
+    "evidence/CFE3-068/02-lowercase-input.jpg",
+    "evidence/CFE3-068/03-case-collision-rejected.jpg",
+    "evidence/CFE3-068/04-mrn-field-error.jpg",
+    "evidence/CFE3-068/05-one-original-in-directory.jpg",
+    "evidence/CFE3-068/06-original-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "069 explicit identity-duplicate review with distinct MRNs.",
+  "possible_committed_action": null
+}

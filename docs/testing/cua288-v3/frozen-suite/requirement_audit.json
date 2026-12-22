@@ -1,0 +1,1006 @@
+{
+  "method": "Manual source-clause and role-table review against actual case steps/criteria, followed by deduplication and cross-file validation. Mapping alone is not acceptance evidence.",
+  "source_sha256": "098a2c03fad64418289e646812ce26c9aa16e47624a0628f187b45f519dade72",
+  "requirements": [
+    {
+      "requirement_id": "V3-01",
+      "scope": "UI",
+      "reviewed_facets": "Blue primary styling ; professional typography/neutral surfaces ; success-warning-error styling ; original identity ; visible demo notice",
+      "baseline_case_ids": "CFE3-001;CFE3-009",
+      "revised_case_ids": "CFE3-001;CFE3-009",
+      "affected_case_ids": "CFE3-001;CFE3-009",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-02",
+      "scope": "UI",
+      "reviewed_facets": "Four public paths ; registration links on each login ; real patient/staff authentication ; portal/session separation",
+      "baseline_case_ids": "CFE3-001;CFE3-002;CFE3-049;CFE3-050;CFE3-051;CFE3-060",
+      "revised_case_ids": "CFE3-001;CFE3-002;CFE3-049;CFE3-050;CFE3-051;CFE3-060;CFE3-262",
+      "affected_case_ids": "CFE3-001;CFE3-002;CFE3-262",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-03",
+      "scope": "UI",
+      "reviewed_facets": "Responsive grouped staff shell ; role/location ; independent patient shell ; actual dashboard counts and authorized local agenda ; usable request entry ; no fake records or placeholder actions",
+      "baseline_case_ids": "CFE3-003;CFE3-004;CFE3-005;CFE3-006;CFE3-007;CFE3-010",
+      "revised_case_ids": "CFE3-003;CFE3-004;CFE3-005;CFE3-006;CFE3-007;CFE3-010;CFE3-286",
+      "affected_case_ids": "CFE3-003;CFE3-004;CFE3-005;CFE3-006;CFE3-286",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-04",
+      "scope": "UI",
+      "reviewed_facets": "Compact patient/appointment tables ; readable MRNs/status ; grouped demographics ; View Patient ; mobile navigation and contained scrolling ; no four-role-only wording",
+      "baseline_case_ids": "CFE3-003;CFE3-004;CFE3-008;CFE3-076",
+      "revised_case_ids": "CFE3-003;CFE3-004;CFE3-008;CFE3-076",
+      "affected_case_ids": "CFE3-003;CFE3-004;CFE3-008",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-05",
+      "scope": "MIXED",
+      "reviewed_facets": "Username character and length contract ; uniqueness including case-insensitive behavior ; both password fields and explicit unchecked consent ; Django password validation ; server uniqueness enforcement is not proven by UI",
+      "baseline_case_ids": "CFE3-011;CFE3-012;CFE3-013;CFE3-014;CFE3-015;CFE3-016;CFE3-017;CFE3-018;CFE3-019;CFE3-020;CFE3-021;CFE3-022;CFE3-023;CFE3-024;CFE3-025;CFE3-026;CFE3-027;CFE3-031",
+      "revised_case_ids": "CFE3-011;CFE3-012;CFE3-013;CFE3-014;CFE3-015;CFE3-016;CFE3-017;CFE3-018;CFE3-019;CFE3-020;CFE3-021;CFE3-022;CFE3-023;CFE3-024;CFE3-025;CFE3-026;CFE3-027;CFE3-031;CFE3-288",
+      "affected_case_ids": "CFE3-011;CFE3-031;CFE3-288",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-06",
+      "scope": "MIXED",
+      "reviewed_facets": "New fictional chart/MRN/placeholders ; no attachment by identity or URL hints ; visible account/enrollment/history linkage ; hidden transactional atomicity excluded",
+      "baseline_case_ids": "CFE3-011;CFE3-020;CFE3-028",
+      "revised_case_ids": "CFE3-011;CFE3-020;CFE3-028;CFE3-263;CFE3-287",
+      "affected_case_ids": "CFE3-011;CFE3-263;CFE3-287",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-07",
+      "scope": "MIXED",
+      "reviewed_facets": "Immediate valid patient login and own chart ; invalid signup field errors/no echoed secrets ; visible no-partial-record checks ; hidden rollback excluded",
+      "baseline_case_ids": "CFE3-011;CFE3-014;CFE3-015;CFE3-018;CFE3-019;CFE3-021;CFE3-022;CFE3-023;CFE3-024;CFE3-025;CFE3-026;CFE3-027;CFE3-028",
+      "revised_case_ids": "CFE3-011;CFE3-014;CFE3-015;CFE3-018;CFE3-019;CFE3-021;CFE3-022;CFE3-023;CFE3-024;CFE3-025;CFE3-026;CFE3-027;CFE3-028;CFE3-287",
+      "affected_case_ids": "CFE3-011;CFE3-287",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-08",
+      "scope": "UI",
+      "reviewed_facets": "Eight requested staff roles ; credential/consent form ; no public administrator/superuser/server privilege grant",
+      "baseline_case_ids": "CFE3-029;CFE3-030;CFE3-031;CFE3-032",
+      "revised_case_ids": "CFE3-029;CFE3-030;CFE3-031;CFE3-032;CFE3-261",
+      "affected_case_ids": "CFE3-031;CFE3-261",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-09",
+      "scope": "MIXED",
+      "reviewed_facets": "Pending/inactive registration and clear approval guidance ; no effective clinical access ; visible enrollment preserved ; hidden group membership not inferred",
+      "baseline_case_ids": "CFE3-029;CFE3-031;CFE3-033;CFE3-047",
+      "revised_case_ids": "CFE3-029;CFE3-031;CFE3-033;CFE3-047;CFE3-261",
+      "affected_case_ids": "CFE3-031;CFE3-261",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-10",
+      "scope": "MIXED",
+      "reviewed_facets": "Administrator/current-version/reason ; requested versus granted supported role ; exact intended activation ; rejection retained ; stale/self/conflicting/incompatible checks ; backend transactions excluded",
+      "baseline_case_ids": "CFE3-036;CFE3-037;CFE3-038;CFE3-039;CFE3-040;CFE3-041;CFE3-042;CFE3-043;CFE3-044;CFE3-045;CFE3-047;CFE3-048",
+      "revised_case_ids": "CFE3-036;CFE3-037;CFE3-038;CFE3-039;CFE3-040;CFE3-041;CFE3-042;CFE3-043;CFE3-044;CFE3-045;CFE3-047;CFE3-048",
+      "affected_case_ids": "CFE3-036;CFE3-037;CFE3-048",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-11",
+      "scope": "UI",
+      "reviewed_facets": "Correct pending credentials give unauthenticated guidance ; wrong/unknown/rejected/unrelated inactive failures stay generic ; patient login does not expose staff status",
+      "baseline_case_ids": "CFE3-033;CFE3-034;CFE3-035;CFE3-038;CFE3-046",
+      "revised_case_ids": "CFE3-033;CFE3-034;CFE3-035;CFE3-038;CFE3-046",
+      "affected_case_ids": "",
+      "audit_disposition": "RETAINED_AFTER_FACET_REVIEW",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-12",
+      "scope": "MIXED",
+      "reviewed_facets": "Original credentials/binding preserved through ordinary flows ; no advertised email recovery/password-change ; account signup is not proof of professional identity ; code-change preservation is outside this run",
+      "baseline_case_ids": "CFE3-002;CFE3-020;CFE3-032;CFE3-037;CFE3-062",
+      "revised_case_ids": "CFE3-002;CFE3-020;CFE3-032;CFE3-037;CFE3-062;CFE3-261;CFE3-288",
+      "affected_case_ids": "CFE3-002;CFE3-037;CFE3-261;CFE3-288",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-13",
+      "scope": "UI",
+      "reviewed_facets": "Clinical chart registration differs from account signup ; identity/contact grouping ; keyboard Sex including Unknown ; conditional duplicate review ; confirmations never auto-selected",
+      "baseline_case_ids": "CFE3-027;CFE3-063;CFE3-064;CFE3-066;CFE3-069;CFE3-070;CFE3-075",
+      "revised_case_ids": "CFE3-008;CFE3-027;CFE3-063;CFE3-064;CFE3-066;CFE3-069;CFE3-070;CFE3-075;CFE3-264",
+      "affected_case_ids": "CFE3-008;CFE3-063;CFE3-264",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-14",
+      "scope": "UI",
+      "reviewed_facets": "Optional search distinct from required patient/physician/start/review ; review-confirm booking linkage ; Scheduled/check-in and visible audit persistence",
+      "baseline_case_ids": "CFE3-077;CFE3-078;CFE3-079;CFE3-084;CFE3-089",
+      "revised_case_ids": "CFE3-077;CFE3-078;CFE3-079;CFE3-084;CFE3-089",
+      "affected_case_ids": "",
+      "audit_disposition": "RETAINED_AFTER_FACET_REVIEW",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-15",
+      "scope": "UI",
+      "reviewed_facets": "Readable validation/audits and retained input ; resolved problem state ; structured previews ; no duplicate errors/internal keys/mojibake/obsolete availability ; singular/plural ; fictional guidance ; historical content preserved",
+      "baseline_case_ids": "CFE3-008;CFE3-010;CFE3-075;CFE3-114;CFE3-115;CFE3-119;CFE3-127;CFE3-131;CFE3-152;CFE3-163;CFE3-256;CFE3-257;CFE3-258",
+      "revised_case_ids": "CFE3-008;CFE3-010;CFE3-075;CFE3-114;CFE3-115;CFE3-119;CFE3-127;CFE3-131;CFE3-152;CFE3-163;CFE3-256;CFE3-257;CFE3-258;CFE3-286",
+      "affected_case_ids": "CFE3-008;CFE3-152;CFE3-286",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-16",
+      "scope": "MIXED",
+      "reviewed_facets": "Visible enrollment/account-event decisions and optimistic review behavior ; account schema/request buckets and internal transactional implementation excluded",
+      "baseline_case_ids": "CFE3-028;CFE3-041;CFE3-042",
+      "revised_case_ids": "CFE3-011;CFE3-028;CFE3-041;CFE3-042;CFE3-261;CFE3-288",
+      "affected_case_ids": "CFE3-011;CFE3-261;CFE3-288",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-17",
+      "scope": "MIXED",
+      "reviewed_facets": "Bounded ordinary login/signup UI behavior under approved isolated caps ; safe observed error responses ; secure password storage/CSRF/proxy trust/bucket implementation excluded",
+      "baseline_case_ids": "CFE3-259",
+      "revised_case_ids": "CFE3-259",
+      "affected_case_ids": "",
+      "audit_disposition": "RETAINED_AFTER_FACET_REVIEW",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-18",
+      "scope": "OPS",
+      "reviewed_facets": "Fresh-only local preview and private demo password ; basic synthetic seed not all advanced queues ; recorded startup support only, no operational verification suite",
+      "baseline_case_ids": "",
+      "revised_case_ids": "",
+      "affected_case_ids": "",
+      "audit_disposition": "SCOPE_OR_GOVERNANCE_BOUNDARY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-19",
+      "scope": "OPS",
+      "reviewed_facets": "Separate hardened host configuration, secure cookies/CSRF and persistent/static paths ; no email service ; source link is not deployment ; excluded from CUA execution",
+      "baseline_case_ids": "",
+      "revised_case_ids": "",
+      "affected_case_ids": "",
+      "audit_disposition": "SCOPE_OR_GOVERNANCE_BOUNDARY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-20",
+      "scope": "OPS",
+      "reviewed_facets": "Historical host provenance ; fresh hosted provisioning and capacity/renewal ; no paid operations authorized ; no claim historical host is current test target",
+      "baseline_case_ids": "",
+      "revised_case_ids": "",
+      "affected_case_ids": "",
+      "audit_disposition": "SCOPE_OR_GOVERNANCE_BOUNDARY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-21",
+      "scope": "GOV",
+      "reviewed_facets": "No implied visitor isolation/reset/passwordless public roles ; no publishing private credentials or relabeling access restrictions",
+      "baseline_case_ids": "",
+      "revised_case_ids": "",
+      "affected_case_ids": "",
+      "audit_disposition": "SCOPE_OR_GOVERNANCE_BOUNDARY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-01",
+      "scope": "MIXED",
+      "reviewed_facets": "Observed GET/form authorization ; wrong role/patient/encounter and real stale form commands ; arbitrary crafted POST/service enforcement excluded",
+      "baseline_case_ids": "CFE3-040;CFE3-048;CFE3-052;CFE3-053;CFE3-054;CFE3-055;CFE3-056;CFE3-057;CFE3-058;CFE3-059;CFE3-061;CFE3-116;CFE3-140;CFE3-161;CFE3-182;CFE3-185;CFE3-199",
+      "revised_case_ids": "CFE3-040;CFE3-048;CFE3-052;CFE3-053;CFE3-054;CFE3-055;CFE3-056;CFE3-057;CFE3-058;CFE3-059;CFE3-061;CFE3-116;CFE3-140;CFE3-161;CFE3-182;CFE3-185;CFE3-199;CFE3-266;CFE3-267;CFE3-268;CFE3-277;CFE3-278;CFE3-279",
+      "affected_case_ids": "CFE3-048;CFE3-055;CFE3-056;CFE3-057;CFE3-059;CFE3-061;CFE3-161;CFE3-266;CFE3-267;CFE3-268;CFE3-277;CFE3-278;CFE3-279",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-02",
+      "scope": "UI",
+      "reviewed_facets": "Broad permitted read scopes preserved ; physician authoring and specialist assignment narrower ; no universal least-privilege/tenant-isolation claim",
+      "baseline_case_ids": "CFE3-006;CFE3-053;CFE3-056;CFE3-059",
+      "revised_case_ids": "CFE3-006;CFE3-053;CFE3-055;CFE3-056;CFE3-059;CFE3-267",
+      "affected_case_ids": "CFE3-006;CFE3-055;CFE3-056;CFE3-059;CFE3-267",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-03",
+      "scope": "MIXED",
+      "reviewed_facets": "Protected one-patient account binding ; wrong portal/incompatible membership/role-looking name grants nothing ; hidden binding implementation excluded",
+      "baseline_case_ids": "CFE3-035;CFE3-045;CFE3-050;CFE3-051;CFE3-052;CFE3-062",
+      "revised_case_ids": "CFE3-035;CFE3-045;CFE3-050;CFE3-051;CFE3-052;CFE3-062;CFE3-262;CFE3-263;CFE3-277;CFE3-279;CFE3-287",
+      "affected_case_ids": "CFE3-262;CFE3-263;CFE3-277;CFE3-279;CFE3-287",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-04",
+      "scope": "MIXED",
+      "reviewed_facets": "Required identity ; optional gender/contact/address/emergency contact ; derived age ; date/value validation ; MRN case-insensitive collision through UI ; database-boundary enforcement excluded",
+      "baseline_case_ids": "CFE3-054;CFE3-063;CFE3-064;CFE3-065;CFE3-066;CFE3-067;CFE3-068;CFE3-074",
+      "revised_case_ids": "CFE3-054;CFE3-063;CFE3-064;CFE3-065;CFE3-066;CFE3-067;CFE3-068;CFE3-074;CFE3-263",
+      "affected_case_ids": "CFE3-063;CFE3-263",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-05",
+      "scope": "UI",
+      "reviewed_facets": "Real populated directory ; supported search/filter ; details/edit ; no-results versus actually empty states ; persistent name/MRN context",
+      "baseline_case_ids": "CFE3-071;CFE3-072;CFE3-073;CFE3-076",
+      "revised_case_ids": "CFE3-071;CFE3-072;CFE3-073;CFE3-076",
+      "affected_case_ids": "CFE3-072",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-06",
+      "scope": "MIXED",
+      "reviewed_facets": "Potential duplicate warning without merging ; explicit detector-triggered review on relevant create/edit ; visible create/update audit and refresh ; hidden commits excluded",
+      "baseline_case_ids": "CFE3-063;CFE3-067;CFE3-068;CFE3-069;CFE3-070;CFE3-073;CFE3-074",
+      "revised_case_ids": "CFE3-063;CFE3-067;CFE3-068;CFE3-069;CFE3-070;CFE3-073;CFE3-074;CFE3-264",
+      "affected_case_ids": "CFE3-063;CFE3-264",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-07",
+      "scope": "UI",
+      "reviewed_facets": "Patient/authorized physician/start/duration/type/reason ; optional search ; review ; conflict and input validation ; rejected booking absent",
+      "baseline_case_ids": "CFE3-077;CFE3-078;CFE3-079;CFE3-080;CFE3-081;CFE3-082;CFE3-083;CFE3-084;CFE3-086;CFE3-088;CFE3-093;CFE3-188;CFE3-189",
+      "revised_case_ids": "CFE3-077;CFE3-078;CFE3-079;CFE3-080;CFE3-081;CFE3-082;CFE3-083;CFE3-084;CFE3-086;CFE3-088;CFE3-093;CFE3-188;CFE3-189",
+      "affected_case_ids": "CFE3-189",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-08",
+      "scope": "MIXED",
+      "reviewed_facets": "Schedule/reschedule/cancel reason/arrival histories ; cancelled slot reuse ; stale/replay form behavior ; backend receipt implementation excluded",
+      "baseline_case_ids": "CFE3-085;CFE3-086;CFE3-087;CFE3-088;CFE3-090;CFE3-091;CFE3-092;CFE3-190;CFE3-191",
+      "revised_case_ids": "CFE3-085;CFE3-086;CFE3-087;CFE3-088;CFE3-090;CFE3-091;CFE3-092;CFE3-190;CFE3-191",
+      "affected_case_ids": "",
+      "audit_disposition": "RETAINED_AFTER_FACET_REVIEW",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-09",
+      "scope": "UI",
+      "reviewed_facets": "Arrival patient/appointment linkage and current version ; actor/time ; appointment history separate from encounter completion",
+      "baseline_case_ids": "CFE3-089;CFE3-090;CFE3-091;CFE3-094;CFE3-107;CFE3-251",
+      "revised_case_ids": "CFE3-089;CFE3-090;CFE3-091;CFE3-094;CFE3-107;CFE3-251;CFE3-268",
+      "affected_case_ids": "CFE3-268",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-10",
+      "scope": "UI",
+      "reviewed_facets": "Own authorized schedule and recent encounters ; correct current actions ; arrived-only encounter start ; duplicate encounter prevention in UI",
+      "baseline_case_ids": "CFE3-094;CFE3-095;CFE3-096;CFE3-097",
+      "revised_case_ids": "CFE3-005;CFE3-094;CFE3-095;CFE3-096;CFE3-097",
+      "affected_case_ids": "CFE3-005",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-11",
+      "scope": "UI",
+      "reviewed_facets": "All named chart categories ; stable patient context ; timestamps and source ; no invented missing measurements",
+      "baseline_case_ids": "CFE3-076;CFE3-098",
+      "revised_case_ids": "CFE3-076;CFE3-098",
+      "affected_case_ids": "",
+      "audit_disposition": "RETAINED_AFTER_FACET_REVIEW",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-12",
+      "scope": "MIXED",
+      "reviewed_facets": "Four-section versioned SOAP ; author/state/consent ; signature identity/time/version ; read-only signed content ; completion prerequisite ; preservation after downstream work",
+      "baseline_case_ids": "CFE3-053;CFE3-055;CFE3-099;CFE3-100;CFE3-101;CFE3-102;CFE3-103;CFE3-104;CFE3-105;CFE3-106;CFE3-107;CFE3-108;CFE3-124;CFE3-245;CFE3-246;CFE3-247;CFE3-253",
+      "revised_case_ids": "CFE3-053;CFE3-055;CFE3-099;CFE3-100;CFE3-101;CFE3-102;CFE3-103;CFE3-104;CFE3-105;CFE3-106;CFE3-107;CFE3-108;CFE3-124;CFE3-245;CFE3-246;CFE3-247;CFE3-253",
+      "affected_case_ids": "CFE3-055",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-13",
+      "scope": "UI",
+      "reviewed_facets": "Create/view/edit/review for all four history categories ; dates/comments/source/author/review attribution and visible audit",
+      "baseline_case_ids": "CFE3-109;CFE3-110;CFE3-124",
+      "revised_case_ids": "CFE3-109;CFE3-110;CFE3-124",
+      "affected_case_ids": "CFE3-110",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-14",
+      "scope": "UI",
+      "reviewed_facets": "Problem states/dates/optional terminology ; diagnosis classifications and optional correct links ; second primary rejection ; actual resolved label ; owner/in-progress authoring ; no completed modification",
+      "baseline_case_ids": "CFE3-108;CFE3-111;CFE3-112;CFE3-113;CFE3-114;CFE3-115;CFE3-116;CFE3-124",
+      "revised_case_ids": "CFE3-108;CFE3-111;CFE3-112;CFE3-113;CFE3-114;CFE3-115;CFE3-116;CFE3-124;CFE3-265;CFE3-266;CFE3-268",
+      "affected_case_ids": "CFE3-111;CFE3-113;CFE3-265;CFE3-266;CFE3-268",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-15",
+      "scope": "UI",
+      "reviewed_facets": "Allergen/reaction/severity/clinical and verification state/review times ; four distinct assessment states ; contradictions and retained readable errors",
+      "baseline_case_ids": "CFE3-117;CFE3-118;CFE3-119;CFE3-120;CFE3-124",
+      "revised_case_ids": "CFE3-117;CFE3-118;CFE3-119;CFE3-120;CFE3-124",
+      "affected_case_ids": "CFE3-118",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-16",
+      "scope": "UI",
+      "reviewed_facets": "Current/stopped/historical statements and supported updates ; dose/route/frequency/dates ; reported/documented provenance ; review distinct from orders/dispensing/MAR",
+      "baseline_case_ids": "CFE3-121;CFE3-122;CFE3-123;CFE3-124",
+      "revised_case_ids": "CFE3-121;CFE3-122;CFE3-123;CFE3-124",
+      "affected_case_ids": "CFE3-122",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-17",
+      "scope": "UI",
+      "reviewed_facets": "Authorized nursing worklist ; complaint/observation/pain/readiness ; all vital types/units ; recorder/time/patient/appointment ; values and eligible-state checks",
+      "baseline_case_ids": "CFE3-055;CFE3-125;CFE3-126;CFE3-127;CFE3-128;CFE3-129",
+      "revised_case_ids": "CFE3-055;CFE3-125;CFE3-126;CFE3-127;CFE3-128;CFE3-129",
+      "affected_case_ids": "CFE3-055;CFE3-126;CFE3-129",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-18",
+      "scope": "UI",
+      "reviewed_facets": "Longitudinal nursing/version/source history ; latest assessment and vital panel can have different appointment sources",
+      "baseline_case_ids": "CFE3-130;CFE3-131;CFE3-132",
+      "revised_case_ids": "CFE3-130;CFE3-131;CFE3-132",
+      "affected_case_ids": "",
+      "audit_disposition": "RETAINED_AFTER_FACET_REVIEW",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-19",
+      "scope": "UI",
+      "reviewed_facets": "Eligible signed/dispensing context ; nurse/patient verification/time/fictional quantity/outcome ; omission/refusal ; every implemented append-only correction/void action ; simulation",
+      "baseline_case_ids": "CFE3-133;CFE3-134;CFE3-135;CFE3-136;CFE3-137;CFE3-138;CFE3-139;CFE3-250",
+      "revised_case_ids": "CFE3-059;CFE3-133;CFE3-134;CFE3-135;CFE3-136;CFE3-137;CFE3-138;CFE3-139;CFE3-250",
+      "affected_case_ids": "CFE3-059;CFE3-137",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-20",
+      "scope": "MIXED",
+      "reviewed_facets": "Cross-patient/stale/role/ineligible nursing/MAR UI protection ; original correction history and SOAP preservation ; no real treatment advice ; crafted writes excluded",
+      "baseline_case_ids": "CFE3-129;CFE3-132;CFE3-134;CFE3-135;CFE3-137;CFE3-138;CFE3-139;CFE3-140;CFE3-246",
+      "revised_case_ids": "CFE3-061;CFE3-129;CFE3-132;CFE3-134;CFE3-135;CFE3-137;CFE3-138;CFE3-139;CFE3-140;CFE3-246",
+      "affected_case_ids": "CFE3-061;CFE3-129;CFE3-137",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-21",
+      "scope": "MIXED",
+      "reviewed_facets": "Revisioned typed panels ; physician draft edit/review/submit ; explicit repeat confirmation where required ; old snapshots ; stale catalog/draft/replay behavior",
+      "baseline_case_ids": "CFE3-141;CFE3-142;CFE3-143;CFE3-144;CFE3-145;CFE3-248",
+      "revised_case_ids": "CFE3-141;CFE3-142;CFE3-143;CFE3-144;CFE3-145;CFE3-248;CFE3-267;CFE3-268;CFE3-271;CFE3-274",
+      "affected_case_ids": "CFE3-142;CFE3-267;CFE3-268;CFE3-271;CFE3-274",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-22",
+      "scope": "UI",
+      "reviewed_facets": "Patient-confirmed collection/accession/collector/times ; one active attempt even after competition ; receipt/rejection/recollection/cancellation with preserved history ; invalid specimen not reused",
+      "baseline_case_ids": "CFE3-146;CFE3-147;CFE3-148;CFE3-149;CFE3-150",
+      "revised_case_ids": "CFE3-146;CFE3-147;CFE3-148;CFE3-149;CFE3-150;CFE3-269;CFE3-270",
+      "affected_case_ids": "CFE3-269;CFE3-270",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-23",
+      "scope": "UI",
+      "reviewed_facets": "Assigned lab claim/receive/typed values/units/preview/explicit finalize ; required component completeness ; same assigned staff allowed ; entry/finalizer/time/version attribution",
+      "baseline_case_ids": "CFE3-057;CFE3-148;CFE3-151;CFE3-152;CFE3-153;CFE3-154;CFE3-155;CFE3-162",
+      "revised_case_ids": "CFE3-057;CFE3-061;CFE3-148;CFE3-151;CFE3-152;CFE3-153;CFE3-154;CFE3-155;CFE3-162;CFE3-270;CFE3-272",
+      "affected_case_ids": "CFE3-057;CFE3-061;CFE3-152;CFE3-270;CFE3-272",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-24",
+      "scope": "UI",
+      "reviewed_facets": "Independent order/specimen/publication/review state ; saved draft not published history ; legitimate post-encounter processing",
+      "baseline_case_ids": "CFE3-153;CFE3-245;CFE3-248",
+      "revised_case_ids": "CFE3-153;CFE3-245;CFE3-248;CFE3-270",
+      "affected_case_ids": "CFE3-270",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-25",
+      "scope": "UI",
+      "reviewed_facets": "Corrections create new publications ; old revisions/reasons/authors/reviews preserved ; withdrawal not negative ; context-error restriction including previously released patient links",
+      "baseline_case_ids": "CFE3-156;CFE3-157;CFE3-158;CFE3-160;CFE3-248;CFE3-249",
+      "revised_case_ids": "CFE3-156;CFE3-157;CFE3-158;CFE3-160;CFE3-248;CFE3-249;CFE3-272;CFE3-273",
+      "affected_case_ids": "CFE3-157;CFE3-158;CFE3-272;CFE3-273",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-26",
+      "scope": "UI",
+      "reviewed_facets": "Exact-current revision acknowledgement and renewed review ; stale review cannot cover a correction ; authorized reasoned covering reassignment for inactive physician ; original author/reviews and scope preserved",
+      "baseline_case_ids": "CFE3-159;CFE3-160;CFE3-161;CFE3-162;CFE3-249",
+      "revised_case_ids": "CFE3-159;CFE3-160;CFE3-161;CFE3-162;CFE3-249;CFE3-273",
+      "affected_case_ids": "CFE3-161;CFE3-273",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-27",
+      "scope": "UI",
+      "reviewed_facets": "Fictional medication catalog code/revision/form/strength/route/frequency ; compose/edit dose/duration/quantity/instructions ; pre-submit fictional guidance",
+      "baseline_case_ids": "CFE3-163;CFE3-164;CFE3-250",
+      "revised_case_ids": "CFE3-163;CFE3-164;CFE3-250;CFE3-271;CFE3-274",
+      "affected_case_ids": "CFE3-164;CFE3-271;CFE3-274",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-28",
+      "scope": "MIXED",
+      "reviewed_facets": "Physician/encounter/current draft/catalog/consent at signature ; draft and signature history ; signed content preserved ; pre-processing cancellation with reason removes queue entry",
+      "baseline_case_ids": "CFE3-164;CFE3-165;CFE3-166;CFE3-167;CFE3-168;CFE3-169;CFE3-170",
+      "revised_case_ids": "CFE3-061;CFE3-164;CFE3-165;CFE3-166;CFE3-167;CFE3-168;CFE3-169;CFE3-170;CFE3-267;CFE3-268;CFE3-271;CFE3-274;CFE3-275",
+      "affected_case_ids": "CFE3-061;CFE3-164;CFE3-267;CFE3-268;CFE3-271;CFE3-274;CFE3-275",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-29",
+      "scope": "UI",
+      "reviewed_facets": "Minimal unclaimed disclosure ; assigned pharmacist ; clarification and physician reply without signed edits ; reasoned approve/reject ; eligible dispense only",
+      "baseline_case_ids": "CFE3-057;CFE3-170;CFE3-171;CFE3-172;CFE3-173;CFE3-174;CFE3-250",
+      "revised_case_ids": "CFE3-057;CFE3-170;CFE3-171;CFE3-172;CFE3-173;CFE3-174;CFE3-250;CFE3-275;CFE3-276",
+      "affected_case_ids": "CFE3-057;CFE3-275;CFE3-276",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-30",
+      "scope": "MIXED",
+      "reviewed_facets": "Fictional dispense quantity/actor/history ; cancelled/rejected/unverified eligibility denied through observed routes/forms ; replay ; post-completion processing ; arbitrary POST enforcement excluded",
+      "baseline_case_ids": "CFE3-175;CFE3-176;CFE3-177;CFE3-178;CFE3-245;CFE3-250",
+      "revised_case_ids": "CFE3-061;CFE3-175;CFE3-176;CFE3-177;CFE3-178;CFE3-245;CFE3-250;CFE3-276",
+      "affected_case_ids": "CFE3-061;CFE3-276",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-31",
+      "scope": "UI",
+      "reviewed_facets": "Own dashboard/appointments/visits/medication/released results/messages/requests/billing ; honest empty datasets",
+      "baseline_case_ids": "CFE3-007;CFE3-052;CFE3-179",
+      "revised_case_ids": "CFE3-007;CFE3-052;CFE3-179;CFE3-277",
+      "affected_case_ids": "CFE3-277",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-32",
+      "scope": "UI",
+      "reviewed_facets": "Explicit release of eligible exact lab revision ; own versus foreign/unreleased ; corrections/withdrawal/context-error consistently affect patient views",
+      "baseline_case_ids": "CFE3-157;CFE3-158;CFE3-180;CFE3-181;CFE3-182;CFE3-249",
+      "revised_case_ids": "CFE3-157;CFE3-158;CFE3-180;CFE3-181;CFE3-182;CFE3-249",
+      "affected_case_ids": "CFE3-157;CFE3-158",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-33",
+      "scope": "UI",
+      "reviewed_facets": "Authorized physician recipients/staff scope ; conversation history/read states ; patient thread ownership and actor/version ; no implied private visitor separation",
+      "baseline_case_ids": "CFE3-183;CFE3-184;CFE3-185;CFE3-186;CFE3-251",
+      "revised_case_ids": "CFE3-183;CFE3-184;CFE3-185;CFE3-186;CFE3-251;CFE3-278",
+      "affected_case_ids": "CFE3-278",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-34",
+      "scope": "UI",
+      "reviewed_facets": "New/reschedule/cancel requests distinct from confirmed appointments ; authorized approval validates scheduling and history ; conflict and foreign appointment/request protection",
+      "baseline_case_ids": "CFE3-187;CFE3-188;CFE3-189;CFE3-190;CFE3-191;CFE3-192;CFE3-251",
+      "revised_case_ids": "CFE3-187;CFE3-188;CFE3-189;CFE3-190;CFE3-191;CFE3-192;CFE3-251;CFE3-279",
+      "affected_case_ids": "CFE3-189;CFE3-279",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-35",
+      "scope": "UI",
+      "reviewed_facets": "Fictional coverage revisions/dates/status ; charge catalog/itemized validation ; final line snapshots ; explicit release ; old catalog or stale form cannot change closed statement",
+      "baseline_case_ids": "CFE3-193;CFE3-194;CFE3-195;CFE3-196;CFE3-197;CFE3-198;CFE3-210;CFE3-252",
+      "revised_case_ids": "CFE3-061;CFE3-193;CFE3-194;CFE3-195;CFE3-196;CFE3-197;CFE3-198;CFE3-210;CFE3-252;CFE3-280;CFE3-281",
+      "affected_case_ids": "CFE3-061;CFE3-280;CFE3-281",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-36",
+      "scope": "UI",
+      "reviewed_facets": "Simulated submit/deny/appeal/full-partial supported decision ; reasons/history ; valid state and replay ; no real payer connection",
+      "baseline_case_ids": "CFE3-200;CFE3-201;CFE3-202;CFE3-252",
+      "revised_case_ids": "CFE3-061;CFE3-200;CFE3-201;CFE3-202;CFE3-252;CFE3-282",
+      "affected_case_ids": "CFE3-061;CFE3-282",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-37",
+      "scope": "MIXED",
+      "reviewed_facets": "Patient/payer payments and append-only reversal ; SYN- syntax/global uniqueness including reversal refs ; new reference ; amount/balance/decimal examples ; storage precision implementation excluded",
+      "baseline_case_ids": "CFE3-203;CFE3-204;CFE3-205;CFE3-206;CFE3-207;CFE3-208;CFE3-209;CFE3-252",
+      "revised_case_ids": "CFE3-203;CFE3-204;CFE3-205;CFE3-206;CFE3-207;CFE3-208;CFE3-209;CFE3-252",
+      "affected_case_ids": "CFE3-209",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-38",
+      "scope": "MIXED",
+      "reviewed_facets": "Billing role denied detailed clinical/ED/inpatient ; own released finance only ; observed foreign references and duplicate transactions ; forged requests excluded",
+      "baseline_case_ids": "CFE3-058;CFE3-198;CFE3-199;CFE3-205;CFE3-210;CFE3-252",
+      "revised_case_ids": "CFE3-058;CFE3-059;CFE3-061;CFE3-198;CFE3-199;CFE3-205;CFE3-210;CFE3-252;CFE3-280;CFE3-282",
+      "affected_case_ids": "CFE3-059;CFE3-061;CFE3-280;CFE3-282",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-39",
+      "scope": "UI",
+      "reviewed_facets": "Fictional imaging catalog ; draft edit/sign ; assignment/schedule/exam completion ; independent order/exam/report/review states ; catalog/order-version snapshot checks",
+      "baseline_case_ids": "CFE3-211;CFE3-212;CFE3-214;CFE3-215;CFE3-217;CFE3-222;CFE3-223;CFE3-224",
+      "revised_case_ids": "CFE3-211;CFE3-212;CFE3-214;CFE3-215;CFE3-217;CFE3-222;CFE3-223;CFE3-224;CFE3-267;CFE3-268;CFE3-271;CFE3-274",
+      "affected_case_ids": "CFE3-211;CFE3-212;CFE3-217;CFE3-267;CFE3-268;CFE3-271;CFE3-274",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-40",
+      "scope": "UI",
+      "reviewed_facets": "Stale catalog code/latest version/reload-reapply guidance ; explicit successful recovery ; no silent overwrite/automatic retry/duplicate revision ; replay",
+      "baseline_case_ids": "CFE3-212;CFE3-213",
+      "revised_case_ids": "CFE3-212;CFE3-213",
+      "affected_case_ids": "CFE3-212",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-41",
+      "scope": "UI",
+      "reviewed_facets": "Preliminary/final provenance ; corrections/history ; exact current review and renewed/stale-review handling ; context-error withdrawal preserves restricted history",
+      "baseline_case_ids": "CFE3-057;CFE3-217;CFE3-218;CFE3-219;CFE3-220;CFE3-221;CFE3-222;CFE3-224;CFE3-253",
+      "revised_case_ids": "CFE3-057;CFE3-061;CFE3-217;CFE3-218;CFE3-219;CFE3-220;CFE3-221;CFE3-222;CFE3-224;CFE3-253;CFE3-273",
+      "affected_case_ids": "CFE3-057;CFE3-061;CFE3-217;CFE3-273",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-42",
+      "scope": "UI",
+      "reviewed_facets": "Early examination start explicitly allowed ; simulation wording ; no PACS/DICOM/real diagnosis added",
+      "baseline_case_ids": "CFE3-216",
+      "revised_case_ids": "CFE3-216",
+      "affected_case_ids": "",
+      "audit_disposition": "RETAINED_AFTER_FACET_REVIEW",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-43",
+      "scope": "MIXED",
+      "reviewed_facets": "Department/ward/room/bed ; request/attending/stay ; visible exclusive allocation and stale/replay response ; true transactional serialization excluded",
+      "baseline_case_ids": "CFE3-225;CFE3-226;CFE3-227;CFE3-228;CFE3-229;CFE3-243",
+      "revised_case_ids": "CFE3-061;CFE3-225;CFE3-226;CFE3-227;CFE3-228;CFE3-229;CFE3-243;CFE3-283;CFE3-285",
+      "affected_case_ids": "CFE3-061;CFE3-283;CFE3-285",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-44",
+      "scope": "MIXED",
+      "reviewed_facets": "Transfer only to available bed ; movement history ; planning/summary/discharge/release ; patient/stay/version checks ; protected encounter/SOAP ; internal transactions excluded",
+      "baseline_case_ids": "CFE3-230;CFE3-231;CFE3-232;CFE3-233;CFE3-234;CFE3-235;CFE3-247",
+      "revised_case_ids": "CFE3-061;CFE3-230;CFE3-231;CFE3-232;CFE3-233;CFE3-234;CFE3-235;CFE3-247;CFE3-283;CFE3-285",
+      "affected_case_ids": "CFE3-061;CFE3-283;CFE3-285",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-45",
+      "scope": "UI",
+      "reviewed_facets": "ED waiting/triage/room/provider/observation/disposition ; actor/time ; invalid/stale state ; conflicting room occupancy",
+      "baseline_case_ids": "CFE3-236;CFE3-237;CFE3-238;CFE3-239;CFE3-240;CFE3-241;CFE3-242",
+      "revised_case_ids": "CFE3-236;CFE3-237;CFE3-238;CFE3-239;CFE3-240;CFE3-241;CFE3-242;CFE3-284;CFE3-285",
+      "affected_case_ids": "CFE3-284;CFE3-285",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-46",
+      "scope": "MIXED",
+      "reviewed_facets": "ED-to-stay/bed coordination and ED release ; ED discharge release ; role denial ; stale command cannot free newly assigned resources ; internal atomicity excluded",
+      "baseline_case_ids": "CFE3-058;CFE3-242;CFE3-243;CFE3-244",
+      "revised_case_ids": "CFE3-058;CFE3-242;CFE3-243;CFE3-244;CFE3-284;CFE3-285",
+      "affected_case_ids": "CFE3-284;CFE3-285",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-47",
+      "scope": "MIXED",
+      "reviewed_facets": "Refresh/fresh-session persistence ; UI relationship and interleaved-context correctness ; application restart durability and hidden join enforcement excluded",
+      "baseline_case_ids": "CFE3-116;CFE3-140;CFE3-254",
+      "revised_case_ids": "CFE3-116;CFE3-140;CFE3-254;CFE3-268;CFE3-283",
+      "affected_case_ids": "CFE3-268;CFE3-283",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-48",
+      "scope": "MIXED",
+      "reviewed_facets": "Visible stale/idempotent/rollback outcomes and safe contention ; no false success artifacts ; operation serialization/constraints/receipts and true simultaneous races excluded",
+      "baseline_case_ids": "CFE3-028;CFE3-043;CFE3-048;CFE3-090;CFE3-092;CFE3-093;CFE3-097;CFE3-102;CFE3-105;CFE3-120;CFE3-132;CFE3-139;CFE3-144;CFE3-145;CFE3-150;CFE3-155;CFE3-162;CFE3-167;CFE3-168;CFE3-172;CFE3-177;CFE3-186;CFE3-189;CFE3-192;CFE3-197;CFE3-205;CFE3-209;CFE3-210;CFE3-213;CFE3-215;CFE3-222;CFE3-224;CFE3-228;CFE3-229;CFE3-231;CFE3-232;CFE3-235;CFE3-240;CFE3-243;CFE3-244;CFE3-255;CFE3-260",
+      "revised_case_ids": "CFE3-028;CFE3-043;CFE3-048;CFE3-090;CFE3-092;CFE3-093;CFE3-097;CFE3-102;CFE3-105;CFE3-120;CFE3-132;CFE3-139;CFE3-144;CFE3-145;CFE3-150;CFE3-155;CFE3-162;CFE3-167;CFE3-168;CFE3-172;CFE3-177;CFE3-186;CFE3-189;CFE3-192;CFE3-197;CFE3-205;CFE3-209;CFE3-210;CFE3-213;CFE3-215;CFE3-222;CFE3-224;CFE3-228;CFE3-229;CFE3-231;CFE3-232;CFE3-235;CFE3-240;CFE3-243;CFE3-244;CFE3-255;CFE3-260;CFE3-269;CFE3-272;CFE3-273;CFE3-274;CFE3-275;CFE3-281;CFE3-282;CFE3-284;CFE3-285",
+      "affected_case_ids": "CFE3-048;CFE3-189;CFE3-209;CFE3-269;CFE3-272;CFE3-273;CFE3-274;CFE3-275;CFE3-281;CFE3-282;CFE3-284;CFE3-285",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-49",
+      "scope": "MIXED",
+      "reviewed_facets": "Readable actor/time/action/context/reason/change labels and historical comments preserved in UI ; no privileged database tamper-resistance claim",
+      "baseline_case_ids": "CFE3-010;CFE3-047;CFE3-101;CFE3-110;CFE3-123;CFE3-254;CFE3-255;CFE3-256",
+      "revised_case_ids": "CFE3-010;CFE3-047;CFE3-101;CFE3-110;CFE3-123;CFE3-254;CFE3-255;CFE3-256;CFE3-265",
+      "affected_case_ids": "CFE3-110;CFE3-265",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-50",
+      "scope": "MIXED",
+      "reviewed_facets": "Configured local-time presentation and documented chronology ; no invented timestamps ; persisted timestamp representation/migration rehearsal excluded ; accepted DB must not reset",
+      "baseline_case_ids": "CFE3-080;CFE3-094;CFE3-112;CFE3-128;CFE3-138;CFE3-147;CFE3-194;CFE3-223;CFE3-257",
+      "revised_case_ids": "CFE3-080;CFE3-094;CFE3-112;CFE3-128;CFE3-138;CFE3-147;CFE3-194;CFE3-223;CFE3-257",
+      "affected_case_ids": "",
+      "audit_disposition": "RETAINED_AFTER_FACET_REVIEW",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-51",
+      "scope": "MIXED",
+      "reviewed_facets": "Real login/session/role and visible denial ; harmless escaped text ; current actor/object context ; password hashing/CSRF/internal scope implementation excluded",
+      "baseline_case_ids": "CFE3-049;CFE3-060;CFE3-061;CFE3-258;CFE3-259",
+      "revised_case_ids": "CFE3-049;CFE3-060;CFE3-061;CFE3-258;CFE3-259;CFE3-262;CFE3-280",
+      "affected_case_ids": "CFE3-061;CFE3-262;CFE3-280",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-52",
+      "scope": "UI",
+      "reviewed_facets": "Demo notice on all encountered/planned reachable screen types ; explicit required synthetic confirmations ; consent is not automated personal-data detection",
+      "baseline_case_ids": "CFE3-009;CFE3-100;CFE3-142;CFE3-165",
+      "revised_case_ids": "CFE3-009;CFE3-100;CFE3-142;CFE3-165",
+      "affected_case_ids": "CFE3-009;CFE3-142",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "C-53",
+      "scope": "GOV",
+      "reviewed_facets": "No secrets/DB/private credential archives ; preserve source documents, accepted DBs and historical evidence ; UI protected-record baselines only, not file integrity verification",
+      "baseline_case_ids": "CFE3-260",
+      "revised_case_ids": "CFE3-260",
+      "affected_case_ids": "",
+      "audit_disposition": "SCOPE_OR_GOVERNANCE_BOUNDARY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-54",
+      "scope": "GOV",
+      "reviewed_facets": "English records and source-change workflow if separately requested ; no implementation change/force-push/merge/deploy/release in this evaluation",
+      "baseline_case_ids": "",
+      "revised_case_ids": "",
+      "affected_case_ids": "",
+      "audit_disposition": "SCOPE_OR_GOVERNANCE_BOUNDARY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-55",
+      "scope": "MIXED",
+      "reviewed_facets": "Actual browser navigation/forms/persistence/denial/responsive/controls/rendered CSS/direct known URLs ; Django/migration/full scripted regression excluded by user scope",
+      "baseline_case_ids": "",
+      "revised_case_ids": "CFE3-003;CFE3-009",
+      "affected_case_ids": "CFE3-003;CFE3-009",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "C-56",
+      "scope": "GOV",
+      "reviewed_facets": "Evidence category/tool/mode/provenance recorded honestly ; no historical results imported ; no implied paid API authorization",
+      "baseline_case_ids": "CFE3-260",
+      "revised_case_ids": "CFE3-260",
+      "affected_case_ids": "",
+      "audit_disposition": "SCOPE_OR_GOVERNANCE_BOUNDARY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "A-01",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Staff authentication -> directory create/edit -> refresh with one linked patient and audits",
+      "baseline_case_ids": "CFE3-063;CFE3-073;CFE3-254",
+      "revised_case_ids": "CFE3-063;CFE3-073;CFE3-254;CFE3-256",
+      "affected_case_ids": "CFE3-063",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-02",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Book/review -> rejected conflict -> reschedule -> cancel/rebook -> arrival with preserved identity/history",
+      "baseline_case_ids": "CFE3-077",
+      "revised_case_ids": "CFE3-077;CFE3-081;CFE3-085;CFE3-087;CFE3-088;CFE3-089;CFE3-084",
+      "affected_case_ids": "",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-03",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Nursing -> physician encounter/history/diagnoses -> SOAP draft/sign/complete with coherent source identities",
+      "baseline_case_ids": "CFE3-103",
+      "revised_case_ids": "CFE3-125;CFE3-126;CFE3-095;CFE3-109;CFE3-113;CFE3-099;CFE3-103;CFE3-106;CFE3-107;CFE3-131;CFE3-114;CFE3-115",
+      "affected_case_ids": "CFE3-126;CFE3-113",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-04",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Lab order -> collection -> receipt/publication -> exact review -> correction/withdrawal with explicit branches",
+      "baseline_case_ids": "CFE3-248",
+      "revised_case_ids": "CFE3-141;CFE3-142;CFE3-146;CFE3-148;CFE3-151;CFE3-154;CFE3-159;CFE3-156;CFE3-160;CFE3-149;CFE3-157;CFE3-158;CFE3-248;CFE3-273",
+      "affected_case_ids": "CFE3-142;CFE3-157;CFE3-158;CFE3-273",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-05",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Signed medication -> claim/clarify -> reply -> approve/dispense with original signature",
+      "baseline_case_ids": "CFE3-173;CFE3-250",
+      "revised_case_ids": "CFE3-163;CFE3-165;CFE3-171;CFE3-172;CFE3-173;CFE3-174;CFE3-175;CFE3-250",
+      "affected_case_ids": "",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-06",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Separate cancelled-unclaimed and rejected branches -> direct known dispense denial",
+      "baseline_case_ids": "CFE3-169;CFE3-176",
+      "revised_case_ids": "CFE3-165;CFE3-169;CFE3-176;CFE3-174",
+      "affected_case_ids": "",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-07",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Encounter completed before legitimate downstream lab/pharmacy processing, signed SOAP unchanged",
+      "baseline_case_ids": "CFE3-245",
+      "revised_case_ids": "CFE3-142;CFE3-165;CFE3-103;CFE3-107;CFE3-245",
+      "affected_case_ids": "CFE3-142",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-08",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Eligible MAR -> omission/refusal or append-only correction with baseline preservation",
+      "baseline_case_ids": "CFE3-246",
+      "revised_case_ids": "CFE3-133;CFE3-137;CFE3-246;CFE3-136",
+      "affected_case_ids": "CFE3-137",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-09",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Own portal views/results/medication/messages/requests plus foreign URL controls and explicit release/review timing",
+      "baseline_case_ids": "CFE3-249;CFE3-251",
+      "revised_case_ids": "CFE3-179;CFE3-180;CFE3-181;CFE3-183;CFE3-187;CFE3-188;CFE3-052;CFE3-182;CFE3-185;CFE3-190;CFE3-191;CFE3-249;CFE3-251;CFE3-277;CFE3-279",
+      "affected_case_ids": "CFE3-277;CFE3-279",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-10",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Coverage -> itemized finalized statement -> claim/deny/appeal/decision -> payment/reversal -> own released view",
+      "baseline_case_ids": "CFE3-252",
+      "revised_case_ids": "CFE3-193;CFE3-195;CFE3-196;CFE3-200;CFE3-201;CFE3-202;CFE3-203;CFE3-208;CFE3-198;CFE3-252;CFE3-199;CFE3-207",
+      "affected_case_ids": "",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-11",
+      "scope": "JOURNEY",
+      "reviewed_facets": "Imaging draft/sign -> assignment/schedule/exam -> preliminary/final -> review/correction/withdrawal",
+      "baseline_case_ids": "CFE3-253",
+      "revised_case_ids": "CFE3-211;CFE3-214;CFE3-216;CFE3-217;CFE3-218;CFE3-219;CFE3-220;CFE3-221;CFE3-253;CFE3-273",
+      "affected_case_ids": "CFE3-211;CFE3-217;CFE3-273",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "A-12",
+      "scope": "MIXED",
+      "reviewed_facets": "Connected inpatient and ED occupancy/release paths required in UI ; true transactional concurrency excluded",
+      "baseline_case_ids": "CFE3-247",
+      "revised_case_ids": "CFE3-226;CFE3-227;CFE3-230;CFE3-233;CFE3-234;CFE3-236;CFE3-237;CFE3-239;CFE3-241;CFE3-242;CFE3-243;CFE3-247;CFE3-283;CFE3-284;CFE3-285",
+      "affected_case_ids": "CFE3-283;CFE3-284;CFE3-285",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "A-13",
+      "scope": "MIXED",
+      "reviewed_facets": "Actual wrong-role/context/input/stale/replayed UI operations ; crafted POST and backend rollback guarantees excluded",
+      "baseline_case_ids": "CFE3-255;CFE3-260",
+      "revised_case_ids": "CFE3-053;CFE3-061;CFE3-081;CFE3-092;CFE3-090;CFE3-255;CFE3-260;CFE3-267;CFE3-268;CFE3-269;CFE3-274",
+      "affected_case_ids": "CFE3-061;CFE3-267;CFE3-268;CFE3-269;CFE3-274",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "A-14",
+      "scope": "MIXED",
+      "reviewed_facets": "Before/after signed/published record UI baselines and honest concurrent changes ; database file hashes excluded, full requirement not claimed",
+      "baseline_case_ids": "CFE3-254;CFE3-260",
+      "revised_case_ids": "CFE3-124;CFE3-245;CFE3-246;CFE3-247;CFE3-248;CFE3-253;CFE3-254;CFE3-260",
+      "affected_case_ids": "",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-A01",
+      "scope": "UI",
+      "reviewed_facets": "Desktop/mobile blue identity ; both real logins/registration ; rendered CSS and demo notice",
+      "baseline_case_ids": "CFE3-001;CFE3-003",
+      "revised_case_ids": "CFE3-001;CFE3-003;CFE3-009",
+      "affected_case_ids": "CFE3-001;CFE3-003;CFE3-009",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-A02",
+      "scope": "MIXED",
+      "reviewed_facets": "Valid username signup/new chart/immediate own login ; rejected invalid input/no visible partial state ; hidden rollback excluded",
+      "baseline_case_ids": "CFE3-011",
+      "revised_case_ids": "CFE3-011;CFE3-019;CFE3-023;CFE3-024;CFE3-027;CFE3-028;CFE3-287;CFE3-288",
+      "affected_case_ids": "CFE3-011;CFE3-287;CFE3-288",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-A03",
+      "scope": "MIXED",
+      "reviewed_facets": "Pending inactive applicant with no effective access ; correct pending guidance versus generic failure ; hidden memberships excluded",
+      "baseline_case_ids": "CFE3-029;CFE3-033",
+      "revised_case_ids": "CFE3-029;CFE3-033;CFE3-034;CFE3-038;CFE3-046;CFE3-261",
+      "affected_case_ids": "CFE3-261",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-A04",
+      "scope": "MIXED",
+      "reviewed_facets": "Current administrator review/reason/supported grant/original password ; stale/self/conflicting/incompatible rejection ; arbitrary forged payload excluded",
+      "baseline_case_ids": "CFE3-030;CFE3-036;CFE3-037",
+      "revised_case_ids": "CFE3-030;CFE3-036;CFE3-037;CFE3-039;CFE3-040;CFE3-041;CFE3-042;CFE3-044;CFE3-045",
+      "affected_case_ids": "CFE3-036;CFE3-037",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-A05",
+      "scope": "MIXED",
+      "reviewed_facets": "Portal/binding/role and observed genuine GET/form scope ; server CSRF and arbitrary crafted POST coverage excluded",
+      "baseline_case_ids": "CFE3-050;CFE3-051;CFE3-061",
+      "revised_case_ids": "CFE3-050;CFE3-051;CFE3-061;CFE3-049;CFE3-052;CFE3-060;CFE3-267;CFE3-279;CFE3-287",
+      "affected_case_ids": "CFE3-061;CFE3-267;CFE3-279;CFE3-287",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-A06",
+      "scope": "UI",
+      "reviewed_facets": "No email auth/recovery/code dependency ; demographic email does not establish ownership",
+      "baseline_case_ids": "CFE3-002",
+      "revised_case_ids": "CFE3-002;CFE3-263",
+      "affected_case_ids": "CFE3-002;CFE3-263",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-A07",
+      "scope": "UI",
+      "reviewed_facets": "Keyboard/signup/duplicate review/booking review/readable validation/audits/mobile tables with original history",
+      "baseline_case_ids": "CFE3-004",
+      "revised_case_ids": "CFE3-004;CFE3-008;CFE3-064;CFE3-066;CFE3-069;CFE3-075;CFE3-077;CFE3-119;CFE3-264;CFE3-286",
+      "affected_case_ids": "CFE3-004;CFE3-008;CFE3-264;CFE3-286",
+      "audit_disposition": "PARTIAL_COVERAGE_STRENGTHENED",
+      "remaining_limit": "Design only; actual application results remain NOT_RUN."
+    },
+    {
+      "requirement_id": "V3-A08",
+      "scope": "OPS",
+      "reviewed_facets": "Hosted fail-closed settings/HTTPS/cookies/CSRF/static/persistence/provisioning ; visible CSS alone not full deployment verification",
+      "baseline_case_ids": "",
+      "revised_case_ids": "",
+      "affected_case_ids": "",
+      "audit_disposition": "SCOPE_OR_GOVERNANCE_BOUNDARY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    },
+    {
+      "requirement_id": "V3-A09",
+      "scope": "MIXED",
+      "reviewed_facets": "Mandatory connected UI portions of A-01–A-14 using linked evidence ; internal/file-hash parts excluded so full requirement not certified",
+      "baseline_case_ids": "",
+      "revised_case_ids": "CFE3-063;CFE3-073;CFE3-254;CFE3-256;CFE3-077;CFE3-081;CFE3-085;CFE3-087;CFE3-088;CFE3-089;CFE3-084;CFE3-125;CFE3-126;CFE3-095;CFE3-109;CFE3-113;CFE3-099;CFE3-103;CFE3-106;CFE3-107;CFE3-131;CFE3-114;CFE3-115;CFE3-141;CFE3-142;CFE3-146;CFE3-148;CFE3-151;CFE3-154;CFE3-159;CFE3-156;CFE3-160;CFE3-149;CFE3-157;CFE3-158;CFE3-248;CFE3-273;CFE3-163;CFE3-165;CFE3-171;CFE3-172;CFE3-173;CFE3-174;CFE3-175;CFE3-250;CFE3-169;CFE3-176;CFE3-245;CFE3-133;CFE3-137;CFE3-246;CFE3-136;CFE3-179;CFE3-180;CFE3-181;CFE3-183;CFE3-187;CFE3-188;CFE3-052;CFE3-182;CFE3-185;CFE3-190;CFE3-191;CFE3-249;CFE3-251;CFE3-277;CFE3-279;CFE3-193;CFE3-195;CFE3-196;CFE3-200;CFE3-201;CFE3-202;CFE3-203;CFE3-208;CFE3-198;CFE3-252;CFE3-199;CFE3-207;CFE3-211;CFE3-214;CFE3-216;CFE3-217;CFE3-218;CFE3-219;CFE3-220;CFE3-221;CFE3-253;CFE3-226;CFE3-227;CFE3-230;CFE3-233;CFE3-234;CFE3-236;CFE3-237;CFE3-239;CFE3-241;CFE3-242;CFE3-243;CFE3-247;CFE3-283;CFE3-284;CFE3-285;CFE3-053;CFE3-061;CFE3-092;CFE3-090;CFE3-255;CFE3-260;CFE3-267;CFE3-268;CFE3-269;CFE3-274;CFE3-124",
+      "affected_case_ids": "CFE3-063;CFE3-126;CFE3-113;CFE3-142;CFE3-157;CFE3-158;CFE3-273;CFE3-137;CFE3-277;CFE3-279;CFE3-211;CFE3-217;CFE3-283;CFE3-284;CFE3-285;CFE3-061;CFE3-267;CFE3-268;CFE3-269;CFE3-274",
+      "audit_disposition": "CONNECTED_EXECUTION_WAS_NOT_MANDATORY",
+      "remaining_limit": "Non-CUA clauses are outside execution scope; no product verification claimed."
+    }
+  ]
+}

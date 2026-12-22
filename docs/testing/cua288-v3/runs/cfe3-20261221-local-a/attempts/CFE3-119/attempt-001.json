@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-119",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:48:12.093501-06:00",
+  "finished_at": "2026-12-22T02:50:28.449801-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/chart/"
+  ],
+  "before_state": "Patient 2 allergy baseline not yet inspected; use dedicated tagged allergy entry and actual UI assessment. For 117 use separate patients with baseline checks; no assumed NKA.",
+  "after_state": "Patient 2 assessment remains Documented allergies reviewed 02:49:01 CST; allergy 1 Active unchanged by rejected command.",
+  "actual_actions": [
+    "Recorded Documented allergies assessment once.",
+    "Submitted contradictory No known allergies once.",
+    "Read retained values and returned via UI link without replaying POST."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-119-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient 2 Active allergy 1 with Documented allergies assessment at 02:49:01 CST. A single No known allergies submission rejected; fresh return retains original assessment and review timestamp.",
+      "evidence_paths": [
+        "evidence/CFE3-119/01-documented-assessment-baseline.jpg",
+        "evidence/CFE3-119/02-contradiction-rejected.jpg",
+        "evidence/CFE3-119/03-assessment-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-119-AC02",
+      "status": "PASS",
+      "actual_observation": "Rejected form retains selected No known allergies and checked provenance confirmation.",
+      "evidence_paths": [
+        "evidence/CFE3-119/02-contradiction-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-119-AC03",
+      "status": "PASS",
+      "actual_observation": "One readable error: The allergy assessment conflicts with the patient's active allergy records. No internal field key or duplicate error.",
+      "evidence_paths": [
+        "evidence/CFE3-119/02-contradiction-rejected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-119/01-documented-assessment-baseline.jpg",
+    "evidence/CFE3-119/02-contradiction-rejected.jpg",
+    "evidence/CFE3-119/03-assessment-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not retry contradictory assessment.",
+  "possible_committed_action": null
+}

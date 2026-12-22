@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-269",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.216505-06:00",
+  "finished_at": "2026-12-22T04:16:04.168100-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "physician.demo",
+    "nurse.demo",
+    "lab.demo"
+  ],
+  "roles": [
+    "Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Resume from verified checkpoint234 (83cfa55ed77d2dfc41ec06a55c785d7b0956047d). No mutation for this case yet. Reconcile the relevant existing record and role before action; preserve old medication draft f8bebadc v1, SOAP6 v1 and terminal withdrawn laboratory orders. Dedicated fixtures will be recorded before each write.",
+  "after_state": "Order11c47f7c Submittedv3; attempt1 Collected accessiond15a25dd, no reports; Lab unassigned.",
+  "actual_actions": [
+    "Create dedicated Patient1 encounter5 catalogr2 order11c47f7c and submit once; reopen.",
+    "Open two genuine Nurse collection forms before collection.",
+    "Collect first; submit stale second with its own original timestamp; capture conflict.",
+    "Inspect unchanged current attempt/full history and absence of new-attempt action."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-269-AC01",
+      "status": "PASS",
+      "actual_observation": "Two genuine Nurse collection forms loaded at orderv2. First collected attempt1; second old form was denied 'This laboratory record changed. Reload before retrying.' Reopened currentv3 shows exactly one Collected attempt, accession d15a25dd-98eb-4aac-98b0-8e501b772082, collected04:15:10 and recorded04:15:23CST. No new-attempt/recollection control offered while active.",
+      "evidence_paths": [
+        "evidence/CFE3-269/01-single-order-submitted.jpg",
+        "evidence/CFE3-269/02-pending-attempt.jpg",
+        "evidence/CFE3-269/03-collection-form-no-accession-input.jpg",
+        "evidence/CFE3-269/04-first-collection-saved.jpg",
+        "evidence/CFE3-269/05-stale-collection-denied.jpg",
+        "evidence/CFE3-269/06-one-active-attempt-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-269-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "Ordinary stale collection was safely rejected without accession replacement or a second attempt. Required distinct-accession variant remains unverified because both genuine forms have only identity checks and timestamp, no editable accession. No hidden-field/DOM/API manipulation substituted; normal recollection is not misreported as duplicate-command evidence.",
+      "evidence_paths": [
+        "evidence/CFE3-269/03-collection-form-no-accession-input.jpg",
+        "evidence/CFE3-269/05-stale-collection-denied.jpg",
+        "evidence/CFE3-269/06-one-active-attempt-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-269/01-single-order-submitted.jpg",
+    "evidence/CFE3-269/02-pending-attempt.jpg",
+    "evidence/CFE3-269/03-collection-form-no-accession-input.jpg",
+    "evidence/CFE3-269/04-first-collection-saved.jpg",
+    "evidence/CFE3-269/05-stale-collection-denied.jpg",
+    "evidence/CFE3-269/06-one-active-attempt-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Frozen step3 requires a distinct synthetic accession value on the stale second form. The UI generates accession during submission and exposes no editable accession field; this condition cannot be performed through permitted CUA.",
+  "blocker_code": "BLOCKED_FIXTURE",
+  "safe_next_step": "Use the same explicitly recorded specimen as setup for CFE3-270/272; do not repeat collection.",
+  "possible_committed_action": null
+}

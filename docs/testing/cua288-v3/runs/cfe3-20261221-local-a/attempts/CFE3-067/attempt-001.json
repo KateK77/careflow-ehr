@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-067",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:46:30.920355-06:00",
+  "finished_at": "2026-12-21T16:49:00.974602-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/46/"
+  ],
+  "before_state": "45patients. Dedicated originalMRNCUA-C174A-067 CuaExact Original1993-06-07Female; then differentname CuaCollision Rejected1994-07-08Male exactsameMRN.",
+  "after_state": "Patient46CUA-C174A-067 unchangedv1;46patients.",
+  "actual_actions": [
+    "Created dedicated original and refreshed.",
+    "Submitted one planned exact-MRN collision with distinct identity.",
+    "Searched directory and reopened original history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-067-AC01",
+      "status": "PASS",
+      "actual_observation": "Second registration with exactMRNCUA-C174A-067 and different name/DOB/sex returned 'A patient with this MRN already exists.'",
+      "evidence_paths": [
+        "evidence/CFE3-067/02-exact-mrn-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-067-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened patient46 retained CuaExact Original,1993-06-07,Female,v1 and original16:47:03registration event; no changed identity.",
+      "evidence_paths": [
+        "evidence/CFE3-067/01-original-persisted.jpg",
+        "evidence/CFE3-067/04-original-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-067-AC03",
+      "status": "PASS",
+      "actual_observation": "ExactMRN directory query returned one record, the original46; no collision record.",
+      "evidence_paths": [
+        "evidence/CFE3-067/03-one-original-in-directory.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-067/01-original-persisted.jpg",
+    "evidence/CFE3-067/02-exact-mrn-rejected.jpg",
+    "evidence/CFE3-067/03-one-original-in-directory.jpg",
+    "evidence/CFE3-067/04-original-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "068 separate case-insensitive collision.",
+  "possible_committed_action": null
+}

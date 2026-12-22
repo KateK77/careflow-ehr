@@ -1,0 +1,35 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-255",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:29:13.296876-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "hospital.demo",
+    "billing.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "HospitalOperations",
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/10/",
+    "http://127.0.0.1:8015/app/billing/payments/1/"
+  ],
+  "before_state": "Use distinct tagged invalid actions against existing baselines: appointment10 Patient2 Dec22 17:00\u201317:30 physician.demo Arrived v2; stay4 Demo08 BedA Admitted v1 and occupied BedB stay2; statement1 seven entries, combined $0.94 patient $0 payer $0.94. Only failed commands are intended; no positive fixture writes.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

@@ -1,0 +1,53 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-040",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:36:32.668876-06:00",
+  "finished_at": "2026-12-21T15:37:07.866000-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/21/"
+  ],
+  "before_state": "Observed application21 pendingPhysicianv1 with only registration event; URL copied from administrator UI.",
+  "after_state": "Application21 remains Pending v1.",
+  "actual_actions": [
+    "Opened observed protected review URL as FrontDesk.",
+    "Inspected denial and absence of review actions.",
+    "Reopened original as Administrator."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-040-AC01",
+      "status": "PASS",
+      "actual_observation": "Signed in as frontdesk.demo and opened the exact previously observed application21 URL. Permission required page disclosed no applicant details or credentials, and exposed no review action.",
+      "evidence_paths": [
+        "evidence/CFE3-040/01-frontdesk-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-040-AC02",
+      "status": "PASS",
+      "actual_observation": "Returned as Administrator through the application list. Application21 remained Pending v1 with its sole original registration event.",
+      "evidence_paths": [
+        "evidence/CFE3-040/02-original-pending.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve denial and original-state evidence.",
+  "possible_committed_action": null
+}

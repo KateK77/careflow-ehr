@@ -1,0 +1,83 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-249",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:40:26.017635-06:00",
+  "finished_at": "2026-12-22T01:44:08.346529-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "lab.demo",
+    "patient1.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Laboratory",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/"
+  ],
+  "before_state": "Patient1 lab order f94e6412-0359-46fc-8d6b-3caf446cb5b0 Final r1 24.50 demo-U published 01:26:33 CST, unreviewed/unreleased; encounter 4 Completed. Prepare explicit r1 release/ack before r2 correction.",
+  "after_state": "Order f94e6412-0359-46fc-8d6b-3caf446cb5b0 Fulfilled; current Corrected r2 24.60 published 2026-12-22 01:42:35 CST, explicitly patient-released. Physician review remains required; only r1 acknowledged. Specimen attempt1 unchanged.",
+  "actual_actions": [
+    "Acknowledged and explicitly released r1 once; reopened patient report baseline.",
+    "Created one tagged correction draft r2, changed synthetic value 24.50 to 24.60, previewed and published once.",
+    "Verified patient results hide new revision until separate release and do not label obsolete r1 current.",
+    "Explicitly released r2 once; reloaded release list, reopened physician report and patient results."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-249-AC01",
+      "status": "PASS",
+      "actual_observation": "Physician acknowledged r1 at 01:40:45 CST and explicitly released it; patient saw Final 24.50 demo-U. Lab created correction r2 at 01:42:07 and published Corrected 24.60 at 01:42:35. Before a separate patient release, portal showed No reports have been released, with no r2 data. After explicit r2 release, patient list shows Corrected 24.60 only.",
+      "evidence_paths": [
+        "evidence/CFE3-249/02-released-r1-value.jpg",
+        "evidence/CFE3-249/04-r2-unreleased-patient.jpg",
+        "evidence/CFE3-249/06-r2-release-pending.jpg",
+        "evidence/CFE3-249/07-r2-release-persisted.jpg",
+        "evidence/CFE3-249/09-patient-released-r2.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-249-AC02",
+      "status": "PASS",
+      "actual_observation": "Original r1 moved to Historical revision in staff history; patient results did not present obsolete 24.50 as current after r2 publication. Before release no report displayed; after release only current Corrected 24.60 displayed at /portal/results/4/.",
+      "evidence_paths": [
+        "evidence/CFE3-249/02-released-r1-value.jpg",
+        "evidence/CFE3-249/04-r2-unreleased-patient.jpg",
+        "evidence/CFE3-249/09-patient-released-r2.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-249-AC03",
+      "status": "PASS",
+      "actual_observation": "Only r1 acknowledgement remains at 01:40:45 under assignment 1. r2 publication required a fresh review, and explicit patient release of r2 did not acknowledge it: physician page still says Current report review required and offers Acknowledge current publication. No r2 acknowledgement was submitted.",
+      "evidence_paths": [
+        "evidence/CFE3-249/03-r1-ack-retained.jpg",
+        "evidence/CFE3-249/05-r2-review-required.jpg",
+        "evidence/CFE3-249/07-r2-release-persisted.jpg",
+        "evidence/CFE3-249/08-r2-review-still-required.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-249/01-released-r1-patient.jpg",
+    "evidence/CFE3-249/02-released-r1-value.jpg",
+    "evidence/CFE3-249/03-r1-ack-retained.jpg",
+    "evidence/CFE3-249/04-r2-unreleased-patient.jpg",
+    "evidence/CFE3-249/05-r2-review-required.jpg",
+    "evidence/CFE3-249/06-r2-release-pending.jpg",
+    "evidence/CFE3-249/07-r2-release-persisted.jpg",
+    "evidence/CFE3-249/08-r2-review-still-required.jpg",
+    "evidence/CFE3-249/09-patient-released-r2.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Checkpoint 184 closed is due now. Preserve release and acknowledgement independence; do not replay r1/r2 release or correction. Next CFE3-248 can use a new r3 correction with fresh specimen/order baseline.",
+  "possible_committed_action": null
+}

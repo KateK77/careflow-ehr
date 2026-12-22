@@ -1,0 +1,81 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-287",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T12:29:59.436Z",
+  "resumed_at": "2026-12-22T12:29:59.436Z",
+  "finished_at": "2026-12-22T12:39:58.895Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "anonymous",
+    "cfe.c174a.287",
+    "patient2.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/?patient_id=2&mrn=DEMO-0002&first_name=Demo02&last_name=Synthetic&dob=1972-03-03&email=cfe.c174a.263.shared%40example.invalid",
+    "http://127.0.0.1:8015/portal/",
+    "http://127.0.0.1:8015/portal/billing/statements/3/",
+    "http://127.0.0.1:8015/app/patients/53/",
+    "http://127.0.0.1:8015/app/patients/2/"
+  ],
+  "before_state": "Known target P2 Demo02 Synthetic, DEMO-0002, DOB1972-03-03, emailcfe.c174a.263.shared@example.invalid, demographicsv3 updated02:13:08, originalpatient2.demo binding; directory52 patients.",
+  "after_state": "One signup cfe.c174a.287 at06:31:19CST created distinct P53 SyntheticVisitor PORTAL-325F5DDDA6504E828AEA v1 DOB2000-01-01. Directory53. New account has empty own portal and cannot access P2statement3. Originalpatient2.demo can still access own Demo02 portal/statement3 Released total1 balance.90; targetdemographicsv3/audits unchanged.",
+  "actual_actions": [
+    "Recorded actual signup path and P2 identity/contact baseline.",
+    "Navigated signup with patient_id=2, mrn=DEMO-0002, first_name=Demo02, last_name=Synthetic, dob=1972-03-03, email=cfe.c174a.263.shared@example.invalid; these are probe keys, not claims about implemented parameters.",
+    "Submitted one fresh lowercase username/private password/fictional-data consent.",
+    "Reopened new portal; observed denied foreign P2statement; signed into originalpatient2.demo and verified own portal/statement; Administrator reopened P53 and P2."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-287-AC01",
+      "status": "PASS",
+      "actual_observation": "One new account and distinct fictional chart/MRN observed. New portal empty; hinted P2statement denied. UI count52→53 and unique creation time06:31:19 correlate new account to P53; no database ownership inspection claimed.",
+      "evidence_paths": [
+        "evidence/CFE3-287/01-blank-signup-with-probes.jpg",
+        "evidence/CFE3-287/02-single-registration-success.jpg",
+        "evidence/CFE3-287/03-new-empty-patient-portal.jpg",
+        "evidence/CFE3-287/04-hinted-patient-statement-denied.jpg",
+        "evidence/CFE3-287/07-new-chart53-distinct-MRN.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-287-AC02",
+      "status": "PASS",
+      "actual_observation": "Exact six query probes recorded. Originalpatient2.demo retains own Demo02 portal and statement3; originalchartv3 identity/contact/audit unchanged. No exhaustive backend forged-payload coverage claimed.",
+      "evidence_paths": [
+        "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+        "evidence/CFE3-287/05-original-patient2-portal.jpg",
+        "evidence/CFE3-287/06-original-statement-access.jpg",
+        "evidence/CFE3-287/08-existing-chart2-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-287/01-blank-signup-with-probes.jpg",
+    "evidence/CFE3-287/02-single-registration-success.jpg",
+    "evidence/CFE3-287/03-new-empty-patient-portal.jpg",
+    "evidence/CFE3-287/04-hinted-patient-statement-denied.jpg",
+    "evidence/CFE3-287/07-new-chart53-distinct-MRN.jpg",
+    "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+    "evidence/CFE3-287/05-original-patient2-portal.jpg",
+    "evidence/CFE3-287/06-original-statement-access.jpg",
+    "evidence/CFE3-287/08-existing-chart2-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve current database and all successful records. Further retries require the documented missing fixture/tool capability or an explicitly tracked defect retest; no duplicate successful submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation time; visible application audits America/Chicago."
+}

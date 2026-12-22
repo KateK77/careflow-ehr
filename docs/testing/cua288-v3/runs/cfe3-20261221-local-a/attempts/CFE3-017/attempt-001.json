@@ -1,0 +1,57 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-017",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:08:53.338724-06:00",
+  "finished_at": "2026-12-21T15:10:12.741515-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "Cfe.c174a.017"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "Baseline34 charts; overlength case15 rejected, reviewer count reconciliation pending. Fresh uppercase username not submitted.",
+  "after_state": "Rejected signup(s), no visible chart increase; Administrator reviewing count34.",
+  "actual_actions": [
+    "Submitted case-specific invalid value(s) through visible signup controls.",
+    "Inspected and captured each validation response.",
+    "Reconciled unchanged Administrator patient count34."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-017-AC01",
+      "status": "PASS",
+      "actual_observation": "Uppercase-containing Cfe.c174a.017 was rejected with readable lowercase allowed-character guidance.",
+      "evidence_paths": [
+        "evidence/CFE3-017/01-uppercase-error.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-017-AC02",
+      "status": "PASS",
+      "actual_observation": "Signup stayed on validation form and reviewer count remained34. No successful uppercase registration or new chart was visible; backend uniqueness was not assessed.",
+      "evidence_paths": [
+        "evidence/CFE3-017/01-uppercase-error.jpg",
+        "evidence/CFE3-014/05-count-after.jpg",
+        "evidence/registration/negative-cases-count-34.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-017/01-uppercase-error.jpg",
+    "evidence/registration/negative-cases-count-34.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat completed rejection variants.",
+  "possible_committed_action": null
+}

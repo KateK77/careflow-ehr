@@ -1,0 +1,24 @@
+{
+  "suite_id": "careflow-ehr-v3-independent-cua-288",
+  "suite_version": "1.1.0",
+  "canonical_tests_sha256": "fd130d558f151cf2191385a0501257d654cc5574eb79abfee8a51192bee95a7e",
+  "run_id": null,
+  "source_commit": null,
+  "base_url": null,
+  "instance_identity": null,
+  "clinic_timezone": null,
+  "last_closed_case": null,
+  "next_case": "CFE3-001",
+  "pending_uncertain_commits": [],
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 288,
+    "IN_PROGRESS": 0
+  },
+  "last_verified_archive_commit": null,
+  "last_saved_at": null,
+  "journey_results_path": "journey_results.json",
+  "screen_inventory_path": "screen_inventory.json"
+}

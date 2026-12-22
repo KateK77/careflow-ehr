@@ -1,0 +1,73 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-240",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:12:38.923422-06:00",
+  "finished_at": "2026-12-22T01:16:42.007297-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo",
+    "nurse.demo"
+  ],
+  "roles": [
+    "HospitalOperations",
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/ed/"
+  ],
+  "before_state": "EDVisit1Demo07Providerv4 occupiesRoomA. Frozen240 requires two forms for same free room: create separate Demo08/09 waiting visits, triage throughUI, then target freeRoomB. This supersedes checkpoint174 prospective next-step note mentioning occupiedRoomA.",
+  "after_state": "Visit 2 Roomed v3 in Room B; Visit 3 Triage v2 unassigned; Visit 1 Provider v4 Room A. No partial losing allocation.",
+  "actual_actions": [
+    "Created synthetic Demo08/09 ED arrivals through Hospital Operations UI and recorded Demo A/C triage through Nurse UI.",
+    "Held two actual rooming forms targeting free Room B; submitted each exactly once.",
+    "Inspected denial, reopened loser through ED board, and verified all three visits. Closed held tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-240-AC01",
+      "status": "PASS",
+      "actual_observation": "Two real v2 triage forms selected free ED Room B. Visit 2 won and persisted Roomed v3 with physician.demo at 01:13 CST.",
+      "evidence_paths": [
+        "evidence/CFE3-240/01-contender-a-before.jpg",
+        "evidence/CFE3-240/02-contender-b-before.jpg",
+        "evidence/CFE3-240/03-winning-roomed.jpg",
+        "evidence/CFE3-240/06-board-single-occupancy.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-240-AC02",
+      "status": "PASS",
+      "actual_observation": "Held Visit 3 form rejected with 'The selected record is unavailable.' Fresh GET retained Triage v2, Demo C, no room and Unassigned clinician.",
+      "evidence_paths": [
+        "evidence/CFE3-240/04-loser-denied.jpg",
+        "evidence/CFE3-240/05-loser-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-240-AC03",
+      "status": "PASS",
+      "actual_observation": "ED board showed Visit 2 alone in Room B, Visit 1 alone in Room A, and Visit 3 unassigned. Reopened Visit 3 history retained only arrival/triage and its room chooser had no available rooms.",
+      "evidence_paths": [
+        "evidence/CFE3-240/05-loser-unchanged.jpg",
+        "evidence/CFE3-240/06-board-single-occupancy.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-240/01-contender-a-before.jpg",
+    "evidence/CFE3-240/02-contender-b-before.jpg",
+    "evidence/CFE3-240/03-winning-roomed.jpg",
+    "evidence/CFE3-240/04-loser-denied.jpg",
+    "evidence/CFE3-240/05-loser-unchanged.jpg",
+    "evidence/CFE3-240/06-board-single-occupancy.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue observation with Visit 1 and separate out-of-order fixture using exposed UI controls; preserve all ED histories.",
+  "possible_committed_action": null
+}

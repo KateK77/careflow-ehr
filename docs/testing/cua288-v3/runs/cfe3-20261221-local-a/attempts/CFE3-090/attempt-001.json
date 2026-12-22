@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-090",
+  "attempt_id": "attempt-001",
+  "started_at": null,
+  "finished_at": "2026-12-22T11:03:47.180Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/14/",
+    "http://127.0.0.1:8015/app/patients/12/chart/"
+  ],
+  "before_state": "Appointment14 Scheduledv2 at18:00–18:30 after winning CFE3-092 edit; two genuine current detail/arrival forms loaded.",
+  "after_state": "One arrival04:53:27, Arrivedv3. Stale arrival rejected. Owning physician chart shows no encounters and original Start encounter remains available; no downstream encounter created.",
+  "actual_actions": [
+    "Loaded same arrival command in two tabs; committed A; submitted old B; reloaded history; signed into owning physician; checked appointment and patient chart without starting encounter."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-090-AC01",
+      "status": "PASS",
+      "actual_observation": "Old arrival form rejected after A: This appointment changed. Reload before retrying. Final status Arrivedv3; no repeat action on fresh page.",
+      "evidence_paths": [
+        "evidence/CFE3-090/01-old-arrival-form.jpg",
+        "evidence/CFE3-090/02-first-arrival.jpg",
+        "evidence/CFE3-090/03-stale-arrival-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-090-AC02",
+      "status": "PASS",
+      "actual_observation": "Reloaded history has exactly one Patient checked in event04:53:27 and unchanged reschedule/booking. Owning physician still sees Start encounter; Demo12 chart explicitly has no encounters recorded within authorized scope.",
+      "evidence_paths": [
+        "evidence/CFE3-090/04-single-arrival-history.jpg",
+        "evidence/CFE3-090/05-own-physician-start-available.jpg",
+        "evidence/CFE3-090/07-no-downstream-encounter.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-090/01-old-arrival-form.jpg",
+    "evidence/CFE3-090/02-first-arrival.jpg",
+    "evidence/CFE3-090/03-stale-arrival-rejected.jpg",
+    "evidence/CFE3-090/04-single-arrival-history.jpg",
+    "evidence/CFE3-090/05-own-physician-start-available.jpg",
+    "evidence/CFE3-090/07-no-downstream-encounter.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve existing records. Continue only unfinished frozen cases; never repeat successful confirmations to recreate evidence.",
+  "possible_committed_action": null,
+  "recovery_provenance": "Recovered from inspected original connected-Chrome captures during executor outage. The batch had been marked STARTED locally before UI actions. Exact local started_at values are currently inaccessible, so null is retained rather than invented. finished_at is archive reconstruction time, not a claimed application event time. Original application audit timestamps appear in observations."
+}

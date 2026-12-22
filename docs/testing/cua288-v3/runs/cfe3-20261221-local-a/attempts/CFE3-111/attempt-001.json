@@ -1,0 +1,79 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-111",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:22:26.028860-06:00",
+  "finished_at": "2026-12-21T18:24:30.538928-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/history/problems/1/",
+    "http://127.0.0.1:8015/app/patients/31/history/problems/2/"
+  ],
+  "before_state": "Patient31 no problems;encounter1In progress. Create coded problem and separate uncoded active problem; retain transitionhistory.",
+  "after_state": "Problem1Resolvedv3;problem2Activev1;bothsamepatient31.",
+  "actual_actions": [
+    "Created codedactiveproblem1;updatedInactive thenResolved withresolutiondate;refreshedeachstate.",
+    "Expanded visibleaudithistory.",
+    "Created separateuncodedActiveproblem2,refreshedandreopenedlist."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-111-AC01",
+      "status": "PASS",
+      "actual_observation": "Problem1 progressed Activev1→Inactivev2→Resolvedv3, onset2026-01-01,resolution2026-12-01. Each state persisted on reload.",
+      "evidence_paths": [
+        "evidence/CFE3-111/01-active-coded.jpg",
+        "evidence/CFE3-111/02-inactive.jpg",
+        "evidence/CFE3-111/03-resolved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-111-AC02",
+      "status": "PASS",
+      "actual_observation": "Expanded UI audit retains active→inactive and inactive→resolved previous/current values,versions and actors/times; no history deletion.",
+      "evidence_paths": [
+        "evidence/CFE3-111/04-state-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-111-AC03",
+      "status": "PASS",
+      "actual_observation": "Longitudinal list shows problem1Resolved separately from problem2Active; retainedresolvedrecord not relabeledActive.",
+      "evidence_paths": [
+        "evidence/CFE3-111/06-longitudinal-list.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-111-AC04",
+      "status": "PASS",
+      "actual_observation": "Offered Mock terminology code textbox accepted fictionalMOCK-CFE3-111 onproblem1; separate uncodedproblem2 accepted with codeNotrecorded. Both persist onlist.",
+      "evidence_paths": [
+        "evidence/CFE3-111/03-resolved.jpg",
+        "evidence/CFE3-111/05-uncoded-valid.jpg",
+        "evidence/CFE3-111/06-longitudinal-list.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-111/01-active-coded.jpg",
+    "evidence/CFE3-111/02-inactive.jpg",
+    "evidence/CFE3-111/03-resolved.jpg",
+    "evidence/CFE3-111/04-state-history.jpg",
+    "evidence/CFE3-111/05-uncoded-valid.jpg",
+    "evidence/CFE3-111/06-longitudinal-list.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "112invalidchronology onproblem1 then113diagnoses.",
+  "possible_committed_action": null
+}

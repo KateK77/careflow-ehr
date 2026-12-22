@@ -1,0 +1,62 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-096",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:47:39.698Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/16/",
+    "http://127.0.0.1:8015/app/appointments/6/",
+    "http://127.0.0.1:8015/app/patients/14/chart/"
+  ],
+  "before_state": "Own appointment16 Scheduledv1 Demo14 Dec23 09:00–09:30, no check-in. Own appointment6 Cancelledv3 Demo01 Dec22 10:00–10:30, cancellationDec21 23:57:15.",
+  "after_state": "Neither ineligible detail page offers Start encounter or Open encounter;16patientchart has noencounters.16and6 retain original versions/histories. No mutation submitted.",
+  "actual_actions": [
+    "Opened assigned Scheduled16 and Cancelled6; inspected all visible actions/history; opened scheduled patient's encounter history; compared preserved baseline."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-096-AC01",
+      "status": "PASS",
+      "actual_observation": "Assigned physician pages for Scheduled16 and Cancelled6 contain no Start encounter action, whereas eligible14 exposed it. No target-specific start route for these ineligible records was previously observed, so no route was invented. Scheduled Demo14 chart explicitly has no encounters; neither record exposed Open encounter. Verdict covers reachable CUA behavior only.",
+      "evidence_paths": [
+        "evidence/CFE3-096/01-scheduled-no-start.jpg",
+        "evidence/CFE3-096/03-scheduled-patient-no-encounters.jpg",
+        "evidence/CFE3-096/04-cancelled-no-start.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-096-AC02",
+      "status": "PASS",
+      "actual_observation": "Scheduled16 staysv1 with sole booking04:58:10. Cancelled6 staysv3 with original bookingDec21 23:46:15, reschedule23:52:35 and cancellation23:57:15/reason unchanged. No start action occurred.",
+      "evidence_paths": [
+        "evidence/CFE3-096/02-scheduled-history-unchanged.jpg",
+        "evidence/CFE3-096/05-cancelled-history-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-096/01-scheduled-no-start.jpg",
+    "evidence/CFE3-096/02-scheduled-history-unchanged.jpg",
+    "evidence/CFE3-096/03-scheduled-patient-no-encounters.jpg",
+    "evidence/CFE3-096/04-cancelled-no-start.jpg",
+    "evidence/CFE3-096/05-cancelled-history-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "Exact completion timestamp unavailable; finished_at is archive time. Application audit times appear in observations."
+}

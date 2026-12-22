@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-097",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:47:39.698Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/14/",
+    "http://127.0.0.1:8015/app/appointments/14/start/",
+    "http://127.0.0.1:8015/app/patients/12/encounters/7/",
+    "http://127.0.0.1:8015/app/patients/12/chart/"
+  ],
+  "before_state": "Appointment14 Arrivedv3, Demo12/physician.demo. No encounter in owning physician chart atcheckpoint264; two genuine eligible start forms loaded.",
+  "after_state": "Encounter7 Inprogressv1 started05:08:31 CST, linked appointment14. Exactlyone encounter in chart; appointment14 remainsArrivedv3 with check-in04:53:27 unchanged; noSOAPcreated.",
+  "actual_actions": [
+    "Opened eligible start in two tabs before mutation; confirmedA; submittedB; observed duplicate rejection; reopened single encounter and appointment link."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-097-AC01",
+      "status": "PASS",
+      "actual_observation": "After two genuine preloaded start forms were submitted sequentially, chart lists only Encounter7 Inprogressv1 started05:08:31. Appointment14 exposes one Open encounter link; retained Arrivedv3/check-in04:53:27. No duplicate encounter.",
+      "evidence_paths": [
+        "evidence/CFE3-097/03-single-encounter-created.jpg",
+        "evidence/CFE3-097/05-single-encounter-history.jpg",
+        "evidence/CFE3-097/06-appointment-links-one-encounter.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-097-AC02",
+      "status": "PASS",
+      "actual_observation": "Second genuine form explicitly rejected: An encounter already exists for this appointment. No repeated fresh start or reconstructed POST used.",
+      "evidence_paths": [
+        "evidence/CFE3-097/01-eligible-start-form.jpg",
+        "evidence/CFE3-097/02-second-start-form.jpg",
+        "evidence/CFE3-097/04-duplicate-start-rejected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-097/01-eligible-start-form.jpg",
+    "evidence/CFE3-097/02-second-start-form.jpg",
+    "evidence/CFE3-097/03-single-encounter-created.jpg",
+    "evidence/CFE3-097/04-duplicate-start-rejected.jpg",
+    "evidence/CFE3-097/05-single-encounter-history.jpg",
+    "evidence/CFE3-097/06-appointment-links-one-encounter.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "Exact completion timestamp unavailable; finished_at is archive time. Application audit times appear in observations."
+}

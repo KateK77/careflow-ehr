@@ -1,0 +1,85 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-251",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:29:20.510942-06:00",
+  "finished_at": "2026-12-22T01:34:07.007184-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "frontdesk.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Patient",
+    "FrontDesk",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/portal/messages/1/",
+    "http://127.0.0.1:8015/portal/messages/2/"
+  ],
+  "before_state": "Patient1 prior request1/2/3/4 resolved, appointment6 cancelled, appointment7 Arrived with Completed encounter4. Original message threads1/2 contain two messages each. Create a new unique request and resulting appointment/encounter; do not repeat prior approvals.",
+  "after_state": "Request 5 Approved; appointment 9 Arrived v2; encounter 5 In progress v1, started 2026-12-22 01:31:13 CST. Threads 1/2 unchanged.",
+  "actual_actions": [
+    "Patient created one tagged appointment request.",
+    "Front desk approved once and checked in the resulting appointment once.",
+    "Assigned physician started the arrived appointment once and reopened it through Appointment #9 / Open encounter.",
+    "Compared original message threads before and after without sending messages."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-251-AC01",
+      "status": "PASS",
+      "actual_observation": "Request 5 for Demo01/DEMO-0001 and physician.demo was approved at 01:30:36 CST on 2026-12-22 into appointment 9 (16:00-16:30). Front desk checked it in at 01:30:52. Assigned physician worklist showed the arrived appointment and started encounter 5 at 01:31:13, In progress v1; reopened encounter preserves patient, physician and check-in provenance.",
+      "evidence_paths": [
+        "evidence/CFE3-251/01-request-pending.jpg",
+        "evidence/CFE3-251/04-request-approved.jpg",
+        "evidence/CFE3-251/05-appointment-arrived.jpg",
+        "evidence/CFE3-251/06-assigned-worklist.jpg",
+        "evidence/CFE3-251/07-encounter-reopened.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-251-AC02",
+      "status": "PASS",
+      "actual_observation": "One approval produced appointment 9; schedule increased from three entries to four with one matching slot. One encounter-start confirmation produced encounter 5. Reopening appointment 9 and its Open encounter link returned that same encounter, without another submission.",
+      "evidence_paths": [
+        "evidence/CFE3-251/04-request-approved.jpg",
+        "evidence/CFE3-251/05-appointment-arrived.jpg",
+        "evidence/CFE3-251/06-assigned-worklist.jpg",
+        "evidence/CFE3-251/07-encounter-reopened.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-251-AC03",
+      "status": "PASS",
+      "actual_observation": "Original threads 1 and 2 still each contain their original patient/physician pair, exact text and Dec 21 23:41-23:43 CST timestamps, under Demo01 and physician.demo. No replies were submitted.",
+      "evidence_paths": [
+        "evidence/CFE3-251/02-thread-one-before.jpg",
+        "evidence/CFE3-251/03-thread-two-before.jpg",
+        "evidence/CFE3-251/08-thread-one-after.jpg",
+        "evidence/CFE3-251/09-thread-two-after.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-251/01-request-pending.jpg",
+    "evidence/CFE3-251/02-thread-one-before.jpg",
+    "evidence/CFE3-251/03-thread-two-before.jpg",
+    "evidence/CFE3-251/04-request-approved.jpg",
+    "evidence/CFE3-251/05-appointment-arrived.jpg",
+    "evidence/CFE3-251/06-assigned-worklist.jpg",
+    "evidence/CFE3-251/07-encounter-reopened.jpg",
+    "evidence/CFE3-251/08-thread-one-after.jpg",
+    "evidence/CFE3-251/09-thread-two-after.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve these objects. Use active encounter 5 for separately documented MAR/SOAP fixture setup; never repeat request approval, check-in or encounter start.",
+  "possible_committed_action": null
+}

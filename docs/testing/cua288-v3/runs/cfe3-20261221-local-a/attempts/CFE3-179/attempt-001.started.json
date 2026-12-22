@@ -1,0 +1,28 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-179",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:50:21.399985-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "patient1.demo"
+  ],
+  "roles": [
+    "Patient"
+  ],
+  "fixture_urls": [],
+  "before_state": "Patient1 now has original appointment1 Arrived/In progress and appointment6 Scheduled/no visit. Staff states and medication decisions documented. Inspect every supported portal dashboard section without mutating records.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

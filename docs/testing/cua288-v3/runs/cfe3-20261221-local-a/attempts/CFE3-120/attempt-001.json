@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-120",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:48:12.093956-06:00",
+  "finished_at": "2026-12-22T02:50:28.456209-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/chart/"
+  ],
+  "before_state": "Patient 2 allergy baseline not yet inspected; use dedicated tagged allergy entry and actual UI assessment. For 117 use separate patients with baseline checks; no assumed NKA.",
+  "after_state": "Allergy 1 Active/Unconfirmed v3 reviewed 02:49:42 CST. Original review 02:48:47 remains; stale comment not saved.",
+  "actual_actions": [
+    "Kept actual old edit form open.",
+    "Reviewed same actual record once in new tab.",
+    "Submitted old edit once, inspected rejection, reopened through UI and closed auxiliary tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-120-AC01",
+      "status": "PASS",
+      "actual_observation": "Actual old edit page opened at allergy 1 v2. Separate browser tab recorded a new review 02:49:42 CST v3. After one old-form submission, fresh detail retains v3 review, original comments, Active/Unconfirmed and both review events.",
+      "evidence_paths": [
+        "evidence/CFE3-120/01-old-form-before-review.jpg",
+        "evidence/CFE3-120/02-newer-review-v3.jpg",
+        "evidence/CFE3-120/04-winning-review-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-120-AC02",
+      "status": "PASS",
+      "actual_observation": "Old-form save rejected with This record changed. Reload before retrying. Stale comment remains only in rejected form and is absent from saved record.",
+      "evidence_paths": [
+        "evidence/CFE3-120/03-stale-rejection.jpg",
+        "evidence/CFE3-120/04-winning-review-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-120/01-old-form-before-review.jpg",
+    "evidence/CFE3-120/02-newer-review-v3.jpg",
+    "evidence/CFE3-120/03-stale-rejection.jpg",
+    "evidence/CFE3-120/04-winning-review-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue CFE3-118 supported fresh edit; never resubmit rejected stale form.",
+  "possible_committed_action": null
+}

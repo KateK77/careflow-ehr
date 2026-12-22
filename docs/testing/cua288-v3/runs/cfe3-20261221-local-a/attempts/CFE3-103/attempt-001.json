@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-103",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:18:54.738648-06:00",
+  "finished_at": "2026-12-21T22:23:06.143938-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Same patient31 encounter1Inprogressv1 note1Draftv3. Linked labSubmittedv3 and medSignedv2 exist. Preserve genuine old edit and signing forms before shared103 signature.106 unsigned completion prerequisite first;107 completion shared once.",
+  "after_state": "SOAP note 1 Signed v4 at 22:19:22 CST; encounter 1 remains In progress v1.",
+  "actual_actions": [
+    "Reconciled v3 content before signing.",
+    "Reviewed all four sections and explicitly confirmed one signature.",
+    "Reloaded encounter and inspected note and signature history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-103-AC01",
+      "status": "PASS",
+      "actual_observation": "The reviewed v3 SOAP was signed once as Synthetic Physician at 2026-12-21 22:19:22 CST; reload shows Signed \u2014 read-only v4 and one SOAP note signed history entry.",
+      "evidence_paths": [
+        "evidence/CFE3-103/01-signed-readonly.jpg",
+        "evidence/CFE3-103/03-single-signature-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-103-AC02",
+      "status": "PASS",
+      "actual_observation": "Subjective, objective and assessment retain the CFE3-099 v1 text; Plan retains CFE3-102 marker A from the reviewed v3 draft.",
+      "evidence_paths": [
+        "evidence/CFE3-103/01-signed-readonly.jpg",
+        "evidence/CFE3-103/02-retained-plan.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-103-AC03",
+      "status": "PASS",
+      "actual_observation": "The signed note is presented as read-only with no edit control; genuine old v3 edit form was rejected and reload retained v4.",
+      "evidence_paths": [
+        "evidence/CFE3-103/01-signed-readonly.jpg",
+        "evidence/CFE3-104/01-stale-edit-rejected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-103/01-signed-readonly.jpg",
+    "evidence/CFE3-103/02-retained-plan.jpg",
+    "evidence/CFE3-103/03-single-signature-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Complete encounter once, then verify downstream workflows separately.",
+  "possible_committed_action": null
+}

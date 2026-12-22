@@ -1,0 +1,145 @@
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "CF CareFlow EHR":
+    - /url: /app/dashboard/
+    - generic: CF
+    - text: CareFlow
+    - strong: EHR
+  - generic: 3.0 Preview
+  - generic: DEMO — NOT FOR CLINICAL USE
+  - strong: Synthetic Physician
+  - generic: Physician
+  - button "Sign out"
+- complementary:
+  - generic: YOUR WORKSPACE
+  - navigation "Main navigation":
+    - generic: PATIENT ACCESS
+    - link "Dashboard":
+      - /url: /app/dashboard/
+    - link "Patients":
+      - /url: /app/patients/
+    - link "Schedule":
+      - /url: /app/schedule/
+    - link "Patient check-in":
+      - /url: /app/check-in/
+    - generic: CLINICAL CARE
+    - link "Physician workspace":
+      - /url: /app/physician/
+    - link "Laboratory catalog":
+      - /url: /app/lab/catalog/
+    - link "Medication Catalog":
+      - /url: /app/medications/catalog/
+    - generic: DIAGNOSTICS & PHARMACY
+    - link "Laboratory workspace":
+      - /url: /app/lab/workspace/
+    - link "Laboratory review":
+      - /url: /app/lab/results/
+    - generic: HOSPITAL OPERATIONS
+    - link "Inpatient Workspace":
+      - /url: /app/inpatient/
+    - link "ED Tracking Board":
+      - /url: /app/ed/
+    - generic: PATIENT COMMUNICATION
+    - link "Patient result releases":
+      - /url: /app/portal/releases/
+    - link "Patient messages":
+      - /url: /app/portal/messages/
+  - strong: Local demonstration
+  - text: Synthetic data. Real workflows.
+  - text: CareFlow EHR 3.0 preview
+- main:
+  - paragraph:
+    - link "Message worklist":
+      - /url: /app/portal/messages/
+  - heading "CFE3-183 c174a synthetic conversation A" [level=1]
+  - paragraph: Simulated, nonurgent messages only. This portal is not monitored as a clinical communication channel. Do not use it for emergencies or enter real health information.
+  - paragraph: Patient Demo01 Synthetic · Clinician physician.demo
+  - region "Conversation history":
+    - heading "Conversation history" [level=2]
+    - article:
+      - heading "patient1.demo · 2026-12-21 23:41 CST" [level=3]
+      - paragraph: CFE3-183 initial patient message A. Fictional nonurgent workflow verification; no clinical advice requested.
+    - article:
+      - heading "physician.demo · 2026-12-21 23:42 CST" [level=3]
+      - paragraph: CFE3-183 physician reply A / CFE3-186 winning reply A. Fictional test acknowledged; no clinical advice.
+  - heading "Reply" [level=2]
+  - list:
+    - listitem: This record changed. Reload before trying again.
+  - paragraph:
+    - text: "Message:"
+    - textbox "Message:": CFE3-186 stale distinct reply B. Must not overwrite winning reply A.
+  - button "Send reply"
+  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview
+
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "CF CareFlow EHR":
+    - /url: /app/dashboard/
+    - generic: CF
+    - text: CareFlow
+    - strong: EHR
+  - generic: 3.0 Preview
+  - generic: DEMO — NOT FOR CLINICAL USE
+  - strong: Synthetic Physician
+  - generic: Physician
+  - button "Sign out"
+- complementary:
+  - generic: YOUR WORKSPACE
+  - navigation "Main navigation":
+    - generic: PATIENT ACCESS
+    - link "Dashboard":
+      - /url: /app/dashboard/
+    - link "Patients":
+      - /url: /app/patients/
+    - link "Schedule":
+      - /url: /app/schedule/
+    - link "Patient check-in":
+      - /url: /app/check-in/
+    - generic: CLINICAL CARE
+    - link "Physician workspace":
+      - /url: /app/physician/
+    - link "Laboratory catalog":
+      - /url: /app/lab/catalog/
+    - link "Medication Catalog":
+      - /url: /app/medications/catalog/
+    - generic: DIAGNOSTICS & PHARMACY
+    - link "Laboratory workspace":
+      - /url: /app/lab/workspace/
+    - link "Laboratory review":
+      - /url: /app/lab/results/
+    - generic: HOSPITAL OPERATIONS
+    - link "Inpatient Workspace":
+      - /url: /app/inpatient/
+    - link "ED Tracking Board":
+      - /url: /app/ed/
+    - generic: PATIENT COMMUNICATION
+    - link "Patient result releases":
+      - /url: /app/portal/releases/
+    - link "Patient messages":
+      - /url: /app/portal/messages/
+  - strong: Local demonstration
+  - text: Synthetic data. Real workflows.
+  - text: CareFlow EHR 3.0 preview
+- main:
+  - paragraph:
+    - link "Message worklist":
+      - /url: /app/portal/messages/
+  - heading "CFE3-183 c174a synthetic conversation A" [level=1]
+  - paragraph: Simulated, nonurgent messages only. This portal is not monitored as a clinical communication channel. Do not use it for emergencies or enter real health information.
+  - paragraph: Patient Demo01 Synthetic · Clinician physician.demo
+  - region "Conversation history":
+    - heading "Conversation history" [level=2]
+    - article:
+      - heading "patient1.demo · 2026-12-21 23:41 CST" [level=3]
+      - paragraph: CFE3-183 initial patient message A. Fictional nonurgent workflow verification; no clinical advice requested.
+    - article:
+      - heading "physician.demo · 2026-12-21 23:42 CST" [level=3]
+      - paragraph: CFE3-183 physician reply A / CFE3-186 winning reply A. Fictional test acknowledged; no clinical advice.
+  - heading "Reply" [level=2]
+  - paragraph:
+    - text: "Message:"
+    - textbox "Message:"
+  - button "Send reply"
+  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview

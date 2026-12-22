@@ -1,0 +1,73 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-276",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "finished_at": "2026-12-22T11:56:06.025Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/",
+    "http://127.0.0.1:8015/app/pharmacy/orders/36495b40-d735-4a59-a80e-923b5efb3e5e/",
+    "http://127.0.0.1:8015/app/pharmacy/orders/4ce8ef27-56f2-48f8-a506-1ede4fb7ff87/"
+  ],
+  "before_state": "Three distinct orders:025628 Signedv2 unclaimed;36495b40 Signedv3 claimed05:53:44 reviewv1 Awaiting verification; newly created4ce8ef27 Signedv2 encounter7 P12 sign05:54:47, claimed05:55:13 then Clarification requested05:55:35 reviewv2.",
+  "after_state": "All three dispense routes denied without rendered dispense submission: unclaimed404, undecided403, clarification403. Reopened025628 stillAwaitingclaim/originalsignature04:12:22;36495b40 reviewv1 Awaitingverification Notrecorded;4ce8ef27 reviewv2 Clarificationrequested reason/history/signature unchanged, Notrecorded.",
+  "actual_actions": [
+    "Recorded three independent eligible-state fixtures through normal UI.",
+    "Used frozen-case-authorized derived dispense URLs from previously observed /app/pharmacy/orders/<knownID>/dispense/ pattern.",
+    "No dispense form rendered, so no arbitrary POST attempted.",
+    "Reopened original signature and review histories."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-276-AC01",
+      "status": "PASS",
+      "actual_observation": "Known-order dispense UI routes denied all three states: unclaimed404, claimed undecided403, clarificationpending403. No rendered dispense action existed. This establishes reachable CUA behavior, not arbitrary POST resistance.",
+      "evidence_paths": [
+        "evidence/CFE3-276/02-unclaimed-route-denied.jpg",
+        "evidence/CFE3-276/04-claimed-route-denied.jpg",
+        "evidence/CFE3-276/09-clarification-route-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-276-AC02",
+      "status": "PASS",
+      "actual_observation": "Three independent records preserved signature, review and clarification state after denial; no simulated dispensing recorded and no dispense history event. Clarification reason and prior Awaiting verification retained.",
+      "evidence_paths": [
+        "evidence/CFE3-276/05-claimed-unchanged.jpg",
+        "evidence/CFE3-276/06-unclaimed-signature-unchanged.jpg",
+        "evidence/CFE3-276/10-clarification-history-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-276/01-unclaimed-baseline.jpg",
+    "evidence/CFE3-276/02-unclaimed-route-denied.jpg",
+    "evidence/CFE3-276/03-claimed-baseline.jpg",
+    "evidence/CFE3-276/04-claimed-route-denied.jpg",
+    "evidence/CFE3-276/05-claimed-unchanged.jpg",
+    "evidence/CFE3-276/06-unclaimed-signature-unchanged.jpg",
+    "evidence/CFE3-276/07-separate-clarification-fixture.jpg",
+    "evidence/CFE3-276/08-clarification-pending.jpg",
+    "evidence/CFE3-276/09-clarification-route-denied.jpg",
+    "evidence/CFE3-276/10-clarification-history-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all successful writes. Continue only unfinished frozen cases. Never replay an uncertain submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps America/Chicago."
+}

@@ -1,0 +1,75 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-063",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:14:15.052417-06:00",
+  "finished_at": "2026-12-21T16:16:46.997081-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/42/",
+    "http://127.0.0.1:8015/app/patients/42/edit/"
+  ],
+  "before_state": "41 existing patients, no clinical patient registration yet in this run. New A-01 fixture MRN CUA-c174a-063, fictional CuaAster Journey, DOB1990-06-15, Female, woman; synthetic contacts only. Connect create->073 edit->254 fresh-session preservation->256 attribution using same object.",
+  "after_state": "Patient42 CUA-C174A-063 v1 created once; no appointments. Preserve for A-01 and073.",
+  "actual_actions": [
+    "Signed in preprovisioned FrontDesk and opened clinical Register patient.",
+    "Filled complete synthetic identity/contact fields and explicitly confirmed synthetic-only checkbox.",
+    "Submitted once and refreshed patient42 detail; inspected identity, contacts and creation audit."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-063-AC01",
+      "status": "PASS",
+      "actual_observation": "Single submission created patient42 CuaAster Journey. MRN normalized to CUA-C174A-063; DOB1990-06-15, Female, Woman, phone202-555-0106, emailcua.c174a.063@example.invalid, address63 Synthetic Lane, Demo City and emergency contactCuaContact Journey/202-555-0108 persisted after GET refresh at v1.",
+      "evidence_paths": [
+        "evidence/CFE3-063/01-complete-form-before-save.jpg",
+        "evidence/CFE3-063/02-created-patient42.jpg",
+        "evidence/CFE3-063/03-refreshed-contact-and-registration-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-063-AC02",
+      "status": "PASS",
+      "actual_observation": "Displayed age36 matches DOB1990-06-15 on clinic date2026-12-21.",
+      "evidence_paths": [
+        "evidence/CFE3-063/02-created-patient42.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-063-AC03",
+      "status": "PASS",
+      "actual_observation": "Patient42 Registration activity shows Patient registered by Synthetic FrontDesk at2026-12-21 16:15:57CST, listing all ten supplied demographic fields.",
+      "evidence_paths": [
+        "evidence/CFE3-063/03-refreshed-contact-and-registration-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-063-AC04",
+      "status": "PASS",
+      "actual_observation": "Success said Synthetic patient record saved and opened demographic summary. Session remained Synthetic FrontDesk/FrontDesk; no username/password was requested, issued or represented as enrollment. FrontDesk navigation exposes no account listing for this chart; hidden account state was not inspected.",
+      "evidence_paths": [
+        "evidence/CFE3-063/02-created-patient42.jpg",
+        "evidence/CFE3-063/03-refreshed-contact-and-registration-audit.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-063/01-complete-form-before-save.jpg",
+    "evidence/CFE3-063/02-created-patient42.jpg",
+    "evidence/CFE3-063/03-refreshed-contact-and-registration-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-073 edit same patient42 contact and emergency fields.",
+  "possible_committed_action": null
+}

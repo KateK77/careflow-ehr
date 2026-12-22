@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-113",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:25:28.679983-06:00",
+  "finished_at": "2026-12-21T18:27:01.884886-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/1/",
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/2/"
+  ],
+  "before_state": "Patient31encounter1Inprogressv1,no diagnoses. Samepatientproblem1Resolvedv3 available;problem2Activev1. Addprimarylinked1andsecondaryunlinked.",
+  "after_state": "Diagnoses1Primary/2Secondaryv1;problem1Resolvedv3unchanged.",
+  "actual_actions": [
+    "CreatedonePrimarylinkedproblem1 andoneSecondaryunlinked onceeach.",
+    "Refreshedandreopenedbothdiagnosesfromlist;comparedactualproblem1."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-113-AC01",
+      "status": "PASS",
+      "actual_observation": "Encounter1patient31diagnosis1Primary linkedcodedproblem1;diagnosis2Secondary intentionallyunlinked. Bothpersistv1afterrefreshandreopen.",
+      "evidence_paths": [
+        "evidence/CFE3-113/01-primary-linked.jpg",
+        "evidence/CFE3-113/02-secondary-unlinked.jpg",
+        "evidence/CFE3-113/03-two-diagnoses.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-113-AC02",
+      "status": "PASS",
+      "actual_observation": "List contains exactlyonePrimarydiagnosis1andoneSecondarydiagnosis2.",
+      "evidence_paths": [
+        "evidence/CFE3-113/03-two-diagnoses.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-113-AC03",
+      "status": "PASS",
+      "actual_observation": "Secondarydetail saysProblemNotrecorded;primary names actualsamepatientCFE3-111codedproblemwithResolvedstate,confirmedagainstproblem1.",
+      "evidence_paths": [
+        "evidence/CFE3-113/01-primary-linked.jpg",
+        "evidence/CFE3-113/02-secondary-unlinked.jpg",
+        "evidence/CFE3-115/01-linked-problem-resolved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-113/01-primary-linked.jpg",
+    "evidence/CFE3-113/02-secondary-unlinked.jpg",
+    "evidence/CFE3-113/03-two-diagnoses.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "114 secondprimarynegative.",
+  "possible_committed_action": null
+}

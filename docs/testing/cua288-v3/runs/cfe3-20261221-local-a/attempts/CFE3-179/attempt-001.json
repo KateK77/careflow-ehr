@@ -1,0 +1,72 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-179",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:50:21.399985-06:00",
+  "finished_at": "2026-12-21T23:51:39.555387-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo"
+  ],
+  "roles": [
+    "Patient"
+  ],
+  "fixture_urls": [],
+  "before_state": "Patient1 now has original appointment1 Arrived/In progress and appointment6 Scheduled/no visit. Staff states and medication decisions documented. Inspect every supported portal dashboard section without mutating records.",
+  "after_state": "Read-only; all objects unchanged. Patient1 has Arrived/In-progress and Scheduled/no-visit states, no released lab/statement/visit summary.",
+  "actual_actions": [
+    "Read dashboard, visits, results, medications and billing.",
+    "Reopened appointment list; used normal horizontal scroll to inspect offscreen status columns.",
+    "Compared staff appointment1/6 baseline and prior message/request views."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-179-AC01",
+      "status": "PASS",
+      "actual_observation": "All eight portal navigation sections inspected across current read-only sweep and preceding message/request checks. Demo01 own appointments, four signed/cancelled medication rows, two conversations and request1 shown; Demo02/Visitor records absent.",
+      "evidence_paths": [
+        "evidence/CFE3-179/01-dashboard-own-records.jpg",
+        "evidence/CFE3-179/04-own-medications.jpg",
+        "evidence/CFE3-184/05-patient-both-read.jpg",
+        "evidence/CFE3-188/05-portal-request-and-booking-status.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-179-AC02",
+      "status": "PASS",
+      "actual_observation": "Horizontally scrolled own table shows appointment6 Scheduled/No visit started and originalappointment1 Arrived/In progress, matching staff fixtures. Dates/times preserved.",
+      "evidence_paths": [
+        "evidence/CFE3-179/06-own-appointment-times.jpg",
+        "evidence/CFE3-179/07-own-appointment-and-visit-status.jpg",
+        "evidence/CFE3-188/04-single-appointment6-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-179-AC03",
+      "status": "PASS",
+      "actual_observation": "No completed visit or published patient-facing summary is fabricated. Results explicitly state none released; billing states no released statement/no coverage; medication-history statements empty while signed orders separately retained.",
+      "evidence_paths": [
+        "evidence/CFE3-179/02-empty-visit-summary.jpg",
+        "evidence/CFE3-179/03-unreleased-results-list.jpg",
+        "evidence/CFE3-179/05-empty-billing.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-179/01-dashboard-own-records.jpg",
+    "evidence/CFE3-179/02-empty-visit-summary.jpg",
+    "evidence/CFE3-179/03-unreleased-results-list.jpg",
+    "evidence/CFE3-179/04-own-medications.jpg",
+    "evidence/CFE3-179/05-empty-billing.jpg",
+    "evidence/CFE3-179/06-own-appointment-times.jpg",
+    "evidence/CFE3-179/07-own-appointment-and-visit-status.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Use appointment6 for dedicated rescheduling and cancellation scenarios; preserve originals.",
+  "possible_committed_action": null
+}

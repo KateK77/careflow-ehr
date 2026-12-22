@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-051",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:54:50.251523-06:00",
+  "finished_at": "2026-12-21T15:55:52.692334-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "cfe.c174a.029.lab"
+  ],
+  "roles": [
+    "Patient",
+    "Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/portal/appointments/",
+    "http://127.0.0.1:8015/portal/",
+    "http://127.0.0.1:8015/app/lab/workspace/"
+  ],
+  "before_state": "patient1 portal confirmed; lab applicant15 approved Lab Staff only and original-login/workspace verified. Need copy actual own-record URL from patient session.",
+  "after_state": "Lab Staff session on denied patient-history page. No clinical or account record changed.",
+  "actual_actions": [
+    "Opened patient1 own appointment history and copied its visible URL.",
+    "Signed out and signed in as Lab Staff-only applicant15.",
+    "Visited patient dashboard and copied own-record history URL; inspected denials."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-051-AC01",
+      "status": "PASS",
+      "actual_observation": "Copied own appointment-history URL from patient1 authorized session. Signed in separately as approved Lab Staff-only applicant15; both /portal/ and /portal/appointments/ showed This page is unavailable. No patient record was acquired.",
+      "evidence_paths": [
+        "evidence/CFE3-051/01-patient-own-record-history.jpg",
+        "evidence/CFE3-051/02-staff-only-baseline.jpg",
+        "evidence/CFE3-051/03-portal-denied.jpg",
+        "evidence/CFE3-051/04-patient-record-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-051-AC02",
+      "status": "PASS",
+      "actual_observation": "Denied pages exposed only generic Portal access and unavailable text, a dashboard link and demo notice. Demo01 identity, appointment times and clinician from the patient baseline did not appear.",
+      "evidence_paths": [
+        "evidence/CFE3-051/03-portal-denied.jpg",
+        "evidence/CFE3-051/04-patient-record-denied.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-051/01-patient-own-record-history.jpg",
+    "evidence/CFE3-051/02-staff-only-baseline.jpg",
+    "evidence/CFE3-051/03-portal-denied.jpg",
+    "evidence/CFE3-051/04-patient-record-denied.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Patient-specific detail fixtures for052 and clinical boundaries will be prepared under journey plan; outstanding usability checks can proceed.",
+  "possible_committed_action": null
+}

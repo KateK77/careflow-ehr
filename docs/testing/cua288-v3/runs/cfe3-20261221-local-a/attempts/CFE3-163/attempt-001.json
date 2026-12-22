@@ -1,0 +1,74 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-163",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T21:30:31.743173-06:00",
+  "finished_at": "2026-12-21T21:32:26.739765-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Administrator",
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Empty medication catalog. Patient31/encounter1 In progress v1, note1 Draftv3; lab order Submittedv3. No medication orders. Prepare catalog through UI.",
+  "after_state": "Medication order cbff02d0-d2e8-46f8-9e4d-b416a231661b Draftv1, not signed. SOAPnote1Draftv3; lab order Submittedv3 Pending specimen. Encounter1 In progress.",
+  "actual_actions": [
+    "Created one medication draft cbff02d0-d2e8-46f8-9e4d-b416a231661b at21:31:20CST. Reloaded and reopened from patient order history: Draftv1, SYN-C174A-163r1, Demo tablet10demo units, dose2demo units, simulated Oral/Daily,3days,quantity6 and fictional instructions retained.",
+    "Before Save, form displayed literal demo units and whole-number1..9999 dose guidance, plus route/frequency matching catalog guidance.",
+    "Catalog/route/dose/quantity/instructions and footer explicitly identify fictional, simulated and educational data; no real prescription."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-163-AC01",
+      "status": "PASS",
+      "actual_observation": "Created one medication draft cbff02d0-d2e8-46f8-9e4d-b416a231661b at21:31:20CST. Reloaded and reopened from patient order history: Draftv1, SYN-C174A-163r1, Demo tablet10demo units, dose2demo units, simulated Oral/Daily,3days,quantity6 and fictional instructions retained.",
+      "evidence_paths": [
+        "evidence/CFE3-163/01-presubmit-guidance.jpg",
+        "evidence/CFE3-163/02-reopened-draft.jpg",
+        "evidence/CFE3-163/03-instructions-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-163-AC02",
+      "status": "PASS",
+      "actual_observation": "Before Save, form displayed literal demo units and whole-number1..9999 dose guidance, plus route/frequency matching catalog guidance.",
+      "evidence_paths": [
+        "evidence/CFE3-163/01-presubmit-guidance.jpg",
+        "evidence/CFE3-163/02-reopened-draft.jpg",
+        "evidence/CFE3-163/03-instructions-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-163-AC03",
+      "status": "PASS",
+      "actual_observation": "Catalog/route/dose/quantity/instructions and footer explicitly identify fictional, simulated and educational data; no real prescription.",
+      "evidence_paths": [
+        "evidence/CFE3-163/01-presubmit-guidance.jpg",
+        "evidence/CFE3-163/02-reopened-draft.jpg",
+        "evidence/CFE3-163/03-instructions-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-163/01-presubmit-guidance.jpg",
+    "evidence/CFE3-163/02-reopened-draft.jpg",
+    "evidence/CFE3-163/03-instructions-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [
+    {
+      "type": "CUA_FIXTURE_PREPARATION",
+      "details": "Empty medication catalog. Administrator first attempt rejected name/strength format; corrected according to visible errors to Synthetic prefix and10demo units. Created catalog1r1 inactive, explicitly activated through UI, then returned to owning physician. No seed/backend operations."
+    }
+  ],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "165 sign existing medication draft and verify pharmacy queue. Do not recreate. Then103/107 before downstream lab/pharmacy processing.",
+  "possible_committed_action": null
+}

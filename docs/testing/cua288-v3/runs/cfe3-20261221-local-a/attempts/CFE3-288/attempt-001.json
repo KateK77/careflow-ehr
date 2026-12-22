@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-288",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T12:29:59.436Z",
+  "resumed_at": "2026-12-22T12:29:59.436Z",
+  "finished_at": "2026-12-22T12:39:58.895Z",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "administrator.demo",
+    "anonymous"
+  ],
+  "roles": [
+    "Administrator",
+    "Visitor"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/",
+    "http://127.0.0.1:8015/accounts/register/staff/",
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "Frozen requirement explicitly requires separate existing mixed-case patient/staff fixtures and valid all-lowercase collision attempts.",
+  "after_state": "Reviewed known enrollment and both signup forms. No registration/application submitted and no target account modified; required collision behavior remains unverified.",
+  "actual_actions": [
+    "Read frozen fixture plan and existing fixture ledger.",
+    "Inspected Administrator application list and both public signup contracts.",
+    "Recorded BLOCKED_FIXTURE; did not substitute uppercase-field rejection or alter the accepted database."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-288-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Two legitimately preprovisioned mixed-case legacy accounts with verified credentials/bindings were not supplied in the current accepted instance. Fixture ledger has no such entries; known startup aliases and observed application usernames are lowercase. Public signup permits lowercase only. This is not proof that no legacy account exists in the database. No authorized UI path to establish the required legacy states was found; resetting/seeding the accepted database is forbidden.",
+      "evidence_paths": [
+        "evidence/CFE3-288/01-known-staff-enrollment.jpg",
+        "evidence/CFE3-288/02-staff-lowercase-input-contract.jpg",
+        "evidence/CFE3-288/03-patient-lowercase-input-contract.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-288-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "No collision submitted because legitimate fixtures unavailable. No account/count mutation performed in this case. Frozen instruction explicitly requires BLOCKED_FIXTURE under this condition.",
+      "evidence_paths": [
+        "evidence/CFE3-288/01-known-staff-enrollment.jpg",
+        "evidence/CFE3-288/02-staff-lowercase-input-contract.jpg",
+        "evidence/CFE3-288/03-patient-lowercase-input-contract.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-288/01-known-staff-enrollment.jpg",
+    "evidence/CFE3-288/02-staff-lowercase-input-contract.jpg",
+    "evidence/CFE3-288/03-patient-lowercase-input-contract.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": "BLOCKED_FIXTURE",
+  "blocker_detail": "Two legitimately preprovisioned mixed-case legacy accounts with verified credentials/bindings were not supplied in the current accepted instance. Fixture ledger has no such entries; known startup aliases and observed application usernames are lowercase. Public signup permits lowercase only. This is not proof that no legacy account exists in the database. No authorized UI path to establish the required legacy states was found; resetting/seeding the accepted database is forbidden.",
+  "safe_next_step": "Preserve current database and all successful records. Further retries require the documented missing fixture/tool capability or an explicitly tracked defect retest; no duplicate successful submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation time; visible application audits America/Chicago."
+}

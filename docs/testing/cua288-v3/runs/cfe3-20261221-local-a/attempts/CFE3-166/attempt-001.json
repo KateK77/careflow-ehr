@@ -1,0 +1,53 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-166",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:17:39.992114-06:00",
+  "finished_at": "2026-12-21T22:18:54.208343-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Same genuine Draftv1 signing form to test required confirmation before successful165.",
+  "after_state": "Negative check retained v1; separate165 subsequently signed once.",
+  "actual_actions": [
+    "Unchecked required synthetic confirmation prevented Sign; returning and reloading retained Draftv1 with only original creation event and no signature/verification state.",
+    "Native validation: Please check this box if you want to proceed. Checkbox remained false and invalid."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-166-AC01",
+      "status": "PASS",
+      "actual_observation": "Unchecked required synthetic confirmation prevented Sign; returning and reloading retained Draftv1 with only original creation event and no signature/verification state.",
+      "evidence_paths": [
+        "evidence/CFE3-166/01-required-confirmation.jpg",
+        "evidence/CFE3-166/02-original-draft.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-166-AC02",
+      "status": "PASS",
+      "actual_observation": "Native validation: Please check this box if you want to proceed. Checkbox remained false and invalid.",
+      "evidence_paths": [
+        "evidence/CFE3-166/01-required-confirmation.jpg",
+        "evidence/CFE3-166/02-original-draft.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-166/01-required-confirmation.jpg",
+    "evidence/CFE3-166/02-original-draft.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve signed winner; do not repeat.",
+  "possible_committed_action": null
+}

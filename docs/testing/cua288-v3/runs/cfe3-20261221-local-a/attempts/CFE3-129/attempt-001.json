@@ -1,0 +1,78 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-129",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:09:10.510631-06:00",
+  "finished_at": "2026-12-22T03:17:03.720287-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/",
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/"
+  ],
+  "before_state": "Reconcile nursing fixtures first. Patient31 appointment5 assessment1v1 and vital panels1/2/3v1; Patient1 appointment1 assessment2v2. Patient1 appointments7/9 Arrived and encounter5 In progress; Patient2 appointments8/10 Arrived, encounter6 In progress. Patient10/11 appointments11/12 Arrivedv2 no encounters. Existing SOAP and MAR immutable unless dedicated case requires change.",
+  "after_state": "No CFE3-129 mutation. Patient10 appointment11Arrivedv2 vital4v2 HR74 unchanged; appointment12 unchanged. No uncertain submit.",
+  "actual_actions": [
+    "Opened genuine correction form with unsaved HR75.",
+    "Inspected appointment11 in separate tab asNurse; no state action.",
+    "Checked connected browser inventory; onlyoneprofileavailable.",
+    "Returned without saving; read existing cancelled and completed contexts.",
+    "Reopened original vital4v2 and verified unchanged."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-129-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Opened real eligible Patient10 appointment11 vital4 correction form and entered unsaved HR75. Nurse appointment page offers no cancellation. Available browser inventory contains one connected Chrome profile. Could not perform state transition from another independent authorized session. Existing cancelled appointment6 shows read-only, but this is not counted as stale-submit verification.",
+      "evidence_paths": [
+        "evidence/CFE3-129/01-real-open-correction-form.jpg",
+        "evidence/CFE3-129/02-unsaved-correction-draft.jpg",
+        "evidence/CFE3-129/03-unchanged-appointment-history.jpg",
+        "evidence/CFE3-129/04-cancelled-appointment-readonly.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-129-AC02",
+      "status": "PASS",
+      "actual_observation": "Abandoned unsaved correction and reopened original vital4v2 HR74/pain2, update03:14:39 unchanged. Appointment11 stillArrivedv2. Existing Patient31 assessment/vitals list unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-129/03-unchanged-appointment-history.jpg",
+        "evidence/CFE3-129/05-completed-encounter-readonly.jpg",
+        "evidence/CFE3-129/06-original-v2-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-129-AC03",
+      "status": "UNVERIFIED",
+      "actual_observation": "Known completed encounter1 appointment5 explicitly read-only for nursing, with original assessment and3 observations. No concurrent completion transition submitted while a genuine Nurse form remained authenticated. No universal MAR restriction inferred.",
+      "evidence_paths": [
+        "evidence/CFE3-129/05-completed-encounter-readonly.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-129/01-real-open-correction-form.jpg",
+    "evidence/CFE3-129/02-unsaved-correction-draft.jpg",
+    "evidence/CFE3-129/03-unchanged-appointment-history.jpg",
+    "evidence/CFE3-129/04-cancelled-appointment-readonly.jpg",
+    "evidence/CFE3-129/05-completed-encounter-readonly.jpg",
+    "evidence/CFE3-129/06-original-v2-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "The only connected Chrome profile supplies one shared site login. Nurse can open the genuine correction form but has no appointment-cancel or encounter-complete control. A second independent authenticated session is unavailable; switching roles would replace the nursing authentication context rather than preserve the required concurrent session. No transition or stale POST attempted.",
+  "blocker_code": "BLOCKED_TOOL",
+  "safe_next_step": "To complete remaining criteria, supply a second independent authorized browser session for FrontDesk/Physician transition while Nurse form stays open. Do not repeat original vital save.",
+  "possible_committed_action": null
+}

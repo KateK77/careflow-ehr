@@ -1,0 +1,58 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-138",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:46:04.062831-06:00",
+  "finished_at": "2026-12-21T22:55:16.249761-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/mar/"
+  ],
+  "before_state": "Medicationcbff02d0 Signedv2 with clarification history; pharmacyreviewv5 Approved and one6-unit simulated dispense22:35:30. No nursing MAR event has been performed in this run.",
+  "after_state": "Task2 Pending; no events; two genuine record forms open for139.",
+  "actual_actions": [
+    "Tested zero quantity with otherwise valid inputs.",
+    "Submitted6units with time preceding dispense.",
+    "Reopened task2 and verified no event. First quantity screenshot lagged and was not retained as evidence; recaptured actual native validation."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-138-AC01",
+      "status": "PASS",
+      "actual_observation": "0 rejected by required min1 quantity control;6 with22:50 time (before22:53:29dispense) rejected by explicit chronology alert. Reopened task Pending with no events.",
+      "evidence_paths": [
+        "evidence/CFE3-138/01-invalid-time-rejected.jpg",
+        "evidence/CFE3-138/02-zero-rejected.jpg",
+        "evidence/CFE3-138/03-no-events-after-invalid-input.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-138-AC02",
+      "status": "PASS",
+      "actual_observation": "Simulated quantity label and min1 feedback are readable. Clinic-local guidance and server alert explicitly require event time between dispensing and now.",
+      "evidence_paths": [
+        "evidence/CFE3-138/01-invalid-time-rejected.jpg",
+        "evidence/CFE3-138/02-zero-rejected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-138/01-invalid-time-rejected.jpg",
+    "evidence/CFE3-138/02-zero-rejected.jpg",
+    "evidence/CFE3-138/03-no-events-after-invalid-input.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Record one valid simulated administration, then test stale second form once.",
+  "possible_committed_action": null
+}

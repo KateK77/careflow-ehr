@@ -1,0 +1,73 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-272",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.218802-06:00",
+  "finished_at": "2026-12-22T04:21:31.606738-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "nurse.demo",
+    "lab.demo"
+  ],
+  "roles": [
+    "Owning Physician",
+    "Nurse",
+    "Assigned Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/11c47f7c-5ce1-4127-b332-dd646b7f124d/"
+  ],
+  "before_state": "Resume from verified checkpoint234 (83cfa55ed77d2dfc41ec06a55c785d7b0956047d). No mutation for this case yet. Reconcile the relevant existing record and role before action; preserve old medication draft f8bebadc v1, SOAP6 v1 and terminal withdrawn laboratory orders. Dedicated fixtures will be recorded before each write.",
+  "after_state": "11c47f7cFulfilledv14, r2Final04:20:49lab.demo values27.20/27.21, no acknowledgement or release. r1Abandoned/attempt1Rejected preserved. Only main tab open as lab.demo.",
+  "actual_actions": [
+    "Collect and receive legitimate attempt2; create and save r2 with27.20/27.21.",
+    "Open genuine edit tab atv13; modify values without saving.",
+    "Publish original r2 once in other lab.demo tab; reload.",
+    "Submit old editor; capture rejection and reopen unchanged workflow/report history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-272-AC01",
+      "status": "PASS",
+      "actual_observation": "Dedicated11c47f7c current r2 Final stayed SYN-A27.20demo-U/SYN-B27.21demo-V, lab.demo, published04:20:49CST, orderFulfilledv14 after old editor submitted99.20/99.21. Prior r1Abandoned and rejected attempt1 remained; current publication uses distinct Received attempt2df17ea43, performed04:20:11.",
+      "evidence_paths": [
+        "evidence/CFE3-272/01-valid-draft-saved.jpg",
+        "evidence/CFE3-272/02-genuine-prepublication-editor.jpg",
+        "evidence/CFE3-272/03-publication-preview.jpg",
+        "evidence/CFE3-272/04-single-publication.jpg",
+        "evidence/CFE3-272/05-publication-reloaded.jpg",
+        "evidence/CFE3-272/06-stale-result-denied.jpg",
+        "evidence/CFE3-272/07-values-history-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-272-AC02",
+      "status": "PASS",
+      "actual_observation": "Genuine editor loaded before publication atv13. Other same-Lab tab previewed and published once. Old editor submitted changed valid numeric values and was denied 'This laboratory record changed. Reload before retrying.' Refreshed workflow and report history show only r1Abandoned/r2Final, no r3 or silent correction.",
+      "evidence_paths": [
+        "evidence/CFE3-272/02-genuine-prepublication-editor.jpg",
+        "evidence/CFE3-272/05-publication-reloaded.jpg",
+        "evidence/CFE3-272/06-stale-result-denied.jpg",
+        "evidence/CFE3-272/07-values-history-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-272/01-valid-draft-saved.jpg",
+    "evidence/CFE3-272/02-genuine-prepublication-editor.jpg",
+    "evidence/CFE3-272/03-publication-preview.jpg",
+    "evidence/CFE3-272/04-single-publication.jpg",
+    "evidence/CFE3-272/05-publication-reloaded.jpg",
+    "evidence/CFE3-272/06-stale-result-denied.jpg",
+    "evidence/CFE3-272/07-values-history-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Archive244 now: ten newly closed since234; then continue remaining frozen cases after reconciling saved states.",
+  "possible_committed_action": null
+}

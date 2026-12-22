@@ -1,0 +1,57 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-132",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:56:36.756098-06:00",
+  "finished_at": "2026-12-21T22:58:44.452525-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/"
+  ],
+  "before_state": "Patient1 appointment1 Arrivedv2 encounter2 In progressv1. No rooming record at encounter creation. Will prepare dedicated nursing record through UI, then hold two edit forms.",
+  "after_state": "Assessment2v2winningA, appointment1Arrivedv2encounter2Inprogressv1; no duplicateupdate.",
+  "actual_actions": [
+    "Preparedindependentassessment2 throughUI.",
+    "Openedtwoactualeditformsbeforefirstupdate.",
+    "SavededitA,submittedstaleB once,reopenedrecordandhistory."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-132-AC01",
+      "status": "PASS",
+      "actual_observation": "Reopenedassessment2 retainswinningeditA, v2edited22:58:06;staleBabsent.",
+      "evidence_paths": [
+        "evidence/CFE3-132/03-winning-v2.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-132-AC02",
+      "status": "PASS",
+      "actual_observation": "Genuineoldformrejected with 'This documentation changed. Reload before retrying.' Historyhasonecreation22:57:39 andonecorrection22:58:06.",
+      "evidence_paths": [
+        "evidence/CFE3-132/02-stale-rejected.jpg",
+        "evidence/CFE3-132/04-one-update-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-132/01-baseline-v1.jpg",
+    "evidence/CFE3-132/02-stale-rejected.jpg",
+    "evidence/CFE3-132/03-winning-v2.jpg",
+    "evidence/CFE3-132/04-one-update-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve currentrecord. Continue signedunclaimedcancellation169 on separateorder.",
+  "possible_committed_action": null
+}

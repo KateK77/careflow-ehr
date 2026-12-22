@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-114",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:27:19.980616-06:00",
+  "finished_at": "2026-12-21T18:28:01.638211-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/1/"
+  ],
+  "before_state": "Encounter1patient31hasdiagnosis1Primaryv1,diagnosis2Secondaryv1. Reuseexistingprimarywithoutcreatinganotherbaseline.",
+  "after_state": "Originaldiagnoses1/2v1unchanged;noextraPrimary.",
+  "actual_actions": [
+    "Reusedexistingprimary1asbaseline;attemptedonefreshsecondPrimary.",
+    "Reopened/refreshedlistandoriginalprimaryafterrejection."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-114-AC01",
+      "status": "PASS",
+      "actual_observation": "SecondPrimarysave rejected with readable guidance:encounteralreadyhasprimary,changeexistingtosecondarybeforeassigninganother.",
+      "evidence_paths": [
+        "evidence/CFE3-114/01-second-primary-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-114-AC02",
+      "status": "PASS",
+      "actual_observation": "Freshlist stillonlydiagnosis1Primaryand2Secondary;original1v1/18:25:51unchanged,rejected114labelabsent.",
+      "evidence_paths": [
+        "evidence/CFE3-114/02-original-list-unchanged.jpg",
+        "evidence/CFE3-114/03-primary-unchanged-v1.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-114-AC03",
+      "status": "PASS",
+      "actual_observation": "Error is plain clinicalworkflowguidance,no raw database constraintidentifier shown.",
+      "evidence_paths": [
+        "evidence/CFE3-114/01-second-primary-rejected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-114/01-second-primary-rejected.jpg",
+    "evidence/CFE3-114/02-original-list-unchanged.jpg",
+    "evidence/CFE3-114/03-primary-unchanged-v1.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "099SOAPdraft.",
+  "possible_committed_action": null
+}

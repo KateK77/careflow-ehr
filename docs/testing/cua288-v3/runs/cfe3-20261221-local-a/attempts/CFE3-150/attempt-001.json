@@ -1,0 +1,75 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-150",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.123670-06:00",
+  "finished_at": "2026-12-22T03:42:49.897559-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": "Order4e435ed0 remains Submitted v2, unassigned, attempt1 Pending. No collection/cancellation committed.",
+  "actual_actions": [
+    "Reconciled existing repeat order and original Pending specimen as Nurse.",
+    "Opened genuine collection form without filling/submitting; verified only one connected Chrome profile.",
+    "Abandoned form, changed to owner Physician, inspected Cancel order and unchanged history without cancelling."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-150-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Opened genuine Nurse collection form for existing order4e435ed0 Submitted v2/Pending attempt1. Nurse detail has no cancellation action; owner Physician detail offers Cancel order. Required cross-role cancel then stale-submit was not executed with the single shared login profile.",
+      "evidence_paths": [
+        "evidence/CFE3-150/01-pending-nurse-scope.jpg",
+        "evidence/CFE3-150/02-genuine-collection-form.jpg",
+        "evidence/CFE3-150/04-owner-cancel-scope.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-150-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "No cancellation performed. Original Submitted v2, accession ed23aef8-0f01-4632-abd7-d6d27ca051bb Pending and submission03:26:50 remain; cannot claim cancellation reason retention without the required sequence.",
+      "evidence_paths": [
+        "evidence/CFE3-150/03-owner-order-unchanged.jpg",
+        "evidence/CFE3-150/04-owner-cancel-scope.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-150-AC03",
+      "status": "UNVERIFIED",
+      "actual_observation": "Collection form was abandoned without submission. No invalid specimen was manufactured or reused; protection against stale reuse remains unverified.",
+      "evidence_paths": [
+        "evidence/CFE3-150/02-genuine-collection-form.jpg",
+        "evidence/CFE3-150/04-owner-cancel-scope.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-150/01-pending-nurse-scope.jpg",
+    "evidence/CFE3-150/02-genuine-collection-form.jpg",
+    "evidence/CFE3-150/03-owner-order-unchanged.jpg",
+    "evidence/CFE3-150/04-owner-cancel-scope.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "A genuine Nurse collection form exists, but cancellation is offered only in the owning Physician session. Only one connected shared-authentication Chrome profile is available; cannot retain two independent authorized role sessions for the required stale-form sequence.",
+  "blocker_code": "BLOCKED_TOOL",
+  "safe_next_step": "Resume a new attempt with two independent authorized role sessions and a dedicated eligible specimen; do not interpret shared-session login/CSRF failures as lifecycle enforcement.",
+  "possible_committed_action": null
+}

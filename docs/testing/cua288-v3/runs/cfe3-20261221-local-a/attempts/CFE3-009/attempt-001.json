@@ -1,0 +1,98 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-009",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T14:50:24.408405-06:00",
+  "resumed_at": "2026-12-22T12:29:59.436Z",
+  "finished_at": "2026-12-22T12:39:58.895Z",
+  "status": "FAIL",
+  "actor_aliases": [
+    "anonymous",
+    "administrator.demo",
+    "frontdesk.demo",
+    "physician.demo",
+    "nurse.demo",
+    "lab.demo",
+    "pharmacist.demo",
+    "billing.demo",
+    "radiology.demo",
+    "hospital.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator",
+    "FrontDesk",
+    "Physician",
+    "Nurse",
+    "Lab Staff",
+    "Pharmacist",
+    "BillingStaff",
+    "RadiologyStaff",
+    "HospitalOperations",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/new/",
+    "http://127.0.0.1:8015/app/patients/2/encounters/6/note/",
+    "http://127.0.0.1:8015/app/lab/processing/11c47f7c-5ce1-4127-b332-dd646b7f124d/publish/"
+  ],
+  "before_state": "Original attempt remained open for cross-case screen inventory. Required45 compound page types tracked during the run.",
+  "after_state": "Reconciled known recorded routes, roles and screenshot references at run end. Normal shells and styled portal denials show DEMO notice; bare403/defaultCSRF403/Django404 error pages omit it. Some compound states and historical route/screenshot pairings remain partial, not certified.",
+  "actual_actions": [
+    "Reused cross-case observations and original screenshots without replaying writes.",
+    "Reconciled45 required page-type entries against38+ observed groups and final288 observations.",
+    "Created known-route registry and documented evidence gaps/unavailable states.",
+    "Closed FAIL for explicit missing notices; did not infer complete route/role coverage."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-009-AC01",
+      "status": "FAIL",
+      "actual_observation": "Bare403 and defaultCSRF403 application responses omit required DEMO — NOT FOR CLINICAL USE notice; ordinary shells and styled portal denials include it.",
+      "evidence_paths": [
+        "evidence/CFE3-108/03-new-diagnosis-denied.jpg",
+        "evidence/CFE3-055/03-nurse-edit-denied.jpg",
+        "evidence/CFE3-061/18-lab-publication-denied.jpg",
+        "evidence/CFE3-287/04-hinted-patient-statement-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-009-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "Known recorded routes are indexed with source-role/evidence groups. Some early screenshot/role/route pairings are incomplete; no claim that every historical visited route has a complete one-to-one notice record.",
+      "evidence_paths": [
+        "screen_inventory.json",
+        "observed_routes.json"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-009-AC03",
+      "status": "FAIL",
+      "actual_observation": "Required45 page-type inventory reconciled:16 representative types documented PASS,28 partial compound types,1 failed error/validation category. Missing-notice violations preventPASS; inaccessible/uncertain subtypes explicitlylisted. Backendroute completeness notclaimed.",
+      "evidence_paths": [
+        "screen_inventory.json",
+        "observed_routes.json",
+        "evidence/CFE3-108/03-new-diagnosis-denied.jpg",
+        "evidence/CFE3-061/18-lab-publication-denied.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-108/03-new-diagnosis-denied.jpg",
+    "evidence/CFE3-055/03-nurse-edit-denied.jpg",
+    "evidence/CFE3-061/18-lab-publication-denied.jpg",
+    "evidence/CFE3-287/04-hinted-patient-statement-denied.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Bare403/defaultCSRF403/Django404 error responses omit the required DEMO notice. Compound page-type state coverage and some historical exact route/role mappings remain partial; universal notice compliance cannot be certified.",
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve current database and all successful records. Further retries require the documented missing fixture/tool capability or an explicitly tracked defect retest; no duplicate successful submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation time; visible application audits America/Chicago."
+}

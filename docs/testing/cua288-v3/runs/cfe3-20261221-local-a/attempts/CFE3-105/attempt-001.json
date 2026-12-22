@@ -1,0 +1,55 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-105",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:18:54.739592-06:00",
+  "finished_at": "2026-12-21T22:23:06.146495-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Same patient31 encounter1Inprogressv1 note1Draftv3. Linked labSubmittedv3 and medSignedv2 exist. Preserve genuine old edit and signing forms before shared103 signature.106 unsigned completion prerequisite first;107 completion shared once.",
+  "after_state": "Exactly one effective SOAP signature; v4 unchanged.",
+  "actual_actions": [
+    "Retained genuine v3 signing form in second tab.",
+    "Submitted its explicit confirmation once after first signature.",
+    "Observed stale signature rejection; reloaded and compared version, time and history; closed stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-105-AC01",
+      "status": "PASS",
+      "actual_observation": "A second genuine v3 sign form was submitted after the first successful signature. It reported that the note changed, is signed or encounter completed. One signature remains effective.",
+      "evidence_paths": [
+        "evidence/CFE3-105/02-stale-sign-rejected.jpg",
+        "evidence/CFE3-103/03-single-signature-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-105-AC02",
+      "status": "PASS",
+      "actual_observation": "Reload retains Signed v4 with original signer and 22:19:22 CST signature time; history contains only one signing event and no extra version.",
+      "evidence_paths": [
+        "evidence/CFE3-105/01-single-signed-version.jpg",
+        "evidence/CFE3-103/03-single-signature-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-105/01-single-signed-version.jpg",
+    "evidence/CFE3-105/02-stale-sign-rejected.jpg",
+    "evidence/CFE3-103/03-single-signature-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat signing.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-178",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:33:54.642363-06:00",
+  "finished_at": "2026-12-21T22:35:10.342048-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/pharmacy/orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
+  ],
+  "before_state": "Existing medicationcbff02d0 Signedv2; pharmacy reviewv3 Awaiting verification after clarification. No dispense. Approval then dedicated real form validation/replay actions planned.",
+  "after_state": "Approved reviewv4, no dispense. Original Signedv2 unchanged.",
+  "actual_actions": [
+    "Approved existing order once as175 setup; approval form has no reason control.",
+    "Attempted -1 and0 on actual quantity field with synthetic confirmation.",
+    "Inspected native validity and reopened unchanged record."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-178-AC01",
+      "status": "PASS",
+      "actual_observation": "Negative -1 and zero were each rejected by native quantity constraint: value must be at least1. The frozen case permits negative, zero or over-remaining variants according to UI contract.",
+      "evidence_paths": [
+        "evidence/CFE3-178/02-native-range-feedback.jpg",
+        "evidence/CFE3-178/visible-control-validation.json"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-178-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened pharmacy detail retains Approved reviewv4 with Simulated dispensing Not recorded and a valid dispensing link. History contains approval but no dispense event.",
+      "evidence_paths": [
+        "evidence/CFE3-178/03-approved-no-dispense.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-178-AC03",
+      "status": "PASS",
+      "actual_observation": "Visible control is required number with min1, no maximum attribute and default step. No over-remaining upper bound was invented or claimed verified.",
+      "evidence_paths": [
+        "evidence/CFE3-178/visible-control-validation.json"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-178/01-negative-input.jpg",
+    "evidence/CFE3-178/02-native-range-feedback.jpg",
+    "evidence/CFE3-178/03-approved-no-dispense.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Use two genuine eligible dispensing forms for one successful dispense and stale-form check.",
+  "possible_committed_action": null
+}

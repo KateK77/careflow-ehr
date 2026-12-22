@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-084",
+  "attempt_id": "attempt-001",
+  "started_at": null,
+  "finished_at": "2026-12-22T11:03:47.180Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/15/"
+  ],
+  "before_state": "Dec23 all-physician agenda empty. Demo13 initial review physician.demo08:00/30minutes.",
+  "after_state": "Appointment15 Scheduledv1 Demo13/cfe.c174a.029.phys Dec23 09:00–09:30, created04:54:11. Only revised details confirmed.",
+  "actual_actions": [
+    "Viewed empty agenda; reviewed initial booking; separately reopened agenda stillzero; Back to editing; changed physician/start; reviewed revised values; confirmed once; reloaded."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-084-AC01",
+      "status": "PASS",
+      "actual_observation": "Initial review of Demo13/physician.demo08:00 created no booking: separately opened Dec23 all-physician agenda stillshowed0.",
+      "evidence_paths": [
+        "evidence/CFE3-084/01-empty-day-baseline.jpg",
+        "evidence/CFE3-084/02-original-review.jpg",
+        "evidence/CFE3-084/03-no-booking-after-review.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-084-AC02",
+      "status": "PASS",
+      "actual_observation": "Changed physician to cfe.c174a.029.phys and start to09:00 before second review. One confirm created15; refreshed record Scheduledv1 retains only revised physician/start and single booking audit04:54:11.",
+      "evidence_paths": [
+        "evidence/CFE3-084/04-revised-form.jpg",
+        "evidence/CFE3-084/05-revised-review.jpg",
+        "evidence/CFE3-084/06-confirmed.jpg",
+        "evidence/CFE3-084/07-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-084/01-empty-day-baseline.jpg",
+    "evidence/CFE3-084/02-original-review.jpg",
+    "evidence/CFE3-084/03-no-booking-after-review.jpg",
+    "evidence/CFE3-084/04-revised-form.jpg",
+    "evidence/CFE3-084/05-revised-review.jpg",
+    "evidence/CFE3-084/06-confirmed.jpg",
+    "evidence/CFE3-084/07-reopened.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve existing records. Continue only unfinished frozen cases; never repeat successful confirmations to recreate evidence.",
+  "possible_committed_action": null,
+  "recovery_provenance": "Recovered from inspected original connected-Chrome captures during executor outage. The batch had been marked STARTED locally before UI actions. Exact local started_at values are currently inaccessible, so null is retained rather than invented. finished_at is archive reconstruction time, not a claimed application event time. Original application audit timestamps appear in observations."
+}

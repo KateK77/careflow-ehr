@@ -1,0 +1,57 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-024",
+  "attempt_id": "attempt-002",
+  "started_at": "2026-12-21T15:14:56.104749-06:00",
+  "finished_at": "2026-12-21T15:16:26.030626-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.024"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "Correcting premature attempt001 closure after locator timeout; registration was accepted once, login persistence must be rechecked.",
+  "after_state": "Existing024 account successfully reconciled. No duplicate signup.",
+  "actual_actions": [
+    "Retained attempt001 and its correction note.",
+    "Re-entered accepted credentials on login page only.",
+    "Observed patient dashboard, then separately refreshed and captured persisted dashboard."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-024-AC01",
+      "status": "PASS",
+      "actual_observation": "Original attempt showed explicit at-least12 error for the11-character value.",
+      "evidence_paths": [
+        "evidence/CFE3-024/01-eleven-character-error.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-024-AC02",
+      "status": "PASS",
+      "actual_observation": "The distinct12-character value was accepted once. After an inconclusive immediate login/reload, a separate login to the existing account succeeded; its dashboard was inspected before a separate refresh and remained authenticated. No registration was repeated.",
+      "evidence_paths": [
+        "evidence/CFE3-024/02-twelve-character-created.jpg",
+        "evidence/CFE3-024/04-reconciled-login-refresh.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-024/01-eleven-character-error.jpg",
+    "evidence/CFE3-024/02-twelve-character-created.jpg",
+    "evidence/CFE3-024/04-reconciled-login-refresh.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue027 from fresh signup; ignore its earlier mislabeled login-page image.",
+  "possible_committed_action": null
+}

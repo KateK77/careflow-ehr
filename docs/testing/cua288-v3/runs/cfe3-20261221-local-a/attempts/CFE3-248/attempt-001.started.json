@@ -1,0 +1,33 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-248",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:47:39.798819-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "lab.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Laboratory"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
+    "http://127.0.0.1:8015/app/lab/processing/f94e6412-0359-46fc-8d6b-3caf446cb5b0/"
+  ],
+  "before_state": "Lab order f94e6412-0359-46fc-8d6b-3caf446cb5b0 current Corrected r2 24.60 demo-U, patient-released and not yet reviewed; r1 acknowledged. Record current submitted-order snapshot and received specimen before one further correction r3.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

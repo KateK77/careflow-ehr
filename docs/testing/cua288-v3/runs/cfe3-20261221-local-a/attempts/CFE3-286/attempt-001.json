@@ -1,0 +1,61 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-286",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:04:22.932915-06:00",
+  "finished_at": "2026-12-22T02:06:13.658946-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/medication-orders/752b5506-d6db-4c38-a18f-0072c30a5c96/",
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/"
+  ],
+  "before_state": "Inspect existing medication duration/quantity displays and supported workflow actions; create a tagged unsigned draft only if needed to represent singular duration. Preserve existing signed orders and SOAP.",
+  "after_state": "Read-only case; no medication, encounter, note or catalog mutation. Existing f8bebadc draft remainsv1;752b5506 signedv2; Encounter5Inprogressv1.",
+  "actual_actions": [
+    "Read existing signed3-day order and unchanged1-day draft.",
+    "Inspected current create-order form then left it without filling/submitting.",
+    "Compared visible workflow availability across completed and In-progress encounters."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-286-AC01",
+      "status": "PASS",
+      "actual_observation": "Reused existing medication orders: retained unsigned draft f8bebadc renders Duration 1 day and Quantity 2 simulated units; signed order752b5506 renders Duration 3 days and Quantity 6 simulated units. Singular/plural duration words agree and historical content/version remained unchanged. No new draft was needed or saved.",
+      "evidence_paths": [
+        "evidence/CFE3-286/02-plural-duration-and-quantity.jpg",
+        "evidence/CFE3-286/03-singular-duration-existing-draft.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-286-AC02",
+      "status": "PASS",
+      "actual_observation": "In the inspected medication/encounter surfaces, completed encounter2's retained draft offers no signing/edit action, administered signed order has recorded pharmacy/MAR state, and In-progress encounter5 offers supported Create medication/lab/imaging actions. The create form describes a synthetic workflow and current catalog revision. No contradictory availability or excluded-feature claim was observed on these applicable surfaces.",
+      "evidence_paths": [
+        "evidence/CFE3-286/01-existing-signed-order.jpg",
+        "evidence/CFE3-286/02-plural-duration-and-quantity.jpg",
+        "evidence/CFE3-286/03-singular-duration-existing-draft.jpg",
+        "evidence/CFE3-286/04-in-progress-available-actions.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-286/01-existing-signed-order.jpg",
+    "evidence/CFE3-286/02-plural-duration-and-quantity.jpg",
+    "evidence/CFE3-286/03-singular-duration-existing-draft.jpg",
+    "evidence/CFE3-286/04-in-progress-available-actions.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Commit the next 10-case checkpoint before starting further cases.",
+  "possible_committed_action": null
+}

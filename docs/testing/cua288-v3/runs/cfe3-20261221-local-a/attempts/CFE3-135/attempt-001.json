@@ -1,0 +1,75 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-135",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:17:15.617815-06:00",
+  "finished_at": "2026-12-22T03:23:07.841147-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/mar/"
+  ],
+  "before_state": "Existing Patient1 medication fixtures: unsigned f8bebadc draftv1, cancelled e9a57e3av3, rejected adf88e75 reviewv2, approved nondispensed a9f9df7e reviewv2; eligible administered tasks2/4v2. Inspect current UI before actions; do not resubmit.",
+  "after_state": "Allpriorordersunchanged;draftf8bebadcDraftv1createdDec2123:31:42;Patient1MARtasks2/4unchanged. No135write.",
+  "actual_actions": [
+    "InspectedPatient1MARbaseline.",
+    "Readrejected,nondispensed,cancelledorderdetailsasNurse.",
+    "OpenedknownactualunsigneddraftURLasNurse,denied;laterauthorconfirmedDraftv1.",
+    "ReopenedMARlist;noavailableineligiblesubmitactions."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-135-AC01",
+      "status": "PASS",
+      "actual_observation": "Nurse orderdetails rejectedadf88e75,approved-nondispensed a9f9df7e,cancelled e9a57e3a offer noMARadministration action. Knowndraftf8bebadc excludedfromNurselist andGETdenied404;authorconfirmed sameexistingDraftv1. Noavailableineligible submissioncontrol bypassed.",
+      "evidence_paths": [
+        "evidence/CFE3-135/02-rejected-no-administration.jpg",
+        "evidence/CFE3-135/03-approved-not-dispensed.jpg",
+        "evidence/CFE3-135/04-cancelled-no-administration.jpg",
+        "evidence/CFE3-135/05-nurse-denied-known-draft.jpg",
+        "evidence/CFE3-135/07-author-confirms-original-draft.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-135-AC02",
+      "status": "PASS",
+      "actual_observation": "ReopenedPatient1MARstillonlytasks4and2Administeredv2 from priorreceipts. No event created duringread-onlysubchecks.",
+      "evidence_paths": [
+        "evidence/CFE3-135/06-mar-no-new-event.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-135-AC03",
+      "status": "PASS",
+      "actual_observation": "Allfourstates availableanddocumentedindividually:unsignedDraftv1author-only;Cancelledv3;Signedv2Rejectedreviewv2;Signedv2Approvedreviewv2withoutdispense. No unsupportedstate silentlyskipped. Theseencounter2fixtures nowCompleted,anadditionalrestrainingstate; UIonlyabsenceofeligibleactionsproved,nobackendforgeryclaim.",
+      "evidence_paths": [
+        "evidence/CFE3-135/02-rejected-no-administration.jpg",
+        "evidence/CFE3-135/03-approved-not-dispensed.jpg",
+        "evidence/CFE3-135/04-cancelled-no-administration.jpg",
+        "evidence/CFE3-135/07-author-confirms-original-draft.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-135/01-mar-before.jpg",
+    "evidence/CFE3-135/02-rejected-no-administration.jpg",
+    "evidence/CFE3-135/03-approved-not-dispensed.jpg",
+    "evidence/CFE3-135/04-cancelled-no-administration.jpg",
+    "evidence/CFE3-135/05-nurse-denied-known-draft.jpg",
+    "evidence/CFE3-135/06-mar-no-new-event.jpg",
+    "evidence/CFE3-135/07-author-confirms-original-draft.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Prepareseparateneweligibleordersfor136;do notmodifythese negativefixtures.",
+  "possible_committed_action": null
+}

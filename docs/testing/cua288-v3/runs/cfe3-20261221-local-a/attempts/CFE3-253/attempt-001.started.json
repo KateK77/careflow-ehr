@@ -1,0 +1,32 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-253",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:50:07.855323-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Radiology"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/4/"
+  ],
+  "before_state": "Patient1 encounter4 Completedv2 with SOAP4 Signedv2 at01:24:03. Existing imaging orders2/3 have completed exams and unrevised current final publications since prior tests. Select a verified eligible baseline report, explicitly acknowledge baseline, then create one tagged correction and acknowledge its exact new revision; preserve SOAP.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

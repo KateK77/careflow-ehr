@@ -1,0 +1,32 @@
+{
+  "suite_id": "careflow-ehr-v3-independent-cua-288",
+  "suite_version": "1.1.0",
+  "canonical_tests_sha256": "fd130d558f151cf2191385a0501257d654cc5574eb79abfee8a51192bee95a7e",
+  "run_id": "cfe3-20261221-local-a",
+  "source_commit": "f7e171e0f25606b3635aae36fde1102493d68789",
+  "base_url": "http://127.0.0.1:8015/",
+  "instance_identity": "cfe3-local-c17488af629b",
+  "clinic_timezone": "America/Chicago",
+  "last_closed_case": "CFE3-009",
+  "next_case": null,
+  "pending_uncertain_commits": [],
+  "counts": {
+    "PASS": 245,
+    "FAIL": 13,
+    "BLOCKED": 30,
+    "IN_PROGRESS": 0,
+    "NOT_RUN": 0
+  },
+  "last_verified_archive_commit": "56d557b0d0fee63ad361d11ad4973cdd0eb862ce",
+  "last_saved_at": "2026-12-22T12:40:42.438Z",
+  "journey_results_path": "journey_results.json",
+  "screen_inventory_path": "screen_inventory.json",
+  "last_visible_patient_count": 53,
+  "last_visible_patient_url": "http://127.0.0.1:8015/app/patients/53/",
+  "resume_note": "288 classified:245PASS,13FAIL,30BLOCKED;0IN_PROGRESS/NOT_RUN. Final4:287PASS,288BLOCKED_FIXTURE,008PASS,009FAIL. P53 cfe.c174a.287 createdonce;P2v3/originalbindingunchanged. Previewed labr4withoutpublication;currentr3Corrected. Existing SOAP6Draftv1, originalmedf8bebadcDraftv1, med8cc50d3cDraftv1 remain preserved. Noreset/reseed/repeatedsuccessfulwrite. Read per-case criteria and fixtureledger before any authorized retest.",
+  "pending_verifications": [],
+  "github_checkpoint_cadence": "Every 10 newly closed cases; directly preserve original browser captures through GitHub during executor outage.",
+  "closed_cases_since_previous_archive": 4,
+  "current_browser_context": "lab.demo on laboratory workspace; no open confirmation dialog",
+  "run_disposition": "All288 frozen cases classified; failures and blocked criteria remain unresolved."
+}

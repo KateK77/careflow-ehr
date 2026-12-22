@@ -1,0 +1,73 @@
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "CF CareFlow EHR":
+    - /url: /app/inpatient/
+    - generic: CF
+    - text: CareFlow
+    - strong: EHR
+  - generic: 3.0 Preview
+  - generic: DEMO — NOT FOR CLINICAL USE
+  - strong: Synthetic HospitalOperations
+  - generic: HospitalOperations
+  - button "Sign out"
+- complementary:
+  - generic: YOUR WORKSPACE
+  - navigation "Main navigation":
+    - generic: HOSPITAL OPERATIONS
+    - link "Inpatient Workspace":
+      - /url: /app/inpatient/
+    - link "ED Tracking Board":
+      - /url: /app/ed/
+  - strong: Local demonstration
+  - text: Synthetic data. Real workflows.
+  - text: CareFlow EHR 3.0 preview
+- main:
+  - 'heading "Inpatient Stay #1" [level=1]'
+  - navigation "Hospital operations":
+    - link "Inpatient dashboard":
+      - /url: /app/inpatient/
+    - text: ·
+    - link "ED Tracking Board":
+      - /url: /app/ed/
+    - text: ·
+    - link "Bed capacity":
+      - /url: /app/inpatient/capacity/
+    - text: ·
+    - link "Ward and room management":
+      - /url: /app/inpatient/facilities/
+    - text: ·
+    - link "Admission worklist":
+      - /url: /app/inpatient/admissions/
+  - paragraph: Synthetic hospital operations only.
+  - paragraph: Demo03 Synthetic · DEMO-0003
+  - paragraph: Clinical records on the chart retain their original encounter context.
+  - heading "Stay details" [level=2]
+  - paragraph: Admitted · Attending physician.demo · v2
+  - paragraph: Admitted 2026-12-22 00:54 CST · Length of stay 0 d · Bed SYN-C174A-225 Department / SYN-C174A-225 Ward / SYN-C174A-225 Room / SYN-C174A-230 Bed D
+  - heading "Transfer or Discharge Patient" [level=2]
+  - paragraph:
+    - text: "Confirm this fictional action:"
+    - checkbox "Confirm this fictional action:"
+  - paragraph:
+    - text: "Action:"
+    - combobox "Action:":
+      - option "Transfer to another bed" [selected]
+  - paragraph:
+    - text: "Destination bed:"
+    - combobox "Destination bed:" [active]:
+      - option "---------" [selected]
+      - option "SYN-C174A-225 Department / SYN-C174A-225 Ward / SYN-C174A-225 Room / SYN-C174A-225 Bed A"
+  - paragraph:
+    - text: "Fictional plan, transfer reason or discharge summary:"
+    - textbox "Fictional plan, transfer reason or discharge summary:"
+  - button "Apply stay action"
+  - heading "Admission and transfer history" [level=2]
+  - list:
+    - text: Admitted and bed assigned · hospital.demo · 2026-12-22 00:54 CST
+    - text: Allocated bed SYN-C174A-225 Department / SYN-C174A-225 Ward / SYN-C174A-225 Room / SYN-C174A-225 Bed A
+    - text: Bed transfer · hospital.demo · 2026-12-22 01:01 CST
+    - text: Previous bed SYN-C174A-225 Department / SYN-C174A-225 Ward / SYN-C174A-225 Room / SYN-C174A-225 Bed A
+    - text: Allocated bed SYN-C174A-225 Department / SYN-C174A-225 Ward / SYN-C174A-225 Room / SYN-C174A-230 Bed D
+    - text: CFE3-230 synthetic transfer from Bed A to free Bed D; no real care.
+  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview

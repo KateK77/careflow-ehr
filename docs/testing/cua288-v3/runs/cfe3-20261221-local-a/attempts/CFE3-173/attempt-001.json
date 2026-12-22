@@ -1,0 +1,69 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-173",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:32:16.937347-06:00",
+  "finished_at": "2026-12-21T22:33:54.638941-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "pharmacist.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Pharmacist",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/pharmacy/orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
+  ],
+  "before_state": "Medicationcbff02d0 Signed v2 at22:17:59 CST; reviewv1 Awaiting verification claimed by pharmacist.demo22:27:28. Encounter1 Completed v2; no clarification thread or dispense.",
+  "after_state": "Medication Signedv2 unchanged; reviewv3 Awaiting verification; both messages retained; no dispense.",
+  "actual_actions": [
+    "Reconciled assigned reviewv1.",
+    "Requested fictional clarification once as pharmacist.",
+    "Replied once as ordering physician through observed link.",
+    "Reopened signed order and full history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-173-AC01",
+      "status": "PASS",
+      "actual_observation": "Pharmacist request22:32:44 CST and physician reply22:33:19 CST persist with both fictional message texts and actor aliases.",
+      "evidence_paths": [
+        "evidence/CFE3-173/04-both-messages.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-173-AC02",
+      "status": "PASS",
+      "actual_observation": "Reload retains Signed medication v2, physician.demo signature22:17:59 CST and all catalog/dose/route/frequency/duration/quantity/instructions fields.",
+      "evidence_paths": [
+        "evidence/CFE3-173/02-original-signed-order.jpg",
+        "evidence/CFE3-173/03-signature-time-retained.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-173-AC03",
+      "status": "PASS",
+      "actual_observation": "Reviewv1 Awaiting verification\u2192v2 Clarification requested\u2192v3 Awaiting verification; history explicitly shows previous states and messages. No dispensing recorded.",
+      "evidence_paths": [
+        "evidence/CFE3-173/01-request.jpg",
+        "evidence/CFE3-173/04-both-messages.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-173/01-request.jpg",
+    "evidence/CFE3-173/02-original-signed-order.jpg",
+    "evidence/CFE3-173/03-signature-time-retained.jpg",
+    "evidence/CFE3-173/04-both-messages.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Approve eligible simulated order as setup for175; test invalid quantity and stale replay before successful dispense.",
+  "possible_committed_action": null
+}

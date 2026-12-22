@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-054",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:19:27.740032-06:00",
+  "finished_at": "2026-12-21T16:20:20.226543-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/42/edit/",
+    "http://127.0.0.1:8015/app/patients/42/"
+  ],
+  "before_state": "FrontDesk observed patient42 edit URL and persistedv2 baseline in073. CUA-C174A-063 contact values and two audit events recorded. Physician-only demo fixture has no demographic administration grant.",
+  "after_state": "Physician on patient42 read-only demographic summary, stillv2.",
+  "actual_actions": [
+    "Signed in genuine Physician-only fixture.",
+    "Visited existing patient42 demographic edit URL and observed denial.",
+    "Opened permitted demographic summary and compared original values/version/history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-054-AC01",
+      "status": "PASS",
+      "actual_observation": "physician.demo opened the real edit URL copied as FrontDesk and received Permission required. No editable form or save action was exposed.",
+      "evidence_paths": [
+        "evidence/CFE3-054/01-physician-edit-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-054-AC02",
+      "status": "PASS",
+      "actual_observation": "Permitted demographic read remained available. Patient42 retainedv2, MRN,name,DOB,sex,gender,all073 contact values and the same two registration events; no new update occurred.",
+      "evidence_paths": [
+        "evidence/CFE3-054/02-unchanged-v2-demographics.jpg",
+        "evidence/CFE3-073/03-reopened-v2.jpg",
+        "evidence/CFE3-073/04-update-and-original-audit.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-054/01-physician-edit-denied.jpg",
+    "evidence/CFE3-054/02-unchanged-v2-demographics.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-060 genuine stale form after logout; use FrontDesk and preservev2.",
+  "possible_committed_action": null
+}

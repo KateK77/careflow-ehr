@@ -1,0 +1,78 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-055",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.150611-06:00",
+  "finished_at": "2026-12-22T04:32:40.321207-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo",
+    "lab.demo",
+    "pharmacist.demo",
+    "billing.demo",
+    "radiology.demo",
+    "hospital.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Authorized synthetic role sessions"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": "Nurse cannot author/sign SOAP; authorized read works; SOAP 6 stays Draft v1.",
+  "actual_actions": [
+    "Observed genuine owner editor/sign routes without submission; signed in as Nurse; opened both routes and read 403 responses; reopened encounter and nursing flowsheet."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-055-AC01",
+      "status": "PASS",
+      "actual_observation": "In nurse.demo session, both the owner-observed SOAP editor /app/patients/2/encounters/6/note/ and sign page /notes/6/sign/ returned 403 Forbidden, with no author/sign controls.",
+      "evidence_paths": [
+        "evidence/CFE3-055/01-authorized-edit-route.jpg",
+        "evidence/CFE3-055/02-authorized-sign-route.jpg",
+        "evidence/CFE3-055/03-nurse-edit-denied.jpg",
+        "evidence/CFE3-055/04-nurse-sign-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-055-AC02",
+      "status": "PASS",
+      "actual_observation": "Nurse reopened encounter 6 after both denials: SOAP Draft v1, original author/created/updated 02:14:24 CST and all four CFE3-254 sections unchanged; no signature or extra history entry.",
+      "evidence_paths": [
+        "evidence/CFE3-053/01-owned-draft-baseline.jpg",
+        "evidence/CFE3-055/05-draft-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-055-AC03",
+      "status": "PASS",
+      "actual_observation": "Nurse could read the same encounter's SOAP, encounter history and nursing summary, and open patient 2's longitudinal nursing flowsheet. It honestly showed no vital observations rather than inferred normal values; permitted broad read was not treated as failure.",
+      "evidence_paths": [
+        "evidence/CFE3-006/03-nurse-shell.jpg",
+        "evidence/CFE3-055/05-draft-preserved.jpg",
+        "evidence/CFE3-055/06-nursing-read-allowed.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-055/03-nurse-edit-denied.jpg",
+    "evidence/CFE3-055/04-nurse-sign-denied.jpg",
+    "evidence/CFE3-055/05-draft-preserved.jpg",
+    "evidence/CFE3-055/06-nursing-read-allowed.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue FrontDesk and specialist boundaries using these same observed URLs; no SOAP submission.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-254",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:12:37.302199-06:00",
+  "finished_at": "2026-12-22T02:17:00.177318-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "physician.demo",
+    "billing.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Physician",
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/",
+    "http://127.0.0.1:8015/app/billing/encounters/3/"
+  ],
+  "before_state": "Resume194 verified commit6193dfa. Patient1 Encounter5Inprogressv1/SOAP5Signedv2 unchanged. Prepare four tagged persistence fixtures on existing patient2: optional demographic phone edit, new nonconflicting appointment, a new unsigned SOAP draft, and one simulated payment on released statement3. Existing records will not be replayed.",
+  "after_state": "Patient2demographicsv3; appointment10Arrivedv2; Encounter6Inprogressv1; SOAP Draftv1 created02:14:24 remainsunsigned. Statement3Releasedv3 total1.00 onepaymentSYN-C174A-254-PAY10c, balance0.90. Currentphysician.demo.",
+  "actual_actions": [
+    "Inspected patient2 baseline and saved one tagged optional phone/address edit.",
+    "Created appointment10 once, checked in once and started Encounter6 once.",
+    "Saved one unsigned SOAP draft with four synthetic sections.",
+    "Recorded one10-cent synthetic payment on releasedstatement3 using freshreference.",
+    "Explicitly logged out, used fresh browser tab and newbilling/physicianlogins, and reread all four records/history; no repeatwrites."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-254-AC01",
+      "status": "PASS",
+      "actual_observation": "Four tagged records persisted after explicit logout and new browser-tab authenticated sessions: patient2 demographicv3 phone202-555-0154/addressCFE3-254; appointment10 Dec22 17:00-17:30 Arrivedv2 with booking/checkin history; Encounter6 SOAP Draftv1 created/updated02:14:24 with all four exact tagged sections and creation history; statement3 single10-cent payment SYN-C174A-254-PAY bybilling.demo at02:15, patient/combinedbalance0.90. No duplicate record or extra version appeared.",
+      "evidence_paths": [
+        "evidence/CFE3-254/09-payment-after-fresh-login.jpg",
+        "evidence/CFE3-254/10-draft-version-after-fresh-login.jpg",
+        "evidence/CFE3-254/11-draft-sections-after-fresh-login.jpg",
+        "evidence/CFE3-254/12-demographics-after-fresh-login.jpg",
+        "evidence/CFE3-254/13-appointment-history-after-fresh-login.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-254-AC02",
+      "status": "PASS",
+      "actual_observation": "This was browser-only persistence across explicit sign-out and new login/page sessions within the connected Chrome profile. The server/database were not restarted; no server-restart durability or separate OS/browser-profile claim is made.",
+      "evidence_paths": [
+        "evidence/CFE3-254/09-payment-after-fresh-login.jpg",
+        "evidence/CFE3-254/10-draft-version-after-fresh-login.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-254/01-demographic-before.jpg",
+    "evidence/CFE3-254/02-demographic-committed.jpg",
+    "evidence/CFE3-254/03-appointment-created.jpg",
+    "evidence/CFE3-254/04-appointment-arrived.jpg",
+    "evidence/CFE3-254/05-draft-version-before-logout.jpg",
+    "evidence/CFE3-254/06-draft-sections-before-logout.jpg",
+    "evidence/CFE3-254/07-payment-empty-baseline.jpg",
+    "evidence/CFE3-254/08-payment-committed.jpg",
+    "evidence/CFE3-254/09-payment-after-fresh-login.jpg",
+    "evidence/CFE3-254/10-draft-version-after-fresh-login.jpg",
+    "evidence/CFE3-254/11-draft-sections-after-fresh-login.jpg",
+    "evidence/CFE3-254/12-demographics-after-fresh-login.jpg",
+    "evidence/CFE3-254/13-appointment-history-after-fresh-login.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve newfixtures; continue financial and audit checks without recreating or signing draft.",
+  "possible_committed_action": null
+}

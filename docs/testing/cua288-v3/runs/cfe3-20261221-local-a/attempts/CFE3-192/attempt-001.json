@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-192",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:51:39.557733-06:00",
+  "finished_at": "2026-12-21T23:55:58.275055-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Patient",
+    "FrontDesk"
+  ],
+  "fixture_urls": [],
+  "before_state": "Requires separate new pending request and two actual same-staff-session review tabs. Original approved request1 will not be resubmitted.",
+  "after_state": "Request3 Approved by frontdesk.demo at23:55 CST; appointment7 Scheduled Dec22 11:00-11:30. Exactly one winning decision and booking. Temporary stale tab closed.",
+  "actual_actions": [
+    "Opened actual pending request3 in two FrontDesk tabs.",
+    "Approved A once in first tab.",
+    "Submitted stale Reject B once in second tab as the explicit conflict test.",
+    "Reloaded request and checked Dec22 schedule."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-192-AC01",
+      "status": "PASS",
+      "actual_observation": "Request3 has one Approved decision, winning response A, and one Dec22 11:00-11:30 booking (appointment7). Schedule has exactly two appointments: prior appointment6 at10:00 and new appointment7 at11:00.",
+      "evidence_paths": [
+        "evidence/CFE3-192/05-winning-request-reopened.jpg",
+        "evidence/CFE3-192/06-single-booking.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-192-AC02",
+      "status": "PASS",
+      "actual_observation": "Two real same-session FrontDesk tabs loaded Pending. First approved; second submitted distinct stale Reject B once and got 'This record changed. Reload before trying again.' Reopened request retains approval A, with no rejection event or extra booking.",
+      "evidence_paths": [
+        "evidence/CFE3-192/02-second-tab-pending.jpg",
+        "evidence/CFE3-192/03-winning-approval.jpg",
+        "evidence/CFE3-192/04-stale-rejection-blocked.jpg",
+        "evidence/CFE3-192/05-winning-request-reopened.jpg",
+        "evidence/CFE3-192/06-single-booking.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-192/01-request-pending.jpg",
+    "evidence/CFE3-192/02-second-tab-pending.jpg",
+    "evidence/CFE3-192/03-winning-approval.jpg",
+    "evidence/CFE3-192/04-stale-rejection-blocked.jpg",
+    "evidence/CFE3-192/05-winning-request-reopened.jpg",
+    "evidence/CFE3-192/06-single-booking.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve request3 and appointment7; do not resubmit.",
+  "possible_committed_action": null
+}

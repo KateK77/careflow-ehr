@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-144",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.125883-06:00",
+  "finished_at": "2026-12-22T03:46:59.185383-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": "c7af5eb7 Draftv1 remains old141r1, no specimen.141r1 inactive activationv3;141r2 active activationv2 with two required numeric components. Existing previously submitted r1 orders retain their snapshots.",
+  "actual_actions": [
+    "Created dedicated141r1 draft once and opened its review.",
+    "Administrator created immutable numeric141r2; initial activation rejected while r1active. Reload may have replayed only that rejected activation; unchanged catalog verified before successful deactivation/activation once each.",
+    "Owner reopened saved r1 review after role switch, explicitly confirmed repeat reason and submitted genuine old-snapshot confirmation once.",
+    "Read exact stale-catalog error, returned to unchanged Draftv1/no specimen and reopened active r2 catalog."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-144-AC01",
+      "status": "PASS",
+      "actual_observation": "Created/read c7af5eb7 Draftv1 on active141r1, then Administrator created r2, explicitly retired r1 and activated r2. Returning owner reviewed the saved r1 snapshot through a fresh genuine confirmation form; Confirm submission was rejected: This panel revision is inactive. Edit the draft and explicitly select an active revision. No pre-role-switch authentication token was replayed.",
+      "evidence_paths": [
+        "evidence/CFE3-144/01-original-r1-draft.jpg",
+        "evidence/CFE3-144/03-r2-active-r1-preserved.jpg",
+        "evidence/CFE3-144/04-old-r1-submission-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-144-AC02",
+      "status": "PASS",
+      "actual_observation": "After rejection catalog still displays141r2 Active activationv2, created03:44 CST; earlier Administrator view retains r1 Inactive activationv3 and both immutable definitions.",
+      "evidence_paths": [
+        "evidence/CFE3-144/03-r2-active-r1-preserved.jpg",
+        "evidence/CFE3-144/06-r2-still-active.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-144-AC03",
+      "status": "PASS",
+      "actual_observation": "Returned same old-snapshot order remains Draftv1, Not submitted, no specimen and only original draft creation03:42:12 audit. No order submission was committed.",
+      "evidence_paths": [
+        "evidence/CFE3-144/05-no-specimen-or-submission.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-144/01-original-r1-draft.jpg",
+    "evidence/CFE3-144/02-activation-precondition.jpg",
+    "evidence/CFE3-144/03-r2-active-r1-preserved.jpg",
+    "evidence/CFE3-144/04-old-r1-submission-rejected.jpg",
+    "evidence/CFE3-144/05-no-specimen-or-submission.jpg",
+    "evidence/CFE3-144/06-r2-still-active.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve stale draft and catalog revisions; use already-submitted existing orders for downstream report tests. Do not resubmit this draft.",
+  "possible_committed_action": null
+}

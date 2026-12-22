@@ -1,0 +1,55 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-159",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:40:09.427007-06:00",
+  "finished_at": "2026-12-21T22:40:57.773247-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/reports/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Laborder7c73b673 Fulfilledv9; reportrevision1 Final12.34demo-U published22:39:45 bylab.demo; no acknowledgement.",
+  "after_state": "Revision1 acknowledged once at22:40:41 CST; prior lab publication retained.",
+  "actual_actions": [
+    "Opened current report as responsible physician.",
+    "Reviewed exactr1 and assignment1; confirmed one acknowledgement with fictional comment.",
+    "Reopened report history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-159-AC01",
+      "status": "PASS",
+      "actual_observation": "physician.demo acknowledged exact current revision1 and responsibility assignment1 at22:40:41 CST with preserved fictional review comment. Reload shows current report acknowledged.",
+      "evidence_paths": [
+        "evidence/CFE3-159/01-version-specific-review.jpg",
+        "evidence/CFE3-159/02-current-acknowledged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-159-AC02",
+      "status": "PASS",
+      "actual_observation": "Version-specific acknowledgement22:40:41 byphysician.demo is separate from revision1 publication22:39:45 bylab.demo; both identities/times remain.",
+      "evidence_paths": [
+        "evidence/CFE3-159/01-version-specific-review.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-159/01-version-specific-review.jpg",
+    "evidence/CFE3-159/02-current-acknowledged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Prepare correctionr2; preserve exactr1 acknowledgement.",
+  "possible_committed_action": null
+}

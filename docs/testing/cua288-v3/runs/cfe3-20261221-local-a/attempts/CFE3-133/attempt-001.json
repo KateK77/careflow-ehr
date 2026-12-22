@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-133",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:46:04.062354-06:00",
+  "finished_at": "2026-12-21T22:56:26.846542-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/mar/"
+  ],
+  "before_state": "Medicationcbff02d0 Signedv2 with clarification history; pharmacyreviewv5 Approved and one6-unit simulated dispense22:35:30. No nursing MAR event has been performed in this run.",
+  "after_state": "Task2 Administeredv1:6 simulated units, event22:54:58, recordednurse.demo22:55:19; old second form rejected; signature22:51:21 and clarification22:52:30/22:52:49 unchanged.",
+  "actual_actions": [
+    "Prepared independent encounter2/orderae3449ff through staff UI; inspected original signed and dispensed objects.",
+    "Verified patient identity visually, exercised offered form and reopened persisted MAR/history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-133-AC01",
+      "status": "PASS",
+      "actual_observation": "One administration persists for nurse.demo/patient1/encounter2/orderae3449ff; tester visually checked Demo01/DEMO-0001. Missing mandatory patient-verification UI is recorded separately as134FAIL.",
+      "evidence_paths": [
+        "evidence/CFE3-133/04-eligible-task2.jpg",
+        "evidence/CFE3-139/02-single-event-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-133-AC02",
+      "status": "PASS",
+      "actual_observation": "Task/form/event explicitly state simulated medication and simulated units.",
+      "evidence_paths": [
+        "evidence/CFE3-133/04-eligible-task2.jpg",
+        "evidence/CFE3-139/02-single-event-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-133-AC03",
+      "status": "PASS",
+      "actual_observation": "No real dosing recommendation generated; only tagged fictional catalog and tester-entered values shown.",
+      "evidence_paths": [
+        "evidence/CFE3-133/04-eligible-task2.jpg",
+        "evidence/CFE3-139/02-single-event-persisted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-133/04-eligible-task2.jpg",
+    "evidence/CFE3-139/02-single-event-persisted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve task2; only documented append-only correction may change it. No repeat administration or dispensing.",
+  "possible_committed_action": null
+}

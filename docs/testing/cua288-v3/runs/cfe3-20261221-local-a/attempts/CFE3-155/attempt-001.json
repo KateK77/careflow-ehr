@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-155",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:37:53.821299-06:00",
+  "finished_at": "2026-12-21T22:39:15.020990-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "lab.demo"
+  ],
+  "roles": [
+    "Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/processing/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Lab7c73b673 Submittedv6, attempt1 Received, assignedlab.demo, no report. Catalogr1 numeric required SYN-A only; all-types case151 remains untested.",
+  "after_state": "Winning12.34 retained; orderv8 unchanged by stale request.",
+  "actual_actions": [
+    "Kept genuine second old edit form before first save.",
+    "Submitted losing99.99 once.",
+    "Observed denial and checked winning value/history; closed test tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-155-AC01",
+      "status": "PASS",
+      "actual_observation": "Two genuine empty result forms at orderv7 were loaded. First saved12.34; old second submitted99.99 and was rejected. Reload retains12.34demo-U in revision1.",
+      "evidence_paths": [
+        "evidence/CFE3-155/01-stale-save-denied.jpg",
+        "evidence/CFE3-153/01-unpublished-value.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-155-AC02",
+      "status": "PASS",
+      "actual_observation": "Readable conflict: This laboratory record changed. Reload before retrying. Losing99.99 remains only in rejected form.",
+      "evidence_paths": [
+        "evidence/CFE3-155/01-stale-save-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-155-AC03",
+      "status": "PASS",
+      "actual_observation": "Original orderv8 and one Result draft saved event at22:38:34 CST retained. No second draft save or publication recorded.",
+      "evidence_paths": [
+        "evidence/CFE3-153/02-no-publication-or-review.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-155/01-stale-save-denied.jpg",
+    "evidence/CFE3-153/01-unpublished-value.jpg",
+    "evidence/CFE3-153/02-no-publication-or-review.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not replay rejected save.",
+  "possible_committed_action": null
+}

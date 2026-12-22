@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-246",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:28:32.825075-06:00",
+  "finished_at": "2026-12-22T01:37:08.645842-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+    "http://127.0.0.1:8015/app/patients/1/mar/?encounter=4"
+  ],
+  "before_state": "SOAP4 Signedv2 01:24:03, encounter4 Completedv2. Newly dispensed medication2d015226...may expose eligible MAR task. Inspect nurse UI; if unavailable use prior eligible MAR with its corresponding signed SOAP baseline.",
+  "after_state": "Encounter 5 In progress v1; SOAP 5 Signed v2 unchanged. Medication 752b5506 Signed v2, pharmacy Approved review v3, six units dispensed once. MAR task 4 Administered v2 with v1 preserved.",
+  "actual_actions": [
+    "Read existing completed encounter 4 and task 2; no eligible correction controls, no changes.",
+    "Prepared independent signed SOAP 5 and medication order in active encounter 5; pharmacist claimed, approved and dispensed once.",
+    "Nurse recorded six simulated units once, reopened task, corrected documentation with explicit reason once.",
+    "Reopened MAR through patient list and physician encounter; compared original/superseding event and SOAP baseline."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-246-AC01",
+      "status": "PASS",
+      "actual_observation": "Prepared eligible active encounter 5, signed order 752b5506-d6db-4c38-a18f-0072c30a5c96, one six-unit receipt at 01:35:42 CST and MAR task 4. Original Administered v1 (event 01:36:04, recorded 01:36:13) remains as Superseded record after one documentation correction v2 at 01:36:31, with reason and corrected notes visible after reopening. Quantity/event time unchanged; no duplicate administration.",
+      "evidence_paths": [
+        "evidence/CFE3-246/02-dispensing-history.jpg",
+        "evidence/CFE3-246/03-mar-original.jpg",
+        "evidence/CFE3-246/04-mar-correction-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-246-AC02",
+      "status": "PASS",
+      "actual_observation": "SOAP 5 remains Signed read-only v2; created 2026-12-22 01:34:28 CST, updated/signed 01:34:40 by physician.demo. All four exact CFE3-246 sections unchanged after MAR correction. Encounter 5 still In progress v1 started 01:31:13.",
+      "evidence_paths": [
+        "evidence/CFE3-246/01-soap-signed-baseline.jpg",
+        "evidence/CFE3-246/05-soap-content-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-246/01-soap-signed-baseline.jpg",
+    "evidence/CFE3-246/02-dispensing-history.jpg",
+    "evidence/CFE3-246/03-mar-original.jpg",
+    "evidence/CFE3-246/04-mar-correction-history.jpg",
+    "evidence/CFE3-246/05-soap-content-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat dispensing, administration or correction. Preserve encounter 5 for inpatient movement comparison.",
+  "possible_committed_action": null
+}

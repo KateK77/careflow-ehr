@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-041",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:42:05.074003-06:00",
+  "finished_at": "2026-12-21T15:43:09.528355-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "cfe.c174a.033"
+  ],
+  "roles": [
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/22/"
+  ],
+  "before_state": "Application22 cfe.c174a.033 requestedPhysician Pendingv1 with sole registration event. Two tabs share one genuine Administrator session; this is sequential stale-form testing.",
+  "after_state": "Application22 Approvedv2 Physician; stale tab closed.",
+  "actual_actions": [
+    "Loaded same pendingversion in two tabs sharing authorized Administrator session.",
+    "Approved once inA.",
+    "Intentionally submitted stale rejection once inB as specified by frozen case.",
+    "Reopened/refreshed history and verified winning applicant login."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-041-AC01",
+      "status": "PASS",
+      "actual_observation": "Two real Administrator tabs loaded application22 Pendingv1. After A approved Physician, B submitted Reject from its unchanged v1 form and received The application changed or is not eligible. Reload before reviewing.",
+      "evidence_paths": [
+        "evidence/CFE3-041/01-tab-b-pending.jpg",
+        "evidence/CFE3-041/02-tab-a-approved.jpg",
+        "evidence/CFE3-041/03-stale-rejection-response.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-041-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened/refreshed application retained Approvedv2 with Physician approval. Original applicant credentials still signed into a Physician session and opened the role's worklist.",
+      "evidence_paths": [
+        "evidence/CFE3-041/04-winning-history.jpg",
+        "evidence/CFE3-041/05-winning-physician-login.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-041-AC03",
+      "status": "PASS",
+      "actual_observation": "History contained original registration and exactly one approval event with A's reason, administrator.demo and3:42p.m. No rejection event or later revision appeared. This establishes sequential stale-form behavior, not simultaneous transactional concurrency.",
+      "evidence_paths": [
+        "evidence/CFE3-041/04-winning-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve winning physician fixture.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-163",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T21:30:31.743173-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Administrator",
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Empty medication catalog. Patient31/encounter1 In progress v1, note1 Draftv3; lab order Submittedv3. No medication orders. Prepare catalog through UI.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

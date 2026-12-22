@@ -1,0 +1,76 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-171",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:25:20.928531-06:00",
+  "finished_at": "2026-12-21T22:28:38.626229-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/pharmacy/"
+  ],
+  "before_state": "Signed v2 medicationcbff02d0 remains unclaimed; encounter1 completed; no pharmacy review/dispense. Claim, if offered, is setup for comparing assigned detail, not a completed exclusive-claim test.",
+  "after_state": "Medicationcbff02d0 claimed by pharmacist.demo22:27:28 CST; reviewv1 Awaiting verification; signed content retained; no dispense.",
+  "actual_actions": [
+    "Inspected unclaimed queue and actual claim preview.",
+    "Tried known full-chart and SOAP routes and observed denial.",
+    "Claimed once as setup to compare assigned detail; reopened queue/detail.",
+    "Discarded a transient partial screenshot and recaptured complete denial without resubmitting claim."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-171-AC01",
+      "status": "PASS",
+      "actual_observation": "Before claim, queue shows only requisition UUID, medication name, signed time and Claim link; claim preview only requisition/name plus fictional-data confirmation. No patient identifier, allergy, SOAP or full chart is displayed. Assigned detail adds patient/MRN, encounter, signature, catalog and medication fields and review/claim data.",
+      "evidence_paths": [
+        "evidence/CFE3-171/01-unclaimed-minimum.jpg",
+        "evidence/CFE3-171/02-claim-preview.jpg",
+        "evidence/CFE3-171/04-assigned-detail.jpg",
+        "evidence/CFE3-171/05-claim-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-171-AC02",
+      "status": "PASS",
+      "actual_observation": "Known full-chart and encounter/SOAP URLs returned Permission required as pharmacist. Assigned pharmacy detail contains task-specific context only; no SOAP or full chart content.",
+      "evidence_paths": [
+        "evidence/CFE3-171/03-chart-denied.jpg",
+        "evidence/CFE3-171/08-soap-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-171-AC03",
+      "status": "PASS",
+      "actual_observation": "Recorded actual displayed fields. Claim succeeded once at22:27:28 CST on Completed encounter1; assigned review v1 Awaiting verification, no dispense. Queue and reopened detail persist.",
+      "evidence_paths": [
+        "evidence/CFE3-171/01-unclaimed-minimum.jpg",
+        "evidence/CFE3-171/04-assigned-detail.jpg",
+        "evidence/CFE3-171/06-assigned-queue.jpg",
+        "evidence/CFE3-171/07-claim-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-171/01-unclaimed-minimum.jpg",
+    "evidence/CFE3-171/02-claim-preview.jpg",
+    "evidence/CFE3-171/03-chart-denied.jpg",
+    "evidence/CFE3-171/04-assigned-detail.jpg",
+    "evidence/CFE3-171/05-claim-history.jpg",
+    "evidence/CFE3-171/06-assigned-queue.jpg",
+    "evidence/CFE3-171/07-claim-reopened.jpg",
+    "evidence/CFE3-171/08-soap-denied.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not claim again. Clarification and review tests can continue on this assigned order; two-pharmacist exclusive claim remains untested.",
+  "possible_committed_action": null
+}

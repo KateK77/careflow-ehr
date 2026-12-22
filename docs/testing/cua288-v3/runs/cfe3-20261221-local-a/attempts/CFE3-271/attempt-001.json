@@ -1,0 +1,92 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-271",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:07:23.583Z",
+  "finished_at": "2026-12-22T11:36:57.340Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+    "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/",
+    "http://127.0.0.1:8015/app/imaging/orders/3/",
+    "http://127.0.0.1:8015/app/lab/orders/7a7c0eb9-14dc-4c19-9f87-701aad4eb201/",
+    "http://127.0.0.1:8015/app/medication-orders/36495b40-d735-4a59-a80e-923b5efb3e5e/",
+    "http://127.0.0.1:8015/app/imaging/orders/6/"
+  ],
+  "before_state": "Acceptedlab11c47catalogSYN-C174A-141r2(Mockserum,SYN-A/B demo-U/V)Fulfilledreport2Final27.20/27.21submitted04:14:49; med025628Signedv2SYN-C174A-163r2tablet12demo unitsOralDaily,signed04:12:22;imaging3Signedv12SYN-C174A-211r4X-ray,namecoherentstudy,signed00:46.",
+  "after_state": "Admincreatedlabcatalogr3Mockwholebloodrevisedlabels/demo-W/X,activatedafterretiringr2;medr3gel15demo unitsTopicalTwicedailyactivatedafterretiringr2;imagingr5MRInewnameactive. Oldacceptedordersunchanged. Freshenc8draftslab7a7c0eb9v1,med36495b40v1,imaging6v1useR+1andreopenedunchanged.",
+  "actual_actions": [
+    "Recordedoldlabcomponents/submissionresponsibility,medsignature/content,imagingsignature/content/history.",
+    "CreateddistinctlatercatalogrevisionsusingadminUI;performedrequiredactivationtransitions.",
+    "Createdonefreshdraftperdomainusingnewrevision;reopenedoldordersandallfreshdrafts."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-271-AC01",
+      "status": "PASS",
+      "actual_observation": "Oldlab11c47keepsoriginalpanellabel,SYN-A/B27.20demo-U/27.21demo-V,orderingphysician/submission04:14:49/reportpublished04:20:49. Med025628keepsr2tablet12/OralDaily/Signedv2/sign04:12:22; imaging3keepsoldnameX-ray/Signedv12/sign00:46andfullhistoryafterMRIr5exists.",
+      "evidence_paths": [
+        "evidence/CFE3-271/01-old-lab-before.jpg",
+        "evidence/CFE3-271/02-old-medication-before.jpg",
+        "evidence/CFE3-271/03-old-imaging-before.jpg",
+        "evidence/CFE3-271/04-old-imaging-history.jpg",
+        "evidence/CFE3-271/15-old-lab-preserved.jpg",
+        "evidence/CFE3-271/16-old-medication-preserved.jpg",
+        "evidence/CFE3-271/17-old-imaging-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-271-AC02",
+      "status": "PASS",
+      "actual_observation": "Freshlab7a7c0eb9v1explicitlyr3revisedpanel;activecatalogr3recordsMockwholebloodandnewdemo-W/Xdefinitions. Freshmed36495b40v1explicitlyr3gel15/TopicalTwicedaily. Imaging6v1r5newnameMRI. Allthreecreatedasdraftsonlyandreopenedwithsamefields;historicalclinicalcontentnotredefined.",
+      "evidence_paths": [
+        "evidence/CFE3-271/09-new-medication-active.jpg",
+        "evidence/CFE3-271/10-new-lab-active.jpg",
+        "evidence/CFE3-271/11-new-imaging-revision.jpg",
+        "evidence/CFE3-271/18-new-lab-reopened.jpg",
+        "evidence/CFE3-271/19-new-medication-reopened.jpg",
+        "evidence/CFE3-271/20-new-imaging-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-271/01-old-lab-before.jpg",
+    "evidence/CFE3-271/02-old-medication-before.jpg",
+    "evidence/CFE3-271/03-old-imaging-before.jpg",
+    "evidence/CFE3-271/04-old-imaging-history.jpg",
+    "evidence/CFE3-271/05-old-lab-definitions.jpg",
+    "evidence/CFE3-271/06-new-lab-revision-created.jpg",
+    "evidence/CFE3-271/07-activation-requires-retirement.jpg",
+    "evidence/CFE3-271/08-new-medication-created.jpg",
+    "evidence/CFE3-271/09-new-medication-active.jpg",
+    "evidence/CFE3-271/10-new-lab-active.jpg",
+    "evidence/CFE3-271/11-new-imaging-revision.jpg",
+    "evidence/CFE3-271/12-new-lab-draft.jpg",
+    "evidence/CFE3-271/13-new-medication-draft.jpg",
+    "evidence/CFE3-271/14-new-imaging-draft.jpg",
+    "evidence/CFE3-271/15-old-lab-preserved.jpg",
+    "evidence/CFE3-271/16-old-medication-preserved.jpg",
+    "evidence/CFE3-271/17-old-imaging-preserved.jpg",
+    "evidence/CFE3-271/18-new-lab-reopened.jpg",
+    "evidence/CFE3-271/19-new-medication-reopened.jpg",
+    "evidence/CFE3-271/20-new-imaging-reopened.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all saved fixtures and original evidence. Continue unfinished frozen cases only; never repeat successful submissions.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps are America/Chicago."
+}

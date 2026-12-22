@@ -1,0 +1,70 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-217",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:35:28.703011-06:00",
+  "finished_at": "2026-12-22T00:36:29.415979-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "radiology.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "RadiologyStaff",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/radiology/exams/1/",
+    "http://127.0.0.1:8015/app/imaging/orders/1/report/"
+  ],
+  "before_state": "Exam1 Started00:35CST on Demo01 Synthetic/DEMO-0001 encounter4, radiology.demo assigned; no report revisions.",
+  "after_state": "Exam1Completed; report r1Draft/r2Preliminary; no Final or physician acknowledgement.",
+  "actual_actions": [
+    "Recorded performed examination with fictional study identifier/body site.",
+    "Completed once and inspected persisted completion before report preparation.",
+    "Saved draft findings/impression revision1; reviewed and published Preliminary revision2 once.",
+    "Reopened as assigned radiology and responsible physician."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-217-AC01",
+      "status": "PASS",
+      "actual_observation": "Report revision2 Preliminary, radiology.demo, Published2026-12-22 00:36CST, based on draft revision1; fictional findings/impression persist and are physician-visible.",
+      "evidence_paths": [
+        "evidence/CFE3-217/03-preliminary-history.jpg",
+        "evidence/CFE3-217/04-physician-preliminary.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-217-AC02",
+      "status": "PASS",
+      "actual_observation": "No Final revision or physician acknowledgement appears. Physician sees only Preliminary revision2 and publication history, without acknowledgement control.",
+      "evidence_paths": [
+        "evidence/CFE3-217/04-physician-preliminary.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-217-AC03",
+      "status": "PASS",
+      "actual_observation": "Before any findings entry, reopened exam1 showed Completed00:35CST on Demo01/DEMO-0001 encounter4 and Complete examination by radiology.demo; No report revisions remained. Performed study SYN-C174A-217-STUDY and body site persisted.",
+      "evidence_paths": [
+        "evidence/CFE3-217/01-performed.jpg",
+        "evidence/CFE3-217/02-completed-before-report.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-217/01-performed.jpg",
+    "evidence/CFE3-217/02-completed-before-report.jpg",
+    "evidence/CFE3-217/03-preliminary-history.jpg",
+    "evidence/CFE3-217/04-physician-preliminary.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Review and explicitly finalize current report.",
+  "possible_committed_action": null
+}

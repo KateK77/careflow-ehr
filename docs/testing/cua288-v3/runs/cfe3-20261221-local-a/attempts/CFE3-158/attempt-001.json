@@ -1,0 +1,93 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-158",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.125556-06:00",
+  "finished_at": "2026-12-22T03:57:45.832124-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": "Order4e435ed0 Withdrawn currentr2 context_error03:56:03CST; originalr1 retained in authorizedLabhistory; physicianpayloadswithheld; patientdetail6restricted. No acknowledgement added.",
+  "actual_actions": [
+    "Used existing intentional repeatorder4e435ed0; Nursecollected once, Labclaimed/received once;151/152shared numericdraft saved once then explicitlypublishedr1.",
+    "Physician explicitlyreleased, then patient2 actuallyviewed15.82detail6 and recordedURL.",
+    "Lab selected Patient/specimen context error \u2014 quarantine prior payloads, previewed exactorder/reason and confirmedwithdrawal once.",
+    "Reopened Labhistory and ownerPhysician sameURL; compared retained authorizedhistory against quarantinedphysicianpayload.",
+    "Reopened exactpatientdetail6 and resultslist in confirmedpatient2session; no content accessible."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-158-AC01",
+      "status": "PASS",
+      "actual_observation": "After context_error withdrawal, ownerPhysician's same staff report link explicitly says Context-error quarantine. Prior values, unrestricted reasons and review comments are withheld. Prior15.82 component table is absent from physician view; authorized Lab history remains labeled unusable.",
+      "evidence_paths": [
+        "evidence/CFE3-158/09-physician-quarantine-notice.jpg",
+        "evidence/CFE3-158/10-physician-prior-values-withheld.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-158-AC02",
+      "status": "PASS",
+      "actual_observation": "Labhistory records currentr2Withdrawn03:56:03CST bylab.demo, context_error category, exact fictional patient/specimen mismatchreason, supersedesr1; originalr1 entry03:48:41/publication03:52:05 retained.",
+      "evidence_paths": [
+        "evidence/CFE3-158/08-context-error-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-158-AC03",
+      "status": "PASS",
+      "actual_observation": "Patient2 first saw releasedFinal15.82demo-U at actualdetail6. Aftercontext_error same authenticated patient cannot open that link; currentresultslist is empty, so misattributed payload is not shown as valid current result.",
+      "evidence_paths": [
+        "evidence/CFE3-158/05-patient-visible-value.jpg",
+        "evidence/CFE3-158/11-old-patient-link-restricted.jpg",
+        "evidence/CFE3-157/09-patient-list-after-both-withdrawals.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-158-AC04",
+      "status": "PASS",
+      "actual_observation": "Exact old patientlink /portal/results/6/ now displays This page is unavailable. Authorized Lab history preserves reason/actor/priorrevision while Physician oldlink withholds quarantined payloads.",
+      "evidence_paths": [
+        "evidence/CFE3-158/08-context-error-history.jpg",
+        "evidence/CFE3-158/10-physician-prior-values-withheld.jpg",
+        "evidence/CFE3-158/11-old-patient-link-restricted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-158/01-existing-specimen-collected.jpg",
+    "evidence/CFE3-158/02-existing-specimen-received.jpg",
+    "evidence/CFE3-158/03-final-report-preserved.jpg",
+    "evidence/CFE3-158/04-patient-link-before.jpg",
+    "evidence/CFE3-158/05-patient-visible-value.jpg",
+    "evidence/CFE3-158/06-quarantine-confirmation.jpg",
+    "evidence/CFE3-158/07-withdrawal-notice.jpg",
+    "evidence/CFE3-158/08-context-error-history.jpg",
+    "evidence/CFE3-158/09-physician-quarantine-notice.jpg",
+    "evidence/CFE3-158/10-physician-prior-values-withheld.jpg",
+    "evidence/CFE3-158/11-old-patient-link-restricted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve terminal context-error state and original reports. No replay or republish; continue independent frozen cases.",
+  "possible_committed_action": null
+}

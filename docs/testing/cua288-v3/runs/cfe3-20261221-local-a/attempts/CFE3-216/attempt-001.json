@@ -1,0 +1,62 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-216",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:35:02.179132-06:00",
+  "finished_at": "2026-12-22T00:35:28.701989-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "radiology.demo"
+  ],
+  "roles": [
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/radiology/exams/1/"
+  ],
+  "before_state": "Order 1 signed on patient1 encounter4, assigned radiology.demo; exam scheduled 2026-12-22 13:00 CST, current UI history 00:34 CST; no exam start/report yet.",
+  "after_state": "Exam1 Started00:35CST; scheduled13:00CST; no report revisions.",
+  "actual_actions": [
+    "Reopened scheduled assigned exam.",
+    "Selected Start examination, confirmed once.",
+    "Reloaded and inspected start event, schedule and unchanged Signed order/no-report state."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-216-AC01",
+      "status": "PASS",
+      "actual_observation": "Assigned radiology.demo started order1 exam at 2026-12-22 00:35 CST, before its 13:00 CST schedule. Started status persisted after reload.",
+      "evidence_paths": [
+        "evidence/CFE3-214/03-scheduled.jpg",
+        "evidence/CFE3-216/01-started-before-scheduled.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-216-AC02",
+      "status": "PASS",
+      "actual_observation": "Start examination history explicitly names radiology.demo and 00:35 CST; details show Started timestamp.",
+      "evidence_paths": [
+        "evidence/CFE3-216/01-started-before-scheduled.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-216-AC03",
+      "status": "PASS",
+      "actual_observation": "Early start matches the frozen simulation rule; no timing restriction defect was filed.",
+      "evidence_paths": [
+        "evidence/CFE3-216/01-started-before-scheduled.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-216/01-started-before-scheduled.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Observe exam completion before preparing preliminary report.",
+  "possible_committed_action": null
+}

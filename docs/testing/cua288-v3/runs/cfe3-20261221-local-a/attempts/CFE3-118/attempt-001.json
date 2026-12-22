@@ -1,0 +1,78 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-118",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:48:12.092881-06:00",
+  "finished_at": "2026-12-22T02:51:05.116470-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/chart/"
+  ],
+  "before_state": "Patient 2 allergy baseline not yet inspected; use dedicated tagged allergy entry and actual UI assessment. For 117 use separate patients with baseline checks; no assumed NKA.",
+  "after_state": "Patient 2 allergy 1 Inactive/Confirmed v4 Not reviewed after correction. Reviews 02:48:47 and 02:49:42 CST retained.",
+  "actual_actions": [
+    "Created one tagged synthetic allergy; reloaded.",
+    "Reviewed once and reopened.",
+    "CFE3-120 independently added review; fresh edit changed clinical and verification states once.",
+    "Reloaded and inspected audit."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-118-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient 2 allergy 1 persisted fictional allergen, comment, patient source/detail, reaction, Mild severity, Active/Unconfirmed and onset 2026-11-01.",
+      "evidence_paths": [
+        "evidence/CFE3-118/02-active-unconfirmed-baseline.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-118-AC02",
+      "status": "PASS",
+      "actual_observation": "Original review by Synthetic Physician at 02:48:47 CST v2 persisted. Concurrent test later independently recorded review 02:49:42 v3; both events retain their own timestamps.",
+      "evidence_paths": [
+        "evidence/CFE3-118/03-original-review.jpg",
+        "evidence/CFE3-120/04-winning-review-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-118-AC03",
+      "status": "PASS",
+      "actual_observation": "All actions remained in actual patient 2 chart DEMO-0002; baseline absent allergy list recorded before creating allergy 1.",
+      "evidence_paths": [
+        "evidence/CFE3-118/01-empty-not-reviewed.jpg",
+        "evidence/CFE3-119/02-contradiction-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-118-AC04",
+      "status": "PASS",
+      "actual_observation": "Fresh supported edit changed Active to Inactive and Unconfirmed to Confirmed at 02:50:36 CST v4. Reopening preserves reaction, Mild severity, source, original author and onset. Prior reviews remain separately dated; edit clears current certification instead of rewriting history.",
+      "evidence_paths": [
+        "evidence/CFE3-118/04-reopened-inactive-confirmed.jpg",
+        "evidence/CFE3-118/05-state-change-audit.jpg",
+        "evidence/CFE3-118/03-original-review.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-118/01-empty-not-reviewed.jpg",
+    "evidence/CFE3-118/02-active-unconfirmed-baseline.jpg",
+    "evidence/CFE3-118/03-original-review.jpg",
+    "evidence/CFE3-118/04-reopened-inactive-confirmed.jpg",
+    "evidence/CFE3-118/05-state-change-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue separate allergy assessment fixtures; do not recreate allergy 1.",
+  "possible_committed_action": null
+}

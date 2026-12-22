@@ -1,0 +1,17 @@
+{
+  "test_id": "CFE3-149",
+  "status": "IN_PROGRESS",
+  "order_id": "991ec06f-e8a7-461c-a1a1-28085dacf571",
+  "patient": "DEMO-0002",
+  "encounter": 6,
+  "order_state": "Submitted v6; assigned lab.demo",
+  "attempt": "1 Rejected; accession 2877c97b-cc0c-40da-a4f2-02d5071f1130",
+  "collected_at": "2026-12-22T03:38:01-06:00",
+  "collection_recorded_at": "2026-12-22T03:38:13-06:00",
+  "claimed_at": "2026-12-22T03:38:46-06:00",
+  "received_at": "2026-12-22T03:39:07-06:00",
+  "rejected_at": "2026-12-22T03:39:23-06:00",
+  "reason": "CFE3-149 synthetic specimen rejected: demonstration container mismatch; preserve accession and recollect.",
+  "next": "Sign in as Nurse, inspect existing rejected attempt and use supported recollection action once. No collection, receipt, claim or rejection above needs repetition.",
+  "uncertain_commit": false
+}

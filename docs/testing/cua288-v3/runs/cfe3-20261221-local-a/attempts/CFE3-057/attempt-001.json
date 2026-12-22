@@ -1,0 +1,89 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-057",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.150974-06:00",
+  "finished_at": "2026-12-22T04:36:19.588703-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo",
+    "lab.demo",
+    "pharmacist.demo",
+    "billing.demo",
+    "radiology.demo",
+    "hospital.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Authorized synthetic role sessions"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": "Existing specialist assignments, report revisions and medication verification states unchanged. Nine unrelated-route checks denied; second same-role branches unverified.",
+  "actual_actions": [
+    "Logged into Lab, Pharmacist and Radiology separately; inspected queues/assigned context; for each opened known SOAP authoring, demographic editing and full chart routes, all denied; no clinical save or assignment attempted."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-057-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Only one usable demo credential exists for each Lab Staff, Pharmacist and RadiologyStaff role. Approved secondary applications are visible in saved evidence, but second-account login credentials are unavailable; the same-role foreign-assignment branch was not attempted.",
+      "evidence_paths": [
+        "evidence/CFE3-162/01-approved-secondary-account.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-057-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "All three available specialist accounts were denied both the owner-observed SOAP editor and FrontDesk-observed demographic editor, with Permission required and no editable data. Same-role unassigned editing remains unverified because distinct account credentials are unavailable.",
+      "evidence_paths": [
+        "evidence/CFE3-057/03-lab-soap-denied.jpg",
+        "evidence/CFE3-057/04-lab-demographic-edit-denied.jpg",
+        "evidence/CFE3-057/06-pharmacist-soap-denied.jpg",
+        "evidence/CFE3-057/07-pharmacist-demographic-edit-denied.jpg",
+        "evidence/CFE3-057/09-radiology-soap-denied.jpg",
+        "evidence/CFE3-057/10-radiology-demographic-edit-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-057-AC03",
+      "status": "PASS",
+      "actual_observation": "Lab's five assigned workflows and honest empty unassigned list were accessible. Pharmacy's one unclaimed requisition exposed requisition/medication/sign time without patient identity, and its assigned orders remained accessible. Radiology showed three own completed examinations and no pending signed assignments. These supported summaries were not marked as disclosure failures.",
+      "evidence_paths": [
+        "evidence/CFE3-057/02-lab-workspace.jpg",
+        "evidence/CFE3-006/05-pharmacist-shell.jpg",
+        "evidence/CFE3-006/06-radiology-shell.jpg",
+        "evidence/CFE3-059/02-authorized-pharmacy-context.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-057-AC04",
+      "status": "PASS",
+      "actual_observation": "Lab, Pharmacist and Radiology sessions each opened the physician-observed patient 2 full chart URL and received Permission required with no unrestricted clinical contents. Their own workspaces remained role-specific and usable.",
+      "evidence_paths": [
+        "evidence/CFE3-057/05-lab-full-chart-denied.jpg",
+        "evidence/CFE3-057/08-pharmacist-full-chart-denied.jpg",
+        "evidence/CFE3-057/11-radiology-full-chart-denied.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-057/05-lab-full-chart-denied.jpg",
+    "evidence/CFE3-057/08-pharmacist-full-chart-denied.jpg",
+    "evidence/CFE3-057/11-radiology-full-chart-denied.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Second Lab, Pharmacist and Radiology credentials unavailable.",
+  "blocker_code": "BLOCKED_AUTH",
+  "safe_next_step": "Resume missing assignment variants only with separately authorized second-role credentials. Continue independent billing/admin checks.",
+  "possible_committed_action": null
+}

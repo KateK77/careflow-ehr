@@ -1,0 +1,79 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-136",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:17:15.619473-06:00",
+  "finished_at": "2026-12-22T03:29:46.395345-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician",
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/"
+  ],
+  "before_state": "Existing MAR tasks2/4 administeredv2 preserved. Prepare two new explicitly tagged eligible medication contexts on Patient1 encounter5 Inprogress if no existing dedicated omission/refusal fixtures; inspectfirst.",
+  "after_state": "Ordersb7dbef7bSignedv2/Approvedreviewv3dispensed03:28:00\u2192MAR5Omittedv1recorded03:29:05;1640b260Signedv2/Approvedreviewv3dispensed03:28:17\u2192MAR6Refusedv1recorded03:29:22. Patient1enc5Inprogress;priororders/tasksunchanged.",
+  "actual_actions": [
+    "PreparedtwoexplicitlytaggednewordersPatient1enc5 throughPhysicianUI;one save/sign each.",
+    "Pharmacistclaimed/approved/dispensed2simulatedunitseachonce;refreshedreceipts.",
+    "NurseselectedRecordMARexceptionforpendingtask5 andchoseOmitted/Notgivenwithreason;submittedonce.",
+    "NurseselectedRecordMARexceptionfortask6 andchoseRefusedwithreason;submittedonce.",
+    "RefreshedeachhistoryandreopenedMARlist;originaltasks2/4retained."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-136-AC01",
+      "status": "PASS",
+      "actual_observation": "Two dedicated signed/dispensed order contexts: b7dbef7b\u2192MAR5 Omitted/Notgivenv1 and1640b260\u2192MAR6 Refusedv1. ReopenedPatient1MARshowsdistinctstates beside priorAdministeredtasks2/4.",
+      "evidence_paths": [
+        "evidence/CFE3-136/05-omitted-v1-history.jpg",
+        "evidence/CFE3-136/06-refused-v1-history.jpg",
+        "evidence/CFE3-136/07-distinct-outcomes-reopened.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-136-AC02",
+      "status": "PASS",
+      "actual_observation": "MAR5 event03:28:53/recorded03:29:05 bynurse.demo, syntheticomissionreasonretained. MAR6 event03:29:19/recorded03:29:22 bynurse.demo, syntheticrefusalreasonretained. TimesDec22CST; refresh/reopenretainsonev1each.",
+      "evidence_paths": [
+        "evidence/CFE3-136/05-omitted-v1-history.jpg",
+        "evidence/CFE3-136/06-refused-v1-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-136-AC03",
+      "status": "PASS",
+      "actual_observation": "Exceptionformoffersnoquantityinput; historyshowsnoadministeredquantity for eitherexception. Order/dispensereceipt2units visiblyseparatefromexceptionoutcome;notesstate noneadministered.",
+      "evidence_paths": [
+        "evidence/CFE3-136/03-omission-context-dispensed.jpg",
+        "evidence/CFE3-136/04-refusal-context-dispensed.jpg",
+        "evidence/CFE3-136/05-omitted-v1-history.jpg",
+        "evidence/CFE3-136/06-refused-v1-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-136/01-omission-order-signed.jpg",
+    "evidence/CFE3-136/02-refusal-order-signed.jpg",
+    "evidence/CFE3-136/03-omission-context-dispensed.jpg",
+    "evidence/CFE3-136/04-refusal-context-dispensed.jpg",
+    "evidence/CFE3-136/05-omitted-v1-history.jpg",
+    "evidence/CFE3-136/06-refused-v1-history.jpg",
+    "evidence/CFE3-136/07-distinct-outcomes-reopened.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Archive224checkpointnow before furthercaseactions. Do not repeat orders/dispense/MARexception.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-182",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.215492-06:00",
+  "finished_at": "2026-12-22T04:08:30.242475-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Resume from verified checkpoint234 (83cfa55ed77d2dfc41ec06a55c785d7b0956047d). No mutation for this case yet. Reconcile the relevant existing record and role before action; preserve old medication draft f8bebadc v1, SOAP6 v1 and terminal withdrawn laboratory orders. Dedicated fixtures will be recorded before each write.",
+  "after_state": "Patient-specific release preserved; no second release, no report mutation.",
+  "actual_actions": [
+    "Reuse the single authorized release performed and evidenced in CFE3-181; do not duplicate it.",
+    "Verify Patient2 identity, navigate to the observed owner result5 URL, capture denial.",
+    "Return as Patient1 and reopen original result unchanged."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-182-AC01",
+      "status": "PASS",
+      "actual_observation": "Bound owner for this case is Patient B=patient1.demo; foreign Patient A=patient2.demo. After actual release to Patient1 and observed result5 URL, Patient2 opened that exact URL and saw only 'This page is unavailable', without report values or patient identity.",
+      "evidence_paths": [
+        "evidence/CFE3-182/01-foreign-patient-identity.jpg",
+        "evidence/CFE3-182/02-foreign-detail-denied.jpg",
+        "evidence/CFE3-182/03-owner-detail-unchanged.jpg",
+        "evidence/CFE3-181/05-detail-reloaded-value.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-182-AC02",
+      "status": "PASS",
+      "actual_observation": "Patient1 viewed and refreshed result5; Patient2 was denied. Signing back into Patient1 and reopening showed the same Corrected 24.70 demo-U, establishing patient-specific release without modification.",
+      "evidence_paths": [
+        "evidence/CFE3-181/01-explicit-release-success.jpg",
+        "evidence/CFE3-181/05-detail-reloaded-value.jpg",
+        "evidence/CFE3-182/01-foreign-patient-identity.jpg",
+        "evidence/CFE3-182/02-foreign-detail-denied.jpg",
+        "evidence/CFE3-182/03-owner-detail-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-182/01-foreign-patient-identity.jpg",
+    "evidence/CFE3-182/02-foreign-detail-denied.jpg",
+    "evidence/CFE3-182/03-owner-detail-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-164 medication validation and CFE3-275 stale draft protection.",
+  "possible_committed_action": null
+}

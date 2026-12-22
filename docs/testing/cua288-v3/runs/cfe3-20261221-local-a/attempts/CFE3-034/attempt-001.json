@@ -1,0 +1,55 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-034",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:40:48.554167-06:00",
+  "finished_at": "2026-12-21T15:41:38.052942-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.033",
+    "cfe.c174a.034.unknown"
+  ],
+  "roles": [
+    "Visitor"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/login/"
+  ],
+  "before_state": "033 correct credential returns pending approval and protected page redirects to login. Unknown034alias has never been created.",
+  "after_state": "No applicant session established; no registration or review mutation.",
+  "actual_actions": [
+    "One incorrect-password attempt for known pending account.",
+    "Checked protected page redirect.",
+    "One attempt for unknown account.",
+    "Checked protected page redirect."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-034-AC01",
+      "status": "PASS",
+      "actual_observation": "Pending username with wrong password and an unknown username were each tried exactly once. Both returned identical generic correct username/password error; neither response revealed application status or account existence.",
+      "evidence_paths": [
+        "evidence/CFE3-034/01-pending-wrong-password.jpg",
+        "evidence/CFE3-034/03-unknown-user.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-034-AC02",
+      "status": "PASS",
+      "actual_observation": "After each failed login, opening the observed staff directory redirected to /login/?next=/app/patients/; no staff session existed.",
+      "evidence_paths": [
+        "evidence/CFE3-034/02-pending-no-session.jpg",
+        "evidence/CFE3-034/04-unknown-no-session.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue administrative concurrency cases.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,35 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-195",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:57:49.386304-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "billing.demo",
+    "administrator.demo",
+    "patient1.demo"
+  ],
+  "roles": [
+    "BillingStaff",
+    "Administrator",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/",
+    "http://127.0.0.1:8015/portal/billing/"
+  ],
+  "before_state": "Dedicated synthetic billing workflow; inspect current UI records before setup. Patient1 demo binding and encounter2 known. No existing billing statement claimed; no real insurance or money.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

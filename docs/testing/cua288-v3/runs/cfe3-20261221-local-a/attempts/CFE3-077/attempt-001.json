@@ -1,0 +1,69 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-077",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:05:33.422496-06:00",
+  "finished_at": "2026-12-21T17:08:59.698127-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/4/",
+    "http://127.0.0.1:8015/app/patients/31/"
+  ],
+  "before_state": "A-02 mainjourney will use patient42CUA-C174A-063v2 and authorized seedphysician. Patient42 noappointments as060reconciliation. Book futureclinic-local slot after reviewing current schedule;retain cancelledoriginal then distinctrebooking forA-02.",
+  "after_state": "Appointment4Scheduledv1;patient31v1unchanged;51patients. A-02 underway.",
+  "actual_actions": [
+    "Refined plannedmainfixturebefore anywrite: patient31 withactualportalbinding;patient42retainedA-01.",
+    "Read currentseedappointments1-3 andduration5-240step5.",
+    "Chose free18:30slot,reviewedfields.",
+    "Confirmedonce;appointment4visible.",
+    "Refreshedagenda and reopened same4."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-077-AC01",
+      "status": "PASS",
+      "actual_observation": "Appointment4Scheduledv1 persisted after refresh and reopening fromagenda: patient31PORTAL-B9E0754E074A46199970,physician.demo,Dec21 18:30-19:00CST,30minutes,CUA A02visit,exactsyntheticreason. Taggedagenda returnedoneappointment.",
+      "evidence_paths": [
+        "evidence/CFE3-077/03-scheduled-persisted.jpg",
+        "evidence/CFE3-077/05-single-agenda-record.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-077-AC02",
+      "status": "PASS",
+      "actual_observation": "Separate Reviewappointment page displayedpatient,physician,localstart,30minutes,typeandreason before one Confirmappointment click. It stated availability is checkedagain onconfirmation.",
+      "evidence_paths": [
+        "evidence/CFE3-077/02-review-before-confirmation.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-077-AC03",
+      "status": "PASS",
+      "actual_observation": "History recorded Appointmentbooked,actorSyntheticFrontDesk,Dec21 17:07:07CST,previousdash,newScheduled.",
+      "evidence_paths": [
+        "evidence/CFE3-077/04-booking-audit.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-077/01-linked-patient-baseline.jpg",
+    "evidence/CFE3-077/02-review-before-confirmation.jpg",
+    "evidence/CFE3-077/03-scheduled-persisted.jpg",
+    "evidence/CFE3-077/04-booking-audit.jpg",
+    "evidence/CFE3-077/05-single-agenda-record.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "081 conflict againstsamephysician/interval,then085087088089mainchain;076aftereligibleencounterfixture.",
+  "possible_committed_action": null
+}

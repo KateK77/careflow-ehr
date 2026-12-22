@@ -1,0 +1,84 @@
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "CF CareFlow EHR":
+    - /url: /app/dashboard/
+    - generic: CF
+    - text: CareFlow
+    - strong: EHR
+  - generic: 3.0 Preview
+  - generic: DEMO — NOT FOR CLINICAL USE
+  - strong: Synthetic Nurse
+  - generic: Nurse
+  - button "Sign out"
+- complementary:
+  - generic: YOUR WORKSPACE
+  - navigation "Main navigation":
+    - generic: PATIENT ACCESS
+    - link "Dashboard":
+      - /url: /app/dashboard/
+    - link "Patients":
+      - /url: /app/patients/
+    - link "Schedule":
+      - /url: /app/schedule/
+    - link "Patient check-in":
+      - /url: /app/check-in/
+    - generic: CLINICAL CARE
+    - link "Physician workspace":
+      - /url: /app/physician/
+    - link "Laboratory catalog":
+      - /url: /app/lab/catalog/
+    - link "Nursing workspace":
+      - /url: /app/nursing/
+    - generic: DIAGNOSTICS & PHARMACY
+    - link "Laboratory workspace":
+      - /url: /app/lab/workspace/
+    - generic: HOSPITAL OPERATIONS
+    - link "Inpatient Workspace":
+      - /url: /app/inpatient/
+    - link "ED Tracking Board":
+      - /url: /app/ed/
+  - strong: Local demonstration
+  - text: Synthetic data. Real workflows.
+  - text: CareFlow EHR 3.0 preview
+- main:
+  - heading "Record simulated administration" [level=1]
+  - paragraph: Synthetic medication workflow
+  - paragraph:
+    - strong: Demo01 Synthetic
+    - text: "· MRN DEMO-0001 · Encounter #2"
+  - term: Medication
+  - definition: Synthetic CFE3-163 fictional tablet · SYN-C174A-163 revision 1
+  - term: Form and strength
+  - definition: Demo tablet · 10 demo units
+  - term: Proposed dose
+  - definition: 2 demo units
+  - term: Route
+  - definition: Oral (simulated)
+  - term: Frequency
+  - definition: Daily
+  - term: Duration
+  - definition: 3 days
+  - term: Quantity
+  - definition: 6 simulated units
+  - term: Instructions
+  - definition: CFE3-168 / MAR handoff fixture. Fictional demo units only; no real treatment. Independent encounter2.
+  - generic: "I confirm this action uses fictional medication data:"
+  - checkbox "I confirm this action uses fictional medication data:" [active]
+  - generic: "Simulated quantity:"
+  - spinbutton "Simulated quantity:": "6"
+  - generic: "Actual simulated event time:"
+  - textbox "Actual simulated event time:": 2026-12-21T22:54:02
+  - paragraph: Use clinic-local time. The event must fall between simulated dispensing and now.
+  - generic: "Fictional notes:"
+  - textbox "Fictional notes:"
+  - button "Record administration"
+  - paragraph:
+    - link "Return to MAR task":
+      - /url: /app/mar/tasks/2/
+  - paragraph:
+    - link "Return to order":
+      - /url: /app/medication-orders/ae3449ff-352b-461a-9955-8c0c6502b191/
+  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview
+
+[{"label":"I confirm this action uses fictional medication data:","max":"","min":"","required":true,"type":"checkbox","validationMessage":"Please check this box if you want to proceed.","value":false},{"label":"Simulated quantity:","max":"","min":"1","required":true,"type":"number","validationMessage":"","value":"6"},{"label":"Actual simulated event time:","max":"","min":"","required":true,"type":"datetime-local","validationMessage":"","value":"2026-12-21T22:54:02"}]

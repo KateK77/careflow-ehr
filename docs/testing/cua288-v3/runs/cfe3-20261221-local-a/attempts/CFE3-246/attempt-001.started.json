@@ -1,0 +1,33 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-246",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:28:32.825075-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+    "http://127.0.0.1:8015/app/patients/1/mar/?encounter=4"
+  ],
+  "before_state": "SOAP4 Signedv2 01:24:03, encounter4 Completedv2. Newly dispensed medication2d015226...may expose eligible MAR task. Inspect nurse UI; if unavailable use prior eligible MAR with its corresponding signed SOAP baseline.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

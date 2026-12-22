@@ -1,0 +1,57 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-095",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:19:12.154580-06:00",
+  "finished_at": "2026-12-21T18:20:15.251179-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/",
+    "http://127.0.0.1:8015/app/appointments/5/"
+  ],
+  "before_state": "Patient31 appointment5Arrivedv2;assessment1v1Ready,vitals1/2/3v1 already recorded before encounter perA03. No encounter exists.",
+  "after_state": "Encounter1In progressv1;appointment5Arrivedv2;noSOAPnote;priornursingpreserved.",
+  "actual_actions": [
+    "Opened assigned Arrived appointment5 and checked baseline.",
+    "Followed Start encounter and clicked Confirm encounter start once.",
+    "Refreshed encounter; returned to workspace,verified single recent encounter and reopened from its row. Ambiguous link locator made no action and was resolved by row scope."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-095-AC01",
+      "status": "PASS",
+      "actual_observation": "Explicit confirmation created encounter1 In progressv1 at18:19:37CST forpatient31/appointment5/physician.demo. Check-in17:17:05FrontDesk retained. Reload and workspace link reopen same encounter1.",
+      "evidence_paths": [
+        "evidence/CFE3-095/01-arrived-before-start.jpg",
+        "evidence/CFE3-095/02-persisted-encounter.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-095-AC02",
+      "status": "PASS",
+      "actual_observation": "Workspace appointment5 row displays Arrived/In progress and recent-encounters table contains one encounter1. Cancelled appointment4 remains Not started.",
+      "evidence_paths": [
+        "evidence/CFE3-095/03-worklist-one-encounter.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-095/01-arrived-before-start.jpg",
+    "evidence/CFE3-095/02-persisted-encounter.jpg",
+    "evidence/CFE3-095/03-worklist-one-encounter.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "109 four history categories; clinical orders must exist before later completion forA07.",
+  "possible_committed_action": null
+}

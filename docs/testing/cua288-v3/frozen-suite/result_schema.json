@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One current CUA case result",
+  "type": "object",
+  "required": [
+    "test_id",
+    "status",
+    "latest_attempt_id",
+    "attempt_ids",
+    "criteria",
+    "failure_reason",
+    "blocker_code",
+    "blocker_detail",
+    "updated_at",
+    "case_revision"
+  ],
+  "properties": {
+    "test_id": {
+      "type": "string",
+      "pattern": "^CFE3-[0-9]{3}$"
+    },
+    "status": {
+      "enum": [
+        "NOT_RUN",
+        "IN_PROGRESS",
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "latest_attempt_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attempt_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion_id",
+          "status",
+          "actual_observation",
+          "evidence_paths"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "UNVERIFIED"
+            ]
+          },
+          "actual_observation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "failure_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "blocker_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "blocker_detail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "case_revision": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "description": "Cross-field semantics, exact case/criterion IDs and evidence-file existence are additionally checked by validate_package.py --results PATH. File existence alone is not sufficient evidence; the executor must visually inspect screenshots and observations."
+}

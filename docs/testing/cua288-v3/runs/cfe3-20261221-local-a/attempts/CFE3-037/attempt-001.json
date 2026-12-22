@@ -1,0 +1,139 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-037",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:45:09.039021-06:00",
+  "finished_at": "2026-12-21T15:52:11.164357-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "cfe.c174a.029.phys",
+    "cfe.c174a.031.valid",
+    "cfe.c174a.029.front",
+    "cfe.c174a.029.lab",
+    "cfe.c174a.029.pharm",
+    "cfe.c174a.029.bill",
+    "cfe.c174a.029.rad",
+    "cfe.c174a.029.hosp"
+  ],
+  "roles": [
+    "Administrator",
+    "Physician",
+    "Nurse",
+    "FrontDesk",
+    "Lab Staff",
+    "Pharmacist",
+    "BillingStaff",
+    "RadiologyStaff",
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/13/",
+    "http://127.0.0.1:8015/app/physician/",
+    "http://127.0.0.1:8015/app/nursing/",
+    "http://127.0.0.1:8015/app/dashboard/",
+    "http://127.0.0.1:8015/app/lab/workspace/",
+    "http://127.0.0.1:8015/app/pharmacy/",
+    "http://127.0.0.1:8015/app/billing/",
+    "http://127.0.0.1:8015/app/radiology/",
+    "http://127.0.0.1:8015/app/inpatient/"
+  ],
+  "before_state": "Reuse legitimate already-approved Physician12 andNurse20, as frozen037 explicitly permits. Six029 applications14-19 remainPendingv1. Each has its original private registered credential.",
+  "after_state": "Eight grant/login checks complete. Applications12,14-20 Approved v2;13 remains Pending v1;21 Rejected v2;22 Approved v2. Administrator currently on13. No clinical records changed.",
+  "actual_actions": [
+    "Reused already approved application12 Physician and20 Nurse after checking their persisted grants.",
+    "Approved distinct applications14-19 once each with matching roles and tagged reasons; reopened and refreshed each approved record.",
+    "Signed in separately as each of eight applicants with the original private credential and inspected the permitted first workspace.",
+    "Opened known application13 in each session and observed permission denial; restored genuine administrator and confirmed13 unchanged."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-037-AC01",
+      "status": "PASS",
+      "actual_observation": "All eight approved synthetic applicants signed in with their unchanged original private registration passwords. No password reset or replacement was performed.",
+      "evidence_paths": [
+        "evidence/CFE3-037/07-physician-workspace.jpg",
+        "evidence/CFE3-037/09-nurse-workspace.jpg",
+        "evidence/CFE3-037/11-frontdesk-workspace.jpg",
+        "evidence/CFE3-037/13-lab-workspace.jpg",
+        "evidence/CFE3-037/15-pharmacist-workspace.jpg",
+        "evidence/CFE3-037/17-billing-workspace.jpg",
+        "evidence/CFE3-037/19-radiology-workspace.jpg",
+        "evidence/CFE3-037/21-hospital-workspace.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-037-AC02",
+      "status": "PASS",
+      "actual_observation": "Observed effective roles and opened workspaces: application12 Physician/Physician worklist;20 Nurse/Nursing workspace;14 FrontDesk/dashboard;15 Lab Staff/laboratory;16 Pharmacist/pharmacy;17 BillingStaff/billing;18 RadiologyStaff/radiology;19 HospitalOperations/inpatient. Each matched the explicitly granted role, including20 whose requested Physician role was changed to Nurse by the reviewed grant.",
+      "evidence_paths": [
+        "evidence/CFE3-037/07-physician-workspace.jpg",
+        "evidence/CFE3-037/09-nurse-workspace.jpg",
+        "evidence/CFE3-037/11-frontdesk-workspace.jpg",
+        "evidence/CFE3-037/13-lab-workspace.jpg",
+        "evidence/CFE3-037/15-pharmacist-workspace.jpg",
+        "evidence/CFE3-037/17-billing-workspace.jpg",
+        "evidence/CFE3-037/19-radiology-workspace.jpg",
+        "evidence/CFE3-037/21-hospital-workspace.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-037-AC03",
+      "status": "PASS",
+      "actual_observation": "No administrative navigation or approval controls appeared for any of the eight applicants. Each was denied the known application13 review page; administrator reopening confirmed13 still Pending v1 with registration history only. This is UI evidence, not an assertion about hidden server flags.",
+      "evidence_paths": [
+        "evidence/CFE3-037/08-physician-admin-denied.jpg",
+        "evidence/CFE3-037/10-nurse-admin-denied.jpg",
+        "evidence/CFE3-037/12-frontdesk-admin-denied.jpg",
+        "evidence/CFE3-037/14-lab-admin-denied.jpg",
+        "evidence/CFE3-037/16-pharmacist-admin-denied.jpg",
+        "evidence/CFE3-037/18-billing-admin-denied.jpg",
+        "evidence/CFE3-037/20-radiology-admin-denied.jpg",
+        "evidence/CFE3-037/22-hospital-admin-denied.jpg",
+        "evidence/CFE3-037/23-original-application-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-037-AC04",
+      "status": "PASS",
+      "actual_observation": "All eight login/workspace subchecks succeeded. Physician had no assigned appointments/encounters, laboratory no assigned or unassigned requisitions, pharmacy no unclaimed or assigned orders, billing no completed encounters, radiology no waiting or assigned examinations, and inpatient no stays. Nurse showed the three seeded appointments with no MAR tasks; FrontDesk showed41 patients and3 appointments. Empty states were explicit and role navigation matched the grant; no administrative powers appeared.",
+      "evidence_paths": [
+        "evidence/CFE3-037/07-physician-workspace.jpg",
+        "evidence/CFE3-037/09-nurse-workspace.jpg",
+        "evidence/CFE3-037/11-frontdesk-workspace.jpg",
+        "evidence/CFE3-037/13-lab-workspace.jpg",
+        "evidence/CFE3-037/15-pharmacist-workspace.jpg",
+        "evidence/CFE3-037/17-billing-workspace.jpg",
+        "evidence/CFE3-037/19-radiology-workspace.jpg",
+        "evidence/CFE3-037/21-hospital-workspace.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-037/07-physician-workspace.jpg",
+    "evidence/CFE3-037/09-nurse-workspace.jpg",
+    "evidence/CFE3-037/11-frontdesk-workspace.jpg",
+    "evidence/CFE3-037/13-lab-workspace.jpg",
+    "evidence/CFE3-037/15-pharmacist-workspace.jpg",
+    "evidence/CFE3-037/17-billing-workspace.jpg",
+    "evidence/CFE3-037/19-radiology-workspace.jpg",
+    "evidence/CFE3-037/21-hospital-workspace.jpg",
+    "evidence/CFE3-037/08-physician-admin-denied.jpg",
+    "evidence/CFE3-037/10-nurse-admin-denied.jpg",
+    "evidence/CFE3-037/12-frontdesk-admin-denied.jpg",
+    "evidence/CFE3-037/14-lab-admin-denied.jpg",
+    "evidence/CFE3-037/16-pharmacist-admin-denied.jpg",
+    "evidence/CFE3-037/18-billing-admin-denied.jpg",
+    "evidence/CFE3-037/20-radiology-admin-denied.jpg",
+    "evidence/CFE3-037/22-hospital-admin-denied.jpg",
+    "evidence/CFE3-037/23-original-application-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve approved accounts and sole Pending13. Save40-case checkpoint before next frozen cases.",
+  "possible_committed_action": null
+}

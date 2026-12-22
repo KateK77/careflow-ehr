@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-232",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:02:57.904897-06:00",
+  "finished_at": "2026-12-22T01:04:04.078901-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/",
+    "http://127.0.0.1:8015/app/inpatient/facilities/bed/"
+  ],
+  "before_state": "Stay1v2 Demo03 inD; Aavailable. Add independent freeBedE through UI to hold competing transfer destinationsA/E in two tabs.",
+  "after_state": "Stay1Demo03 Admittedv3 BedA; D/Efree; B/C unchanged. Successful D-to-A01:03CSThospital.demo; stale E no event.",
+  "actual_actions": [
+    "Created independent freeBedE; reconciled Stay1D and freeA/E.",
+    "Held two actual transfer forms with distinct tagged reasons; first toA then stale toE.",
+    "Inspected denial, reopened winning stay and capacity/history; closed stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-232-AC01",
+      "status": "PASS",
+      "actual_observation": "Two real forms held Stay1v2 inD with freeA/E destinations. First moved toA v3; stale second move toE rejected This record changed. Reload before trying again.",
+      "evidence_paths": [
+        "evidence/CFE3-232/01-two-free-destinations.jpg",
+        "evidence/CFE3-232/02-winning-move.jpg",
+        "evidence/CFE3-232/03-stale-move-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-232-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened Stay1 remainsv3 in winning destinationA (semantic bedB in frozen steps).",
+      "evidence_paths": [
+        "evidence/CFE3-232/05-persisted-winning-stay.jpg",
+        "evidence/CFE3-232/06-coherent-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-232-AC03",
+      "status": "PASS",
+      "actual_observation": "Capacity shows oldD and attemptedE Available, winningA Occupied; B/C unrelated occupants unchanged. History contains winning D-to-A01:03 and no E move.",
+      "evidence_paths": [
+        "evidence/CFE3-232/04-no-orphan-occupancy.jpg",
+        "evidence/CFE3-232/06-coherent-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-232/01-two-free-destinations.jpg",
+    "evidence/CFE3-232/02-winning-move.jpg",
+    "evidence/CFE3-232/03-stale-move-denied.jpg",
+    "evidence/CFE3-232/04-no-orphan-occupancy.jpg",
+    "evidence/CFE3-232/05-persisted-winning-stay.jpg",
+    "evidence/CFE3-232/06-coherent-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Switch to owning physician for discharge planning; no further transfer.",
+  "possible_committed_action": null
+}

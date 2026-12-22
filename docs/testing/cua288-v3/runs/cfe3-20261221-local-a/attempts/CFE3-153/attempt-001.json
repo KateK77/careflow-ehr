@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-153",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:37:53.820970-06:00",
+  "finished_at": "2026-12-21T22:39:15.020483-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "lab.demo"
+  ],
+  "roles": [
+    "Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/processing/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Lab7c73b673 Submittedv6, attempt1 Received, assignedlab.demo, no report. Catalogr1 numeric required SYN-A only; all-types case151 remains untested.",
+  "after_state": "OrderSubmittedv8, revision1 unpublished draft12.34demo-U. No publication or acknowledgement.",
+  "actual_actions": [
+    "Created one result draft through actual form.",
+    "Saved catalog-valid numeric12.34demo-U with performed22:38:10 CST.",
+    "Reopened and inspected report and acknowledgement/history sections."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-153-AC01",
+      "status": "PASS",
+      "actual_observation": "Saved SYN-A12.34demo-U on report revision1; reopened page labels it Current unpublished draft. Order Submittedv8 and specimen Received.",
+      "evidence_paths": [
+        "evidence/CFE3-153/01-unpublished-value.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-153-AC02",
+      "status": "PASS",
+      "actual_observation": "Only revision1 unpublished draft exists; no historical publication or acknowledgement was fabricated. History has create/save but no publish/review.",
+      "evidence_paths": [
+        "evidence/CFE3-153/02-no-publication-or-review.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-153-AC03",
+      "status": "PASS",
+      "actual_observation": "Encounter Completed, order Submitted, specimen Received, report unpublished and no physician acknowledgements remain separate dimensions.",
+      "evidence_paths": [
+        "evidence/CFE3-153/01-unpublished-value.jpg",
+        "evidence/CFE3-153/02-no-publication-or-review.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-153/01-unpublished-value.jpg",
+    "evidence/CFE3-153/02-no-publication-or-review.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Finalize only through explicit preview and confirmation. Other component types remain untested.",
+  "possible_committed_action": null
+}

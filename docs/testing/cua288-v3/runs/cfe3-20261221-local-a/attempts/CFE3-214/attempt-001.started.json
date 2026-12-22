@@ -1,0 +1,32 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-214",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:33:59.388124-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/imaging/orders/1/"
+  ],
+  "before_state": "Verified UI imaging order 1 Signed v3 on Demo01 Synthetic patient 1 encounter 4; catalog SYN-C174A-211 r4. No report published. Assignment and exam not yet changed.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

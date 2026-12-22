@@ -1,0 +1,72 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-117",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:48:12.094159-06:00",
+  "finished_at": "2026-12-22T03:05:06.038318-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Nurse",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/chart/"
+  ],
+  "before_state": "Patient 2 allergy baseline not yet inspected; use dedicated tagged allergy entry and actual UI assessment. For 117 use separate patients with baseline checks; no assumed NKA.",
+  "after_state": "Patient1 Unknown; patient10 NKA; patient11 Not reviewed; patient2 Documented allergies. Appointment11/12 Arrivedv2; no new encounters, SOAP or orders. Allergy2 Active/Unconfirmedv1 created03:04:15, allergy1 unchangedv4.",
+  "actual_actions": [
+    "Read baseline patient10 as nurse; no edit controls in missing treatment context.",
+    "Used FrontDesk UI to create appointment11 patient10 Dec22 13:00 and12 patient11 14:00 once each, then mark Arrived once each.",
+    "As assigned physician explicitly saved NKA on10, Not reviewed on11 and Unknown on1; reopened each.",
+    "Created one separately tagged allergy2 onpatient2, saved Documented allergies assessment and reopened."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-117-AC01",
+      "status": "PASS",
+      "actual_observation": "Four distinct patient assessments explicitly submitted and reopened: Patient1 Unknown at03:03:43 CST; Patient11 Not reviewed (no current review certification); Patient10 No known allergies reviewed03:02:54; Patient2 Documented allergies reviewed03:04:28 with separate active allergy2. Required clinical context established via tagged appointments11/12; original patient2 allergy1 remains Inactive/Confirmedv4.",
+      "evidence_paths": [
+        "evidence/CFE3-117/04-no-known-allergies.jpg",
+        "evidence/CFE3-117/05-not-reviewed.jpg",
+        "evidence/CFE3-117/06-unknown.jpg",
+        "evidence/CFE3-117/08-documented-assessment.jpg",
+        "evidence/CFE3-117/09-original-allergy-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-117-AC02",
+      "status": "PASS",
+      "actual_observation": "Patient10 baseline empty list explicitly Not reviewed and states missing records do not mean no known allergies. NKA appeared only after explicit authorized assessment. Patient11 empty list remains Not reviewed after that state was explicitly saved.",
+      "evidence_paths": [
+        "evidence/CFE3-117/01-empty-is-not-nka.jpg",
+        "evidence/CFE3-117/04-no-known-allergies.jpg",
+        "evidence/CFE3-117/05-not-reviewed.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-117/01-empty-is-not-nka.jpg",
+    "evidence/CFE3-117/02-patient10-context.jpg",
+    "evidence/CFE3-117/03-patient11-context.jpg",
+    "evidence/CFE3-117/04-no-known-allergies.jpg",
+    "evidence/CFE3-117/05-not-reviewed.jpg",
+    "evidence/CFE3-117/06-unknown.jpg",
+    "evidence/CFE3-117/07-documented-fixture.jpg",
+    "evidence/CFE3-117/08-documented-assessment.jpg",
+    "evidence/CFE3-117/09-original-allergy-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Archive 214 closed cases and screenshots to existing evaluation branch before further testing.",
+  "possible_committed_action": null
+}

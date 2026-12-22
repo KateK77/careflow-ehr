@@ -1,0 +1,31 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-230",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:01:23.418782-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/",
+    "http://127.0.0.1:8015/app/inpatient/facilities/bed/"
+  ],
+  "before_state": "Stay1 Demo03 Admittedv1 BedA; Stay2/3 occupyB/C. UI setup will add fresh BedD in existing isolated hierarchy; use Stay1 only after reconciling current state.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

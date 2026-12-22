@@ -1,0 +1,31 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-286",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:04:22.932915-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/medication-orders/752b5506-d6db-4c38-a18f-0072c30a5c96/",
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/"
+  ],
+  "before_state": "Inspect existing medication duration/quantity displays and supported workflow actions; create a tagged unsigned draft only if needed to represent singular duration. Preserve existing signed orders and SOAP.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

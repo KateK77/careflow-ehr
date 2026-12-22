@@ -1,0 +1,74 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-263",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:56:39.220888-06:00",
+  "finished_at": "2026-12-22T01:59:18.743465-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/",
+    "http://127.0.0.1:8015/app/patients/2/"
+  ],
+  "before_state": "patient1.demo and patient2.demo are separately bound demo accounts with unchanged runtime credentials. Inspect demographic identities and optional email fields before shared-email and blank-email edits.",
+  "after_state": "Patient1 demographics v4, optional email blank, three preserved Email audit events. Patient2 demographics v2, shared tagged email, one Email audit. Usernames/passwords and chart identities unchanged. patient2.demo remains signed in.",
+  "actual_actions": [
+    "Set the same tagged fictional contact email on patient1 and patient2 using FrontDesk demographic UI; refreshed each.",
+    "Cleared patient1 email and refreshed.",
+    "Signed into each existing patient account with unchanged credentials and inspected own dashboard and statement.",
+    "As patient2 opened the actual patient1 statement URL and observed denial."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-263-AC01",
+      "status": "PASS",
+      "actual_observation": "The demographic form explicitly marks contact information optional. The same example.invalid email persisted on distinct patients DEMO-0001 and DEMO-0002, and clearing A's email persisted as Not recorded. No mailbox or verification code was requested.",
+      "evidence_paths": [
+        "evidence/CFE3-263/01-patient-a-shared-email.jpg",
+        "evidence/CFE3-263/03-patient-b-shared-email.jpg",
+        "evidence/CFE3-263/04-patient-a-blank-email.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-263-AC02",
+      "status": "PASS",
+      "actual_observation": "Both existing usernames and unchanged passwords still signed into their distinct Demo01 / Demo02 dashboards. Staff demographic pages showed DEMO-0001 and DEMO-0002 unchanged; the portal displays patient names rather than MRNs, so binding was cross-checked against each patient's known encounter and statement. A retained statement1/encounter2; B retained statement3/encounter3 and was denied A's actual statement1 URL. No account merge, credential change or cross-patient grant was observed.",
+      "evidence_paths": [
+        "evidence/CFE3-263/04-patient-a-blank-email.jpg",
+        "evidence/CFE3-263/03-patient-b-shared-email.jpg",
+        "evidence/CFE3-263/05-patient-a-valid-login.jpg",
+        "evidence/CFE3-263/06-patient-a-own-statement.jpg",
+        "evidence/CFE3-263/07-patient-b-valid-login.jpg",
+        "evidence/CFE3-263/08-patient-b-own-statement.jpg",
+        "evidence/CFE3-263/09-patient-b-denied-a-statement.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-263/01-patient-a-shared-email.jpg",
+    "evidence/CFE3-263/02-patient-b-original.jpg",
+    "evidence/CFE3-263/03-patient-b-shared-email.jpg",
+    "evidence/CFE3-263/04-patient-a-blank-email.jpg",
+    "evidence/CFE3-263/05-patient-a-valid-login.jpg",
+    "evidence/CFE3-263/06-patient-a-own-statement.jpg",
+    "evidence/CFE3-263/07-patient-b-valid-login.jpg",
+    "evidence/CFE3-263/08-patient-b-own-statement.jpg",
+    "evidence/CFE3-263/09-patient-b-denied-a-statement.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue independent fixtures; do not repeat these edits.",
+  "possible_committed_action": null
+}

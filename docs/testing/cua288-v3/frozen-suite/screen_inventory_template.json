@@ -1,0 +1,413 @@
+{
+  "run_id": null,
+  "case_id": "CFE3-009",
+  "policy": "Every encountered application screen plus every reachable planned page type must have actual notice evidence. A single rendered page may satisfy several types; do not invent a separate route per type.",
+  "planned_types": [
+    {
+      "page_type": "public landing",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "staff login",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient login",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient signup",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "staff application",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "application review and decisions",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "staff dashboard and grouped navigation",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient directory",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "clinical patient registration/edit/detail",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "appointment list/agenda",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "booking and review",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "appointment state/check-in/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "physician recent encounters",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "encounter chart and tabs",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "SOAP draft/sign/read-only",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "four history category forms and review",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "problem/diagnosis views",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "allergy views",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "medication history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "nursing worklist/assessment/vitals",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "nursing flowsheet/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "MAR administration/exceptions/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "lab catalog selection and order",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "specimen collection/receipt/rejection",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "lab assigned queue",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "lab entry/preview/publication/review/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "medication catalog/draft/sign",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "pharmacy unclaimed/assigned queue",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "clarification and dispense",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient dashboard",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient appointments/visits/medication",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient results",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient messages",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient requests",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient released billing",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "coverage and charge catalog",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "statement draft/final/release",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "claim and ledger/reversal",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "imaging order and catalog revision",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "imaging queue/scheduling/exam",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "imaging report/review/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "facility and bed views",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "admission/stay/transfer/discharge",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "ED waiting/triage/room/provider/observation/disposition",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "validation and access-denied application screens",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    }
+  ],
+  "additional_observed_screens": []
+}

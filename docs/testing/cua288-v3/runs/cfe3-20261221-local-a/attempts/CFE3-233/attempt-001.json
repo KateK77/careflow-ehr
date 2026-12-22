@@ -1,0 +1,61 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-233",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:04:04.079437-06:00",
+  "finished_at": "2026-12-22T01:04:58.624922-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/"
+  ],
+  "before_state": "Stay1 Demo03 Admittedv3 inA after verified transfers; no discharge plan. HospitalOperations normal UI only allows transfer; owning physician.demo will inspect clinical discharge actions.",
+  "after_state": "Stay1Demo03Admittedv4 BedA; CFE3-233plan savedphysician.demo01:04CST. HospitalOperations now offers explicit Confirm discharge and release bed.",
+  "actual_actions": [
+    "Switched to owning physician and used Save discharge plan only.",
+    "Saved one synthetic plan/summary and reopened/refreshed.",
+    "Switched to HospitalOperations and rechecked occupiedA and saved plan."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-233-AC01",
+      "status": "PASS",
+      "actual_observation": "Owning physician saved tagged fictional plan/summary once. Reopened Stay1v4 displays exact plan with Demo03/DEMO-0003 context and history physician.demo01:04CST.",
+      "evidence_paths": [
+        "evidence/CFE3-233/01-plan-saved.jpg",
+        "evidence/CFE3-233/02-reopened-plan.jpg",
+        "evidence/CFE3-233/03-plan-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-233-AC02",
+      "status": "PASS",
+      "actual_observation": "Stay remainsAdmittedv4 inA; HospitalOperations capacity stillAOccupied. No discharge event occurred.",
+      "evidence_paths": [
+        "evidence/CFE3-233/01-plan-saved.jpg",
+        "evidence/CFE3-233/02-reopened-plan.jpg",
+        "evidence/CFE3-233/03-plan-history.jpg",
+        "evidence/CFE3-233/04-bed-still-occupied.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-233/01-plan-saved.jpg",
+    "evidence/CFE3-233/02-reopened-plan.jpg",
+    "evidence/CFE3-233/03-plan-history.jpg",
+    "evidence/CFE3-233/04-bed-still-occupied.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-234 explicit discharge after preserving stale form for235; do not resave plan.",
+  "possible_committed_action": null
+}

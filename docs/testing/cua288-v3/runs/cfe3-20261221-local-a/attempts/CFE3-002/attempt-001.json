@@ -1,0 +1,69 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-002",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T14:50:24.408405-06:00",
+  "finished_at": "2026-12-21T15:31:05.445553-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "anonymous"
+  ],
+  "roles": [
+    "Visitor"
+  ],
+  "fixture_urls": [],
+  "before_state": "Fresh local instance; public landing accessible; no case mutation performed.",
+  "after_state": "Scope and help wording observed without changing application code.",
+  "actual_actions": [
+    "Read both login/signup pages and visible Account help routes.",
+    "Inspected actual patient registration success and staff application success/pending guidance."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-002-AC01",
+      "status": "PASS",
+      "actual_observation": "Both staff and patient login pages show their respective signup links; both links were followed.",
+      "evidence_paths": [
+        "evidence/public/02-staff-login.jpg",
+        "evidence/public/04-patient-login.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-002-AC02",
+      "status": "PASS",
+      "actual_observation": "Both forms request username/password/confirmation and synthetic-data consent; staff adds requested role. No email/code field, email recovery link or public password-change flow is advertised; text explicitly states email recovery is unavailable.",
+      "evidence_paths": [
+        "evidence/public/03-staff-signup.jpg",
+        "evidence/public/05-patient-signup.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-002-AC03",
+      "status": "PASS",
+      "actual_observation": "Staff wording describes assigned roles without a four-role limit; the signup presents eight permitted staff roles.",
+      "evidence_paths": [
+        "evidence/public/03-staff-signup.jpg",
+        "evidence/public/02-staff-login.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-002-AC04",
+      "status": "PASS",
+      "actual_observation": "Patient creation and staff application success/help wording make no professional identity or employment verification claim. Staff success says access remains inactive until administrator approval and directs applicants to the local operator.",
+      "evidence_paths": [
+        "evidence/CFE3-011/03-created.jpg",
+        "evidence/CFE3-029/02-physician-submitted.jpg",
+        "evidence/CFE3-029/19-physician-pending-login.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue frozen cases.",
+  "possible_committed_action": null
+}

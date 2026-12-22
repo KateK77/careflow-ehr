@@ -1,0 +1,87 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-209",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:22:07.311438-06:00",
+  "finished_at": "2026-12-22T00:23:19.516098-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/",
+    "http://127.0.0.1:8015/app/billing/payments/2/"
+  ],
+  "before_state": "Statement1 five ledger rows combined0.04; original207-B20c and207-C70c are unreversed. Statement2 three payments combined0.65;203-PATIENT10c and203-PAYER20c unreversed,205-GLOBAL5c unique. Reversal208-REV exists on statement1. Two real tabs will target207-B, then separate statement2 payments will test cross-statement payment and reversal reference collisions.",
+  "after_state": "Statement1 six ledger rows, payer/combined0.24,209-WINNER reverses207-B once. Statement2 unchanged0.65 with three payments. No stale tabs.",
+  "actual_actions": [
+    "Opened two real same-session reversal forms against207-B.",
+    "Committed WINNER once, then submitted held STALE once and observed rejection.",
+    "On statement2 used two distinct eligible originals for deliberate cross-statement payment-reference and reversal-reference collisions.",
+    "Reopened both ledgers and closed stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-209-AC01",
+      "status": "PASS",
+      "actual_observation": "First reversal of207-B for20c increased remaining0.04\u21920.24. Held same-session second reversal with fresh STALE ref rejected for balance change, no second credit.",
+      "evidence_paths": [
+        "evidence/CFE3-209/01-held-reversal-baseline.jpg",
+        "evidence/CFE3-209/02-winning-reversal.jpg",
+        "evidence/CFE3-209/03-stale-reversal-rejected.jpg",
+        "evidence/CFE3-209/04-single-reversal-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-209-AC02",
+      "status": "PASS",
+      "actual_observation": "Original207-B20c and one209-WINNER reversal20c remain among six ledger rows; no STALE entry.",
+      "evidence_paths": [
+        "evidence/CFE3-209/04-single-reversal-preserved.jpg",
+        "evidence/CFE3-209/08-original-ledger-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-209-AC03",
+      "status": "PASS",
+      "actual_observation": "Stale attempt explains balance changed/reload; both global collisions explicitly require unique fictional transaction reference.",
+      "evidence_paths": [
+        "evidence/CFE3-209/03-stale-reversal-rejected.jpg",
+        "evidence/CFE3-209/05-payment-reference-collision.jpg",
+        "evidence/CFE3-209/06-reversal-reference-collision.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-209-AC04",
+      "status": "PASS",
+      "actual_observation": "On separate unreversed statement2 fixtures, reversal of203-PATIENT using statement1 payment ref207-C rejected; reversal of203-PAYER using statement1 reversal ref208-REV rejected. Reopened both: statement2 unchanged3rows/balance0.65 and statement1unchanged6rows/balance0.24.",
+      "evidence_paths": [
+        "evidence/CFE3-209/05-payment-reference-collision.jpg",
+        "evidence/CFE3-209/06-reversal-reference-collision.jpg",
+        "evidence/CFE3-209/07-collision-target-unchanged.jpg",
+        "evidence/CFE3-209/08-original-ledger-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-209/01-held-reversal-baseline.jpg",
+    "evidence/CFE3-209/02-winning-reversal.jpg",
+    "evidence/CFE3-209/03-stale-reversal-rejected.jpg",
+    "evidence/CFE3-209/04-single-reversal-preserved.jpg",
+    "evidence/CFE3-209/05-payment-reference-collision.jpg",
+    "evidence/CFE3-209/06-reversal-reference-collision.jpg",
+    "evidence/CFE3-209/07-collision-target-unchanged.jpg",
+    "evidence/CFE3-209/08-original-ledger-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat209-WINNER or prior reversals. Continue199 UI fixture preparation.",
+  "possible_committed_action": null
+}

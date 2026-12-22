@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-125",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:14:42.607526-06:00",
+  "finished_at": "2026-12-21T18:16:07.737662-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/assessment/1/",
+    "http://127.0.0.1:8015/app/patients/31/nursing/flowsheet/?appointment=5"
+  ],
+  "before_state": "Interrupted login reconciled: nurse.demo authenticated dashboard51patients5appointments. Patient31 portal-bound; appointment5Arrivedv2; nursing worklist has Not documented/0 observations. No prior assessments/vitals/encounters. Rooming before physician encounter for A-03.",
+  "after_state": "Assessment1v1;appointment5 remainsArrivedv2;noencounter/vitals.",
+  "actual_actions": [
+    "Reconciled interrupted nurse login without retrying.",
+    "Filtered exact MRN/Arrived; opened appointment5 with no assessment.",
+    "Saved one synthetic assessment with complaint,observations,pain2 andReady checked.",
+    "Refreshed assessment and worklist; reopened nursing record; refreshed appointment flowsheet."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-125-AC01",
+      "status": "PASS",
+      "actual_observation": "Assessment1 links patient31/MRN PORTAL-B9E0754E074A46199970 and Arrived appointment5. Chief complaint, fictional observations and pain2/10 persisted; no encounter association was fabricated.",
+      "evidence_paths": [
+        "evidence/CFE3-125/01-undocumented-worklist.jpg",
+        "evidence/CFE3-125/02-persisted-assessment.jpg",
+        "evidence/CFE3-125/03-assessment-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-125-AC02",
+      "status": "PASS",
+      "actual_observation": "Observed18:14CST; recorded18:15:09CST Dec21 by Synthetic Nurse, v1. Refreshed worklist shows Ready for provider,0 vital observations. Reopened nursing record retains assessment1; refreshed flowsheet correctly has no vitals yet.",
+      "evidence_paths": [
+        "evidence/CFE3-125/02-persisted-assessment.jpg",
+        "evidence/CFE3-125/03-assessment-audit.jpg",
+        "evidence/CFE3-125/04-ready-worklist.jpg",
+        "evidence/CFE3-125/05-flowsheet-no-vitals.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-125/01-undocumented-worklist.jpg",
+    "evidence/CFE3-125/02-persisted-assessment.jpg",
+    "evidence/CFE3-125/03-assessment-audit.jpg",
+    "evidence/CFE3-125/04-ready-worklist.jpg",
+    "evidence/CFE3-125/05-flowsheet-no-vitals.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "126 full vital panel, offered units.",
+  "possible_committed_action": null
+}

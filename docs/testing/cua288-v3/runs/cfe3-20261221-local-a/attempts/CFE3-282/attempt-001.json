@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-282",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "finished_at": "2026-12-22T12:01:47.634Z",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/claims/3/",
+    "http://127.0.0.1:8015/app/billing/claims/1/",
+    "http://127.0.0.1:8015/app/billing/encounters/4/"
+  ],
+  "before_state": "Freshclaim3 Draftv1 binds statement4 Finalizedv2,total$0.60 and coverageSYN-C174A-193-01r3. Two genuine submit forms loaded. Separateclaim1 Approvedv7 existing history retained.",
+  "after_state": "Claim3 Submittedv2 once06:00; stale second submit rejected record changed. Statement4total$0.60/Finalizedv2unchanged. SeparateApprovedclaim1 has no rendered transition control; explicit ineligible-transition submission could not be exercised through UI.",
+  "actual_actions": [
+    "Recorded UI graph Draft->Submitted->Queue for adjudication, and prior claim1 history Queued->Denied->appeal->Approved.",
+    "Submitted first genuine claim3 form once then oldsecond; observed conflict.",
+    "Reopened claim and statement histories.",
+    "Inspected separate approvedclaim1; zero action buttons, so no fabricated transition or HTTP request."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-282-AC01",
+      "status": "PASS",
+      "actual_observation": "Claim3 has exactly one Submitted eventv2 after two preloaded submissions; second rejected explicit record changed. Linkedstatement4keepsFinalizedv2,total$0.60 and existingchargehistory.",
+      "evidence_paths": [
+        "evidence/CFE3-282/04-replay-denied.jpg",
+        "evidence/CFE3-282/05-single-submit-history.jpg",
+        "evidence/CFE3-282/06-linked-statement-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-282-AC02",
+      "status": "BLOCKED",
+      "actual_observation": "Separate approvedclaim1v7 exposes no simulator action form or action buttons. Its original decision/appeal history remains visible, but an actual ineligible-transition denial cannot be observed through this UI. No unsupported route, DOM mutation or crafted request used.",
+      "evidence_paths": [
+        "evidence/CFE3-282/07-separate-approved-claim.jpg",
+        "evidence/CFE3-282/08-approved-history-no-action.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-282/01-new-claim-draft.jpg",
+    "evidence/CFE3-282/02-old-submit-form.jpg",
+    "evidence/CFE3-282/03-first-submit.jpg",
+    "evidence/CFE3-282/04-replay-denied.jpg",
+    "evidence/CFE3-282/05-single-submit-history.jpg",
+    "evidence/CFE3-282/06-linked-statement-preserved.jpg",
+    "evidence/CFE3-282/07-separate-approved-claim.jpg",
+    "evidence/CFE3-282/08-approved-history-no-action.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": "INELIGIBLE_TRANSITION_UI_UNAVAILABLE",
+  "blocker_detail": "Frozen AC02 requires an observed ineligible transition submission on a separate fixture; the inspected terminal-state fixture renders no such action. Absence of controls is not reported as server transition proof.",
+  "safe_next_step": "Preserve all successful writes. Continue only unfinished frozen cases. Never replay an uncertain submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps America/Chicago."
+}

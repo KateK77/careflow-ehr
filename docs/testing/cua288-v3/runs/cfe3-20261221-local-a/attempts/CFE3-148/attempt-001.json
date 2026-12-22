@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-148",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:36:25.243393-06:00",
+  "finished_at": "2026-12-21T22:37:53.820297-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "lab.demo"
+  ],
+  "roles": [
+    "Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/processing/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Existing lab7c73b673 Submittedv4, attempt1 Collected22:25:53 CST nurse.demo, not received; lab unassigned; encounter Completed. No report.",
+  "after_state": "Order7c73b673 Submittedv6; lab.demo assigned; attempt1 Received22:37:19 CST; no report.",
+  "actual_actions": [
+    "Unassigned direct detail was unavailable; navigated actual laboratory workspace.",
+    "Claimed requisition with synthetic reason.",
+    "Confirmed existing accession to receive once.",
+    "Reopened assigned queue and processing history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-148-AC01",
+      "status": "PASS",
+      "actual_observation": "lab.demo claimed once22:37:00 CST then received original accession22:37:19. Order Submittedv6, assignee lab.demo, attempt1 Received; assigned queue and reopened audit persist.",
+      "evidence_paths": [
+        "evidence/CFE3-148/01-received.jpg",
+        "evidence/CFE3-148/02-assigned-queue.jpg",
+        "evidence/CFE3-148/03-reopened-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-148-AC02",
+      "status": "PASS",
+      "actual_observation": "Received attempt exists but no report revisions or acknowledgements. Order Submitted and encounter Completed remain distinct from specimen Received.",
+      "evidence_paths": [
+        "evidence/CFE3-148/01-received.jpg",
+        "evidence/CFE3-148/03-reopened-audit.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-148/01-received.jpg",
+    "evidence/CFE3-148/02-assigned-queue.jpg",
+    "evidence/CFE3-148/03-reopened-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Create one result draft using existing required numeric component; do not claim coverage of all component types.",
+  "possible_committed_action": null
+}

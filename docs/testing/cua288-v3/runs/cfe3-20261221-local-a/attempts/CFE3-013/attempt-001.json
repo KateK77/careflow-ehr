@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-013",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:05:33.833267-06:00",
+  "finished_at": "2026-12-21T15:06:59.715484-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.013.aaaaaaaaaaaaaaaaaaaaaaaaaz"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "32 patients; fresh 40-character username not submitted. Initial preparation accidentally typed 41 characters but was corrected to exactly40 before any submission.",
+  "after_state": "One 40-character account persists; Administrator dashboard shows33.",
+  "actual_actions": [
+    "Corrected preparation to exactly40 before any submit; captured input.",
+    "Submitted once, signed in with full40 characters, refreshed.",
+    "Reviewed Administrator count33."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-013-AC01",
+      "status": "PASS",
+      "actual_observation": "Exactly 40-character input cfe.c174a.013.aaaaaaaaaaaaaaaaaaaaaaaaaz was submitted once and accepted. The full 40-character username subsequently authenticated, including its final z.",
+      "evidence_paths": [
+        "evidence/CFE3-013/01-forty-character-input.jpg",
+        "evidence/CFE3-013/02-created.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-013-AC02",
+      "status": "PASS",
+      "actual_observation": "Login using the full accepted username opened the independent Synthetic Visitor dashboard and survived refresh. Patient dashboard displays placeholder name rather than login identifier. Administrator overview rose 32 to33 charts.",
+      "evidence_paths": [
+        "evidence/CFE3-013/03-dashboard-refresh.jpg",
+        "evidence/CFE3-013/04-count-after.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-013/01-forty-character-input.jpg",
+    "evidence/CFE3-013/02-created.jpg",
+    "evidence/CFE3-013/03-dashboard-refresh.jpg",
+    "evidence/CFE3-013/04-count-after.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve this account; no replay.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-127",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:09:10.509657-06:00",
+  "finished_at": "2026-12-22T03:13:56.297874-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/",
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/"
+  ],
+  "before_state": "Reconcile nursing fixtures first. Patient31 appointment5 assessment1v1 and vital panels1/2/3v1; Patient1 appointment1 assessment2v2. Patient1 appointments7/9 Arrived and encounter5 In progress; Patient2 appointments8/10 Arrived, encounter6 In progress. Patient10/11 appointments11/12 Arrivedv2 no encounters. Existing SOAP and MAR immutable unless dedicated case requires change.",
+  "after_state": "Patient10 appointment11 Arrivedv2; no nursing assessment or vital created by either rejected input.",
+  "actual_actions": [
+    "Entered published-bound pain violation and submitted once.",
+    "Corrected pain to2, entered HR-1 and submitted once; native browser validation prevented POST.",
+    "Inspected retained fields and supported unit options.",
+    "Returned without saving and reopened appointment11 zero-observation list."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-127-AC01",
+      "status": "PASS",
+      "actual_observation": "Pain 11 rejected against visible 0\u201310 label with one readable server error. Heart rate -1 rejected by native validation against published input min=0. Unsupported units are not selectable: temperature C/F, height cm/m/in, weight kg/lb. Reopened appointment11 still has zero observations.",
+      "evidence_paths": [
+        "evidence/CFE3-127/02-pain-range-rejection.jpg",
+        "evidence/CFE3-127/03-negative-heart-rate-rejection.jpg",
+        "evidence/CFE3-127/05-reopened-zero-observations.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-127-AC02",
+      "status": "PASS",
+      "actual_observation": "Observation time, Measured source, fictional equipment description and synthetic confirmation survived rejected submission; heart rate72 retained after pain rejection, then intentionally changed to -1 for separate boundary.",
+      "evidence_paths": [
+        "evidence/CFE3-127/04-valid-source-fields-retained.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-127-AC03",
+      "status": "PASS",
+      "actual_observation": "One readable pain bound error and one native minimum-value message; no database constraint, traceback or duplicate list errors. Old pain error remains displayed until another valid server request; no duplicate error produced.",
+      "evidence_paths": [
+        "evidence/CFE3-127/02-pain-range-rejection.jpg",
+        "evidence/CFE3-127/03-negative-heart-rate-rejection.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-127/02-pain-range-rejection.jpg",
+    "evidence/CFE3-127/03-negative-heart-rate-rejection.jpg",
+    "evidence/CFE3-127/04-valid-source-fields-retained.jpg",
+    "evidence/CFE3-127/05-reopened-zero-observations.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue dedicated CFE3-130 valid panel; do not repeat invalid submissions.",
+  "possible_committed_action": null
+}

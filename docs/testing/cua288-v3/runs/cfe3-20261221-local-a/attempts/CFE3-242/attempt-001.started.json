@@ -1,0 +1,35 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-242",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:17:48.101244-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "nurse.demo",
+    "hospital.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Nurse",
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
+    "http://127.0.0.1:8015/app/inpatient/"
+  ],
+  "before_state": "Visit 1 Demo07 Observation v5 Room A. Inpatient stays known: Demo03 discharged, Demo04/06 admitted; no Demo07 stay. Will verify board before and after discharge.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

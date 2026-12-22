@@ -1,0 +1,60 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-180",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.213623-06:00",
+  "finished_at": "2026-12-22T04:06:46.970287-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Resume from verified checkpoint234 (83cfa55ed77d2dfc41ec06a55c785d7b0956047d). No mutation for this case yet. Reconcile the relevant existing record and role before action; preserve old medication draft f8bebadc v1, SOAP6 v1 and terminal withdrawn laboratory orders. Dedicated fixtures will be recorded before each write.",
+  "after_state": "Patient1 r3 remains published but unreleased; no acknowledgements, releases or report edits submitted.",
+  "actual_actions": [
+    "Read physician report history and pending release queue.",
+    "Sign in as bound Patient1 and inspect observed /portal/results/ list; no application mutation."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-180-AC01",
+      "status": "PASS",
+      "actual_observation": "Physician verified Patient1 order f94e6412 current Corrected revision 3, SYN-A 24.70 demo-U, published 01:48:55 CST. The same revision remained in the explicit release queue. Bound patient1.demo opened the observed results list: no released reports and no r3 content.",
+      "evidence_paths": [
+        "evidence/CFE3-180/01-current-published-r3.jpg",
+        "evidence/CFE3-180/02-r3-awaits-explicit-release.jpg",
+        "evidence/CFE3-180/03-patient1-results-empty.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-180-AC02",
+      "status": "PASS",
+      "actual_observation": "Already-published r3 was absent from the bound patient list before any release action. The frozen case explicitly permits the observed list route; no result ID was guessed.",
+      "evidence_paths": [
+        "evidence/CFE3-180/02-r3-awaits-explicit-release.jpg",
+        "evidence/CFE3-180/03-patient1-results-empty.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-180/01-current-published-r3.jpg",
+    "evidence/CFE3-180/02-r3-awaits-explicit-release.jpg",
+    "evidence/CFE3-180/03-patient1-results-empty.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-181 explicitly release current r3 once, then verify bound/foreign visibility in 181/182.",
+  "possible_committed_action": null
+}

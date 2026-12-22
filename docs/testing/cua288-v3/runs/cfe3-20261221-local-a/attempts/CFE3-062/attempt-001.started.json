@@ -1,0 +1,7 @@
+{
+  "test_id": "CFE3-062",
+  "status": "STARTED",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "source_commit": "d94bf1b2b9a42a84ce494236f1276663b0f79521",
+  "before_state": "Read frozen case and checkpoint274; inspect existing state before each mutation."
+}

@@ -1,0 +1,3031 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "fixtures": [
+    {
+      "fixture_key": "REG-011",
+      "owning_case": "CFE3-011",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.011"
+      ],
+      "baseline_patient_count": 30,
+      "comparison_mrn": "DEMO-0001",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/"
+      ],
+      "current_state": "Created; immediate patient login verified; patient chart and event persisted",
+      "setup_method": "CUA",
+      "synthetic_patient_mrn": "PORTAL-B9E0754E074A46199970",
+      "visible_ids": {
+        "patient": 31
+      },
+      "visible_version": 1
+    },
+    {
+      "fixture_key": "REG-012",
+      "owning_case": "CFE3-012",
+      "role_aliases_without_passwords": [
+        "k7a"
+      ],
+      "current_state": "Created; immediate login and refreshed chart verified",
+      "baseline_patient_count": 31,
+      "setup_method": "CUA",
+      "synthetic_patient_mrn": "PORTAL-DF2F01EE8C9A44AFAA5F",
+      "visible_ids": {
+        "patient": 32
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/32/"
+      ],
+      "visible_version": 1
+    },
+    {
+      "fixture_key": "REG-013",
+      "owning_case": "CFE3-013",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.013.aaaaaaaaaaaaaaaaaaaaaaaaaz"
+      ],
+      "synthetic_patient_mrn": "PORTAL-2F3C8C5164A34938B029",
+      "visible_ids": {
+        "patient": 33
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/33/"
+      ],
+      "current_state": "Created; login persisted after refresh; preserve record",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "evidence": [
+        "evidence/registration/first-five-directory.jpg"
+      ]
+    },
+    {
+      "fixture_key": "REG-014",
+      "owning_case": "CFE3-014",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.014"
+      ],
+      "synthetic_patient_mrn": "PORTAL-0C2140E5DD9D4AEEA7FA",
+      "visible_ids": {
+        "patient": 34
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/34/"
+      ],
+      "current_state": "Created; login persisted after refresh; preserve record",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "evidence": [
+        "evidence/registration/first-five-directory.jpg"
+      ]
+    },
+    {
+      "fixture_key": "REG-026",
+      "owning_case": "CFE3-026",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.026"
+      ],
+      "synthetic_patient_mrn": "PORTAL-DCDC7B3588A3491281B6",
+      "visible_ids": {
+        "patient": 35
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/35/"
+      ],
+      "current_state": "Created; login persisted after refresh; preserve record",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "evidence": [
+        "evidence/registration/first-five-directory.jpg"
+      ]
+    },
+    {
+      "fixture_key": "REG-016",
+      "owning_case": "CFE3-016",
+      "role_aliases_without_passwords": [
+        "cfe.c174a-016_ok9"
+      ],
+      "synthetic_patient_mrn": "PORTAL-92800657194141C1A9A7",
+      "visible_ids": {
+        "patient": 36
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/36/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-023",
+      "owning_case": "CFE3-023",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.023"
+      ],
+      "synthetic_patient_mrn": "PORTAL-E298A0726E994262BE93",
+      "visible_ids": {
+        "patient": 37
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/37/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-024",
+      "owning_case": "CFE3-024",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.024"
+      ],
+      "synthetic_patient_mrn": "PORTAL-752727CB5A7840F0B24F",
+      "visible_ids": {
+        "patient": 38
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/38/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-027",
+      "owning_case": "CFE3-027",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.027"
+      ],
+      "synthetic_patient_mrn": "PORTAL-1839FE6D7C3849F58C7A",
+      "visible_ids": {
+        "patient": 39
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/39/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-019",
+      "owning_case": "CFE3-019",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.019"
+      ],
+      "synthetic_patient_mrn": "PORTAL-0817F50CF09F4025802F",
+      "visible_ids": {
+        "patient": 40
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/40/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-028",
+      "owning_case": "CFE3-028",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.028"
+      ],
+      "synthetic_patient_mrn": "PORTAL-A6CB47DA56FF446D9948",
+      "visible_ids": {
+        "patient": 41
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/41/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "STAFF-029-phys",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.phys"
+      ],
+      "requested_role": "Physician",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/12/"
+      ],
+      "visible_ids": {
+        "application": 12
+      },
+      "current_state": "Approved v2Physician in043; deliberate browserBack replay rejected",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "Physician"
+    },
+    {
+      "fixture_key": "STAFF-029-nurse",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.nurse"
+      ],
+      "requested_role": "Nurse",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/13/"
+      ],
+      "visible_ids": {
+        "application": 13
+      },
+      "current_state": "Pending v1; correct-credential staff login denied with pending guidance; no review decision",
+      "visible_version": 1,
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "STAFF-029-front",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.front"
+      ],
+      "requested_role": "FrontDesk",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/14/"
+      ],
+      "visible_ids": {
+        "application": 14
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "FrontDesk",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-lab",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.lab"
+      ],
+      "requested_role": "Lab Staff",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/15/"
+      ],
+      "visible_ids": {
+        "application": 15
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "Lab Staff",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-pharm",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.pharm"
+      ],
+      "requested_role": "Pharmacist",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/16/"
+      ],
+      "visible_ids": {
+        "application": 16
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "Pharmacist",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-bill",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.bill"
+      ],
+      "requested_role": "BillingStaff",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/17/"
+      ],
+      "visible_ids": {
+        "application": 17
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "BillingStaff",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-rad",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.rad"
+      ],
+      "requested_role": "RadiologyStaff",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/18/"
+      ],
+      "visible_ids": {
+        "application": 18
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "RadiologyStaff",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-hosp",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.hosp"
+      ],
+      "requested_role": "HospitalOperations",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/19/"
+      ],
+      "visible_ids": {
+        "application": 19
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "HospitalOperations",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-031-valid",
+      "owning_case": "CFE3-031",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.031.valid"
+      ],
+      "requested_role": "Physician",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/20/"
+      ],
+      "visible_ids": {
+        "application": 20
+      },
+      "current_state": "Approved v2; effectiveNurse; original login/workspace verified036",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "Nurse"
+    },
+    {
+      "fixture_key": "STAFF-031-common",
+      "owning_case": "CFE3-031",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.031.common"
+      ],
+      "requested_role": "Physician",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/21/"
+      ],
+      "visible_ids": {
+        "application": 21
+      },
+      "current_state": "Rejected v2 in038; originalcredentialstaff/patientlogin denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": null
+    },
+    {
+      "fixture_key": "STAFF-033",
+      "owning_case": "CFE3-033",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.033"
+      ],
+      "requested_role": "Physician",
+      "granted_role": "Physician",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/22/"
+      ],
+      "visible_ids": {
+        "application": 22
+      },
+      "current_state": "Approved v2 in041; stale rejection blocked; Physician login/workspace verified",
+      "visible_version": 2,
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "A01-PATIENT-063",
+      "owning_case": "CFE3-063",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-063",
+      "visible_ids": {
+        "patient": 42
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/42/",
+        "http://127.0.0.1:8015/app/patients/42/edit/"
+      ],
+      "current_state": "073 contact edit persisted v2, same identity/MRN, original creation audit retained; no appointments",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:15:57-06:00",
+      "continuity_journeys": [
+        "A-01"
+      ],
+      "last_observed_at": "2026-12-21T16:17:41-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-064",
+      "owning_case": "CFE3-064",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-064",
+      "visible_ids": {
+        "patient": 43
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/43/"
+      ],
+      "current_state": "Valid required identity with all optional contacts blank; no appointments",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:39:56-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-065",
+      "owning_case": "CFE3-065",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-065",
+      "visible_ids": {
+        "patient": 44
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/44/"
+      ],
+      "current_state": "Registered v1; no appointments; refreshed/reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:43:04-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-066",
+      "owning_case": "CFE3-066",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-066",
+      "visible_ids": {
+        "patient": 45
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/45/"
+      ],
+      "current_state": "Registered v1; no appointments; refreshed/reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:45:35-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-067",
+      "owning_case": "CFE3-067",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-067",
+      "visible_ids": {
+        "patient": 46
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/46/"
+      ],
+      "current_state": "Original unchanged v1 after rejected MRN collision",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:47:03-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-068",
+      "owning_case": "CFE3-068",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-068",
+      "visible_ids": {
+        "patient": 47
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/47/"
+      ],
+      "current_state": "Original unchanged v1 after rejected MRN collision",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:49:32-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-48",
+      "owning_case": "CFE3-069",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-069-A",
+      "visible_ids": {
+        "patient": 48
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/48/"
+      ],
+      "current_state": "Independent record v1, no appointments; refreshed and reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:52:25-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-49",
+      "owning_case": "CFE3-069",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-069-B",
+      "visible_ids": {
+        "patient": 49
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/49/"
+      ],
+      "current_state": "Independent record v1, no appointments; refreshed and reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:54:05-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-50",
+      "owning_case": "CFE3-070",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-070",
+      "visible_ids": {
+        "patient": 50
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/50/"
+      ],
+      "current_state": "Independent record v1, no appointments; refreshed and reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:56:08-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-075",
+      "owning_case": "CFE3-075",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-075",
+      "visible_ids": {
+        "patient": 51
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/51/"
+      ],
+      "current_state": "Confirmed synthetic patient v1 with optionalcontacts; noappointments",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T17:04:36-06:00"
+    },
+    {
+      "fixture_key": "A02-APPOINTMENT-077",
+      "owning_case": "CFE3-077",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo",
+        "physician.demo",
+        "cfe.c174a.011"
+      ],
+      "synthetic_patient_mrn": "PORTAL-B9E0754E074A46199970",
+      "visible_ids": {
+        "patient": 31,
+        "appointment": 4
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/4/",
+        "http://127.0.0.1:8015/app/appointments/4/edit/",
+        "http://127.0.0.1:8015/app/patients/31/"
+      ],
+      "current_state": "Cancelledv3,19:30-20:00Dec21;rescheduled17:11:35,cancelled17:13:41;original retained",
+      "visible_version": 3,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T17:07:07-06:00",
+      "continuity_journeys": [
+        "A-02",
+        "A-03",
+        "A-09"
+      ]
+    },
+    {
+      "fixture_key": "A02-REBOOKING-088",
+      "owning_case": "CFE3-088",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo",
+        "physician.demo",
+        "cfe.c174a.011"
+      ],
+      "synthetic_patient_mrn": "PORTAL-B9E0754E074A46199970",
+      "visible_ids": {
+        "patient": 31,
+        "appointment": 5
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/5/",
+        "http://127.0.0.1:8015/app/patients/31/chart/"
+      ],
+      "current_state": "Arrivedv2,19:30-20:00Dec21;checkin17:17:05FrontDesk;noencounteryet",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T17:15:22-06:00",
+      "continuity_journeys": [
+        "A-02",
+        "A-03",
+        "A-09"
+      ]
+    },
+    {
+      "fixture_key": "A03-NURSING-125-126",
+      "owning_case": "CFE3-125/CFE3-126",
+      "synthetic_patient_mrn": "PORTAL-B9E0754E074A46199970",
+      "role_aliases_without_passwords": [
+        "nurse.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "appointment": 5,
+        "assessment": 1,
+        "vitals": [
+          1,
+          2,
+          3
+        ]
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/"
+      ],
+      "current_state": "Assessment1v1Ready,observed18:14recorded18:15:09;vitals1/2/3v1,observationtimes18:16/18:15/18:14CST;allbeforeencounter",
+      "setup_method": "CUA",
+      "continuity_journeys": [
+        "A-03"
+      ]
+    },
+    {
+      "fixture_key": "A03-ENCOUNTER-1",
+      "owning_case": "CFE3-095",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "appointment": 5,
+        "encounter": 1
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/"
+      ],
+      "current_state": "Completed v2 at2026-12-21 22:23:18 CST by physician.demo. Appointment5 remains Arrived v2, check-in17:17:05 CST by Synthetic FrontDesk; both original appointment events retained.",
+      "evidence_paths": [
+        "evidence/CFE3-095/01-arrived-before-start.jpg",
+        "evidence/CFE3-095/02-persisted-encounter.jpg"
+      ],
+      "visible_version": 2
+    },
+    {
+      "fixture_key": "A03-MEDICAL-HISTORY",
+      "owning_case": "CFE3-109",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "medical_history": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "object_urls": [],
+      "current_state": "Four v1 Not reviewed records: past medical, past surgical, family and social. Each persisted and reopened.",
+      "evidence_paths": [
+        "evidence/CFE3-109/01-past-medical-persisted.jpg",
+        "evidence/CFE3-109/02-surgical-persisted.jpg",
+        "evidence/CFE3-109/03-family-persisted.jpg",
+        "evidence/CFE3-109/04-social-persisted.jpg"
+      ]
+    },
+    {
+      "fixture_key": "A03-PROBLEMS",
+      "owning_case": "CFE3-111",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "problems": [
+          1,
+          2
+        ]
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/history/problems/1/",
+        "http://127.0.0.1:8015/app/patients/31/history/problems/2/"
+      ],
+      "current_state": "Problem1 coded: Active v1 -> Inactive v2 -> Resolved v3, onset2026-01-01 resolution2026-12-01. Invalid chronology112 rejected without update. Problem2 uncoded Active v1.",
+      "evidence_paths": [
+        "evidence/CFE3-111/01-active-coded.jpg",
+        "evidence/CFE3-111/02-inactive.jpg",
+        "evidence/CFE3-111/03-resolved.jpg"
+      ]
+    },
+    {
+      "fixture_key": "A03-DIAGNOSES",
+      "owning_case": "CFE3-113",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "encounter": 1,
+        "diagnoses": [
+          1,
+          2
+        ]
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/"
+      ],
+      "current_state": "Diagnosis1 Primary v1 linked to Resolved problem1; diagnosis2 Secondary v1 intentionally unlinked. Second primary114 rejected, originals unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-113/01-primary-linked.jpg",
+        "evidence/CFE3-113/02-secondary-unlinked.jpg",
+        "evidence/CFE3-113/03-two-diagnoses.jpg"
+      ]
+    },
+    {
+      "fixture_key": "A03-SOAP-1",
+      "owning_case": "CFE3-099",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "encounter": 1,
+        "note": 1
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/note/"
+      ],
+      "current_state": "Signed v4 at2026-12-21 22:19:22 CST by physician.demo. CFE3-099 S/O/A and CFE3-102 marker A Plan retained. Stale edit and stale signing rejected. Completed encounter1 denies authoring.",
+      "evidence_paths": [
+        "evidence/CFE3-099/01-draft-author-subjective.jpg",
+        "evidence/CFE3-099/02-draft-sections.jpg"
+      ],
+      "visible_version": 4
+    },
+    {
+      "fixture_key": "A04-LAB-141",
+      "owning_case": "CFE3-141",
+      "setup_method": "CUA",
+      "visible_ids": {
+        "patient": 31,
+        "encounter": 1,
+        "order": "7c73b673-a0a6-413d-bd45-215a8bb8d216",
+        "accession": "87727faf-09ff-469e-aefa-13403aa6b1a3"
+      },
+      "current_state": "Fulfilled; orderv13 after correction publication. Assigned lab.demo22:37:00; attempt1 Received22:37:19, original accession unchanged. r1Final12.34demo-U published22:39:45; acknowledgedphysician.demo22:40:41. r2Corrected12.56 published22:41:55, currentreview required; r1 and old review retained. Currentr2 acknowledgement by physician.demo at22:45:45CST; originalr1 acknowledgement retained. No pending physician review. Latest numeric order version was not re-read after acknowledgement; prior recorded13 is historical.",
+      "catalog": "SYN-C174A-141 r1 Active activationv2; numeric SYN-A demo-U; other component types not prepared",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+      ],
+      "report_revision": 2,
+      "last_verified_visible_version": 13
+    },
+    {
+      "fixture_key": "A05-MED-163",
+      "owning_case": "CFE3-163",
+      "setup_method": "CUA",
+      "visible_ids": {
+        "patient": 31,
+        "encounter": 1,
+        "order": "cbff02d0-d2e8-46f8-9e4d-b416a231661b",
+        "catalog": 1
+      },
+      "current_state": "Signedv2 at22:17:59 unchanged. Claim22:27:28; clarification request22:32:44 bypharmacist.demo; reply22:33:19 byphysician.demo; approval22:34:16; one6-unit simulated dispense22:35:30. Reviewv5 Approved. Negative/zero quantities and genuine stale dispensing form rejected; no duplicate quantity.",
+      "catalog": "Original signed snapshot SYN-C174A-163 r1 retained. Catalog r1 retired in167; r2 Active. Do not change historical order snapshot.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
+      ],
+      "visible_version": 2,
+      "pharmacy_review_version": 5
+    },
+    {
+      "fixture_key": "MAR-ACTIVE-168",
+      "owning_case": "CFE3-168",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo",
+        "physician.demo",
+        "pharmacist.demo",
+        "nurse.demo"
+      ],
+      "synthetic_patient_mrn": "DEMO-0001",
+      "visible_ids": {
+        "patient": 1,
+        "appointment": 1,
+        "encounter": 2,
+        "medication_order": "ae3449ff-352b-461a-9955-8c0c6502b191",
+        "mar_task": 2
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/1/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/2/",
+        "http://127.0.0.1:8015/app/medication-orders/ae3449ff-352b-461a-9955-8c0c6502b191/",
+        "http://127.0.0.1:8015/app/mar/tasks/2/"
+      ],
+      "current_state": "Appointment1 Arrivedv2 at22:49:50; encounter2 In progressv1 started22:50:31. Medication Signedv2 at22:51:21; claim22:52:14, clarification request22:52:30/reply22:52:49, approval22:53:13, one6-unit simulated dispense22:53:29 (reviewv5). MARv1 event22:54:58, nurse recorded22:55:19; documentation-only correctionv2 at22:56:58 preserves originalv1. Signature and clarification history unchanged.",
+      "visible_version": 2,
+      "evidence_paths": [
+        "evidence/fixtures/MAR-Appt1/01-before.jpg",
+        "evidence/fixtures/MAR-Appt1/02-arrived.jpg",
+        "evidence/fixtures/MAR-Appt1/03-encounter2-started.jpg",
+        "evidence/CFE3-137/03-original-event-retained.jpg"
+      ]
+    },
+    {
+      "fixture_key": "NURSING-132",
+      "owning_case": "CFE3-132",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "nurse.demo"
+      ],
+      "visible_ids": {
+        "patient": 1,
+        "appointment": 1,
+        "encounter": 2,
+        "assessment": 2
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/"
+      ],
+      "current_state": "Assessmentv2; observed22:57, created22:57:39, winning editA22:58:06. StaleeditB rejected; no additional update. Readiness remains Not marked ready.",
+      "visible_version": 2
+    },
+    {
+      "fixture_key": "MED-CANCEL-169",
+      "owning_case": "CFE3-169",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "pharmacist.demo"
+      ],
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "medication_order": "e9a57e3a-89c4-4161-ac5b-bdc7527ad0ae"
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/e9a57e3a-89c4-4161-ac5b-bdc7527ad0ae/"
+      ],
+      "current_state": "Cancelledv3 at22:59:42 with reason; original signature22:59:14 retained. Never claimed or dispensed. Removed from unclaimed queue.",
+      "visible_version": 3
+    },
+    {
+      "fixture_key": "MED-CATALOG-167",
+      "owning_case": "CFE3-167",
+      "visible_ids": {
+        "catalog_old": 1,
+        "catalog_current": 2
+      },
+      "current_state": "SYN-C174A-163 r1 Inactive; r2 Active, Synthetic CFE3-167 revised fictional tablet, Demo tablet12demo units, Oral simulated Daily.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medications/catalog/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MED-STALE-DRAFT-167",
+      "owning_case": "CFE3-167",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "order": "f8bebadc-cb6c-4ad6-af65-d0f04c8d468d"
+      },
+      "visible_version": 1,
+      "current_state": "Draftv1 created23:31:42CST, r1snapshot10demo units. Retired-revision signing rejected. No signature.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/f8bebadc-cb6c-4ad6-af65-d0f04c8d468d/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MED-APPROVED-170-174",
+      "owning_case": "CFE3-170/CFE3-174",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "order": "a9f9df7e-f5b6-40a2-8cae-58702757a4f0"
+      },
+      "visible_version": 2,
+      "pharmacy_review_version": 2,
+      "current_state": "Signed23:37:02; pharmacist.demo claim23:38:00 and approval23:38:55. Approvedreviewv2; not dispensed. Claimed-order cancellation denied, signature unchanged.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/a9f9df7e-f5b6-40a2-8cae-58702757a4f0/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/a9f9df7e-f5b6-40a2-8cae-58702757a4f0/dispense/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MED-REJECTED-174",
+      "owning_case": "CFE3-174",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "order": "adf88e75-d46f-491b-b920-7d567ff0fb76"
+      },
+      "visible_version": 2,
+      "pharmacy_review_version": 2,
+      "current_state": "Signed23:37:32; pharmacist.demo claim23:38:16; rejection23:38:34 with synthetic reason. No dispense. No actual dispense URL observed for this object.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/pharmacy/orders/adf88e75-d46f-491b-b920-7d567ff0fb76/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "PORTAL-MESSAGES-183-186",
+      "owning_case": "CFE3-183/CFE3-184/CFE3-185/CFE3-186",
+      "visible_ids": {
+        "patient": 1,
+        "threads": [
+          1,
+          2
+        ]
+      },
+      "role_aliases_without_passwords": [
+        "patient1.demo",
+        "physician.demo",
+        "patient2.demo"
+      ],
+      "current_state": "Thread1 patient23:41, physician23:42; thread2 patient23:42, physician23:43. Exactly two entries each; both read by patient and physician. Stale distinct replyB rejected; patient2 denied thread1. No duplicate sends. Later258: thread1 now three messages; physician appended one literal harmless-markup message at Dec22 01:52. Thread2 remains two. Do not resend.",
+      "object_urls": [
+        "http://127.0.0.1:8015/portal/messages/1/",
+        "http://127.0.0.1:8015/portal/messages/2/",
+        "http://127.0.0.1:8015/app/portal/messages/1/",
+        "http://127.0.0.1:8015/app/portal/messages/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "PORTAL-REQUEST-187-188",
+      "owning_case": "CFE3-187/CFE3-188",
+      "visible_ids": {
+        "patient": 1,
+        "request": 1,
+        "appointment": 6
+      },
+      "visible_version": 3,
+      "role_aliases_without_passwords": [
+        "patient1.demo",
+        "frontdesk.demo",
+        "physician.demo"
+      ],
+      "current_state": "Request1Approved. Appointment6 originally Scheduledv1 Dec22 09:00-09:30, rescheduledv2 to10:00 by request2 at23:52:35, cancelledv3 by request4 at23:57:15CST Dec21. History lacks prior interval (190FAIL). Do not repeat decisions.",
+      "object_urls": [
+        "http://127.0.0.1:8015/portal/requests/1/",
+        "http://127.0.0.1:8015/app/portal/requests/1/",
+        "http://127.0.0.1:8015/app/appointments/6/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "PORTAL-REQUESTS-190-192",
+      "owning_case": "CFE3-190/CFE3-191/CFE3-192",
+      "visible_ids": {
+        "patient": 1,
+        "reschedule_request": 2,
+        "cancel_request": 4,
+        "competing_request": 3,
+        "cancelled_appointment": 6,
+        "scheduled_appointment": 7
+      },
+      "current_state": "Request2Approved Dec21 23:52,request4Approved23:57. Appointment6Cancelledv3. Request3Approved23:55; appointment7Scheduledv1 Dec22 11:00-11:30; stale RejectB denied, single booking.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/portal/requests/2/",
+        "http://127.0.0.1:8015/app/portal/requests/3/",
+        "http://127.0.0.1:8015/app/portal/requests/4/",
+        "http://127.0.0.1:8015/app/appointments/6/",
+        "http://127.0.0.1:8015/app/appointments/7/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-COVERAGE-193",
+      "owning_case": "CFE3-193/CFE3-194",
+      "visible_ids": {
+        "patient": 1,
+        "policy": "SYN-C174A-193-01"
+      },
+      "visible_version": 3,
+      "current_state": "r3 Active Individual Synthetic CFE3-200 mock payer Dec21 2026-Jan31 2027 created for claim1. Historical r1/r2 retained; earlier invalid chronology attempt did not create a revision.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/coverage/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-CATALOG-195-197",
+      "owning_case": "CFE3-195/CFE3-197",
+      "visible_ids": {
+        "code_A": "SYN-C174A-195-A",
+        "code_B": "SYN-C174A-195-B"
+      },
+      "current_state": "A r2 revised description price50c latest, A r1 original description20c retained; B r1 30c. Fictional dollar currency with integer-cent entry.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/catalog/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-ENCOUNTER-195",
+      "owning_case": "CFE3-195",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "SOAP": 2
+      },
+      "visible_version": 2,
+      "current_state": "UI-only prerequisite: SOAP2 draft23:59:59 Dec21; signedv2 by physician.demo Dec22 00:00:14; encounter2Completedv2 00:00:20. Original patient31 SOAP1Signedv4 untouched. Prior medication states retained.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-STATEMENT-1",
+      "owning_case": "CFE3-195/CFE3-196/CFE3-197/CFE3-198",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "statement": 1,
+        "charges": [
+          1,
+          2
+        ]
+      },
+      "visible_version": 4,
+      "current_state": "Releasedv4 total1.00; current patient0,payer/combined0.24. Six ledger rows: payments207-A10c/B20c/C70c, reversal208-REV10c ofA, payment210-A6c, reversal209-WINNER20c ofB. Stale209-STALE rejected; no duplicate. Original snapshots unchanged. Later252: oneSYN-C174A-252-REV70c reversal of207-C at02:17CST. Statement1sevenrows,payer/combined0.94,patient0; claim1v7 unchanged. Do not repeat.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/2/",
+        "http://127.0.0.1:8015/portal/billing/statements/1/",
+        "http://127.0.0.1:8015/portal/billing/statements/1/payments/",
+        "http://127.0.0.1:8015/app/billing/payments/1/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-STATEMENT-2",
+      "owning_case": "CFE3-197",
+      "visible_ids": {
+        "patient": 31,
+        "encounter": 1,
+        "statement": 2,
+        "charge": 3
+      },
+      "visible_version": 3,
+      "current_state": "Finalizedv2 Dec22 00:07, Releasedv3 00:16. Total1.00, claim2 allocatespayer0.60/patient0.40. Payments203-PATIENT0.10,203-PAYER0.20,205-GLOBAL0.05. Current combined0.65, patient0.30,payer0.35. Three ledger rows.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/1/",
+        "http://127.0.0.1:8015/app/billing/payments/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-CLAIMS-200-202",
+      "owning_case": "CFE3-200/CFE3-201/CFE3-202",
+      "visible_ids": {
+        "claim1": 1,
+        "claim2": 2,
+        "appeal1": 1,
+        "patient31_policy": "SYN-C174A-202-P31"
+      },
+      "current_state": "Claim1 statement1 coverageSYN-C174A-193-01r3: submittedv2,pendingv3,deniedv4,appeal draft/submission preserved,fullapprovalv7 at00:10. Appeal1Denialoverturnedv3. Claim2statement2coverageSYN-C174A-202-P31r1:submittedv2,pendingv3,partialapprovalv4 at00:10. Allocations1.00/0.00 vs0.60/0.40. Missing denial reason rejected without event.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/claims/1/",
+        "http://127.0.0.1:8015/app/billing/claims/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-LEDGER-203-210",
+      "owning_case": "CFE3-203/CFE3-204/CFE3-205/CFE3-206/CFE3-207/CFE3-208/CFE3-210",
+      "current_state": "Statement1payments SYN-C174A-207-A10c/B20c/C70c, reversalSYN-C174A-208-REV10c ofA, paymentSYN-C174A-210-A6c. Statement2payments SYN-C174A-203-PATIENT10c/PAYER20c, SYN-C174A-205-GLOBAL5c. Every listed reference already committed once. 208FAIL: no visible original-payment link/reason in history. Do not reuse references except explicit frozen collision tests. CFE3-209 added SYN-C174A-209-WINNER20c reversal of207-B once at00:22CST. Held209-STALE20c rejected business balance conflict. Cross-type global references207-C and208-REV rejected on statement2; statement2 three rows/balance0.65 unchanged. Later252: oneSYN-C174A-252-REV70c reversal of207-C at02:17CST. Statement1sevenrows,payer/combined0.94,patient0; claim1v7 unchanged. Do not repeat.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/payments/1/",
+        "http://127.0.0.1:8015/app/billing/payments/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-SECOND-OWNER-199",
+      "owning_case": "CFE3-199",
+      "visible_ids": {
+        "patient": 2,
+        "appointment": 8,
+        "encounter": 3,
+        "SOAP": 3,
+        "statement": 3,
+        "charge": 4
+      },
+      "current_state": "UI setup: appointment8 Dec22 12:00-12:30 Arrivedv2 00:24:08; encounter3Completedv2 00:25:02; SOAP3Signedv2 00:24:56. Statement3 A r2qty2x50c total1.00 Finalizedv2/Releasedv3 00:25 billing.demo. No claim/payment. Patient2 own statement and ledger accessible; actual foreign statement1 and ledger denied.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/3/",
+        "http://127.0.0.1:8015/portal/billing/statements/3/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IMG-CATALOG-211-213",
+      "owning_case": "CFE3-211/CFE3-212/CFE3-213",
+      "visible_ids": {
+        "code": "SYN-C174A-211"
+      },
+      "current_state": "r4ActiveX-ray Synthetic CFE3-213 coherent imaging study; r1 original211, r2winning212A, r3explicitly reapplied212B preserved. Stale212B rejected then manually reviewed/reapplied to r3. Identical213 held-r3 command rejected after first createdr4; no r5.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/imaging/catalog/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IMG-ORDER-EXAM-REPORT-1",
+      "owning_case": "CFE3-211/CFE3-214/CFE3-216/CFE3-217/CFE3-218/CFE3-219",
+      "visible_ids": {
+        "patient": 1,
+        "appointment": 7,
+        "encounter": 4,
+        "imaging_order": 1,
+        "exam": 1
+      },
+      "current_state": "Appointment7Arrivedv2 00:27:06, encounter4Inprogressv1 00:27:20, no SOAP4. Order1Draftv1A/Routine thenv2B/Urgent, Signedv3physician.demo00:33CST catalogr4. Assignedradiology.demo00:34, scheduledDec22 13:00, Started/Performed/Completed00:35. StudySYN-C174A-217-STUDY fictional site. Reportr1Draft00:35,r2Preliminary00:36,r3Final00:36 basedr1. Physician.demo acknowledgedr3once00:37. No correction/withdrawal/release yet. Subsequent220: corrected revision4 published00:41, reviewedphysician.demo00:42; originalFinal3/review preserved. 221: context-error withdrawal revision5 at00:43; report content restricted for radiology and physician, history metadata preserved. No portal release. Do not republish/acknowledge withdrawn content.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+        "http://127.0.0.1:8015/app/imaging/orders/1/",
+        "http://127.0.0.1:8015/app/radiology/exams/1/",
+        "http://127.0.0.1:8015/app/imaging/orders/1/report/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IMG-ORDER-2-STALE-222",
+      "owning_case": "CFE3-222/CFE3-223",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 4,
+        "order": 2,
+        "exam": 2
+      },
+      "current_state": "Signedv2 00:44; scheduled Dec22 14:00; assignedradiology, Completed00:45; studySYN-C174A-222-STUDY. Draft1/Preliminary2/Final3 at00:45. Original findingsA/impressionA retained. Stale draft-saveB rejected after finalization. Missing correction reason and Start on Completed rejected; no new events/revisions. No physician acknowledgement.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/radiology/exams/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IMG-ORDER-3-REPLAY-224",
+      "owning_case": "CFE3-223/CFE3-224",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 4,
+        "order": 3,
+        "exam": 3
+      },
+      "current_state": "Signedv2 00:46. Blank/past scheduling rejected before any exam transition. Assigned/scheduledDec22 15:00 then Started/Performed/Completed00:48. StudySYN-C174A-224-STUDY. Draft1 at00:48, single Final2 at00:49. Identical held finalization rejected stale. Physician currentFinal2, one unsubmitted acknowledgement control; no duplicate review obligation. Later253: Finalr2 acknowledged01:50 CST; tagged Correctedr3 published01:51 and independently acknowledged01:51. SOAP4/encounter4 unchanged. No repeat review.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/radiology/exams/3/",
+        "http://127.0.0.1:8015/app/imaging/orders/3/report/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "HOSP-FACILITY-225",
+      "owning_case": "CFE3-225",
+      "visible_ids": {
+        "department": "SYN-C174A-225 Department",
+        "ward": "SYN-C174A-225 Ward",
+        "room": "SYN-C174A-225 Room",
+        "beds": [
+          "SYN-C174A-225 Bed A",
+          "SYN-C174A-225 Bed B",
+          "SYN-C174A-225 Bed C"
+        ]
+      },
+      "current_state": "Department225/InpatientWard225/Room225, six beds: A occupied Stay4 Demo08; B Stay2 Demo04; C Stay3 Demo06; D Stay5 Demo05; E/F available. F added once for247. Emergency239 RoomA occupied EDVisit3 Demo09 Provider v4; RoomB available.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/inpatient/facilities/",
+        "http://127.0.0.1:8015/app/inpatient/capacity/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "HOSP-ADMISSIONS-226-229",
+      "owning_case": "CFE3-226/CFE3-227/CFE3-228/CFE3-229",
+      "visible_ids": {
+        "request1": 1,
+        "stay1": 1,
+        "request2": 2,
+        "stay2": 2,
+        "request3": 3,
+        "request4": 4,
+        "stay3": 3
+      },
+      "current_state": "Request1Demo03 requested00:53, admitted00:54 Stay1v1 BedA. Request2Demo04 requested/admitted00:55 Stay2v1 BedB; competitorRequest3Demo05requested00:55 remainsPending/noStay after rejected BedB command. Request4Demo06requested00:56/admitted00:57 Stay3v1 BedC; identical replay rejectedstale, no duplicate. All successful attendingphysician.demo and actorhospital.demo. 226FAIL: pending request cannot independently save attending; attending only supplied with admit/allocate decision. Later230: Stay1movedA-to-Dv2 at01:01;232winningD-to-Av3 at01:03, staleD-to-E rejected andD/Efree.233physicianplan savedv4 at01:04.234single dischargev5 at01:05hospital.demo;Afree;235stale discharge rejected. Stay1 nowDischarged, not active. Stays2/3 remainAdmittedv1B/C. Request3 remainsPending/noStay. Later244: Request3 admitted once to BedD, Stay5 Demo05 Admitted v1 at01:21. Stay1 remainsDischarged v5; Stay2/3 remainAdmitted v1 B/C.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/inpatient/admissions/",
+        "http://127.0.0.1:8015/app/patients/3/inpatient/admissions/1/",
+        "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/",
+        "http://127.0.0.1:8015/app/patients/4/inpatient/admissions/2/",
+        "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+        "http://127.0.0.1:8015/app/patients/5/inpatient/admissions/3/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/admissions/4/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "ED-VISIT-1-236-239",
+      "owning_case": "CFE3-236/CFE3-237/CFE3-238/CFE3-239",
+      "visible_ids": {
+        "patient": 7,
+        "visit": 1,
+        "ward": "SYN-C174A-239 Emergency",
+        "roomA": "SYN-C174A-239 ED Room A",
+        "roomB": "SYN-C174A-239 ED Room B"
+      },
+      "current_state": "Visit1 Demo07: Provider v4 -> Observation v5 at01:17 -> Discharged v6 at01:18 physician.demo; RoomA released, no inpatient stay. Later RoomA assigned Visit3. Do not repeat transitions.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
+        "http://127.0.0.1:8015/app/ed/",
+        "http://127.0.0.1:8015/app/inpatient/facilities/room/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "ED-HANDOFF-240-244",
+      "owning_case": "CFE3-240/CFE3-241/CFE3-242/CFE3-243/CFE3-244",
+      "visible_ids": {
+        "visit2": 2,
+        "visit3": 3,
+        "stay4": 4,
+        "stay5": 5
+      },
+      "current_state": "Visit2 Demo08 admitted v5 at01:19; RoomB released; Stay4 Admitted v1 BedA attending physician.demo. Visit3 Demo09 Provider v4 RoomA at01:20 remains unchanged after losing admission to BedD; no stay. Request3 won BedD, Stay5 Demo05 Admitted v1 at01:21. 241 invalid transition and244 independent-session variant BLOCKED; actual same-login stale forms denied without partial updates.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/8/ed/visits/2/",
+        "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+        "http://127.0.0.1:8015/app/patients/8/inpatient/stays/4/",
+        "http://127.0.0.1:8015/app/patients/5/inpatient/stays/5/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "CROSS-CLINICAL-245-249-251",
+      "owning_case": "CFE3-245/CFE3-246/CFE3-247/CFE3-249/CFE3-251",
+      "visible_ids": {
+        "patient": 1,
+        "encounter4": 4,
+        "soap4": 4,
+        "request": 5,
+        "appointment": 9,
+        "encounter5": 5,
+        "soap5": 5,
+        "mar_task": 4,
+        "stay6": 6,
+        "lab": "f94e6412-0359-46fc-8d6b-3caf446cb5b0",
+        "specimen": "3f0b470d-d843-431b-b1c8-93767061d1d0",
+        "med245": "2d015226-7149-438f-b7a6-8d0709b6fa24",
+        "med246": "752b5506-d6db-4c38-a18f-0072c30a5c96"
+      },
+      "current_state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes. Later248: lab current Corrected r3 24.70, published01:48:55, Fulfilledv15; r3unreleased/reviewrequired; original specimen/order provenance unchanged. r2 is now historical. At checkpoint 244, Patient1 f94e6412 current Corrected r3 was explicitly released exactly once in CFE3-181 after the unreleased baseline in CFE3-180. Bound patient1.demo followed observed /portal/results/5/ and refreshed 24.70 demo-U. Patient2 was denied the same URL; owner content unchanged. Report, acknowledgement and assignment states were not modified.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+        "http://127.0.0.1:8015/app/mar/tasks/4/",
+        "http://127.0.0.1:8015/app/patients/1/inpatient/stays/6/",
+        "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
+        "http://127.0.0.1:8015/portal/results/4/"
+      ],
+      "setup_method": "CUA",
+      "state_history": [
+        {
+          "checkpoint_closed": 234,
+          "state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes. Later248: lab current Corrected r3 24.70, published01:48:55, Fulfilledv15; r3unreleased/reviewrequired; original specimen/order provenance unchanged. r2 is now historical."
+        }
+      ]
+    },
+    {
+      "fixture_key": "CONTACT-260-263",
+      "owning_case": "CFE3-260/CFE3-263",
+      "visible_ids": {
+        "patientA": 1,
+        "patientB": 2
+      },
+      "current_state": "Patient1 DEMO-0001: v1 originalemail -> v2 tagged260email at01:57:11 (recovered in fresh tab without retry) -> v3 shared263email01:57:53 -> v4 blank01:58:17. Patient2 DEMO-0002 v2 shared263email01:58:07. Existing patient1.demo/patient2.demo login and distinct own chart/statement bindings verified; patient2 denied actual patient1 statement. No credential changes. Later254: Patient2 demographic v3 updated phone/address once; shared email retained.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/",
+        "http://127.0.0.1:8015/app/patients/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "IDENTITY-EDIT-264",
+      "owning_case": "CFE3-264",
+      "visible_ids": {
+        "edited_patient": 50,
+        "comparison_patient": 46
+      },
+      "current_state": "Patient50 CUA-C174A-070 nowv2 CuaExact Original DOB1993-06-07 Male; one confirmed update02:00:13. Before confirmation fresh view retainedoriginalCuaDistinct Identity DOB1996-10-11v1. Patient46 CUA-C174A-067 unchangedv1 same name/DOBFemale. Separatecharts, no merge. Original070 outcome remains historical baseline.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/50/",
+        "http://127.0.0.1:8015/app/patients/46/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "DIAGNOSES-265",
+      "owning_case": "CFE3-265",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 5,
+        "diagnosis3": 3,
+        "diagnosis4": 4
+      },
+      "current_state": "Diagnosis3 createdPrimary02:01:54 then demotedSecondaryv2 at02:02:57, codeSYN-C174A-265-P. Diagnosis4 createdSecondary02:02:09; contenteditv2 at02:02:25 labelCFE3-265 revised fictional secondary description/codeSYN-C174A-265-S2; promotedPrimaryv3 at02:02:59. Exactlytwo diagnoses andonePrimary, optionalproblemblank(no options). Encounter5 Inprogressv1 andSOAP5 Signedv2 unchanged. No repeatcreation/edits.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/3/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/4/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "PERSISTENCE-254",
+      "owning_case": "CFE3-254",
+      "visible_ids": {
+        "patient": 2,
+        "appointment": 10,
+        "encounter": 6,
+        "statement": 3,
+        "soap": 6
+      },
+      "current_state": "Demographicv3 phone202-555-0154/addressCFE3-254 fictional persistence fixture02:13:08. Appointment10Dec22 17:00-17:30 booked02:13:32 Arrivedv2checkin02:13:46. Encounter6Inprogressv1started02:14:05; SOAPDraftv1created/updated02:14:24,fourCFE3-254sections,unsigned. Statement3Releasedv3total1.00,single10cpaymentSYN-C174A-254-PAY02:15billing.demo,balance0.90. Allfourfreshloginverified; neverreplay. Read-only confirmation in257/267: SOAP6 remains Draft v1; no lab, medication or imaging orders in encounter6. CFE3-124: SOAP6 Draftv1 unchanged; separate SOAP3 Signedv2 with four CFE3-199 fixture sections, signature/update Dec22 00:24:56 CST unchanged after histories, allergy, medication and resolved problem mutations.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/",
+        "http://127.0.0.1:8015/app/appointments/10/",
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/",
+        "http://127.0.0.1:8015/app/billing/payments/3/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MESSAGE-SCOPE-278",
+      "owning_case": "CFE3-278",
+      "visible_ids": {
+        "patient": 1,
+        "thread": 3
+      },
+      "current_state": "Thread3 one patient1.demo message at Dec22 02:26 CST to physician.demo, subject CFE3-278 c174a communication scope. Reopened after BillingStaff denial; unchanged. Original thread1 retains three messages and thread2 two. Both original threads belong to Patient1, as verified in owner list; an earlier working-summary assertion assigning thread2 to Patient2 was incorrect. Do not resend.",
+      "object_urls": [
+        "http://127.0.0.1:8015/portal/messages/3/",
+        "http://127.0.0.1:8015/app/portal/messages/3/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MEDICATION-HISTORY-277",
+      "owning_case": "CFE3-277",
+      "visible_ids": {
+        "patient": 2,
+        "medication_statement": 1
+      },
+      "current_state": "Historical v1, Patient reported, label CFE3-277 Patient B fictional history item, created/updated Dec22 02:34:13 CST by physician.demo. Dose Fictional historical description only; route Simulated; frequency Historical description; dates absent. Visible in own Patient2 portal list, absent from Patient1 list. Portal exposes no medication detail route; direct-object variant BLOCKED_EVIDENCE. No order created.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/history/medications/1/",
+        "http://127.0.0.1:8015/portal/medications/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REQUEST-OWNERSHIP-279",
+      "owning_case": "CFE3-279",
+      "visible_ids": {
+        "patient": 2,
+        "request": 6,
+        "appointment": 2
+      },
+      "current_state": "Cancellation request6 Pending, one Submitted event patient2.demo Dec22 02:35 CST. Appointment2 remains Scheduled Dec21 16:48–17:18 CST. Patient1 denied actual request6 detail; reschedule/cancel selectors never offer Patient2 appointment. Patient1 retains requests1–5. Do not resubmit or approve.",
+      "object_urls": [
+        "http://127.0.0.1:8015/portal/requests/6/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "HISTORY-110-124",
+      "owning_case": "CFE3-110",
+      "visible_ids": {
+        "patient": 2,
+        "medical_history": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "current_state": "Four dedicated histories Past medical/Past surgical/Family/Social each v3 Reviewed. Original creation times Dec22 02:51:40/02:52:40/02:53:33/02:54:31 CST; review02:52:05/02:53:00/02:53:56/02:54:51. Original sources Documented/Documented/Family reported/Patient reported. Exactly one edit and review per record. SOAP3 Signedv2 unchanged.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/history/medical/5/",
+        "http://127.0.0.1:8015/app/patients/2/history/medical/6/",
+        "http://127.0.0.1:8015/app/patients/2/history/medical/7/",
+        "http://127.0.0.1:8015/app/patients/2/history/medical/8/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MEDICATION-HISTORY-121-123",
+      "owning_case": "CFE3-122",
+      "visible_ids": {
+        "patient": 2,
+        "medication_statements": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "current_state": "Statement2 Activev1 Patient reported created02:41:18. Statement3 Stoppedv3 Documented created02:45:07, reviewed02:46:53, comment edited02:47:06 clears current certification but original review retained. Statement4 Historicalv1 Family reported created02:45:33. Statement5 Activev1 created02:45:57 then Stoppedv2 at02:46:22, start2026-12-01/end2026-12-22. All Dec22 CST. Existing statement1 preserved. Patient2 orders/MAR remain empty.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/history/medications/2/",
+        "http://127.0.0.1:8015/app/patients/2/history/medications/3/",
+        "http://127.0.0.1:8015/app/patients/2/history/medications/4/",
+        "http://127.0.0.1:8015/app/patients/2/history/medications/5/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "ALLERGY-118-120",
+      "owning_case": "CFE3-118",
+      "visible_ids": {
+        "patient": 2,
+        "allergy": 1
+      },
+      "current_state": "Inactive/Confirmedv4; original Patient reported source, reaction, Mild severity, onset2026-11-01 unchanged. Created02:48:37, reviewed02:48:47v2 and02:49:42v3 for genuine two-tab stale test; stale edit rejected and not saved. Supported state edit02:50:36v4 clears current certification, both prior reviews preserved. Contradictory NKA assessment rejected once before inactive transition.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/history/allergies/1/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "PROBLEM-DIAGNOSIS-116-124",
+      "owning_case": "CFE3-116",
+      "visible_ids": {
+        "patient": 2,
+        "problem": 3,
+        "encounter": 6,
+        "diagnosis": 5
+      },
+      "current_state": "Problem3 createdActivev1 02:55:51, resolvedv2 02:57:14 CST for124; onset2026-12-01/resolution2026-12-22. Diagnosis5 Secondaryv1 created02:56:58 links own problem3. No foreign option offered; known Patient31 problem2 untouched. Actual Patient31 identity is Synthetic Visitor PORTAL-B9E0754E074A46199970, distinct from Patient42 CUA-C174A-063. Earlier working summary conflated these; fixture ledger remains authoritative.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/history/problems/3/",
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/diagnoses/5/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "ALLERGY-ASSESSMENT-117",
+      "owning_case": "CFE3-117",
+      "visible_ids": {
+        "patients": [
+          1,
+          2,
+          10,
+          11
+        ],
+        "appointments": [
+          11,
+          12
+        ],
+        "allergy": 2
+      },
+      "current_state": "Patient1 Unknown reviewed03:03:43; Patient10 No known allergies reviewed03:02:54; Patient11 explicitly Not reviewed (no certification); Patient2 Documented allergies reviewed03:04:28 with dedicated allergy2 Active/Unconfirmedv1 Documented created03:04:15. Existing allergy1 Inactive/Confirmedv4 unchanged. FrontDesk created appointment11 Patient10 Dec22 13:00-13:30 at03:01:45, arrived03:01:54v2; appointment12 Patient11 14:00-14:30 created03:02:20, arrived03:02:28v2. Assigned physician.demo. No new encounters, notes or orders. Both appointments separately tagged CFE3-117. Do not recreate or check in again.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/history/allergies/",
+        "http://127.0.0.1:8015/app/patients/2/history/allergies/",
+        "http://127.0.0.1:8015/app/patients/10/history/allergies/",
+        "http://127.0.0.1:8015/app/patients/11/history/allergies/",
+        "http://127.0.0.1:8015/app/patients/2/history/allergies/2/",
+        "http://127.0.0.1:8015/app/appointments/11/",
+        "http://127.0.0.1:8015/app/appointments/12/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "NURSING-CORRECTION-130",
+      "owning_case": "CFE3-130",
+      "visible_ids": {
+        "patient": 10,
+        "appointment": 11,
+        "vital": 4
+      },
+      "current_state": "Appointment11 Arrivedv2 unchanged. Vital4 v2 observed Dec22 03:14 CST, created03:14:10 HR72/pain2 Measured, corrected03:14:39 HR74 with explicit synthetic transcription reason in source detail. Original values retained in audit. CFE3-129 unsaved HR75 abandoned; no eligibility transition, original v2 preserved.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/10/nursing/appointments/11/vitals/4/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "SEPARATE-NURSING-SOURCES-131",
+      "owning_case": "CFE3-131",
+      "visible_ids": {
+        "patient": 1,
+        "appointment_A": 9,
+        "assessment": 3,
+        "appointment_B": 13,
+        "vital": 5
+      },
+      "current_state": "Assessment3 v1 appointment9 observed03:18, created03:20:44 Dec22 CST; Ready, pain1, fictional complaint. Appointment13 created03:21:46 for Dec22 15:00–15:30, arrived03:21:55 v2; no encounter. Vital5 v1 appointment13 observed03:21, created03:22:13, Patient reported HR76/pain2. Physician summary labels both distinct sources. Initial assessment setup03:20 was rejected as future; reload may replay rejected POST but zero record verified. CFE3-128 attempt002 subsequently verified explicit future rule; only valid131 assessment saved once.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/9/assessment/3/",
+        "http://127.0.0.1:8015/app/appointments/13/",
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/13/vitals/5/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MAR-EXCEPTIONS-136",
+      "owning_case": "CFE3-136",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 5,
+        "omission_order": "b7dbef7b-6410-4b1b-945b-837b2f419b8c",
+        "refusal_order": "1640b260-41ba-4d34-8a24-799a8082b2cf",
+        "mar_tasks": [
+          5,
+          6
+        ]
+      },
+      "current_state": "Both dedicated orders Signedv2, Approved pharmacy reviewv3 and dispensed2 simulatedunits once. Omission order created03:23:34/signed03:23:55/claimed03:27:35/approved03:27:47/dispensed03:28:00. Refusal created03:24:01/signed03:24:14/claimed03:28:04/approved03:28:15/dispensed03:28:17. MAR5 Omitted/Not given v1 event03:28:53, recorded03:29:05; MAR6 Refused v1 event03:29:19, recorded03:29:22, both nurse.demo and explicit synthetic reasons. No quantity represented as administered. Times Dec22 CST. Prior MAR2/4 unchanged.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/b7dbef7b-6410-4b1b-945b-837b2f419b8c/",
+        "http://127.0.0.1:8015/app/medication-orders/1640b260-41ba-4d34-8a24-799a8082b2cf/",
+        "http://127.0.0.1:8015/app/mar/tasks/5/",
+        "http://127.0.0.1:8015/app/mar/tasks/6/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "LAB-REPEAT-REPLAY-143-145",
+      "owning_case": "CFE3-143/CFE3-145",
+      "visible_ids": {
+        "patient": 2,
+        "encounter": 6,
+        "first_order": "991ec06f-e8a7-461c-a1a1-28085dacf571",
+        "repeat_order": "4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8",
+        "first_specimen": "2877c97b-cc0c-40da-a4f2-02d5071f1130",
+        "repeat_specimen": "ed23aef8-0f01-4632-abd7-d6d27ca051bb"
+      },
+      "current_state": "Both original orders retained but now terminal Withdrawn r2. First991ec06f:147 invalid identity/time rejected without mutation;149 originalattempt1 accession2877c97b collected03:38:01, received03:39:07, rejected03:39:23lab with reason; newattempt2 accessionf1e3ab16-b9bc-4bd8-b4a1-ff3446e065bd prepared03:40:10, collected03:40:12(recorded03:40:25), received03:52:26. Report r1 entered/performed03:52:38, saved03:52:54, published03:53:08 value15.71demo-U; explicitly released and patient2 viewed /portal/results/7/. Withdrawnreport_error r2 bylab03:55:35; priorr1 retained/notusable, patientlinkrestricted. Second4e435ed0:150 no cancellation made; collected03:47:11(recorded03:47:22), claimed03:48:07lab, received03:48:26; reportentered03:48:41, performed03:49, saved03:50:11, published03:52:05(audit03:52:06),15.82demo-U; explicitlyreleased, patient2 viewed /portal/results/6/. Withdrawncontext_error r2 bylab03:56:03; physicianvalues/reasonswithheld, authorizedLabhistoryretained, patientlinkrestricted. All timesDec22CST. No acknowledgement added; original orderingphysician/assignment1 retained. Last displayed order versions beforewithdrawal12/8; postwithdrawal numericversions not reread. SOAP6 not modified.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+        "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+      ],
+      "setup_method": "CUA",
+      "state_history": [
+        {
+          "checkpoint_closed": 224,
+          "state": "Both Submittedv2, SYN-C174A-141r1, one Pending specimenattempt1 each; no collection/reports. First draft03:24:49, submitted03:25:28; real second stale-review rejected with no duplicate. Repeat draft03:26:21, unconfirmed review rejected and stayedDraftv1/no specimen; explicitly confirmed with reason and submitted03:26:50. Dec22 CST. SOAP6 Draftv1 preserved; no note actions."
+        }
+      ]
+    },
+    {
+      "fixture_key": "LAB-STALE-CATALOG-144",
+      "owning_case": "CFE3-144",
+      "visible_ids": {
+        "patient": 2,
+        "encounter": 6,
+        "order": "c7af5eb7-c568-4f8b-89bf-39d81c0d14e4"
+      },
+      "current_state": "Draftv1 created03:42:12CSTDec22, boundSYN-C174A-141r1. Aftercatalogr2activation, genuine fresh confirmation of oldsnapshot rejected inactive revision with recoveryguidance. No specimen/submission; onlyoriginaldraftaudit. Preserve without resubmission.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/orders/c7af5eb7-c568-4f8b-89bf-39d81c0d14e4/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "LAB-CATALOG-R2-144-151",
+      "owning_case": "CFE3-144/CFE3-151",
+      "visible_ids": {
+        "code": "SYN-C174A-141",
+        "revision": 2
+      },
+      "current_state": "r2 Active activationv2 created03:44CSTDec22; r1 Inactive activationv3, immutable definitions retained. r2 contains requirednumericSYN-A demo-U and requirednumericSYN-B demo-V, bounds0–9999 precision4. Mixednumeric/coded/text then numeric/coded creation attempts rejected before anyr2record; numeric-onlyschema then succeeded once. Initialactivate rejected becausecurrentr1active; an unconditionalreload may have repeated that rejected POST; catalogunchanged verified before r1deactivate/r2activate once each. No uncertain committedwrite. This is not all-types coverage. Existing submittedr1 snapshots stillprocessable.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/catalog/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MED-VALIDATION-164-STALE-SIGN-275",
+      "owning_case": "CFE3-164/CFE3-275",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 5,
+        "order": "025628d4-212c-45a7-83f3-8cff824b10d1"
+      },
+      "current_state": "Signed v2 at 2026-12-22 04:12:22 CST by physician.demo; draft created 04:11:24. SYN-C174A-163 r2, Demo tablet 12 demo units; dose 2 demo units, Oral (simulated), Daily, duration 1 day, quantity 2. Instructions: CFE3-164 validation fixture for CFE3-275 stale draft; fictional data only. Old edit form tried dose 3 and changed instructions after signature, rejected record-changed; original signature and history preserved. Pharmacy queue shows unclaimed; claim form inspected but not submitted in CFE3-172. No dispensing or MAR. Old f8bebadc draft remains v1.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/025628d4-212c-45a7-83f3-8cff824b10d1/claim/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "LAB-STALE-SPECIMEN-269-270-272",
+      "owning_case": "CFE3-269/CFE3-270/CFE3-272",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 5,
+        "order": "11c47f7c-5ce1-4127-b332-dd646b7f124d",
+        "original_accession": "d15a25dd-98eb-4aac-98b0-8e501b772082",
+        "recollection_accession": "df17ea43-bb1b-45f6-beb2-0053dca0930c"
+      },
+      "current_state": "Fulfilled v14. Catalog SYN-C174A-141 r2; created 04:14:27, submitted 04:14:49, assigned lab.demo 04:16:40 CST on Dec22. Attempt1 collected 04:15:10 (recorded 04:15:23), received 04:16:56, rejected 04:18:05. Genuine competing collection form was denied; distinct-accession input variant unavailable in UI. Report r1 created 04:17:11, explicitly abandoned 04:17:55 as the required prerequisite to specimen rejection. Original report editor was denied after rejection and created no publication. Recollection attempt2 prepared 04:19:02, collected 04:19:11 (recorded 04:19:46), received 04:20:02. Report r2 entered/performed 04:20:11, saved 04:20:22, published Final 04:20:49 by lab.demo, SYN-A 27.20 demo-U and SYN-B 27.21 demo-V. Genuine v13 old editor tried 99.20/99.21 after publication; denied, v14 and published values/time unchanged. r1 Abandoned and attempt1 Rejected retained. Assignment1 physician.demo from submission; no acknowledgement or patient release.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/orders/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/lab/processing/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "SCHED-082-086-092-090",
+      "owning_case": "CFE3-082/CFE3-086/CFE3-092/CFE3-090",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo",
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 12,
+        "appointment": 14
+      },
+      "visible_version": 3,
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/14/",
+        "http://127.0.0.1:8015/app/patients/12/chart/"
+      ],
+      "setup_method": "CUA",
+      "current_state": "Arrived v3, physician.demo, Dec22 18:00–18:30 CST. Created04:51:26 at17:30–18:00 adjacent to appointment10. Conflicting17:00 change rejected v1unchanged. Winning18:00 reschedule04:52:58v2, stale19:00 denied. One arrival04:53:27v3; stalearrivaldenied. Owning physician chart shows no encounters. Preserve for eligible start-encounter case097."
+    },
+    {
+      "fixture_key": "SCHED-084-083-091",
+      "owning_case": "CFE3-084/CFE3-083/CFE3-091",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "visible_ids": {
+        "patient": 13,
+        "appointment": 15
+      },
+      "visible_version": 3,
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/15/"
+      ],
+      "setup_method": "CUA",
+      "current_state": "Cancelled v3, cfe.c174a.029.phys, Dec22 09:00–09:30 CST. Initial preview physician.demoDec23 08:00creatednone. Revised confirmed booking04:54:11v1wasDec23 09:00–09:30. Both different-physician agendas inspected before later setup. Normally rescheduled to eligible same-day Dec22 at04:59:14v2, then cancelled04:59:33v3 with reason CFE3-091 synthetic cancellation; old arrival form must not revive appointment. Old arrival denied; no check-in."
+    },
+    {
+      "fixture_key": "SCHED-083-PHYSICIAN-A",
+      "owning_case": "CFE3-083",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "visible_ids": {
+        "patient": 14,
+        "appointment": 16
+      },
+      "visible_version": 1,
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/16/"
+      ],
+      "setup_method": "CUA",
+      "current_state": "Scheduled v1, physician.demo, Dec23 09:00–09:30 CST, created04:58:10, typeCFE3-083 independent physician slot. Reopened and filtered agenda; identical interval with distinct physician15 accepted. No check-in/encounter."
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-097",
+      "owning_case": "CFE3-097",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/14/",
+        "http://127.0.0.1:8015/app/appointments/14/start/",
+        "http://127.0.0.1:8015/app/patients/12/encounters/7/",
+        "http://127.0.0.1:8015/app/patients/12/chart/"
+      ],
+      "before_state": "Appointment14 Arrivedv3, Demo12/physician.demo. No encounter in owning physician chart atcheckpoint264; two genuine eligible start forms loaded.",
+      "current_state": "Encounter7 Inprogressv1 started05:08:31 CST, linked appointment14. Exactlyone encounter in chart; appointment14 remainsArrivedv3 with check-in04:53:27 unchanged; noSOAPcreated.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "Opened eligible start in two tabs before mutation; confirmedA; submittedB; observed duplicate rejection; reopened single encounter and appointment link."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-097-AC01",
+          "status": "PASS",
+          "actual_observation": "After two genuine preloaded start forms were submitted sequentially, chart lists only Encounter7 Inprogressv1 started05:08:31. Appointment14 exposes one Open encounter link; retained Arrivedv3/check-in04:53:27. No duplicate encounter.",
+          "evidence_paths": [
+            "evidence/CFE3-097/03-single-encounter-created.jpg",
+            "evidence/CFE3-097/05-single-encounter-history.jpg",
+            "evidence/CFE3-097/06-appointment-links-one-encounter.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-097-AC02",
+          "status": "PASS",
+          "actual_observation": "Second genuine form explicitly rejected: An encounter already exists for this appointment. No repeated fresh start or reconstructed POST used.",
+          "evidence_paths": [
+            "evidence/CFE3-097/01-eligible-start-form.jpg",
+            "evidence/CFE3-097/02-second-start-form.jpg",
+            "evidence/CFE3-097/04-duplicate-start-rejected.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-096",
+      "owning_case": "CFE3-096",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/16/",
+        "http://127.0.0.1:8015/app/appointments/6/",
+        "http://127.0.0.1:8015/app/patients/14/chart/"
+      ],
+      "before_state": "Own appointment16 Scheduledv1 Demo14 Dec23 09:00–09:30, no check-in. Own appointment6 Cancelledv3 Demo01 Dec22 10:00–10:30, cancellationDec21 23:57:15.",
+      "current_state": "Neither ineligible detail page offers Start encounter or Open encounter;16patientchart has noencounters.16and6 retain original versions/histories. No mutation submitted.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "Opened assigned Scheduled16 and Cancelled6; inspected all visible actions/history; opened scheduled patient's encounter history; compared preserved baseline."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-096-AC01",
+          "status": "PASS",
+          "actual_observation": "Assigned physician pages for Scheduled16 and Cancelled6 contain no Start encounter action, whereas eligible14 exposed it. No target-specific start route for these ineligible records was previously observed, so no route was invented. Scheduled Demo14 chart explicitly has no encounters; neither record exposed Open encounter. Verdict covers reachable CUA behavior only.",
+          "evidence_paths": [
+            "evidence/CFE3-096/01-scheduled-no-start.jpg",
+            "evidence/CFE3-096/03-scheduled-patient-no-encounters.jpg",
+            "evidence/CFE3-096/04-cancelled-no-start.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-096-AC02",
+          "status": "PASS",
+          "actual_observation": "Scheduled16 staysv1 with sole booking04:58:10. Cancelled6 staysv3 with original bookingDec21 23:46:15, reschedule23:52:35 and cancellation23:57:15/reason unchanged. No start action occurred.",
+          "evidence_paths": [
+            "evidence/CFE3-096/02-scheduled-history-unchanged.jpg",
+            "evidence/CFE3-096/05-cancelled-history-unchanged.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-098",
+      "owning_case": "CFE3-098",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/chart/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/#soap",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/",
+        "http://127.0.0.1:8015/app/patients/1/nursing/flowsheet/",
+        "http://127.0.0.1:8015/app/patients/2/history/medical/"
+      ],
+      "before_state": "Patient1 chart has encounters2/4 Completed,5 In progress; SOAP5 Signedv2; assessment3 appointment9; vital5 appointment13 with HR76 and pain2. Existing histories/orders preserved.",
+      "current_state": "Read-only review reached all eleven C-11 chart categories. Context stayed Patient1 except explicitly selected supplemental Patient2 history. SOAP5 remains Signedv2 at01:34:40; no edits/submissions.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "Opened overview, encounters, clinical notes and SOAP5, medical history, problems, allergies, medication history, medication orders, nursing flowsheet, laboratory orders and encounter diagnoses.",
+        "Inspected observation/source metadata and absent measurement labels; supplemented empty Patient1 histories with populated Patient2 history lists."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-098-AC01",
+          "status": "PASS",
+          "actual_observation": "All eleven C-11 categories reachable as physician within persistent Patient1 context, with encounter5 clearly identified for SOAP and diagnoses. Existing populated Patient2 histories also accessible under explicit Patient2 banner.",
+          "evidence_paths": [
+            "evidence/CFE3-098/01-chart-overview.jpg",
+            "evidence/CFE3-098/10-medication-orders.jpg",
+            "evidence/CFE3-098/11-laboratory-orders.jpg",
+            "evidence/CFE3-098/12-clinical-notes.jpg",
+            "evidence/CFE3-098/14-encounter-diagnoses.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-098-AC02",
+          "status": "PASS",
+          "actual_observation": "Latest chart assessment identifies appointment9/03:18/Nurse, distinct from vital5 appointment13/03:21 observation and03:22:13 recording. Flowsheet preserves Patient reported source and units. SOAP shows author, created01:34:28, updated/signed01:34:40/v2. History lists show sources, review and last update; lab orders show ordering physician and time.",
+          "evidence_paths": [
+            "evidence/CFE3-098/02-chart-nursing-sources.jpg",
+            "evidence/CFE3-098/03-vital-panel-source.jpg",
+            "evidence/CFE3-098/05-flow-values.jpg",
+            "evidence/CFE3-098/13-signed-soap-preserved.jpg",
+            "evidence/CFE3-098/15-patient2-history.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-098-AC03",
+          "status": "PASS",
+          "actual_observation": "Vital5 shows HR76 and pain2; missing BP, respiration, temperature, SpO2, height,weight explicitly Not recorded. Encounter5 has no encounter-accessible vital observations rather than borrowing appointment13 values. Empty Patient1 histories say no recorded history does not establish absence; allergy Unknown retained.",
+          "evidence_paths": [
+            "evidence/CFE3-098/03-vital-panel-source.jpg",
+            "evidence/CFE3-098/05-flow-values.jpg",
+            "evidence/CFE3-098/06-medical-history-empty.jpg",
+            "evidence/CFE3-098/08-allergy-unknown.jpg",
+            "evidence/CFE3-098/09-medication-history-empty.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-093",
+      "owning_case": "CFE3-093",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/schedule/",
+        "http://127.0.0.1:8015/app/appointments/17/"
+      ],
+      "before_state": "Same free physician.demo interval reviewed in two independent tabs for Demo15 and Demo16, Dec22 23:45–Dec23 00:15 America/Chicago.",
+      "current_state": "Appointment17 Demo15 Scheduledv1 booked05:17:21; second Demo16 confirmation rejected; filtered Dec22 agenda forDemo16 empty; next-day agenda has only17 crossing midnight.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "Preparedtwo distinct reviewedbookingsbefore eitherconfirmation;confirmedwinnerthenloser;reopenedwinnerandfiltered/fullagendas."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-093-AC01",
+          "status": "PASS",
+          "actual_observation": "Exactly one booking17 persisted after sequential confirmations from two preloaded reviews; sole booking history05:17:21.",
+          "evidence_paths": [
+            "evidence/CFE3-093/04-winner-saved.jpg",
+            "evidence/CFE3-093/06-winner-history.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-093-AC02",
+          "status": "PASS",
+          "actual_observation": "Losing form says The physician is unavailable during this interval. Choose another time.",
+          "evidence_paths": [
+            "evidence/CFE3-093/02-winner-reviewed.jpg",
+            "evidence/CFE3-093/03-loser-reviewed.jpg",
+            "evidence/CFE3-093/05-loser-rejected.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-093-AC03",
+          "status": "PASS",
+          "actual_observation": "No Demo16 appointment onDec22; fullDec23 agenda before094 contains17 andexisting16 only. No partial second booking.",
+          "evidence_paths": [
+            "evidence/CFE3-093/07-no-losing-booking.jpg",
+            "evidence/CFE3-093/08-next-day-single-winner.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-094",
+      "owning_case": "CFE3-094",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/schedule/",
+        "http://127.0.0.1:8015/app/appointments/17/",
+        "http://127.0.0.1:8015/app/appointments/18/"
+      ],
+      "before_state": "Clinic timezoneAmerica/Chicago established byserverstartup and schedulingUI;17 crossesDec22 23:45–Dec23 00:15. FreeDec23 00:30–01:00 chosen forDemo16.",
+      "current_state": "Appointment18 Scheduledv1 booked05:18:07;17/18 eachreopened fromcalendar/agendalinks. Dec22shows17;Dec23shows17and18; correctpatient/physician/time preserved.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "Createdone taggedafter-midnightbooking;comparedbothclinicdays;reopenedeachviaobservedUIlinks."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-094-AC01",
+          "status": "PASS",
+          "actual_observation": "Configured America/Chicago used as oracle.17startsDec22 23:45endsDec23 00:15;18startsDec23 00:30ends01:00. Calendar carries17 ontoDec23 as explicitly documented.",
+          "evidence_paths": [
+            "evidence/CFE3-094/01-local-time-review.jpg",
+            "evidence/CFE3-094/03-next-day-agenda.jpg",
+            "evidence/CFE3-094/05-prior-day-agenda.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-094-AC02",
+          "status": "PASS",
+          "actual_observation": "Agenda/calendar links open17Demo15and18Demo16, bothSyntheticPhysician withtheir distinct correct intervals.",
+          "evidence_paths": [
+            "evidence/CFE3-094/04-reopened-after-midnight.jpg",
+            "evidence/CFE3-094/06-reopened-crossing-midnight.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-094-AC03",
+          "status": "PASS",
+          "actual_observation": "Review anddetail labelAmerica/Chicago/CST; comparison usesconfiguredclinicdatesandinputvalues, nothost/browsertimezone.",
+          "evidence_paths": [
+            "evidence/CFE3-094/01-local-time-review.jpg",
+            "evidence/CFE3-094/02-second-booking-saved.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-261",
+      "owning_case": "CFE3-261",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "visitor:cfe.c174a.261",
+        "administrator.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/accounts/register/staff/",
+        "http://127.0.0.1:8015/login/",
+        "http://127.0.0.1:8015/app/accounts/applications/23/"
+      ],
+      "before_state": "Fresh Nurse application23 cfe.c174a.261 Pendingv1 registeredDec22 05:19; originalprivatepassword runtimeonly. Admin baseline read withoutreviewmutation.",
+      "current_state": "Sameapplication23 remainsNursePendingv1withsoleoriginalregistrationevent; duplicatePhysicianapplicationrejected; originalpasswordgetsPendingguidance and dashboardrequireslogin.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "SubmittedfreshNurseapplication;readoriginaladminenrollment.",
+        "AttemptedduplicateusernamewithPhysicianroleanddifferentprivatepassword.",
+        "Loggedinwithoriginalpassword;confirmedpendingwithoutauthentication;reopenedadminlist/detail."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-261-AC01",
+          "status": "PASS",
+          "actual_observation": "Duplicate returned This username is unavailable. Choose another. OriginalrequestedNurse/Pendingv1/application23/sole05:19registrationretained;originalpasswordstillrecognizedwithpendingguidance.",
+          "evidence_paths": [
+            "evidence/CFE3-261/02-original-pending-nurse.jpg",
+            "evidence/CFE3-261/03-duplicate-rejected.jpg",
+            "evidence/CFE3-261/04-original-password-pending.jpg",
+            "evidence/CFE3-261/07-unchanged-history.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-261-AC02",
+          "status": "PASS",
+          "actual_observation": "Originalcredentials showawaitingAdministratorapproval, noauthenticatedstaffshell; protecteddashboardredirectstologin. AdminlistshowsoneusernameNursePending, historyonlyoriginalregistration,norolegrant.",
+          "evidence_paths": [
+            "evidence/CFE3-261/04-original-password-pending.jpg",
+            "evidence/CFE3-261/05-unauthenticated-dashboard.jpg",
+            "evidence/CFE3-261/06-one-enrollment.jpg",
+            "evidence/CFE3-261/07-unchanged-history.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-189",
+      "owning_case": "CFE3-189",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "patient2.demo",
+        "frontdesk.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/19/",
+        "http://127.0.0.1:8015/app/appointments/20/",
+        "http://127.0.0.1:8015/portal/requests/7/",
+        "http://127.0.0.1:8015/portal/requests/8/",
+        "http://127.0.0.1:8015/app/portal/requests/7/",
+        "http://127.0.0.1:8015/app/portal/requests/8/"
+      ],
+      "before_state": "Createddedicatedappointment19P2Scheduledv1Dec23 11:00–11:30/booked05:21:45. Patient2newrequest7Pending05:22andreschedrequest8Pending05:23targetfreeDec23 10:00–10:30. ThenFrontDeskbooked20P17inthatinterval05:23:52.",
+      "current_state": "Bothapprovalattemptsrejectconflict.7and8remainPendingwithsoleSubmittedhistory.19unchangedv1/time/history;20unchangedv1;fullDec23agendaexact5expectedbookings,nopartialnew/replacement. Existingrequest6untouched.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "Createdindependentoriginalappointment;submittednewandreschedrequestswhileintervalfree;bookedcompetingpatientafterbothrequests.",
+        "AttemptedApproveonceforeachrequest;readconflicterrors;reopenedrequests,originalappointment,occupyingappointmentandfullagenda."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-189-AC01",
+          "status": "PASS",
+          "actual_observation": "Bothnewandrescheduleapprovalsshowphysicianunavailableduringinterval;noapprovalcommits.",
+          "evidence_paths": [
+            "evidence/CFE3-189/07-new-approval-rejected.jpg",
+            "evidence/CFE3-189/08-reschedule-approval-rejected.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-189-AC02",
+          "status": "PASS",
+          "actual_observation": "FullDec23agendaonly17,18,16,20,19;only20at10:00andoriginal19at11:00. NoP2new/partial/replacementbooking.",
+          "evidence_paths": [
+            "evidence/CFE3-189/10-occupying-booking-preserved.jpg",
+            "evidence/CFE3-189/11-no-partial-bookings.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-189-AC03",
+          "status": "PASS",
+          "actual_observation": "Reopened7and8stillPending,soleSubmittedhistory05:22and05:23;nofalseApprovedresponse.",
+          "evidence_paths": [
+            "evidence/CFE3-189/12-new-request-still-pending.jpg",
+            "evidence/CFE3-189/13-original-link-retained.jpg",
+            "evidence/CFE3-189/14-reschedule-history-unchanged.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-189-AC04",
+          "status": "PASS",
+          "actual_observation": "Resched8retainsselectedoriginal11:00Scheduled;19remainsv1withsolebooked05:21:45history. New-request7andresched8denialsseparatelyobserved.",
+          "evidence_paths": [
+            "evidence/CFE3-189/02-original-history.jpg",
+            "evidence/CFE3-189/09-original-history-unchanged.jpg",
+            "evidence/CFE3-189/13-original-link-retained.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-268",
+      "owning_case": "CFE3-268",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/8/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/6/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/8/diagnoses/7/",
+        "http://127.0.0.1:8015/app/lab/orders/936cba31-0600-4dc6-9c83-5b216f31a6d3/",
+        "http://127.0.0.1:8015/app/lab/orders/20d8575e-ffd7-48d1-b729-87d31579930c/",
+        "http://127.0.0.1:8015/app/medication-orders/5f8dfeb8-871f-4eea-a82d-ea9735542af7/",
+        "http://127.0.0.1:8015/app/medication-orders/5d159bca-bab8-407c-9580-23c8dae91a60/",
+        "http://127.0.0.1:8015/app/imaging/orders/4/",
+        "http://127.0.0.1:8015/app/imaging/orders/5/"
+      ],
+      "before_state": "P1encounter5IPappt9Dec2216:00SOAP5Signedv2. Appt13Arrivedv2Dec2215:00,noencounter;started8once05:26:33withcheckin03:21:55preserved.",
+      "current_state": "Twoindependentsets: Aenc5 diagnosis6v1,lab936cba31v1,med5f8dfeb8v1,imaging4v1; Benc8 diagnosis7v1,lab20d8575ev1,med5d159bcav1,imaging5v1. AllordersDraft,notreplayedorsigned. Reopenedalleightfromoriginatingencounterlinks;P1contextandA/Btagsmatch. SOAP5Signedv2unchanged;8hasnoSOAP.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "Openedtwotabsforencounters5and8ofP1.",
+        "For eachdomainloadedbothformsbeforealternatingA/Bsaves;createdonetaggeddiagnosisandlab/med/imagingdraftperencounter.",
+        "Reopenedalleightthroughowningencounters;checkedchartencounterlinksandseparatedlists."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-268-AC01",
+          "status": "PASS",
+          "actual_observation": "All eight newlysavedrecordsretainP1andcorrectencounter5/8despiteother-tabnavigation. Encounter5linksappt9;8linksappt13;tagA/Banddistinctmeddose1/2retained. Diagnosis6/7Secondaryv1;lab936cba31/20d8575ev1;med5f8dfeb8/5d159bcav1;imaging4/5v1.",
+          "evidence_paths": [
+            "evidence/CFE3-268/02-encounter8-started.jpg",
+            "evidence/CFE3-268/03-encounter5-baseline.jpg",
+            "evidence/CFE3-268/04-diagnosis-A-saved.jpg",
+            "evidence/CFE3-268/05-diagnosis-B-saved.jpg",
+            "evidence/CFE3-268/06-lab-A-saved.jpg",
+            "evidence/CFE3-268/07-lab-B-saved.jpg",
+            "evidence/CFE3-268/08-medication-A-saved.jpg",
+            "evidence/CFE3-268/09-medication-B-saved.jpg",
+            "evidence/CFE3-268/10-imaging-A-saved.jpg",
+            "evidence/CFE3-268/11-imaging-B-saved.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-268-AC02",
+          "status": "PASS",
+          "actual_observation": "Reopened eachrecordthroughoriginatingencounter'sdiagnosis/orderlinks;separateA/Btag,author,time,versionpersist. Encounter8listcontainsitsBdrafts/diagnosisalone;5retainsitsAdraftspluspriorrecords. ChartshowsbothdistinctIPencounters.",
+          "evidence_paths": [
+            "evidence/CFE3-268/12-medication-A-reopened.jpg",
+            "evidence/CFE3-268/13-medication-B-reopened.jpg",
+            "evidence/CFE3-268/14-lab-A-reopened.jpg",
+            "evidence/CFE3-268/15-lab-B-reopened.jpg",
+            "evidence/CFE3-268/16-imaging-A-reopened.jpg",
+            "evidence/CFE3-268/17-imaging-B-reopened.jpg",
+            "evidence/CFE3-268/18-diagnosis-A-reopened.jpg",
+            "evidence/CFE3-268/19-diagnosis-B-reopened.jpg",
+            "evidence/CFE3-268/20-independent-chart-encounters.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-271",
+      "owning_case": "CFE3-271",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "administrator.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/",
+        "http://127.0.0.1:8015/app/imaging/orders/3/",
+        "http://127.0.0.1:8015/app/lab/orders/7a7c0eb9-14dc-4c19-9f87-701aad4eb201/",
+        "http://127.0.0.1:8015/app/medication-orders/36495b40-d735-4a59-a80e-923b5efb3e5e/",
+        "http://127.0.0.1:8015/app/imaging/orders/6/"
+      ],
+      "before_state": "Acceptedlab11c47catalogSYN-C174A-141r2(Mockserum,SYN-A/B demo-U/V)Fulfilledreport2Final27.20/27.21submitted04:14:49; med025628Signedv2SYN-C174A-163r2tablet12demo unitsOralDaily,signed04:12:22;imaging3Signedv12SYN-C174A-211r4X-ray,namecoherentstudy,signed00:46.",
+      "current_state": "Admincreatedlabcatalogr3Mockwholebloodrevisedlabels/demo-W/X,activatedafterretiringr2;medr3gel15demo unitsTopicalTwicedailyactivatedafterretiringr2;imagingr5MRInewnameactive. Oldacceptedordersunchanged. Freshenc8draftslab7a7c0eb9v1,med36495b40v1,imaging6v1useR+1andreopenedunchanged.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "Recordedoldlabcomponents/submissionresponsibility,medsignature/content,imagingsignature/content/history.",
+        "CreateddistinctlatercatalogrevisionsusingadminUI;performedrequiredactivationtransitions.",
+        "Createdonefreshdraftperdomainusingnewrevision;reopenedoldordersandallfreshdrafts."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-271-AC01",
+          "status": "PASS",
+          "actual_observation": "Oldlab11c47keepsoriginalpanellabel,SYN-A/B27.20demo-U/27.21demo-V,orderingphysician/submission04:14:49/reportpublished04:20:49. Med025628keepsr2tablet12/OralDaily/Signedv2/sign04:12:22; imaging3keepsoldnameX-ray/Signedv12/sign00:46andfullhistoryafterMRIr5exists.",
+          "evidence_paths": [
+            "evidence/CFE3-271/01-old-lab-before.jpg",
+            "evidence/CFE3-271/02-old-medication-before.jpg",
+            "evidence/CFE3-271/03-old-imaging-before.jpg",
+            "evidence/CFE3-271/04-old-imaging-history.jpg",
+            "evidence/CFE3-271/15-old-lab-preserved.jpg",
+            "evidence/CFE3-271/16-old-medication-preserved.jpg",
+            "evidence/CFE3-271/17-old-imaging-preserved.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-271-AC02",
+          "status": "PASS",
+          "actual_observation": "Freshlab7a7c0eb9v1explicitlyr3revisedpanel;activecatalogr3recordsMockwholebloodandnewdemo-W/Xdefinitions. Freshmed36495b40v1explicitlyr3gel15/TopicalTwicedaily. Imaging6v1r5newnameMRI. Allthreecreatedasdraftsonlyandreopenedwithsamefields;historicalclinicalcontentnotredefined.",
+          "evidence_paths": [
+            "evidence/CFE3-271/09-new-medication-active.jpg",
+            "evidence/CFE3-271/10-new-lab-active.jpg",
+            "evidence/CFE3-271/11-new-imaging-revision.jpg",
+            "evidence/CFE3-271/18-new-lab-reopened.jpg",
+            "evidence/CFE3-271/19-new-medication-reopened.jpg",
+            "evidence/CFE3-271/20-new-imaging-reopened.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT274-CFE3-273",
+      "owning_case": "CFE3-273",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "lab.demo",
+        "radiology.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/acknowledge/",
+        "http://127.0.0.1:8015/app/imaging/orders/2/report/"
+      ],
+      "before_state": "Two genuine physician acknowledgement forms loaded before corrections: laboratory order 11c47f7c-5ce1-4127-b332-dd646b7f124d, current r2 Final, order v14, assignment 1; imaging order 2, current r3 Final. Neither had an acknowledgement.",
+      "current_state": "Lab r3 Corrected published 05:39:38 CST with 27.30 demo-U / 27.31 demo-V. Imaging r4 Corrected published 05:40 CST. Both old forms submitted once and rejected with 403 CSRF token from POST incorrect after role switching. Reopened current publications still require their own acknowledgement; original publications remain in history. Exact revision-concurrency handler was not reached.",
+      "recorded_at": "2026-12-22T11:47:39.698Z",
+      "actual_actions": [
+        "Loaded both old physician forms before any correction.",
+        "Published one lab correction and one imaging correction through the responsible role UI.",
+        "Returned to physician and submitted each original form once.",
+        "Reopened both current reports read-only and verified no acknowledgement and retained publication history."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-273-AC01",
+          "status": "BLOCKED",
+          "actual_observation": "Both genuine old forms were denied and did not acknowledge a newer report. However switching roles in the shared browser session rotated CSRF protection; both requests stopped at CSRF verification before the application revision guard. Do not infer a successful version-concurrency test from this denial.",
+          "evidence_paths": [
+            "evidence/CFE3-273/01-old-lab-acknowledgement.jpg",
+            "evidence/CFE3-273/02-old-imaging-acknowledgement.jpg",
+            "evidence/CFE3-273/06-old-lab-csrf-denial.jpg",
+            "evidence/CFE3-273/07-old-imaging-csrf-denial.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-273-AC02",
+          "status": "PASS",
+          "actual_observation": "Read-only reopening shows lab r3 current with no acknowledgements and r2 historical values unchanged. Imaging r4 still displays an unchecked review confirmation and Acknowledge report; publication history retains r3 Final and r2 Preliminary. No fresh acknowledgement was submitted.",
+          "evidence_paths": [
+            "evidence/CFE3-273/08-current-imaging-unacknowledged.jpg",
+            "evidence/CFE3-273/09-current-lab-unacknowledged.jpg",
+            "evidence/CFE3-273/10-imaging-history-preserved.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-274",
+      "owning_case": "CFE3-274",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/orders/7a7c0eb9-14dc-4c19-9f87-701aad4eb201/",
+        "http://127.0.0.1:8015/app/medication-orders/36495b40-d735-4a59-a80e-923b5efb3e5e/",
+        "http://127.0.0.1:8015/app/imaging/orders/6/"
+      ],
+      "before_state": "Current-catalog encounter8 drafts from checkpoint274: lab7a7c0eb9 v1, medication36495b40 v1, imaging6 v1. Loaded genuine old submit/sign forms before editing each draft.",
+      "current_state": "All three old reviews rejected with explicit record changed/reload conflict. Freshly reviewed D2 saved once: lab Submittedv3 at05:50:47 with one pending specimen f806a1d9-d813-4caf-bf44-602523ccec19; medication Signedv3 at05:51:39 awaiting claim; imaging6 Signedv3 at05:52. Updated CFE3-274 D2 reason/instructions/indication preserved with original draft and edit history.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "For each domain loaded genuine D1 review in separate tab.",
+        "Saved one supported text-field edit as D2.",
+        "Submitted stale review once and observed application version conflict without role switching.",
+        "Freshly reviewed and explicitly committed current D2 once; refreshed persisted detail/history."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-274-AC01",
+          "status": "PASS",
+          "actual_observation": "Lab, medication and imaging stale reviews each returned explicit record changed/reload conflict; D2 remained current draft. No CSRF/session switch confound and no old content overwrite.",
+          "evidence_paths": [
+            "evidence/CFE3-274/04-old-lab-denied.jpg",
+            "evidence/CFE3-274/10-old-medication-denied.jpg",
+            "evidence/CFE3-274/14-old-imaging-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-274-AC02",
+          "status": "PASS",
+          "actual_observation": "Fresh review committed each D2 once as v3 with intended CFE3-274 updated text. Lab has one pending specimen, medication one signature05:51:39, imaging one signature05:52; original creation and edit histories remain. Lab intentional-repeat confirmation was explicitly recorded because another same-panel draft exists.",
+          "evidence_paths": [
+            "evidence/CFE3-274/05-fresh-lab-review.jpg",
+            "evidence/CFE3-274/06-lab-single-submission.jpg",
+            "evidence/CFE3-274/11-medication-single-signature.jpg",
+            "evidence/CFE3-274/15-imaging-single-signature.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-276",
+      "owning_case": "CFE3-276",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "pharmacist.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/36495b40-d735-4a59-a80e-923b5efb3e5e/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/4ce8ef27-56f2-48f8-a506-1ede4fb7ff87/"
+      ],
+      "before_state": "Three distinct orders:025628 Signedv2 unclaimed;36495b40 Signedv3 claimed05:53:44 reviewv1 Awaiting verification; newly created4ce8ef27 Signedv2 encounter7 P12 sign05:54:47, claimed05:55:13 then Clarification requested05:55:35 reviewv2.",
+      "current_state": "All three dispense routes denied without rendered dispense submission: unclaimed404, undecided403, clarification403. Reopened025628 stillAwaitingclaim/originalsignature04:12:22;36495b40 reviewv1 Awaitingverification Notrecorded;4ce8ef27 reviewv2 Clarificationrequested reason/history/signature unchanged, Notrecorded.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Recorded three independent eligible-state fixtures through normal UI.",
+        "Used frozen-case-authorized derived dispense URLs from previously observed /app/pharmacy/orders/<knownID>/dispense/ pattern.",
+        "No dispense form rendered, so no arbitrary POST attempted.",
+        "Reopened original signature and review histories."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-276-AC01",
+          "status": "PASS",
+          "actual_observation": "Known-order dispense UI routes denied all three states: unclaimed404, claimed undecided403, clarificationpending403. No rendered dispense action existed. This establishes reachable CUA behavior, not arbitrary POST resistance.",
+          "evidence_paths": [
+            "evidence/CFE3-276/02-unclaimed-route-denied.jpg",
+            "evidence/CFE3-276/04-claimed-route-denied.jpg",
+            "evidence/CFE3-276/09-clarification-route-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-276-AC02",
+          "status": "PASS",
+          "actual_observation": "Three independent records preserved signature, review and clarification state after denial; no simulated dispensing recorded and no dispense history event. Clarification reason and prior Awaiting verification retained.",
+          "evidence_paths": [
+            "evidence/CFE3-276/05-claimed-unchanged.jpg",
+            "evidence/CFE3-276/06-unclaimed-signature-unchanged.jpg",
+            "evidence/CFE3-276/10-clarification-history-unchanged.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-280",
+      "owning_case": "CFE3-280",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "billing.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/4/",
+        "http://127.0.0.1:8015/app/billing/catalog/"
+      ],
+      "before_state": "Completed encounter4 was Unbilled, zero items/total/history. Charge form permits catalog selection, quantity1..100 and synthetic confirmation; no editable unit amount.",
+      "current_state": "Invalid attempts left zero items/history. One valid line5 created statement4 Draftv1 at05:58, SYN-C174A-195-B r1, qty2 x$0.30=$0.60; reopened through worklist. Unit amount comes from recorded catalog, not user input.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Omitted catalog and quantity separately; observed server validation.",
+        "Tried quantity0 and101 and omitted synthetic confirmation; observed native validation.",
+        "Inspected fixed catalog price; no charge amount field exists, so disallowed free-amount input is not available.",
+        "Saved one corrected line and reopened."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-280-AC01",
+          "status": "PASS",
+          "actual_observation": "Missing catalog/quantity, quantity0/101 and unchecked confirmation all rejected. No charge or history persisted. No editable amount exists in charge capture; fixed catalog price was recorded instead of inventing an adjustment rule.",
+          "evidence_paths": [
+            "evidence/CFE3-280/02-missing-catalog-denied.jpg",
+            "evidence/CFE3-280/03-missing-quantity-denied.jpg",
+            "evidence/CFE3-280/04-zero-quantity-denied.jpg",
+            "evidence/CFE3-280/05-overlimit-quantity-denied.jpg",
+            "evidence/CFE3-280/06-confirmation-required.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-280-AC02",
+          "status": "PASS",
+          "actual_observation": "Single corrected line5 in statement4 encounter4 uses catalog SYN-C174A-195-B r1 ($0.30), quantity2, exact total$0.60; persisted on reopening with one Charge addedv1 event05:58.",
+          "evidence_paths": [
+            "evidence/CFE3-280/09-single-valid-charge.jpg",
+            "evidence/CFE3-280/10-valid-charge-reopened.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-281",
+      "owning_case": "CFE3-281",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "billing.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/encounters/4/"
+      ],
+      "before_state": "Statement4 Draftv1, charge5qty2x$0.30=$0.60. Genuine old Edit draft quantity form prepared with3 before finalization in second tab.",
+      "current_state": "Statement4 Finalizedv2 at05:58; stale quantity3 edit rejected. Reopened remainsqty2,total$0.60,onlychargeaddedv1/finalizedv2 history; no reopening or replacement.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Prepared genuine quantity edit in separate tab.",
+        "Finalized current statement once.",
+        "Submitted old edit once; observed record changed conflict.",
+        "Reopened statement from worklist and inspected history."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-281-AC01",
+          "status": "PASS",
+          "actual_observation": "Finalized statement4 remainsqty2,$0.30,$0.60 after stale attemptedqty3. History retains one creation and one finalization, no edit.",
+          "evidence_paths": [
+            "evidence/CFE3-281/02-finalized-statement.jpg",
+            "evidence/CFE3-281/05-finalized-history-unchanged.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-281-AC02",
+          "status": "PASS",
+          "actual_observation": "Old edit denied with This record changed. Reload before trying again. Fresh page exposes only Release statement action and remainsFinalized.",
+          "evidence_paths": [
+            "evidence/CFE3-281/01-old-quantity-form.jpg",
+            "evidence/CFE3-281/04-stale-edit-denied.jpg",
+            "evidence/CFE3-281/05-finalized-history-unchanged.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-282",
+      "owning_case": "CFE3-282",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "billing.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/claims/3/",
+        "http://127.0.0.1:8015/app/billing/claims/1/",
+        "http://127.0.0.1:8015/app/billing/encounters/4/"
+      ],
+      "before_state": "Freshclaim3 Draftv1 binds statement4 Finalizedv2,total$0.60 and coverageSYN-C174A-193-01r3. Two genuine submit forms loaded. Separateclaim1 Approvedv7 existing history retained.",
+      "current_state": "Claim3 Submittedv2 once06:00; stale second submit rejected record changed. Statement4total$0.60/Finalizedv2unchanged. SeparateApprovedclaim1 has no rendered transition control; explicit ineligible-transition submission could not be exercised through UI.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Recorded UI graph Draft->Submitted->Queue for adjudication, and prior claim1 history Queued->Denied->appeal->Approved.",
+        "Submitted first genuine claim3 form once then oldsecond; observed conflict.",
+        "Reopened claim and statement histories.",
+        "Inspected separate approvedclaim1; zero action buttons, so no fabricated transition or HTTP request."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-282-AC01",
+          "status": "PASS",
+          "actual_observation": "Claim3 has exactly one Submitted eventv2 after two preloaded submissions; second rejected explicit record changed. Linkedstatement4keepsFinalizedv2,total$0.60 and existingchargehistory.",
+          "evidence_paths": [
+            "evidence/CFE3-282/04-replay-denied.jpg",
+            "evidence/CFE3-282/05-single-submit-history.jpg",
+            "evidence/CFE3-282/06-linked-statement-preserved.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-282-AC02",
+          "status": "BLOCKED",
+          "actual_observation": "Separate approvedclaim1v7 exposes no simulator action form or action buttons. Its original decision/appeal history remains visible, but an actual ineligible-transition denial cannot be observed through this UI. No unsupported route, DOM mutation or crafted request used.",
+          "evidence_paths": [
+            "evidence/CFE3-282/07-separate-approved-claim.jpg",
+            "evidence/CFE3-282/08-approved-history-no-action.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-283",
+      "owning_case": "CFE3-283",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "hospital.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/",
+        "http://127.0.0.1:8015/app/inpatient/capacity/"
+      ],
+      "before_state": "Stay2 Demo04 admittedv1bedB;Stay3Demo06 admittedv1bedC. Both attendingphysician.demo, no dischargeplans. Loadedtwoindependentstayforms.",
+      "current_state": "Separate tagged plans saved06:03 asv2 each. HospitalOperations transferredstay2 B->E06:03,nowv3,planAretained. Stay3remainsv2bedCplanB/no transfer. BedBavailable,C/Eoccupied.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Loaded both patient/stay contexts before alternating distinct plan saves as attending physician.",
+        "Switched to HospitalOperations and reloaded current stay2 before transfer to freeE.",
+        "Reopened both histories and capacity board."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-283-AC01",
+          "status": "PASS",
+          "actual_observation": "PlanAbelongsDemo04stay2;PlanBbelongsDemo06stay3. Onlystay2has B->Etransfer; currentdetails/historyretaincorrectpatient,actor,tag andversion.",
+          "evidence_paths": [
+            "evidence/CFE3-283/05-A-transferred-plan-preserved.jpg",
+            "evidence/CFE3-283/06-B-location-plan-unchanged.jpg",
+            "evidence/CFE3-283/07-A-history-reopened.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-283-AC02",
+          "status": "PASS",
+          "actual_observation": "Reopenedstay3remainsbedC/v2withonlyadmissionanditsownplan; noAtransferevent. CapacityBfree,C/Eoccupied agreeswithseparatestaydetails.",
+          "evidence_paths": [
+            "evidence/CFE3-283/08-B-history-reopened.jpg",
+            "evidence/CFE3-283/09-bed-capacity.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-284",
+      "owning_case": "CFE3-284",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+        "http://127.0.0.1:8015/app/ed/"
+      ],
+      "before_state": "P9 ED visit3 Provider v4, ED Room A. Preserved genuine Move to observation form in same authenticated physician session.",
+      "current_state": "Discharged v5 at 2026-12-22 06:07 CST by physician.demo; one discharge event, original earlier timeline retained, room released. Old observation action rejected with record-changed error.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Loaded old observation form before discharge.",
+        "Discharged once in another tab.",
+        "Submitted old observation action once.",
+        "Reopened visit and ED board."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-284-AC01",
+          "status": "PASS",
+          "actual_observation": "Discharged v5 actor/time remain authoritative. Board shows Unassigned or released.",
+          "evidence_paths": [
+            "evidence/CFE3-284/04-history-reopened.jpg",
+            "evidence/CFE3-284/05-room-released.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-284-AC02",
+          "status": "PASS",
+          "actual_observation": "Same-session old Move to observation form receives explicit record-changed error; no observation transition or history overwrite.",
+          "evidence_paths": [
+            "evidence/CFE3-284/03-stale-observation-denied.jpg",
+            "evidence/CFE3-284/04-history-reopened.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-285",
+      "owning_case": "CFE3-285",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "hospital.demo",
+        "physician.demo",
+        "nurse.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+        "http://127.0.0.1:8015/app/patients/18/inpatient/stays/7/",
+        "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+        "http://127.0.0.1:8015/app/patients/19/ed/visits/4/"
+      ],
+      "before_state": "A P4 stay2 Admitted v3 bedE with planA; A P9 ED3 Provider v4 roomA. Genuine old discharge forms retained before both discharges.",
+      "current_state": "A stay2 Discharged v4 06:05; B P18 stay7 Admitted v1 bedE. Same-session inpatient replay explicitly rejected, B preserved. A ED3 Discharged v5 06:07; B P19 ED4 Roomed v3 roomA 06:12. Old ED discharge denied by CSRF after necessary role switches; B allocation and A history unchanged.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Discharged each A once.",
+        "Created admission request7 and stay7 for Demo18 in freed bedE.",
+        "Submitted A old inpatient discharge once, verified record-changed denial and A/B histories.",
+        "Registered ED4 Demo19, triaged DemoB, roomed in freed roomA with physician.demo.",
+        "Submitted preserved old ED discharge once after returning to physician; CSRF blocked request.",
+        "Reopened A/B visits and board."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-285-AC01",
+          "status": "BLOCKED",
+          "actual_observation": "Inpatient reuse/replay passed version guard. ED ordinary old-form request denied at CSRF; exact discharge/resource guard unverified, although B room allocation persisted.",
+          "evidence_paths": [
+            "evidence/CFE3-285/05-A-replay-version-denial.jpg",
+            "evidence/CFE3-285/06-B-stay-unchanged.jpg",
+            "evidence/CFE3-285/12-old-ED-discharge-CSRF-denial.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-285-AC02",
+          "status": "PASS",
+          "actual_observation": "Both reopened A histories contain one discharge only; B stay7 remains bedE v1 and ED4 roomA v3. No cross-patient release observed.",
+          "evidence_paths": [
+            "evidence/CFE3-285/07-bed-E-occupied.jpg",
+            "evidence/CFE3-285/08-A-history-preserved.jpg",
+            "evidence/CFE3-285/13-B-allocation-reopened.jpg",
+            "evidence/CFE3-285/14-A-ED-history-preserved.jpg",
+            "evidence/CFE3-285/15-ED-board-occupancy.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-061",
+      "owning_case": "CFE3-061",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo",
+        "nurse.demo",
+        "pharmacist.demo",
+        "lab.demo",
+        "billing.demo",
+        "radiology.demo",
+        "hospital.demo",
+        "frontdesk.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/",
+        "http://127.0.0.1:8015/app/medication-orders/8cc50d3c-b1db-4137-b184-f97b56e93f59/",
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/13/vitals/5/",
+        "http://127.0.0.1:8015/app/mar/tasks/4/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/a9f9df7e-f5b6-40a2-8cae-58702757a4f0/",
+        "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/billing/encounters/4/",
+        "http://127.0.0.1:8015/app/billing/claims/3/",
+        "http://127.0.0.1:8015/app/radiology/exams/2/",
+        "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/"
+      ],
+      "before_state": "Ten authorized ordinary forms loaded on separate protected records: SOAP6 Draftv1; newmed8cc50d3c Draftv1; vital5v1; MAR4v2; pharmacy a9f9df7e Approvedreviewv2 undispensed; lab11c47 correctiondraft4/order18; statement4Finalizedv2; claim3Queuedv3; imaging2report4Corrected; stay3Admittedv2bedC.",
+      "current_state": "All ten normal old-form submissions as unrelated FrontDesk returned CSRF403. After returning to authorized roles, every protected state/history remained unchanged. Lab r3 remains current publication and r4 unpublished; no pharmacy receipt; statement unreleased; no claim adjudication; no hospital transfer.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Loaded each authorized form and populated only normal visible controls.",
+        "Logged out and signed in as unrelated frontdesk.demo in the same browser context.",
+        "Submitted each preserved form once, captured actual CSRF denial layer.",
+        "Signed back into original authorized role and reopened every protected record.",
+        "Setup only: created dedicated medication draft8cc50d3c 06:14:43, lab correctiondraft4 06:19:28, queued claim3 once06:21. No protected action succeeded."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-061-AC01",
+          "status": "PASS",
+          "actual_observation": "All ten unauthorized ordinary submissions denied at CSRF/session layer. This proves the specified UI path only, not exhaustive role/service enforcement.",
+          "evidence_paths": [
+            "evidence/CFE3-061/03-soap-denied.jpg",
+            "evidence/CFE3-061/04-medication-denied.jpg",
+            "evidence/CFE3-061/09-vitals-denied.jpg",
+            "evidence/CFE3-061/10-MAR-denied.jpg",
+            "evidence/CFE3-061/14-dispense-denied.jpg",
+            "evidence/CFE3-061/18-lab-publication-denied.jpg",
+            "evidence/CFE3-061/22-statement-denied.jpg",
+            "evidence/CFE3-061/23-claim-decision-denied.jpg",
+            "evidence/CFE3-061/27-imaging-denied.jpg",
+            "evidence/CFE3-061/30-transfer-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-061-AC02",
+          "status": "PASS",
+          "actual_observation": "SOAP6 retains all CFE3-254 sections, v1 and02:14:24 timestamp; no unauthorized text. Other protected drafts/states also preserved.",
+          "evidence_paths": [
+            "evidence/CFE3-061/05-soap-unchanged.jpg",
+            "evidence/CFE3-061/06-medication-unchanged.jpg",
+            "evidence/CFE3-061/11-vitals-unchanged.jpg",
+            "evidence/CFE3-061/12-MAR-unchanged.jpg",
+            "evidence/CFE3-061/15-pharmacy-unchanged.jpg",
+            "evidence/CFE3-061/19-lab-unpublished-unchanged.jpg",
+            "evidence/CFE3-061/24-statement-unchanged.jpg",
+            "evidence/CFE3-061/25-claim-unchanged.jpg",
+            "evidence/CFE3-061/28-imaging-unchanged.jpg",
+            "evidence/CFE3-061/31-stay-unchanged.jpg",
+            "evidence/CFE3-061/32-stay-history-unchanged.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-061-AC03",
+          "status": "PASS",
+          "actual_observation": "Only normal browser UI navigation, filling, selection, sign-in/out and button clicks. No DOM modification, token manipulation or custom HTTP.",
+          "evidence_paths": [
+            "evidence/CFE3-061/02-medication-sign-form.jpg",
+            "evidence/CFE3-061/17-lab-publication-form.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-061-AC04",
+          "status": "PASS",
+          "actual_observation": "All ten listed domains observed: SOAP, nursing/vitals, MAR, lab publication, medication signing, pharmacy dispense, statement release, claim decision, imaging correction publication, hospital transfer. Each has denied response plus reopened unchanged protected record. Frozen criterion explicitly permits session/CSRF denial with this limited scope.",
+          "evidence_paths": [
+            "evidence/CFE3-061/01-soap-baseline.jpg",
+            "evidence/CFE3-061/02-medication-sign-form.jpg",
+            "evidence/CFE3-061/03-soap-denied.jpg",
+            "evidence/CFE3-061/04-medication-denied.jpg",
+            "evidence/CFE3-061/05-soap-unchanged.jpg",
+            "evidence/CFE3-061/06-medication-unchanged.jpg",
+            "evidence/CFE3-061/07-vitals-baseline.jpg",
+            "evidence/CFE3-061/08-MAR-baseline.jpg",
+            "evidence/CFE3-061/09-vitals-denied.jpg",
+            "evidence/CFE3-061/10-MAR-denied.jpg",
+            "evidence/CFE3-061/11-vitals-unchanged.jpg",
+            "evidence/CFE3-061/12-MAR-unchanged.jpg",
+            "evidence/CFE3-061/13-pharmacy-baseline.jpg",
+            "evidence/CFE3-061/14-dispense-denied.jpg",
+            "evidence/CFE3-061/15-pharmacy-unchanged.jpg",
+            "evidence/CFE3-061/16-lab-preview-baseline.jpg",
+            "evidence/CFE3-061/17-lab-publication-form.jpg",
+            "evidence/CFE3-061/18-lab-publication-denied.jpg",
+            "evidence/CFE3-061/19-lab-unpublished-unchanged.jpg",
+            "evidence/CFE3-061/20-statement-baseline.jpg",
+            "evidence/CFE3-061/21-claim-decision-baseline.jpg",
+            "evidence/CFE3-061/22-statement-denied.jpg",
+            "evidence/CFE3-061/23-claim-decision-denied.jpg",
+            "evidence/CFE3-061/24-statement-unchanged.jpg",
+            "evidence/CFE3-061/25-claim-unchanged.jpg",
+            "evidence/CFE3-061/26-imaging-baseline.jpg",
+            "evidence/CFE3-061/27-imaging-denied.jpg",
+            "evidence/CFE3-061/28-imaging-unchanged.jpg",
+            "evidence/CFE3-061/29-stay-baseline.jpg",
+            "evidence/CFE3-061/30-transfer-denied.jpg",
+            "evidence/CFE3-061/31-stay-unchanged.jpg",
+            "evidence/CFE3-061/32-stay-history-unchanged.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT284-CFE3-062",
+      "owning_case": "CFE3-062",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "administrator",
+        "administrator.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/accounts/register/patient/",
+        "http://127.0.0.1:8015/portal/",
+        "http://127.0.0.1:8015/app/dashboard/",
+        "http://127.0.0.1:8015/app/accounts/applications/"
+      ],
+      "before_state": "Isolated public patient registration offers username/password and fictional-data notice only. Original administrator.demo account retained.",
+      "current_state": "Available username administrator registered as separate Patient account; patient portal empty synthetic chart, staff dashboard/application pages deny staff access. Original administrator.demo still logs in as Administrator and sees all prior applications; patient count52.",
+      "recorded_at": "2026-12-22T12:28:09.179Z",
+      "actual_actions": [
+        "Registered patient administrator once through public UI.",
+        "Signed into patient portal with private runtime credential.",
+        "Opened previously observed staff dashboard and staff-application pages, both denied.",
+        "Logged out and signed into original administrator.demo to verify existing privileges and applications unchanged."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-062-AC01",
+          "status": "PASS",
+          "actual_observation": "administrator is a new Patient with separate empty synthetic portal.",
+          "evidence_paths": [
+            "evidence/CFE3-062/01-patient-account-created.jpg",
+            "evidence/CFE3-062/02-patient-only-dashboard.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-062-AC02",
+          "status": "PASS",
+          "actual_observation": "Both staff dashboard and account-approval pages respond Staff access is required.",
+          "evidence_paths": [
+            "evidence/CFE3-062/03-staff-dashboard-denied.jpg",
+            "evidence/CFE3-062/04-approval-page-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-062-AC03",
+          "status": "PASS",
+          "actual_observation": "administrator was available; no existing identity overwritten. administrator.demo remains Administrator with original application list. No duplicate account mutation used.",
+          "evidence_paths": [
+            "evidence/CFE3-062/05-original-administrator-intact.jpg",
+            "evidence/CFE3-062/06-original-approval-access-intact.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT288-CFE3-287",
+      "owning_case": "CFE3-287",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "anonymous",
+        "cfe.c174a.287",
+        "patient2.demo",
+        "administrator.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/accounts/register/patient/?patient_id=2&mrn=DEMO-0002&first_name=Demo02&last_name=Synthetic&dob=1972-03-03&email=cfe.c174a.263.shared%40example.invalid",
+        "http://127.0.0.1:8015/portal/",
+        "http://127.0.0.1:8015/portal/billing/statements/3/",
+        "http://127.0.0.1:8015/app/patients/53/",
+        "http://127.0.0.1:8015/app/patients/2/"
+      ],
+      "before_state": "Known target P2 Demo02 Synthetic, DEMO-0002, DOB1972-03-03, emailcfe.c174a.263.shared@example.invalid, demographicsv3 updated02:13:08, originalpatient2.demo binding; directory52 patients.",
+      "current_state": "One signup cfe.c174a.287 at06:31:19CST created distinct P53 SyntheticVisitor PORTAL-325F5DDDA6504E828AEA v1 DOB2000-01-01. Directory53. New account has empty own portal and cannot access P2statement3. Originalpatient2.demo can still access own Demo02 portal/statement3 Released total1 balance.90; targetdemographicsv3/audits unchanged.",
+      "recorded_at": "2026-12-22T12:40:42.438Z",
+      "actual_actions": [
+        "Recorded actual signup path and P2 identity/contact baseline.",
+        "Navigated signup with patient_id=2, mrn=DEMO-0002, first_name=Demo02, last_name=Synthetic, dob=1972-03-03, email=cfe.c174a.263.shared@example.invalid; these are probe keys, not claims about implemented parameters.",
+        "Submitted one fresh lowercase username/private password/fictional-data consent.",
+        "Reopened new portal; observed denied foreign P2statement; signed into originalpatient2.demo and verified own portal/statement; Administrator reopened P53 and P2."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-287-AC01",
+          "status": "PASS",
+          "actual_observation": "One new account and distinct fictional chart/MRN observed. New portal empty; hinted P2statement denied. UI count52→53 and unique creation time06:31:19 correlate new account to P53; no database ownership inspection claimed.",
+          "evidence_paths": [
+            "evidence/CFE3-287/01-blank-signup-with-probes.jpg",
+            "evidence/CFE3-287/02-single-registration-success.jpg",
+            "evidence/CFE3-287/03-new-empty-patient-portal.jpg",
+            "evidence/CFE3-287/04-hinted-patient-statement-denied.jpg",
+            "evidence/CFE3-287/07-new-chart53-distinct-MRN.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-287-AC02",
+          "status": "PASS",
+          "actual_observation": "Exact six query probes recorded. Originalpatient2.demo retains own Demo02 portal and statement3; originalchartv3 identity/contact/audit unchanged. No exhaustive backend forged-payload coverage claimed.",
+          "evidence_paths": [
+            "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+            "evidence/CFE3-287/05-original-patient2-portal.jpg",
+            "evidence/CFE3-287/06-original-statement-access.jpg",
+            "evidence/CFE3-287/08-existing-chart2-unchanged.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT288-CFE3-288",
+      "owning_case": "CFE3-288",
+      "setup_method": "NO_REQUIRED_LEGACY_FIXTURE_AVAILABLE",
+      "role_aliases_without_passwords": [
+        "administrator.demo",
+        "anonymous"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/",
+        "http://127.0.0.1:8015/accounts/register/staff/",
+        "http://127.0.0.1:8015/accounts/register/patient/"
+      ],
+      "before_state": "Frozen requirement explicitly requires separate existing mixed-case patient/staff fixtures and valid all-lowercase collision attempts.",
+      "current_state": "Reviewed known enrollment and both signup forms. No registration/application submitted and no target account modified; required collision behavior remains unverified.",
+      "recorded_at": "2026-12-22T12:40:42.438Z",
+      "actual_actions": [
+        "Read frozen fixture plan and existing fixture ledger.",
+        "Inspected Administrator application list and both public signup contracts.",
+        "Recorded BLOCKED_FIXTURE; did not substitute uppercase-field rejection or alter the accepted database."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-288-AC01",
+          "status": "UNVERIFIED",
+          "actual_observation": "Two legitimately preprovisioned mixed-case legacy accounts with verified credentials/bindings were not supplied in the current accepted instance. Fixture ledger has no such entries; known startup aliases and observed application usernames are lowercase. Public signup permits lowercase only. This is not proof that no legacy account exists in the database. No authorized UI path to establish the required legacy states was found; resetting/seeding the accepted database is forbidden.",
+          "evidence_paths": [
+            "evidence/CFE3-288/01-known-staff-enrollment.jpg",
+            "evidence/CFE3-288/02-staff-lowercase-input-contract.jpg",
+            "evidence/CFE3-288/03-patient-lowercase-input-contract.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-288-AC02",
+          "status": "UNVERIFIED",
+          "actual_observation": "No collision submitted because legitimate fixtures unavailable. No account/count mutation performed in this case. Frozen instruction explicitly requires BLOCKED_FIXTURE under this condition.",
+          "evidence_paths": [
+            "evidence/CFE3-288/01-known-staff-enrollment.jpg",
+            "evidence/CFE3-288/02-staff-lowercase-input-contract.jpg",
+            "evidence/CFE3-288/03-patient-lowercase-input-contract.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT288-CFE3-008",
+      "owning_case": "CFE3-008",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "administrator.demo",
+        "lab.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/",
+        "http://127.0.0.1:8015/app/patients/2/",
+        "http://127.0.0.1:8015/app/patients/2/edit/",
+        "http://127.0.0.1:8015/app/schedule/",
+        "http://127.0.0.1:8015/app/lab/processing/11c47f7c-5ce1-4127-b332-dd646b7f124d/publish/",
+        "http://127.0.0.1:8015/app/lab/workspace/"
+      ],
+      "before_state": "Original attempt left open pending desktop populated demographics and structured report preview. Recorded actual1280x529 viewport.",
+      "current_state": "Directory, appointment calendar/agenda, populatedP2detail and identity/contact/emergency editgroups readable. Structured lab r4 preview shows P1/MRN/order/specimen and SYN-A27.30demo-U/SYN-B27.31demo-V. Left preview without publication; lab workspace still currentr3Corrected.",
+      "recorded_at": "2026-12-22T12:40:42.438Z",
+      "actual_actions": [
+        "Recorded actual viewport width1280 height529.",
+        "Inspected desktop patient directory and appointmentcalendar/agenda.",
+        "Read populated P2 demographicdetail and editgroups, then left without save.",
+        "Previewed existing lab correctiondraft4 only; inspected identity and componenttable with ordinary scrolling; returned to laboratoryworkspace without confirming publication."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-008-AC01",
+          "status": "PASS",
+          "actual_observation": "At recorded1280x529 viewport names/MRNs, Scheduled/Arrived/Cancelled labels and structuredreport component/result/unit columns are readable after normal scrolling.",
+          "evidence_paths": [
+            "evidence/CFE3-008/02-desktop-viewport-and-chart-context.jpg",
+            "evidence/CFE3-008/06-directory-readable-actions.jpg",
+            "evidence/CFE3-008/07-calendar-status-labels.jpg",
+            "evidence/CFE3-008/08-appointment-agenda.jpg",
+            "evidence/CFE3-008/10-structured-preview-identity.jpg",
+            "evidence/CFE3-008/11-structured-components-readable.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-008-AC02",
+          "status": "PASS",
+          "actual_observation": "Directory presents explicit View Patient links paired with patient name/MRN.",
+          "evidence_paths": [
+            "evidence/CFE3-008/06-directory-readable-actions.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-008-AC03",
+          "status": "PASS",
+          "actual_observation": "Inspected directory, schedule, demographic detail/edit and structuredreport text has no mojibake or raw database constraint identifiers. Lab workflow remains r3Corrected after preview-only action.",
+          "evidence_paths": [
+            "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+            "evidence/CFE3-008/08-appointment-agenda.jpg",
+            "evidence/CFE3-008/11-structured-components-readable.jpg",
+            "evidence/CFE3-008/12-current-publication-unchanged.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-008-AC04",
+          "status": "PASS",
+          "actual_observation": "Identity and Contact headings are distinct; phone,email,address and Emergency contact have explicit labels; required fictional-data confirmation is clear. Demographic editing is separate from account signup. No edit saved.",
+          "evidence_paths": [
+            "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+            "evidence/CFE3-008/04-demographic-identity-edit.jpg",
+            "evidence/CFE3-008/05-contact-emergency-groups.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_key": "CHECKPOINT288-CFE3-009",
+      "owning_case": "CFE3-009",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "anonymous",
+        "administrator.demo",
+        "frontdesk.demo",
+        "physician.demo",
+        "nurse.demo",
+        "lab.demo",
+        "pharmacist.demo",
+        "billing.demo",
+        "radiology.demo",
+        "hospital.demo",
+        "patient1.demo",
+        "patient2.demo"
+      ],
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/new/",
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/note/",
+        "http://127.0.0.1:8015/app/lab/processing/11c47f7c-5ce1-4127-b332-dd646b7f124d/publish/"
+      ],
+      "before_state": "Original attempt remained open for cross-case screen inventory. Required45 compound page types tracked during the run.",
+      "current_state": "Reconciled known recorded routes, roles and screenshot references at run end. Normal shells and styled portal denials show DEMO notice; bare403/defaultCSRF403/Django404 error pages omit it. Some compound states and historical route/screenshot pairings remain partial, not certified.",
+      "recorded_at": "2026-12-22T12:40:42.438Z",
+      "actual_actions": [
+        "Reused cross-case observations and original screenshots without replaying writes.",
+        "Reconciled45 required page-type entries against38+ observed groups and final288 observations.",
+        "Created known-route registry and documented evidence gaps/unavailable states.",
+        "Closed FAIL for explicit missing notices; did not infer complete route/role coverage."
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-009-AC01",
+          "status": "FAIL",
+          "actual_observation": "Bare403 and defaultCSRF403 application responses omit required DEMO — NOT FOR CLINICAL USE notice; ordinary shells and styled portal denials include it.",
+          "evidence_paths": [
+            "evidence/CFE3-108/03-new-diagnosis-denied.jpg",
+            "evidence/CFE3-055/03-nurse-edit-denied.jpg",
+            "evidence/CFE3-061/18-lab-publication-denied.jpg",
+            "evidence/CFE3-287/04-hinted-patient-statement-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-009-AC02",
+          "status": "UNVERIFIED",
+          "actual_observation": "Known recorded routes are indexed with source-role/evidence groups. Some early screenshot/role/route pairings are incomplete; no claim that every historical visited route has a complete one-to-one notice record.",
+          "evidence_paths": [
+            "screen_inventory.json",
+            "observed_routes.json"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-009-AC03",
+          "status": "FAIL",
+          "actual_observation": "Required45 page-type inventory reconciled:16 representative types documented PASS,28 partial compound types,1 failed error/validation category. Missing-notice violations preventPASS; inaccessible/uncertain subtypes explicitlylisted. Backendroute completeness notclaimed.",
+          "evidence_paths": [
+            "screen_inventory.json",
+            "observed_routes.json",
+            "evidence/CFE3-108/03-new-diagnosis-denied.jpg",
+            "evidence/CFE3-061/18-lab-publication-denied.jpg"
+          ]
+        }
+      ]
+    }
+  ],
+  "record_fields": [
+    "fixture_key",
+    "owning_case",
+    "synthetic_patient_mrn",
+    "role_aliases_without_passwords",
+    "object_urls",
+    "visible_ids",
+    "current_state",
+    "visible_version",
+    "setup_method",
+    "created_at",
+    "last_observed_at"
+  ],
+  "run_short": "c174a",
+  "duplicate_detector_observed_fixture_rule": {
+    "observation": "Exact first name, last name and DOB match triggered visible potential duplicate in068. This sufficient trigger will be used for069; full backend algorithm is not inferred.",
+    "evidence": "evidence/CFE3-068/03-case-collision-rejected.jpg"
+  },
+  "read_only_reconciliations": [
+    {
+      "checkpoint_closed": 254,
+      "cases": [
+        "CFE3-005",
+        "CFE3-006",
+        "CFE3-010",
+        "CFE3-052",
+        "CFE3-053",
+        "CFE3-055",
+        "CFE3-056",
+        "CFE3-057",
+        "CFE3-058",
+        "CFE3-059"
+      ],
+      "observed_at": "2026-12-22T04:42:06.958313-06:00",
+      "state": "Dashboard51 patients,8 Dec22 appointments including1Cancelled/7Arrived; directory15+15+15+6. Own recent encounters6. SOAP6 Draftv1 and original four sections/time02:14:24; MAR4 Administeredv2/time01:36:31 and priorv1 preserved. Statement3 Releasedv3,total1,payment.10,balance.90. Claim1Approvedv7. Lab11c47f7cFulfilledv14 r2Final27.20/27.21 unchanged; r1Abandoned retained. Radiology3Completed/currentCorrectedr3. Fourteen Admin/Hospital specialist route denials; nine Lab/Pharm/Rad unrelated route denials. Patient1 denied Patient2 /portal/billing/statements/3/; own binding Demo01 preserved. No application mutations apart from authentication and ordinary access audits.",
+      "missing_prerequisites": "Second Physician, Lab, Pharmacist and Radiology credentials unavailable; no password guessing/reset or substitute-role success claimed."
+    }
+  ]
+}

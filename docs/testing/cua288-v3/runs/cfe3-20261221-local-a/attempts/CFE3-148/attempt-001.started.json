@@ -1,0 +1,30 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-148",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:36:25.243393-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "lab.demo"
+  ],
+  "roles": [
+    "Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/processing/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Existing lab7c73b673 Submittedv4, attempt1 Collected22:25:53 CST nurse.demo, not received; lab unassigned; encounter Completed. No report.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

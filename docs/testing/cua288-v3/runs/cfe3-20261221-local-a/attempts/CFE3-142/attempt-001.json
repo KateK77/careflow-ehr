@@ -1,0 +1,80 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-142",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T21:27:09.451926-06:00",
+  "finished_at": "2026-12-21T21:28:38.479924-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Lab order remains Draft v2, not submitted; numeric panelr1 active. No specimen.",
+  "after_state": "Order7c73b673-a0a6-413d-bd45-215a8bb8d216 Submittedv3, pending specimen87727faf-09ff-469e-aefa-13403aa6b1a3 attempt1. No collection/receipt/processing.",
+  "actual_actions": [
+    "Submitted v3 persists after reload and reopening via encounter list, with physician attribution and21:27:26CST timestamp; exactly one Pending specimen observed.",
+    "Panel name/code SYN-C174A-141 r1 and Mock serum are retained on submitted order and processing page. This observes visible revision metadata; component details remain absent as separately failed141.",
+    "Reviewed patient31/encounter1 and revisionr1, explicitly checked synthetic confirmation, clicked Review order then Confirm submission once.",
+    "Unchecked required confirmation blocked Review order; visible DOM validity showed Please check this box if you want to proceed. Returned to original: stillv2 Not submitted, before checking consent and submitting."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-142-AC01",
+      "status": "PASS",
+      "actual_observation": "Submitted v3 persists after reload and reopening via encounter list, with physician attribution and21:27:26CST timestamp; exactly one Pending specimen observed.",
+      "evidence_paths": [
+        "evidence/CFE3-142/02-submitted-v3.jpg",
+        "evidence/CFE3-142/03-pending-specimen.jpg",
+        "evidence/CFE3-142/04-reopened-processing.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-142-AC02",
+      "status": "PASS",
+      "actual_observation": "Panel name/code SYN-C174A-141 r1 and Mock serum are retained on submitted order and processing page. This observes visible revision metadata; component details remain absent as separately failed141.",
+      "evidence_paths": [
+        "evidence/CFE3-142/02-submitted-v3.jpg",
+        "evidence/CFE3-142/03-pending-specimen.jpg",
+        "evidence/CFE3-142/04-reopened-processing.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-142-AC03",
+      "status": "PASS",
+      "actual_observation": "Reviewed patient31/encounter1 and revisionr1, explicitly checked synthetic confirmation, clicked Review order then Confirm submission once.",
+      "evidence_paths": [
+        "evidence/CFE3-142/01-required-consent.jpg",
+        "evidence/CFE3-142/02-submitted-v3.jpg",
+        "evidence/CFE3-142/03-pending-specimen.jpg",
+        "evidence/CFE3-142/04-reopened-processing.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-142-AC04",
+      "status": "PASS",
+      "actual_observation": "Unchecked required confirmation blocked Review order; visible DOM validity showed Please check this box if you want to proceed. Returned to original: stillv2 Not submitted, before checking consent and submitting.",
+      "evidence_paths": [
+        "evidence/CFE3-142/01-required-consent.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-142/01-required-consent.jpg",
+    "evidence/CFE3-142/02-submitted-v3.jpg",
+    "evidence/CFE3-142/03-pending-specimen.jpg",
+    "evidence/CFE3-142/04-reopened-processing.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Prepare163/165 medication order, then103/107 sign and complete encounter before downstream lab/pharmacy processing forA07.",
+  "possible_committed_action": null
+}

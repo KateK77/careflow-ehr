@@ -1,0 +1,70 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-058",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.151161-06:00",
+  "finished_at": "2026-12-22T04:37:41.855767-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo",
+    "lab.demo",
+    "pharmacist.demo",
+    "billing.demo",
+    "radiology.demo",
+    "hospital.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Authorized synthetic role sessions"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": "Billing remains usable; SOAP/inpatient/ED denied. Statement 3 Released v3 and $0.90 balance unchanged.",
+  "actual_actions": [
+    "Used authorized billing worklist/statement/payments; navigated three previously observed clinical/hospital URLs; read denied pages and reopened original statement. No transaction."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-058-AC01",
+      "status": "PASS",
+      "actual_observation": "billing.demo used its billing worklist and Statement 3 detail/payment page. Released v3 remains total $1.00, prior patient payment $0.10, balance $0.90; payment controls available but no transaction submitted.",
+      "evidence_paths": [
+        "evidence/CFE3-006/07-billing-shell.jpg",
+        "evidence/CFE3-058/01-authorized-statement.jpg",
+        "evidence/CFE3-059/04-authorized-payment-context.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-058-AC02",
+      "status": "PASS",
+      "actual_observation": "Known patient 2 encounter 6 SOAP detail returned Permission required; known patient 3 stay 1 and patient 9 ED visit 3 returned 403 Forbidden. No protected clinical content displayed. Reopening Statement 3 remained usable and unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-058/02-clinical-note-denied.jpg",
+        "evidence/CFE3-058/03-inpatient-denied.jpg",
+        "evidence/CFE3-058/04-ed-denied.jpg",
+        "evidence/CFE3-058/05-statement-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-058/01-authorized-statement.jpg",
+    "evidence/CFE3-058/02-clinical-note-denied.jpg",
+    "evidence/CFE3-058/03-inpatient-denied.jpg",
+    "evidence/CFE3-058/04-ed-denied.jpg",
+    "evidence/CFE3-058/05-statement-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue Administrator and HospitalOperations checks; preserve all payment history.",
+  "possible_committed_action": null
+}

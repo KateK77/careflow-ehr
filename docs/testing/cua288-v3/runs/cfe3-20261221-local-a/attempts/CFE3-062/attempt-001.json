@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-062",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "finished_at": "2026-12-22T12:26:42.864Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Patient",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/",
+    "http://127.0.0.1:8015/portal/",
+    "http://127.0.0.1:8015/app/dashboard/",
+    "http://127.0.0.1:8015/app/accounts/applications/"
+  ],
+  "before_state": "Isolated public patient registration offers username/password and fictional-data notice only. Original administrator.demo account retained.",
+  "after_state": "Available username administrator registered as separate Patient account; patient portal empty synthetic chart, staff dashboard/application pages deny staff access. Original administrator.demo still logs in as Administrator and sees all prior applications; patient count52.",
+  "actual_actions": [
+    "Registered patient administrator once through public UI.",
+    "Signed into patient portal with private runtime credential.",
+    "Opened previously observed staff dashboard and staff-application pages, both denied.",
+    "Logged out and signed into original administrator.demo to verify existing privileges and applications unchanged."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-062-AC01",
+      "status": "PASS",
+      "actual_observation": "administrator is a new Patient with separate empty synthetic portal.",
+      "evidence_paths": [
+        "evidence/CFE3-062/01-patient-account-created.jpg",
+        "evidence/CFE3-062/02-patient-only-dashboard.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-062-AC02",
+      "status": "PASS",
+      "actual_observation": "Both staff dashboard and account-approval pages respond Staff access is required.",
+      "evidence_paths": [
+        "evidence/CFE3-062/03-staff-dashboard-denied.jpg",
+        "evidence/CFE3-062/04-approval-page-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-062-AC03",
+      "status": "PASS",
+      "actual_observation": "administrator was available; no existing identity overwritten. administrator.demo remains Administrator with original application list. No duplicate account mutation used.",
+      "evidence_paths": [
+        "evidence/CFE3-062/05-original-administrator-intact.jpg",
+        "evidence/CFE3-062/06-original-approval-access-intact.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-062/01-patient-account-created.jpg",
+    "evidence/CFE3-062/02-patient-only-dashboard.jpg",
+    "evidence/CFE3-062/03-staff-dashboard-denied.jpg",
+    "evidence/CFE3-062/04-approval-page-denied.jpg",
+    "evidence/CFE3-062/05-original-administrator-intact.jpg",
+    "evidence/CFE3-062/06-original-approval-access-intact.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all successful writes. Continue only unfinished frozen cases. Never replay an uncertain submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps America/Chicago."
+}

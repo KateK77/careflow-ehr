@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-001",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T14:50:24.408405-06:00",
+  "finished_at": "2026-12-21T15:17:36.960883-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "anonymous"
+  ],
+  "roles": [
+    "Visitor"
+  ],
+  "fixture_urls": [],
+  "before_state": "Fresh local instance; public landing accessible; no case mutation performed.",
+  "after_state": "All landing entry routes verified; no mutation specific to001.",
+  "actual_actions": [
+    "Followed each landing entry signed out, returning between visits.",
+    "Inspected actual landing/login/signup layouts.",
+    "Reused real success and validation screenshots for feedback comparison."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-001-AC01",
+      "status": "PASS",
+      "actual_observation": "Rendered landing uses blue primary actions with neutral pale surfaces and the visible DEMO — NOT FOR CLINICAL USE notice.",
+      "evidence_paths": [
+        "evidence/public/01-landing.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-001-AC02",
+      "status": "PASS",
+      "actual_observation": "All four landing links were followed in the live browser: staff login /login/, patient login /portal/login/, staff application /accounts/register/staff/, patient signup /accounts/register/patient/. Each opens a real labeled form.",
+      "evidence_paths": [
+        "evidence/public/01-landing.jpg",
+        "evidence/public/02-staff-login.jpg",
+        "evidence/public/03-staff-signup.jpg",
+        "evidence/public/04-patient-login.jpg",
+        "evidence/public/05-patient-signup.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-001-AC03",
+      "status": "PASS",
+      "actual_observation": "Blue buttons, restrained neutral cards and readable typography render consistently. Success has an explicit Patient account created heading, warning notice uses amber, and field validation errors use pale red with readable text. Existing real registration outcomes reused; no repeated writes for styling.",
+      "evidence_paths": [
+        "evidence/CFE3-011/03-created.jpg",
+        "evidence/CFE3-014/01-too-short-error.jpg",
+        "evidence/CFE3-027/03-unchecked-rejected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/public/01-landing.jpg",
+    "evidence/public/02-staff-login.jpg",
+    "evidence/public/03-staff-signup.jpg",
+    "evidence/public/04-patient-login.jpg",
+    "evidence/public/05-patient-signup.jpg",
+    "evidence/CFE3-011/03-created.jpg",
+    "evidence/CFE3-014/01-too-short-error.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue remaining account cases.",
+  "possible_committed_action": null
+}

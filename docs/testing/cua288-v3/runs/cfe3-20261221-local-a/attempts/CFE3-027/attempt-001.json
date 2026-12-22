@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-027",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:15:32.811994-06:00",
+  "finished_at": "2026-12-21T15:17:36.960148-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.027"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "Fresh form consent state to be checked; prior37 reviewer count plus accepted024 signup. No027 submission.",
+  "after_state": "Consented027 account persisted; earlier login-context screenshot is excluded from verdict.",
+  "actual_actions": [
+    "Opened fresh signup and inspected unchecked consent.",
+    "Attempted submit unchecked; captured native rejection.",
+    "Manually checked consent and submitted once.",
+    "Logged in, inspected dashboard, then refreshed."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-027-AC01",
+      "status": "PASS",
+      "actual_observation": "Fresh patient signup displayed an unchecked synthetic-data consent box.",
+      "evidence_paths": [
+        "evidence/CFE3-027/02-default-unchecked.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-027-AC02",
+      "status": "PASS",
+      "actual_observation": "With valid credentials and consent left unchecked, submission showed Please check this box if you want to proceed and remained on form.",
+      "evidence_paths": [
+        "evidence/CFE3-027/03-unchecked-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-027-AC03",
+      "status": "PASS",
+      "actual_observation": "Explicitly checking consent then submitting once created the account. cfe.c174a.027 authenticated; a separate refresh retained dashboard.",
+      "evidence_paths": [
+        "evidence/CFE3-027/04-consented-created.jpg",
+        "evidence/CFE3-027/05-login-refresh.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-027/02-default-unchecked.jpg",
+    "evidence/CFE3-027/03-unchecked-rejected.jpg",
+    "evidence/CFE3-027/04-consented-created.jpg",
+    "evidence/CFE3-027/05-login-refresh.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve account; do not repeat signup.",
+  "possible_committed_action": null
+}

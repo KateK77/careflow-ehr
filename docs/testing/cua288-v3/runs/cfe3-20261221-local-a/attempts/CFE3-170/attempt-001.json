@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-170",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:36:35.533550-06:00",
+  "finished_at": "2026-12-21T23:40:01.715573-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/2/medication-orders/new/"
+  ],
+  "before_state": "Existing 167 stale-r1 draft preserved. Patient1 encounter2 In progress; create separate r2 order for cancellation-boundary verification. Existing signed/dispensed and cancelled orders will not be resubmitted.",
+  "after_state": "a9f9df7e-f5b6-40a2-8cae-58702757a4f0 Signedv2, Approved reviewv2, not dispensed. No cancellation succeeded.",
+  "actual_actions": [
+    "Created and signed dedicated r2 fictional order once.",
+    "Held cancellation form before claim.",
+    "Pharmacist claimed and approved once, then Physician submitted held cancellation; CSRF rejected due role-switch rotation.",
+    "Opened current cancellation and received claimed-order business denial; reopened unchanged signature and processing history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-170-AC01",
+      "status": "PASS",
+      "actual_observation": "Held old cancellation was rejected by session CSRF after role switching. Supplemental current-token cancellation of the same claimed/approved order was rejected by business validation: A claimed order must remain available for pharmacy review. CSRF alone is not counted as boundary evidence.",
+      "evidence_paths": [
+        "evidence/CFE3-170/04-held-form-csrf.jpg",
+        "evidence/CFE3-170/05-claimed-order-cancellation-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-170-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened a9f9df7e... remains Signed v2, signature23:37:02; Approved reviewv2 with claim23:38:00 and approval23:38:55; no cancellation or dispense.",
+      "evidence_paths": [
+        "evidence/CFE3-170/06-signature-and-approved-state-preserved.jpg",
+        "evidence/CFE3-174/05-approval-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-170-AC03",
+      "status": "PASS",
+      "actual_observation": "Actual application error identifies claimed state as the cancellation boundary; no assumed dispense boundary was used.",
+      "evidence_paths": [
+        "evidence/CFE3-170/05-claimed-order-cancellation-denied.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-170/01-signed-before-claim.jpg",
+    "evidence/CFE3-170/02-held-cancellation.jpg",
+    "evidence/CFE3-170/03-claimed-review-v1.jpg",
+    "evidence/CFE3-170/04-held-form-csrf.jpg",
+    "evidence/CFE3-170/05-claimed-order-cancellation-denied.jpg",
+    "evidence/CFE3-170/06-signature-and-approved-state-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve order; approved fixture is available if a later test requires a genuine dispense link.",
+  "possible_committed_action": null
+}

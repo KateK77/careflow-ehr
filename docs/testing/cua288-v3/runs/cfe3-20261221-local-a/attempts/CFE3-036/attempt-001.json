@@ -1,0 +1,74 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-036",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:35:17.910542-06:00",
+  "finished_at": "2026-12-21T15:36:32.668098-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "cfe.c174a.031.valid"
+  ],
+  "roles": [
+    "Administrator",
+    "Applicant"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/20/"
+  ],
+  "before_state": "Application20 requested Physician, Pending v1, original registration only. Application21 and eight029 applications remain Pending v1.",
+  "after_state": "Application20 Approvedv2, effective Nurse. Other nine pending. No clinical records changed.",
+  "actual_actions": [
+    "Inspected grant options and selected Nurse for a Physician request.",
+    "Entered synthetic reason and clicked Save review decision once.",
+    "Reopened/refreshed decision history.",
+    "Signed in with original applicant credentials, opened/refreshed nursing workspace and verified administrator review denial."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-036-AC01",
+      "status": "PASS",
+      "actual_observation": "Only application20 changed to Approved. The other nine applications stayed Pending in the queue. Original applicant credentials now opened a Nurse session and the Nursing workspace after refresh.",
+      "evidence_paths": [
+        "evidence/CFE3-036/02-approved-result.jpg",
+        "evidence/CFE3-036/04-nurse-login.jpg",
+        "evidence/CFE3-036/05-nursing-workspace-refresh.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-036-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened history showed Staff access approved, Dec21 2026 3:35p.m., administrator.demo, Nurse and the complete synthetic review reason.",
+      "evidence_paths": [
+        "evidence/CFE3-036/03-approved-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-036-AC03",
+      "status": "PASS",
+      "actual_observation": "Detail summary retained Requested Physician while the separate approval event explicitly showed Nurse; approved revision isv2.",
+      "evidence_paths": [
+        "evidence/CFE3-036/03-approved-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-036-AC04",
+      "status": "PASS",
+      "actual_observation": "Inspected all grant options: only eight supported staff roles plus no-role rejection; no Administrator option. Explicitly selected Nurse; resulting session displayed Nurse only, nursing workspace was usable and administrator review URL returned Permission required without review details. No hidden server flags were inspected.",
+      "evidence_paths": [
+        "evidence/CFE3-036/01-explicit-nurse-before.jpg",
+        "evidence/CFE3-036/05-nursing-workspace-refresh.jpg",
+        "evidence/CFE3-036/06-admin-review-denied.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve approved Nurse fixture and its history.",
+  "possible_committed_action": null
+}

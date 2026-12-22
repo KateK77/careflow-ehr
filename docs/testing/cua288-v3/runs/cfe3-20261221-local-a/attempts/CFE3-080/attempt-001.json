@@ -1,0 +1,62 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-080",
+  "attempt_id": "attempt-001",
+  "started_at": null,
+  "finished_at": "2026-12-22T11:03:47.180Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/new/",
+    "http://127.0.0.1:8015/app/schedule/"
+  ],
+  "before_state": "Same valid booking context; visible duration input min5/max240/step5. Native segmented datetime-local control.",
+  "after_state": "Zero, negative and over-limit durations rejected; no added booking.",
+  "actual_actions": [
+    "Submitted durations 0, -5 and 245; read native validation messages and returned to unchanged agenda."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-080-AC01",
+      "status": "PASS",
+      "actual_observation": "0 and -5 rejected with minimum 5 message; 245 rejected with maximum 240 message. Native segmented datetime-local widget restricts free-form malformed strings, so conditional malformed-text branch is not applicable. Empty date rejection was separately observed. No invalid calendar entry.",
+      "evidence_paths": [
+        "evidence/CFE3-080/01-zero-duration.jpg",
+        "evidence/CFE3-080/02-negative-duration.jpg",
+        "evidence/CFE3-080/03-over-maximum.jpg",
+        "evidence/CFE3-079/03-start-required.jpg",
+        "evidence/CFE3-079/04-agenda-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-080-AC02",
+      "status": "PASS",
+      "actual_observation": "Used actual visible control bounds min5/max240/step5 and America/Chicago displayed timezone. No future-only, working-hour or buffer rule was invented.",
+      "evidence_paths": [
+        "evidence/CFE3-080/01-zero-duration.jpg",
+        "evidence/CFE3-080/03-over-maximum.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-080/01-zero-duration.jpg",
+    "evidence/CFE3-080/02-negative-duration.jpg",
+    "evidence/CFE3-080/03-over-maximum.jpg",
+    "evidence/CFE3-079/03-start-required.jpg",
+    "evidence/CFE3-079/04-agenda-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve existing records. Continue only unfinished frozen cases; never repeat successful confirmations to recreate evidence.",
+  "possible_committed_action": null,
+  "recovery_provenance": "Recovered from inspected original connected-Chrome captures during executor outage. The batch had been marked STARTED locally before UI actions. Exact local started_at values are currently inaccessible, so null is retained rather than invented. finished_at is archive reconstruction time, not a claimed application event time. Original application audit timestamps appear in observations."
+}

@@ -1,0 +1,17 @@
+{
+  "run_id": null,
+  "fixtures": [],
+  "record_fields": [
+    "fixture_key",
+    "owning_case",
+    "synthetic_patient_mrn",
+    "role_aliases_without_passwords",
+    "object_urls",
+    "visible_ids",
+    "current_state",
+    "visible_version",
+    "setup_method",
+    "created_at",
+    "last_observed_at"
+  ]
+}

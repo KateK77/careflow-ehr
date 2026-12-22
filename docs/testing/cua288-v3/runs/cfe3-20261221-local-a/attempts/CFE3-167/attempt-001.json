@@ -1,0 +1,72 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-167",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:31:19.236964-06:00",
+  "finished_at": "2026-12-21T23:36:08.945790-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/2/"
+  ],
+  "before_state": "Verified GitHub74f9901, frozen288 hashes unchanged, no uncertain writes. Patient1 encounter2 remains In progressv1; existingmedae3449ff Signedv2/reviewv5/one6unitdispense and MARv2 preserved; e9a57e3a Cancelledv3. Prepare separate167 draft against catalogSYN-C174A-163r1.",
+  "after_state": "Order f8bebadc-cb6c-4ad6-af65-d0f04c8d468d remains Draft v1 unsigned; catalog SYN-C174A-163 r2 Active and r1 Inactive.",
+  "actual_actions": [
+    "Created dedicated fictional r1 medication draft and held its signing review.",
+    "Created r2 through Administrator UI; activation correctly required retiring r1 first.",
+    "Retired r1, activated r2, then submitted held old review after restoring Physician login; CSRF rejection recorded separately.",
+    "Opened current review for unchanged stale-r1 draft; submitted once and received active-revision validation. Reopened order and catalog."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-167-AC01",
+      "status": "PASS",
+      "actual_observation": "The held pre-change form was rejected for CSRF after role switching; this alone is not catalog-conflict evidence. Reopening the same unchanged r1 draft and submitting a current-token review separately produced the business validation 'Select an active revision before signing.'",
+      "evidence_paths": [
+        "evidence/CFE3-167/04-old-form-session-csrf-rejection.jpg",
+        "evidence/CFE3-167/05-retired-snapshot-sign-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-167-AC02",
+      "status": "PASS",
+      "actual_observation": "Administrator catalog lists r2 Active and r1 Inactive. After rejected signing, physician catalog still lists r2 Active, strength 12 demo units.",
+      "evidence_paths": [
+        "evidence/CFE3-167/03-catalog-r2-active-r1-retired.jpg",
+        "evidence/CFE3-167/07-active-r2-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-167-AC03",
+      "status": "PASS",
+      "actual_observation": "Reopened original order remains Draft Version 1 with exactly its creation history at 23:31:42 CST and no signature.",
+      "evidence_paths": [
+        "evidence/CFE3-167/06-draft-v1-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-167/01-original-sign-review.jpg",
+    "evidence/CFE3-167/02-single-active-revision-guard.jpg",
+    "evidence/CFE3-167/03-catalog-r2-active-r1-retired.jpg",
+    "evidence/CFE3-167/04-old-form-session-csrf-rejection.jpg",
+    "evidence/CFE3-167/05-retired-snapshot-sign-rejected.jpg",
+    "evidence/CFE3-167/06-draft-v1-preserved.jpg",
+    "evidence/CFE3-167/07-active-r2-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve stale-r1 draft. Use separate new r2 fixtures for remaining pharmacy cases; do not repeat signing.",
+  "possible_committed_action": null
+}

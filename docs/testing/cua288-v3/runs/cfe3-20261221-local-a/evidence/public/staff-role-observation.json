@@ -1,0 +1,17 @@
+{
+  "options": [
+    "Physician",
+    "Nurse",
+    "FrontDesk",
+    "Lab Staff",
+    "Pharmacist",
+    "BillingStaff",
+    "RadiologyStaff",
+    "HospitalOperations"
+  ],
+  "initial_selection": "Physician",
+  "keyboard_End_selection": "HospitalOperations",
+  "blank_option_available": false,
+  "html_required_attribute": false,
+  "observation": "The rendered select has exactly eight nonempty supported choices. No Administrator, superuser or server role is exposed. An empty selection cannot be chosen through this UI. No form submission was performed."
+}

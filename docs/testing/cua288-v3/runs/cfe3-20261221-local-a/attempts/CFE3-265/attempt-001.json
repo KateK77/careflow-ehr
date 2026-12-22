@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-265",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:00:48.014823-06:00",
+  "finished_at": "2026-12-22T02:04:22.932125-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/encounters/5/"
+  ],
+  "before_state": "Use owning physician and existing patient1 Encounter5 In progress v1. Inspect diagnosis list before preparing a primary and secondary synthetic diagnosis if absent; SOAP5 Signedv2 must remain unchanged.",
+  "after_state": "Patient1 Encounter5 remains In progressv1; SOAP5 Signedv2 unchanged. Diagnosis3 Secondaryv2, code SYN-C174A-265-P. Diagnosis4 Primaryv3, code SYN-C174A-265-S2, original author/time retained.",
+  "actual_actions": [
+    "Located Encounter5 via the patient chart; checked no diagnoses existed.",
+    "Created exactly one fictional Primary diagnosis3 and Secondary diagnosis4 as setup.",
+    "Edited diagnosis4 label/comments/mock code once, refreshed and read original/update history.",
+    "Demoted diagnosis3, then promoted diagnosis4 using supported Rank controls; verified only two records and one Primary.",
+    "Reopened Encounter5 and checked signed SOAP5 remained unchanged."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-265-AC01",
+      "status": "PASS",
+      "actual_observation": "Owning physician edited diagnosis4 within patient1/DEMO-0001 Encounter5 In progress. Revised description, comment and mock code persisted at v2 with original author/time retained and separate update history; later classification edit persisted at v3. Correct encounter URL was recovered via chart after a mistaken shortened URL returned404; no write occurred at the invalid URL.",
+      "evidence_paths": [
+        "evidence/CFE3-265/03-secondary-created.jpg",
+        "evidence/CFE3-265/04-secondary-edited.jpg",
+        "evidence/CFE3-265/05-edit-history.jpg",
+        "evidence/CFE3-265/07-classification-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-265-AC02",
+      "status": "PASS",
+      "actual_observation": "Content edit retained Secondary and one existing Primary. Problem selector had no same-patient options, so optional linkage remained blank. Supported rank editing was exercised by demoting diagnosis3 first and then promoting diagnosis4, never introducing a second Primary. Final list has exactly these two records, diagnosis3 Secondaryv2 and diagnosis4 Primaryv3; signed SOAP5 remains v2 with its original timestamp/text.",
+      "evidence_paths": [
+        "evidence/CFE3-265/06-one-primary-after-content-edit.jpg",
+        "evidence/CFE3-265/08-final-two-records-one-primary.jpg",
+        "evidence/CFE3-265/09-signed-soap-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-265/01-active-encounter.jpg",
+    "evidence/CFE3-265/02-empty-diagnosis-baseline.jpg",
+    "evidence/CFE3-265/03-secondary-created.jpg",
+    "evidence/CFE3-265/04-secondary-edited.jpg",
+    "evidence/CFE3-265/05-edit-history.jpg",
+    "evidence/CFE3-265/06-one-primary-after-content-edit.jpg",
+    "evidence/CFE3-265/07-classification-history.jpg",
+    "evidence/CFE3-265/08-final-two-records-one-primary.jpg",
+    "evidence/CFE3-265/09-signed-soap-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve diagnoses3/4 and use actual /app/patients/1/encounters/5/ URL; do not recreate or repeat edits.",
+  "possible_committed_action": null
+}

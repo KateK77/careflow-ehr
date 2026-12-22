@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-109",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:20:15.394703-06:00",
+  "finished_at": "2026-12-21T18:22:18.671317-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/history/medical/1/",
+    "http://127.0.0.1:8015/app/patients/31/history/medical/2/",
+    "http://127.0.0.1:8015/app/patients/31/history/medical/3/",
+    "http://127.0.0.1:8015/app/patients/31/history/medical/4/"
+  ],
+  "before_state": "Patient31 no medical history,encounter1In progressv1;four distinct synthetic categories will be created once,each with source/date/comment.",
+  "after_state": "Medicalhistory1-4v1Notreviewed;encounter1Inprogress;noSOAPnote.",
+  "actual_actions": [
+    "Created four distinct synthetic category records with optionaldates/comments/source once each.",
+    "Refreshed each detail,then reopened all four from list and compared visible source/date/author/review."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-109-AC01",
+      "status": "PASS",
+      "actual_observation": "Medical history1-4 persist separately as Past medical/Past surgical/Family/Social forpatient31, each Synthetic Physician author/v1/Not reviewed. Sources Patient reported/Documented/Family reported/Patient reported; dates,comments,source detail retained.",
+      "evidence_paths": [
+        "evidence/CFE3-109/01-past-medical-persisted.jpg",
+        "evidence/CFE3-109/02-surgical-persisted.jpg",
+        "evidence/CFE3-109/03-family-persisted.jpg",
+        "evidence/CFE3-109/04-social-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-109-AC02",
+      "status": "PASS",
+      "actual_observation": "All four category subchecks passed after individual refresh and reopening through their own View record links. Four distinct IDs1,2,3,4 and no duplicate entries.",
+      "evidence_paths": [
+        "evidence/CFE3-109/05-four-records-list.jpg",
+        "evidence/CFE3-109/01-past-medical-persisted.jpg",
+        "evidence/CFE3-109/02-surgical-persisted.jpg",
+        "evidence/CFE3-109/03-family-persisted.jpg",
+        "evidence/CFE3-109/04-social-persisted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-109/01-past-medical-persisted.jpg",
+    "evidence/CFE3-109/02-surgical-persisted.jpg",
+    "evidence/CFE3-109/03-family-persisted.jpg",
+    "evidence/CFE3-109/04-social-persisted.jpg",
+    "evidence/CFE3-109/05-four-records-list.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Create same-patient problem fixture via111 then113diagnoses.",
+  "possible_committed_action": null
+}

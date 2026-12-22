@@ -1,0 +1,28 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-076",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:18:56.951253-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Patient31SyntheticVisitor MRNPORTAL-B9E0754E074A46199970;appointment5Arrivedv2;noencounter. Read-onlynavigateoverview,history,nursing,encounters thenreturnviaViewPatient.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

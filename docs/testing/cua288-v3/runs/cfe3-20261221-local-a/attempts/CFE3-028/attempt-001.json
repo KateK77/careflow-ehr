@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-028",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:20:10.198038-06:00",
+  "finished_at": "2026-12-21T15:22:08.027781-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.028",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/41/"
+  ],
+  "before_state": "40charts; fresh028 username unused. Two signup tabs to be prepared before either submit.",
+  "after_state": "One028 account and chart41 preserved; duplicate tab closed.",
+  "actual_actions": [
+    "Prepared both original signup forms before any submit.",
+    "Submitted TabA once, then unreloaded TabB once.",
+    "Logged into winning account and separately refreshed.",
+    "Reviewer checked count41, directory and single persisted chart event; closed duplicate tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-028-AC01",
+      "status": "PASS",
+      "actual_observation": "Two separate tabs were filled with same fresh username before either submission. TabA succeeded, TabB submitted its existing form without reload and was rejected. Winning028 account authenticated and persisted; total charts40 to41.",
+      "evidence_paths": [
+        "evidence/CFE3-028/01-tab-a-prepared.jpg",
+        "evidence/CFE3-028/02-tab-b-prepared.jpg",
+        "evidence/CFE3-028/03-tab-a-created.jpg",
+        "evidence/CFE3-028/04-tab-b-rejected.jpg",
+        "evidence/CFE3-028/05-winning-login-refresh.jpg",
+        "evidence/CFE3-028/06-count41.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-028-AC02",
+      "status": "PASS",
+      "actual_observation": "Stale TabB returned This username is unavailable. Choose another. on normal styled signup form; no server error.",
+      "evidence_paths": [
+        "evidence/CFE3-028/04-tab-b-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-028-AC03",
+      "status": "PASS",
+      "actual_observation": "Visible directory shows one new patient41, MRN PORTAL-A6CB47DA56FF446D9948, and one synthetic portal registration event at15:20:35 CST after refresh. No additional/orphan record appeared in available directory/event views. Hidden enrollment rows and internal atomicity are not certified.",
+      "evidence_paths": [
+        "evidence/CFE3-028/06-count41.jpg",
+        "evidence/CFE3-028/07-winning-chart-event.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-028/01-tab-a-prepared.jpg",
+    "evidence/CFE3-028/02-tab-b-prepared.jpg",
+    "evidence/CFE3-028/03-tab-a-created.jpg",
+    "evidence/CFE3-028/04-tab-b-rejected.jpg",
+    "evidence/CFE3-028/05-winning-login-refresh.jpg",
+    "evidence/CFE3-028/06-count41.jpg",
+    "evidence/CFE3-028/07-winning-chart-event.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue staff application cases; no more patient signup replays.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-201",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:07:47.477384-06:00",
+  "finished_at": "2026-12-22T00:09:54.568288-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/claims/",
+    "http://127.0.0.1:8015/app/billing/claims/new/1/",
+    "http://127.0.0.1:8015/app/billing/claims/new/2/"
+  ],
+  "before_state": "BillingStaff mock claims worklist has no claims. Statement1 Releasedv4 patient1 total$1.00; statement2 now Finalizedv2 patient31 total$1.00 (00:07 CST UI fixture setup), no payments.",
+  "after_state": "Claim1 v6 Simulated denial; appeal1 Submittedv2. Original denial retained; no payments.",
+  "actual_actions": [
+    "Queued claim1 once.",
+    "Submitted Deny without category once; rejected unchanged.",
+    "Recorded denial with required category.",
+    "Saved appeal with fictional explanation/supporting line then submitted once; reopened."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-201-AC01",
+      "status": "PASS",
+      "actual_observation": "Claim1 retains denial v4 payer0 Synthetic plan scope. Appeal1 separately retains synthetic explanation and supporting lineA, draftv1 and submissionv2 actor/time.",
+      "evidence_paths": [
+        "evidence/CFE3-201/02-denial-with-reason.jpg",
+        "evidence/CFE3-201/03-submitted-appeal-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-201-AC02",
+      "status": "PASS",
+      "actual_observation": "After denial, supported appeal draft then Submit to simulator persisted. Claimv6 remains denied while appeal Submitted; responsibilities explicitly provisional while review open.",
+      "evidence_paths": [
+        "evidence/CFE3-201/03-submitted-appeal-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-201-AC03",
+      "status": "PASS",
+      "actual_observation": "Deny with payer0 and Denial None rejected with 'Match the simulated outcome, payer amount and denial category.' Claim stays Pendingv3, no adjudication. Selecting Synthetic plan scope subsequently succeeds once.",
+      "evidence_paths": [
+        "evidence/CFE3-201/01-missing-denial-reason-rejected.jpg",
+        "evidence/CFE3-201/02-denial-with-reason.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-201/01-missing-denial-reason-rejected.jpg",
+    "evidence/CFE3-201/02-denial-with-reason.jpg",
+    "evidence/CFE3-201/03-submitted-appeal-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "For202 review appeal to supported approval, retaining denial/appeal history; create distinct second claim for partial outcome.",
+  "possible_committed_action": null
+}

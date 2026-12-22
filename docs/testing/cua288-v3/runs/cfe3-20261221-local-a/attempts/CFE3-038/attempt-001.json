@@ -1,0 +1,62 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-038",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:37:07.866757-06:00",
+  "finished_at": "2026-12-21T15:37:53.619390-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "cfe.c174a.031.common"
+  ],
+  "roles": [
+    "Administrator",
+    "Applicant"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/21/"
+  ],
+  "before_state": "Application21 requestedPhysician Pendingv1, one registration event. Uses known private test credential from031; never activated.",
+  "after_state": "Application21 Rejectedv2; no effective staff access.",
+  "actual_actions": [
+    "Selected Reject and No role for rejection, entered synthetic reason, saved once.",
+    "Reopened/refreshed same application.",
+    "Attempted correct applicant staff login once."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-038-AC01",
+      "status": "PASS",
+      "actual_observation": "Reopened and refreshed application21 after one Reject decision. It remained Rejected v2 with original registration plus rejection event, administrator.demo, Dec21 3:37p.m. and full synthetic reason.",
+      "evidence_paths": [
+        "evidence/CFE3-038/02-rejection-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-038-AC02",
+      "status": "PASS",
+      "actual_observation": "Correct original applicant credentials on staff login returned the generic correct-username/password error and no staff session.",
+      "evidence_paths": [
+        "evidence/CFE3-038/03-rejected-login-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-038-AC03",
+      "status": "PASS",
+      "actual_observation": "Rejected application remained in the application list and reopened at its same URL; it was not deleted.",
+      "evidence_paths": [
+        "evidence/CFE3-038/01-rejected-list.jpg",
+        "evidence/CFE3-038/02-rejection-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve rejected fixture for patient-entry isolation.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-131",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:09:10.511155-06:00",
+  "finished_at": "2026-12-22T03:23:07.839895-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/",
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/"
+  ],
+  "before_state": "Reconcile nursing fixtures first. Patient31 appointment5 assessment1v1 and vital panels1/2/3v1; Patient1 appointment1 assessment2v2. Patient1 appointments7/9 Arrived and encounter5 In progress; Patient2 appointments8/10 Arrived, encounter6 In progress. Patient10/11 appointments11/12 Arrivedv2 no encounters. Existing SOAP and MAR immutable unless dedicated case requires change.",
+  "after_state": "Patient1assessment3v1 appointment9observed03:18 recorded03:20:44 Ready; vital5v1 appointment13observed03:21 recorded03:22:13 HR76pain2. Appointment13Arrivedv2 noencounter. Originals preserved.",
+  "actual_actions": [
+    "Verified appointment9 noassessment/vitals and originalassessment2v2preserved.",
+    "Initial setup03:20 entered ahead of appclock rejected; subsequentreloadmayreplayrejectedPOST, no savedrecordconfirmed; new128targetedattemptdocumentedseparately.",
+    "Saved assessment3oncewithpast03:18;refreshedv1.",
+    "FrontDesk createdappointment13Dec2215:00\u201315:30 once03:21:46;arrivedonce03:21:55v2.",
+    "Nurse savedvital5once03:22:13 observed03:21,HR76pain2,Patientreported;reloaded.",
+    "Physicianopenedsummaryandverifiedseparatesources."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-131-AC01",
+      "status": "PASS",
+      "actual_observation": "Physician summary independently labels assessment3 appointment9 observed03:18 CST and vital5 appointment13 observed03:21 CST. Latest assessment ready with fictionalcomplaint; vital HR76 pain2 Patientreported. BothsourceURLs actualpersistedrecords.",
+      "evidence_paths": [
+        "evidence/CFE3-131/03-assessment3-persisted.jpg",
+        "evidence/CFE3-131/05-vital5-persisted.jpg",
+        "evidence/CFE3-131/06-physician-separate-sources.jpg",
+        "evidence/CFE3-131/07-summary-values.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-131-AC02",
+      "status": "PASS",
+      "actual_observation": "Explicit summary text says latest assessment and panel may be different appointments; separate time/appointment links shown. No combinedobservation implied; missingmeasurementsNotrecorded.",
+      "evidence_paths": [
+        "evidence/CFE3-131/06-physician-separate-sources.jpg",
+        "evidence/CFE3-131/07-summary-values.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-131/01-empty-assessment-baseline.jpg",
+    "evidence/CFE3-131/02-setup-time-rejected.jpg",
+    "evidence/CFE3-131/03-assessment3-persisted.jpg",
+    "evidence/CFE3-131/04-appointment13-arrived.jpg",
+    "evidence/CFE3-131/05-vital5-persisted.jpg",
+    "evidence/CFE3-131/06-physician-separate-sources.jpg",
+    "evidence/CFE3-131/07-summary-values.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Neverrecreateappointment13/assessment3/vital5;continue136dedicatedmedicationcontexts.",
+  "possible_committed_action": null
+}

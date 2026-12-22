@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-050",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:53:59.334913-06:00",
+  "finished_at": "2026-12-21T15:54:50.034478-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo"
+  ],
+  "roles": [
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/portal/",
+    "http://127.0.0.1:8015/app/dashboard/",
+    "http://127.0.0.1:8015/app/patients/",
+    "http://127.0.0.1:8015/app/patients/new/"
+  ],
+  "before_state": "Known seeded patient1 linked to Demo01 Synthetic. Current anonymous portal login; staff dashboard and patient administration URLs already observed.",
+  "after_state": "Patient1 remains signed in; no data mutation.",
+  "actual_actions": [
+    "Logged in as linked patient1.demo.",
+    "Visited three observed staff URLs.",
+    "Returned to own portal and compared identity/content."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-050-AC01",
+      "status": "PASS",
+      "actual_observation": "Authenticated patient1.demo was denied staff dashboard, patient directory and patient registration, each showing Staff access is required and no staff controls.",
+      "evidence_paths": [
+        "evidence/CFE3-050/02-staff-dashboard-denied.jpg",
+        "evidence/CFE3-050/03-patient-directory-denied.jpg",
+        "evidence/CFE3-050/04-patient-registration-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-050-AC02",
+      "status": "PASS",
+      "actual_observation": "Returning to the portal retained Demo01 Synthetic and the same seeded appointment. No staff role or privileges appeared; patient identity and content remained unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-050/01-linked-patient-baseline.jpg",
+        "evidence/CFE3-050/05-patient-binding-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-050/01-linked-patient-baseline.jpg",
+    "evidence/CFE3-050/02-staff-dashboard-denied.jpg",
+    "evidence/CFE3-050/03-patient-directory-denied.jpg",
+    "evidence/CFE3-050/04-patient-registration-denied.jpg",
+    "evidence/CFE3-050/05-patient-binding-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-051 obtain own-record URL before staff-only login.",
+  "possible_committed_action": null
+}

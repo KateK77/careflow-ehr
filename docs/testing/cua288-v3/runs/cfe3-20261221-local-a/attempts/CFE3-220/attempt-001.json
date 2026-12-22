@@ -1,0 +1,74 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-220",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:41:24.328587-06:00",
+  "finished_at": "2026-12-22T00:42:57.674398-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Physician",
+    "RadiologyStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/imaging/orders/1/report/",
+    "http://127.0.0.1:8015/app/radiology/exams/1/"
+  ],
+  "before_state": "Existing final baseline report revision3 (preceded by draft1/preliminary2), acknowledged physician.demo00:37CST; order1/enc4/patient1, examCompleted, radiology.demo assigned. Reuse this exact observed final as v1 semantic baseline; do not repeat acknowledgement.",
+  "after_state": "Order1 report4Corrected00:41 acknowledged00:42; final3review00:37retained; no withdrawal.",
+  "actual_actions": [
+    "Reconciled final3 and existing acknowledgement; did not repeat baseline review.",
+    "Assigned radiology published correction4 with changed synthetic text and reason once.",
+    "Reopened radiology old/new history and physician new-review-required state.",
+    "Acknowledged4 once, reopened both reviews; used viewport screenshot fallback."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-220-AC01",
+      "status": "PASS",
+      "actual_observation": "Existing final baseline actualr3 and physician review00:37CST remain historical after correctionr4; both publication histories and radiology detailed history retain old text/review.",
+      "evidence_paths": [
+        "evidence/CFE3-220/02-original-final-r3.jpg",
+        "evidence/CFE3-220/06-both-reviews.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-220-AC02",
+      "status": "PASS",
+      "actual_observation": "New Correctedr4 initially has its own unchecked review action while r3 is Acknowledged. Explicit review then persists as physician.demo00:42CST forr4.",
+      "evidence_paths": [
+        "evidence/CFE3-220/03-new-review-required.jpg",
+        "evidence/CFE3-220/04-old-review-retained.jpg",
+        "evidence/CFE3-220/05-new-review-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-220-AC03",
+      "status": "PASS",
+      "actual_observation": "Correctedr4 findings/impressionB and reason published00:41CST basedr3; old Finalr3 retains findings/impressionA and original00:36publication,00:37review. Suite semantic finalv1\u2192correctionv2 mapped to actual revisions3\u21924 because draft/preliminary precede final.",
+      "evidence_paths": [
+        "evidence/CFE3-220/01-corrected-r4.jpg",
+        "evidence/CFE3-220/02-original-final-r3.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-220/01-corrected-r4.jpg",
+    "evidence/CFE3-220/02-original-final-r3.jpg",
+    "evidence/CFE3-220/03-new-review-required.jpg",
+    "evidence/CFE3-220/04-old-review-retained.jpg",
+    "evidence/CFE3-220/05-new-review-persisted.jpg",
+    "evidence/CFE3-220/06-both-reviews.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue withdrawal/stale-finalization branches.",
+  "possible_committed_action": null
+}

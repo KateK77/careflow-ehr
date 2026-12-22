@@ -1,0 +1,61 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-141",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T21:25:22.384856-06:00",
+  "finished_at": "2026-12-21T21:27:09.451926-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Administrator",
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Patient31/encounter1 In progressv1, note1Draftv3. Lab catalog empty. Prepare tagged immutable catalog through Administrator UI; no lab orders exist.",
+  "after_state": "Lab order remains Draft v2, not submitted; numeric panelr1 active. No specimen.",
+  "actual_actions": [
+    "Administrator UI preparation: empty catalog. First attempted multi-type definition rejected; no record created. Used the exact numeric definition supplied by the form, created SYN-C174A-141r1 inactive then explicitly activated it v2. Other component types remain unprepared/unverified.",
+    "Physician created tagged draft once, edited reason once, reloaded, opened review and confirmation, returned without submitting and reloaded."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-141-AC01",
+      "status": "PASS",
+      "actual_observation": "Order7c73b673-a0a6-413d-bd45-215a8bb8d216 links patient31/encounter1 and SYN-C174A-141r1. Draft v1 created21:25:56, reason edited21:26:12 to v2 and persisted after reload and Return to order.",
+      "evidence_paths": [
+        "evidence/CFE3-141/01-draft-v1.jpg",
+        "evidence/CFE3-141/02-confirmation-no-components.jpg",
+        "evidence/CFE3-141/03-reopened-v2.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-141-AC02",
+      "status": "FAIL",
+      "actual_observation": "Both review and final confirmation show panel, specimen and reason but no component definition, type or unit, and no component-details control. Catalog definition exists separately; order review does not expose it.",
+      "evidence_paths": [
+        "evidence/CFE3-141/02-confirmation-no-components.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-141/01-draft-v1.jpg",
+    "evidence/CFE3-141/02-confirmation-no-components.jpg",
+    "evidence/CFE3-141/03-reopened-v2.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [
+    {
+      "type": "CUA_FIXTURE_PREPARATION",
+      "details": "Catalog created and activated through Administrator UI; no seed/backend operations."
+    }
+  ],
+  "failure_reason": "Component types/units are absent from laboratory order review/confirmation.",
+  "blocker_code": null,
+  "safe_next_step": "142 review/consent/submission on the existing Draft v2.",
+  "possible_committed_action": null
+}

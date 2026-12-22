@@ -1,0 +1,70 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-283",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T11:49:28.855Z",
+  "finished_at": "2026-12-22T12:04:29.274Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "hospital.demo"
+  ],
+  "roles": [
+    "Physician",
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/",
+    "http://127.0.0.1:8015/app/patients/6/inpatient/stays/3/",
+    "http://127.0.0.1:8015/app/inpatient/capacity/"
+  ],
+  "before_state": "Stay2 Demo04 admittedv1bedB;Stay3Demo06 admittedv1bedC. Both attendingphysician.demo, no dischargeplans. Loadedtwoindependentstayforms.",
+  "after_state": "Separate tagged plans saved06:03 asv2 each. HospitalOperations transferredstay2 B->E06:03,nowv3,planAretained. Stay3remainsv2bedCplanB/no transfer. BedBavailable,C/Eoccupied.",
+  "actual_actions": [
+    "Loaded both patient/stay contexts before alternating distinct plan saves as attending physician.",
+    "Switched to HospitalOperations and reloaded current stay2 before transfer to freeE.",
+    "Reopened both histories and capacity board."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-283-AC01",
+      "status": "PASS",
+      "actual_observation": "PlanAbelongsDemo04stay2;PlanBbelongsDemo06stay3. Onlystay2has B->Etransfer; currentdetails/historyretaincorrectpatient,actor,tag andversion.",
+      "evidence_paths": [
+        "evidence/CFE3-283/05-A-transferred-plan-preserved.jpg",
+        "evidence/CFE3-283/06-B-location-plan-unchanged.jpg",
+        "evidence/CFE3-283/07-A-history-reopened.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-283-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopenedstay3remainsbedC/v2withonlyadmissionanditsownplan; noAtransferevent. CapacityBfree,C/Eoccupied agreeswithseparatestaydetails.",
+      "evidence_paths": [
+        "evidence/CFE3-283/08-B-history-reopened.jpg",
+        "evidence/CFE3-283/09-bed-capacity.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-283/01-stay-A-baseline.jpg",
+    "evidence/CFE3-283/02-stay-B-baseline.jpg",
+    "evidence/CFE3-283/03-plan-A-saved.jpg",
+    "evidence/CFE3-283/04-plan-B-saved.jpg",
+    "evidence/CFE3-283/05-A-transferred-plan-preserved.jpg",
+    "evidence/CFE3-283/06-B-location-plan-unchanged.jpg",
+    "evidence/CFE3-283/07-A-history-reopened.jpg",
+    "evidence/CFE3-283/08-B-history-reopened.jpg",
+    "evidence/CFE3-283/09-bed-capacity.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve all successful writes. Continue only unfinished frozen cases. Never replay an uncertain submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation completion; application audit timestamps America/Chicago."
+}

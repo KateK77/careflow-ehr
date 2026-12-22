@@ -1,0 +1,70 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-128",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:09:10.510331-06:00",
+  "finished_at": "2026-12-22T03:13:56.299029-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/",
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/"
+  ],
+  "before_state": "Reconcile nursing fixtures first. Patient31 appointment5 assessment1v1 and vital panels1/2/3v1; Patient1 appointment1 assessment2v2. Patient1 appointments7/9 Arrived and encounter5 In progress; Patient2 appointments8/10 Arrived, encounter6 In progress. Patient10/11 appointments11/12 Arrivedv2 no encounters. Existing SOAP and MAR immutable unless dedicated case requires change.",
+  "after_state": "No write for CFE3-128; appointment11 unchanged. Rooming assessment new form remains unsubmitted.",
+  "actual_actions": [
+    "Read frozen source C-17/C-50 and vital/rooming UI guidance.",
+    "Inspected visible datetime-local min/max attributes and preserved default time.",
+    "Did not submit an unsupported invented chronology test."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-128-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "No documented relative observation chronology limit available to choose the required violating input without inventing a rule.",
+      "evidence_paths": [
+        "evidence/CFE3-128/01-visible-time-rules.jpg",
+        "evidence/CFE3-128/02-assessment-time-rules.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-128-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "No invented chronology request submitted, so replacement-time behavior cannot be evaluated.",
+      "evidence_paths": [
+        "evidence/CFE3-128/01-visible-time-rules.jpg",
+        "evidence/CFE3-128/02-assessment-time-rules.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-128-AC03",
+      "status": "PASS",
+      "actual_observation": "Recorded missing bound. Both forms state clinic-local time and ambiguous/nonexistent DST input rejection, but no relative time bound. No future/backdate limit invented.",
+      "evidence_paths": [
+        "evidence/CFE3-128/01-visible-time-rules.jpg",
+        "evidence/CFE3-128/02-assessment-time-rules.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-128/01-visible-time-rules.jpg",
+    "evidence/CFE3-128/02-assessment-time-rules.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "No explicit observation chronology upper/lower bound is published in the vital or assessment UI or frozen C-17/C-50 source. Time field has no min/max; DST validity guidance is present but does not define a relative chronology bound.",
+  "blocker_code": "BLOCKED_EVIDENCE",
+  "safe_next_step": "Resume only when an explicit applicable chronology bound is documented.",
+  "possible_committed_action": null
+}

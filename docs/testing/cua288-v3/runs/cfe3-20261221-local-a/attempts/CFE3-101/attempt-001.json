@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-101",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:29:29.738150-06:00",
+  "finished_at": "2026-12-21T18:30:05.261104-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/"
+  ],
+  "before_state": "Reuse099SOAPnote1Draftv1;100invalidsubmissiondidnotchangeit. ChangePlanonly to101v2marker;retainS/O/A.",
+  "after_state": "Note1Draftv2,not signed;encounter1Inprogressv1.",
+  "actual_actions": [
+    "Reused099draftv1;changedonlyPlan,explicitconfirmation,savedonce.",
+    "Refreshedsummary,inspectedcreation/updatehistory,reopenedfieldswithoutanotherSave."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-101-AC01",
+      "status": "PASS",
+      "actual_observation": "Note1Draftv2updated18:29:37CSTcontainsCFE3-101Pv2Planmarker afterrefreshandreopen.",
+      "evidence_paths": [
+        "evidence/CFE3-101/01-v2-plan-other-sections.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-101-AC02",
+      "status": "PASS",
+      "actual_observation": "AuthorSyntheticPhysician/originalcreation18:28:18retained;historydistinguishesSOAPdraftcreatedandupdated18:29:37FieldsPlan.",
+      "evidence_paths": [
+        "evidence/CFE3-099/01-draft-author-subjective.jpg",
+        "evidence/CFE3-101/02-create-update-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-101-AC03",
+      "status": "PASS",
+      "actual_observation": "Subjective,Objective,Assessmentretainexact099v1markers;onlyPlanchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-099/02-draft-sections.jpg",
+        "evidence/CFE3-101/01-v2-plan-other-sections.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-101/01-v2-plan-other-sections.jpg",
+    "evidence/CFE3-101/02-create-update-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "102twotabstaledrafttest before signing;ordersbeforecompletion.",
+  "possible_committed_action": null
+}

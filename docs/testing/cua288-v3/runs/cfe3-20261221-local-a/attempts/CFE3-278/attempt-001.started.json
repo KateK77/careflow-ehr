@@ -1,0 +1,34 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-278",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:25:44.879182-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "patient1.demo",
+    "physician.demo",
+    "billing.demo"
+  ],
+  "roles": [
+    "Patient",
+    "Physician",
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/portal/messages/1/"
+  ],
+  "before_state": "Documented C-33 allows patient messaging with authorized physicians; it does not restrict reads to only a treating physician. BillingStaff without a clinical grant is outside the communication scope. Patient1 existing thread 1 has three messages including CFE3-258 literal text; patient2 thread 2 has two. Preserve both, create only one tagged scope-check thread after checking recipient controls.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

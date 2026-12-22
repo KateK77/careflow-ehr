@@ -1,0 +1,75 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-241",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:16:42.007926-06:00",
+  "finished_at": "2026-12-22T01:17:48.100152-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "physician.demo",
+    "nurse.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
+    "http://127.0.0.1:8015/app/patients/9/ed/visits/3/"
+  ],
+  "before_state": "Visit 1 Provider v4, Demo07, Room A, physician.demo. Visit 3 Triage v2 unassigned; use exposed controls only for out-of-order check. No repeated prior rooming submissions.",
+  "after_state": "Visit 1 Observation v5 Room A; Visit 2 remains Roomed v3 Room B. Invalid out-of-order submission remains unverified.",
+  "actual_actions": [
+    "Read Provider v4 baseline and submitted supported Move to observation once.",
+    "Reopened Visit 1 and captured event timeline.",
+    "Inspected separate Roomed Visit 2 controls; no out-of-order action exposed. Unchecked-confirmation click made no transition."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-241-AC01",
+      "status": "PASS",
+      "actual_observation": "Visit 1 Provider v4 advanced once to Observation v5. Reopened history retained physician.demo at 01:17 CST and Provider -> Observation.",
+      "evidence_paths": [
+        "evidence/CFE3-241/01-provider-baseline.jpg",
+        "evidence/CFE3-241/02-observation-reopened.jpg",
+        "evidence/CFE3-241/03-observation-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-241-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "Separate Visit 2 Roomed v3 exposed only Begin provider review, so an out-of-order observation/disposition could not be selected through its actual controls. A missing-confirmation attempt was stopped by browser validation and is not counted as an invalid-transition test. No DOM/request manipulation was used.",
+      "evidence_paths": [
+        "evidence/CFE3-241/04-separate-roomed-baseline.jpg",
+        "evidence/CFE3-241/05-only-provider-action.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-241-AC03",
+      "status": "PASS",
+      "actual_observation": "Observed graph: Roomed offers Begin provider review; Provider offers observation/discharge; Observation offers discharge. Visit 2 remained Roomed v3.",
+      "evidence_paths": [
+        "evidence/CFE3-241/01-provider-baseline.jpg",
+        "evidence/CFE3-241/02-observation-reopened.jpg",
+        "evidence/CFE3-241/03-observation-history.jpg",
+        "evidence/CFE3-241/04-separate-roomed-baseline.jpg",
+        "evidence/CFE3-241/05-only-provider-action.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-241/01-provider-baseline.jpg",
+    "evidence/CFE3-241/02-observation-reopened.jpg",
+    "evidence/CFE3-241/03-observation-history.jpg",
+    "evidence/CFE3-241/04-separate-roomed-baseline.jpg",
+    "evidence/CFE3-241/05-only-provider-action.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Required invalid-transition control unavailable through normal CUA UI.",
+  "blocker_code": "UI_PATH_UNAVAILABLE",
+  "safe_next_step": "Continue ED discharge case on Observation Visit 1; do not repeat observation.",
+  "possible_committed_action": null
+}

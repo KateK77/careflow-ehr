@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-121",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:40:45.406526-06:00",
+  "finished_at": "2026-12-22T02:44:37.943394-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/history/medications/",
+    "http://127.0.0.1:8015/app/patients/2/encounters/6/"
+  ],
+  "before_state": "Patient2 medication history statement1 is the CFE3-277 Historical v1 fixture; no medication orders or MAR tasks exist in encounter6. Create one separately tagged current/Active patient-reported history entry, preserving the existing record. Patient2 encounter6 In progress v1 with SOAP6 Draft v1.",
+  "after_state": "Patient 2 medication statement 2 Active v1, original author/time 2026-12-22 02:41:18 CST. Signed SOAP 3 baseline preserved for CFE3-124.",
+  "actual_actions": [
+    "Created one synthetic patient-reported current statement using the UI.",
+    "Reloaded same detail and inspected provenance.",
+    "Inspected medication-order history and MAR through chart links."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-121-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient 2 statement 2 reopened at its actual URL. Active v1 retains fictional name, comments, patient-reported source/detail, dose/route/frequency, start date 2026-12-01 and no end date. Original author Synthetic Physician at 2026-12-22 02:41:18 CST; exactly one recorded event.",
+      "evidence_paths": [
+        "evidence/CFE3-121/01-reopened-current-statement.jpg",
+        "evidence/CFE3-121/02-original-provenance.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-121-AC02",
+      "status": "PASS",
+      "actual_observation": "Patient 2 medication-order history remains empty and patient MAR shows no tasks. A descriptive history statement did not create an order, dispensing receipt or MAR task.",
+      "evidence_paths": [
+        "evidence/CFE3-121/03-no-medication-orders.jpg",
+        "evidence/CFE3-121/04-no-mar-tasks.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-121/01-reopened-current-statement.jpg",
+    "evidence/CFE3-121/02-original-provenance.jpg",
+    "evidence/CFE3-121/03-no-medication-orders.jpg",
+    "evidence/CFE3-121/04-no-mar-tasks.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue CFE3-122; do not create statement 2 again.",
+  "possible_committed_action": null
+}

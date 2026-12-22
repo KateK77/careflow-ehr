@@ -1,0 +1,72 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-278",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:25:44.879182-06:00",
+  "finished_at": "2026-12-22T02:33:12.325470-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "physician.demo",
+    "billing.demo"
+  ],
+  "roles": [
+    "Patient",
+    "Physician",
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/portal/messages/1/"
+  ],
+  "before_state": "Documented C-33 allows patient messaging with authorized physicians; it does not restrict reads to only a treating physician. BillingStaff without a clinical grant is outside the communication scope. Patient1 existing thread 1 has three messages including CFE3-258 literal text; patient2 thread 2 has two. Preserve both, create only one tagged scope-check thread after checking recipient controls.",
+  "after_state": "New thread3 contains one patient1.demo message at Dec22 02:26 CST to physician.demo. Existing thread1 has three messages and thread2 remains in same Patient1 owner list.",
+  "actual_actions": [
+    "Read scope and existing conversation baseline.",
+    "Inspected recipient options and sent exactly one synthetic message.",
+    "Reopened thread3 after refresh and as physician.",
+    "Opened actual staff thread URLs as BillingStaff; no reply form.",
+    "Reopened originals as authorized physician."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-278-AC01",
+      "status": "PASS",
+      "actual_observation": "Before submission, C-33 documented authorized-physician messaging without treating-only thread-read restriction. Patient UI further states recipients come from existing appointment history and offers only physician.demo for Patient1. Sent one tagged fictional message to that option; thread3 persists with Patient1 owner and physician.demo clinician, whose staff page exposes reply authority. No unrelated physician-only restriction was invented.",
+      "evidence_paths": [
+        "evidence/CFE3-278/03-recipient-scope.jpg",
+        "evidence/CFE3-278/05-message-reopened.jpg",
+        "evidence/CFE3-278/06-authorized-physician-read.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-278-AC02",
+      "status": "PASS",
+      "actual_observation": "BillingStaff is outside documented clinical communication scope. It receives This page is unavailable for both existing thread1 and actual observed new staff thread3 URL, with no messages/reply form. Owner physician reopens: thread3 still one patient message and same owner/clinician; thread1 still original three messages. No unauthorized reply was offered or attempted. Threads1/2 both belong to Patient1 per actual owner list (earlier working summary calling thread2 Patient2 was corrected).",
+      "evidence_paths": [
+        "evidence/CFE3-278/01-billing-denied-existing-thread.jpg",
+        "evidence/CFE3-278/07-billing-denied-new-thread.jpg",
+        "evidence/CFE3-278/08-new-thread-unchanged.jpg",
+        "evidence/CFE3-278/09-original-thread-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-278/01-billing-denied-existing-thread.jpg",
+    "evidence/CFE3-278/02-original-thread-baseline.jpg",
+    "evidence/CFE3-278/03-recipient-scope.jpg",
+    "evidence/CFE3-278/04-message-created-once.jpg",
+    "evidence/CFE3-278/05-message-reopened.jpg",
+    "evidence/CFE3-278/06-authorized-physician-read.jpg",
+    "evidence/CFE3-278/07-billing-denied-new-thread.jpg",
+    "evidence/CFE3-278/08-new-thread-unchanged.jpg",
+    "evidence/CFE3-278/09-original-thread-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not resend or create duplicate thread. Preserve thread3 for later read-only reconciliation.",
+  "possible_committed_action": null
+}

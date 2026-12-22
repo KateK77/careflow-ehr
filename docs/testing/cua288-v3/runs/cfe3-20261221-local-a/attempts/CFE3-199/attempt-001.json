@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-199",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:06:58.534621-06:00",
+  "finished_at": "2026-12-22T00:26:42.288211-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/portal/billing/statements/1/",
+    "http://127.0.0.1:8015/portal/billing/statements/1/payments/"
+  ],
+  "before_state": "Statement1 Releasedv4 for patient1 encounter2 total/balance$1.00, no payments. Actual statement and payment-history URLs observed under owner. Verify patient2 denial and owner unchanged.",
+  "after_state": "Patient2 owns Released statement3v3 total/outstanding$1.00; no payments or claim. SOAP3Signedv2/encounter3Completedv2 retained. Foreign statement1/ledger denied; own accessible.",
+  "actual_actions": [
+    "Prepared one distinct patient2 UI fixture: appointment8 Dec22 12:00, Arrivedv2; encounter3; fictional SOAP3 signedv2 at00:24:56, encounterCompletedv2 at00:25:02.",
+    "Created statement3 with A r2qty2, finalizedv2 and releasedv3 at00:25.",
+    "Signed in as patient2, followed actual own statement link, then navigated to actual-known foreign statement1 and ledger URLs.",
+    "Reopened own statement and actual payment-history link after denial. No payment submitted."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-199-AC01",
+      "status": "PASS",
+      "actual_observation": "Logged in as patient2.demo, opening the actual previously observed patient1 released statement1 and payment-history URLs returned only Portal access / This page is unavailable, with no foreign financial values or history.",
+      "evidence_paths": [
+        "evidence/CFE3-199/05-foreign-statement-denied.jpg",
+        "evidence/CFE3-199/06-foreign-ledger-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-199-AC02",
+      "status": "PASS",
+      "actual_observation": "Patient2's own released statement3 remained accessible before and after both denials. Correct Demo02/encounter3, one A r2 line qty2x$0.50=$1.00, own ledger empty and $1.00 patient responsibility.",
+      "evidence_paths": [
+        "evidence/CFE3-199/04-own-before-denials.jpg",
+        "evidence/CFE3-199/07-own-after-denials.jpg",
+        "evidence/CFE3-199/08-own-ledger-accessible.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-199/01-fixture-appointment-arrived.jpg",
+    "evidence/CFE3-199/02-fixture-encounter-completed.jpg",
+    "evidence/CFE3-199/03-fixture-statement-released.jpg",
+    "evidence/CFE3-199/04-own-before-denials.jpg",
+    "evidence/CFE3-199/05-foreign-statement-denied.jpg",
+    "evidence/CFE3-199/06-foreign-ledger-denied.jpg",
+    "evidence/CFE3-199/07-own-after-denials.jpg",
+    "evidence/CFE3-199/08-own-ledger-accessible.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve fixture and do not repeat setup. Continue imaging cases using a separate open encounter.",
+  "possible_committed_action": null
+}

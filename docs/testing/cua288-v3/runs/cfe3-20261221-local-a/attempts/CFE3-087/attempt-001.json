@@ -1,0 +1,56 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-087",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:13:07.594149-06:00",
+  "finished_at": "2026-12-21T17:14:37.506094-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/4/"
+  ],
+  "before_state": "Appointment4Scheduledv2 patient31physician.demo19:30-20:00,booked17:07:07,rescheduled17:11:35. Cancellationreasonblank; attemptmissingreasonthenexplicit syntheticreason.",
+  "after_state": "Appointment4Cancelledv3;originalretained. Same19:30-20:00intervalfreedfor088.",
+  "actual_actions": [
+    "Attemptedmissingreason.",
+    "Filledsynthetic087reasonandcancelledonce.",
+    "Refreshed,reopened,andinspectedhistory."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-087-AC01",
+      "status": "PASS",
+      "actual_observation": "Emptyreason cancellation remainedScheduledv2 and nativevalidationrequiredreason; originaltwoeventsunchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-087/01-missing-reason-outcome.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-087-AC02",
+      "status": "PASS",
+      "actual_observation": "Explicitfictionalreason cancellation retainedappointment4 asCancelledv3,patient31/physician.demo/currentinterval/type/reason,originalbookingandrescheduleevents. Cancel eventSyntheticFrontDesk17:13:41CST retained fullreason. Refreshedandreopened.",
+      "evidence_paths": [
+        "evidence/CFE3-087/02-cancelled-original-persisted.jpg",
+        "evidence/CFE3-087/03-cancellation-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-087/01-missing-reason-outcome.jpg",
+    "evidence/CFE3-087/02-cancelled-original-persisted.jpg",
+    "evidence/CFE3-087/03-cancellation-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "088distinctrebooking;neverrepeatcancellation.",
+  "possible_committed_action": null
+}

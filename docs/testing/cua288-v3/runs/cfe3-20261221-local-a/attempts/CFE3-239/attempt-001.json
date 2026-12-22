@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-239",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:08:18.149478-06:00",
+  "finished_at": "2026-12-22T01:10:03.141212-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo",
+    "nurse.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "HospitalOperations",
+    "Nurse",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
+    "http://127.0.0.1:8015/app/inpatient/facilities/ward/"
+  ],
+  "before_state": "Visit1Demo07Triagev2DemoB unassigned, no Emergency rooms offered. Create isolated Emergency ward and rooms through HospitalOperations UI, then nurse room/assign and physician begin review.",
+  "after_state": "EDVisit1Demo07 Providerv4, DemoB triage, assigned physician.demo, ED RoomA occupied; roomB free. Last transition01:09CST. Current form Move to observation selected but unchecked/unsubmitted.",
+  "actual_actions": [
+    "HospitalOperations created isolated Emergency ward and roomsA/B under existing department; reopened configuration.",
+    "Nurse assigned freeRoomA/physician.demo once.",
+    "Assigned physician selected Begin provider review and confirmed once.",
+    "Reopened board/detail/history; no observation/discharge submitted."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-239-AC01",
+      "status": "PASS",
+      "actual_observation": "Created two Emergency rooms via UI. Nurse explicitly roomed Visit1Demo07 into free ED Room A and assigned physician.demo. Reopened detail/board retain correct patient, room and clinician; Roomedv3 thenProviderv4.",
+      "evidence_paths": [
+        "evidence/CFE3-239/01-isolated-emergency-rooms.jpg",
+        "evidence/CFE3-239/02-roomed-v3.jpg",
+        "evidence/CFE3-239/03-provider-v4.jpg",
+        "evidence/CFE3-239/04-reopened-provider-board.jpg",
+        "evidence/CFE3-239/05-provider-event-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-239-AC02",
+      "status": "PASS",
+      "actual_observation": "Assigned physician explicitly began review once. Timeline retains nurse.demo Triage-to-Roomed at01:09 and physician.demo Roomed-to-Provider at01:09CST, with prior arrival/triage.",
+      "evidence_paths": [
+        "evidence/CFE3-239/03-provider-v4.jpg",
+        "evidence/CFE3-239/05-provider-event-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-239/01-isolated-emergency-rooms.jpg",
+    "evidence/CFE3-239/02-roomed-v3.jpg",
+    "evidence/CFE3-239/03-provider-v4.jpg",
+    "evidence/CFE3-239/04-reopened-provider-board.jpg",
+    "evidence/CFE3-239/05-provider-event-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Checkpoint ten cases230-239. Next240 room conflict requires separate eligible ED visit and actual occupiedRoomA; do not replay existing provider transition.",
+  "possible_committed_action": null
+}

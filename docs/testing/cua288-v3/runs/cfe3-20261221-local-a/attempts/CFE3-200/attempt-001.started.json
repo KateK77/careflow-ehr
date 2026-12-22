@@ -1,0 +1,32 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-200",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:07:47.476040-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/claims/",
+    "http://127.0.0.1:8015/app/billing/claims/new/1/",
+    "http://127.0.0.1:8015/app/billing/claims/new/2/"
+  ],
+  "before_state": "BillingStaff mock claims worklist has no claims. Statement1 Releasedv4 patient1 total$1.00; statement2 now Finalizedv2 patient31 total$1.00 (00:07 CST UI fixture setup), no payments.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

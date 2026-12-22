@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-073",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:16:47.258378-06:00",
+  "finished_at": "2026-12-21T16:19:10.593365-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/42/"
+  ],
+  "before_state": "Patient42 CUA-C174A-063 v1 has complete baseline in063; same A-01 patient. Edit phone to202-555-0116,address to73 Synthetic Lane, Demo City, emergency toCuaBackup Journey/202-555-0118. Preserve name,DOB,sex,gender,email andMRN.",
+  "after_state": "Patient42 v2 with073 contact values; original registration retained.",
+  "actual_actions": [
+    "Changed three contact fields on knownv1 patient42; explicitly confirmed synthetic-only and saved once.",
+    "Refreshed detail, searched exact MRN in directory and reopened same patient42.",
+    "Compared identity and both registration audit events."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-073-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient42 sameMRN CUA-C174A-063 persisted phone202-555-0116,address73 Synthetic Lane, Demo City and emergencyCuaBackup Journey/202-555-0118 atv2 after refresh and directory re-open. Search yielded exactly one matching record.",
+      "evidence_paths": [
+        "evidence/CFE3-073/02-same-mrn-directory.jpg",
+        "evidence/CFE3-073/03-reopened-v2.jpg",
+        "evidence/CFE3-073/04-update-and-original-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-073-AC02",
+      "status": "PASS",
+      "actual_observation": "Update audit shows Demographics updated by Synthetic FrontDesk at2026-12-21 16:17:41CST, changed fields Phone, Address, Emergency contact; original registration event remains.",
+      "evidence_paths": [
+        "evidence/CFE3-073/04-update-and-original-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-073-AC03",
+      "status": "PASS",
+      "actual_observation": "MRN,CuaAster Journey,DOB1990-06-15,Female,Woman,email and creationtime retained original values. Only intended contact fields and update version/time changed.",
+      "evidence_paths": [
+        "evidence/CFE3-063/02-created-patient42.jpg",
+        "evidence/CFE3-073/03-reopened-v2.jpg",
+        "evidence/CFE3-073/04-update-and-original-audit.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-073/01-edit-before-save.jpg",
+    "evidence/CFE3-073/02-same-mrn-directory.jpg",
+    "evidence/CFE3-073/03-reopened-v2.jpg",
+    "evidence/CFE3-073/04-update-and-original-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve A-01 patient42 for fresh-session and audit journeys;054 can use its unchanged demographic edit.",
+  "possible_committed_action": null
+}

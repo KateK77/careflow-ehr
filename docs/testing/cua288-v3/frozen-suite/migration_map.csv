@@ -1,0 +1,289 @@
+id,change_class,old_case_revision,new_case_revision,old_criterion_count,new_criterion_count,reuse_rule
+CFE3-001,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-002,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-003,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-004,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-005,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-006,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-007,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-008,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-009,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-010,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-011,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-012,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-013,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-014,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-015,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-016,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-017,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-018,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-019,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-020,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-021,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-022,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-023,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-024,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-025,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-026,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-027,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-028,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-029,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-030,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-031,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-032,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-033,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-034,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-035,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-036,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-037,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-038,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-039,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-040,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-041,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-042,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-043,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-044,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-045,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-046,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-047,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-048,STRENGTHENED,1,2,3,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-049,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-050,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-051,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-052,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-053,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-054,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-055,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-056,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-057,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-058,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-059,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-060,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-061,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-062,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-063,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-064,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-065,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-066,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-067,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-068,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-069,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-070,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-071,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-072,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-073,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-074,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-075,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-076,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-077,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-078,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-079,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-080,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-081,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-082,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-083,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-084,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-085,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-086,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-087,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-088,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-089,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-090,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-091,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-092,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-093,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-094,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-095,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-096,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-097,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-098,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-099,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-100,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-101,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-102,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-103,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-104,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-105,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-106,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-107,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-108,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-109,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-110,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-111,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-112,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-113,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-114,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-115,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-116,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-117,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-118,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-119,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-120,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-121,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-122,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-123,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-124,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-125,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-126,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-127,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-128,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-129,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-130,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-131,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-132,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-133,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-134,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-135,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-136,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-137,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-138,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-139,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-140,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-141,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-142,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-143,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-144,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-145,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-146,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-147,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-148,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-149,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-150,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-151,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-152,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-153,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-154,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-155,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-156,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-157,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-158,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-159,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-160,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-161,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-162,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-163,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-164,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-165,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-166,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-167,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-168,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-169,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-170,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-171,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-172,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-173,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-174,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-175,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-176,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-177,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-178,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-179,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-180,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-181,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-182,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-183,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-184,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-185,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-186,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-187,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-188,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-189,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-190,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-191,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-192,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-193,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-194,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-195,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-196,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-197,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-198,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-199,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-200,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-201,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-202,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-203,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-204,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-205,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-206,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-207,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-208,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-209,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-210,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-211,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-212,STRENGTHENED,1,2,3,4,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-213,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-214,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-215,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-216,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-217,STRENGTHENED,1,2,2,3,Preserve earlier attempts; verify added/changed criteria using existing state where possible. No automatic PASS carryover and no duplicate submissions.
+CFE3-218,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-219,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-220,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-221,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-222,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-223,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-224,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-225,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-226,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-227,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-228,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-229,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-230,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-231,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-232,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-233,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-234,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-235,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-236,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-237,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-238,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-239,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-240,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-241,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-242,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-243,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-244,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-245,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-246,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-247,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-248,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-249,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-250,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-251,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-252,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-253,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-254,UNCHANGED,1,1,2,2,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-255,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-256,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-257,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-258,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-259,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-260,UNCHANGED,1,1,3,3,Reuse only after suite/instance/actual evidence validity checks; preserve original attempt provenance.
+CFE3-261,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-262,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-263,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-264,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-265,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-266,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-267,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-268,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-269,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-270,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-271,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-272,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-273,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-274,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-275,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-276,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-277,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-278,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-279,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-280,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-281,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-282,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-283,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-284,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-285,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-286,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-287,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.
+CFE3-288,ADDED,,1,0,2,NOT_RUN until actually executed; no historical result substitution.

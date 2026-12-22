@@ -1,0 +1,79 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-149",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.123247-06:00",
+  "finished_at": "2026-12-22T03:40:46.744873-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": "Order991ec06f Submitted v8 assigned lab.demo. Attempt1 Rejected preserved; attempt2 accession f1e3ab16-b9bc-4bd8-b4a1-ff3446e065bd Collected at 03:40:12 CST, recorded03:40:25. No report.",
+  "actual_actions": [
+    "Used existing Patient2 encounter6 order991ec06f; collected original pending attempt once as Nurse.",
+    "As lab.demo known unassigned detail returned404; opened visible unassigned queue, explicitly claimed once, received using exact accession.",
+    "Rejected received specimen once with synthetic reason; refreshed and inspected retained history.",
+    "As Nurse prepared recollection once with reason, confirmed patient identifiers and collected attempt2 once.",
+    "Refreshed and compared distinct accession, old rejection, new collection and workflow audit."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-149-AC01",
+      "status": "PASS",
+      "actual_observation": "Received attempt1 was rejected by lab.demo at 03:39:23 CST with explicit synthetic container-mismatch reason. After recollection the same accession, collection/receipt times and rejection reason remained visible.",
+      "evidence_paths": [
+        "evidence/CFE3-149/02-original-received.jpg",
+        "evidence/CFE3-149/03-rejected-history-preserved.jpg",
+        "evidence/CFE3-149/05-recollected-original-retained.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-149-AC02",
+      "status": "PASS",
+      "actual_observation": "Nurse prepared attempt2 at 03:40:10 CST, accession f1e3ab16-b9bc-4bd8-b4a1-ff3446e065bd distinct from original 2877c97b-cc0c-40da-a4f2-02d5071f1130; collected at 03:40:12, recorded 03:40:25.",
+      "evidence_paths": [
+        "evidence/CFE3-149/04-new-pending-accession.jpg",
+        "evidence/CFE3-149/05-recollected-original-retained.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-149-AC03",
+      "status": "PASS",
+      "actual_observation": "Reopened Submitted v8 detail contains exactly two attempts: original Rejected and new Collected/Not received. Only attempt2 is active; no duplicate order/report/attempt was created.",
+      "evidence_paths": [
+        "evidence/CFE3-149/05-recollected-original-retained.jpg",
+        "evidence/CFE3-149/06-recollection-audit.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-149/01-original-collected.jpg",
+    "evidence/CFE3-149/02-original-received.jpg",
+    "evidence/CFE3-149/03-rejected-history-preserved.jpg",
+    "evidence/CFE3-149/04-new-pending-accession.jpg",
+    "evidence/CFE3-149/05-recollected-original-retained.jpg",
+    "evidence/CFE3-149/06-recollection-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Receive attempt2 once as lab.demo for report fixtures; do not recollect or replay previous operations.",
+  "possible_committed_action": null
+}

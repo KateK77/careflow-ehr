@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-218",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:36:29.416637-06:00",
+  "finished_at": "2026-12-22T00:37:03.903108-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "radiology.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "RadiologyStaff",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/radiology/exams/1/",
+    "http://127.0.0.1:8015/app/imaging/orders/1/report/"
+  ],
+  "before_state": "Order1Signed, exam1Completed, report r2Preliminary based on r1Draft, physician-visible with no review.",
+  "after_state": "Report3Final00:36CST; previous draft/preliminary retained; no physician review yet.",
+  "actual_actions": [
+    "Reviewed current preliminary text and exam completion as assigned radiology.demo.",
+    "Explicitly selected Publish final report and confirmed once.",
+    "Reloaded history and opened physician report view."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-218-AC01",
+      "status": "PASS",
+      "actual_observation": "Reopened report revision3 Final by radiology.demo, Published2026-12-22 00:36CST, based on draft1; findings/impression persist alongside r2Preliminary/r1Draft.",
+      "evidence_paths": [
+        "evidence/CFE3-218/01-final-history.jpg",
+        "evidence/CFE3-218/02-awaiting-physician-review.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-218-AC02",
+      "status": "PASS",
+      "actual_observation": "Order remains Signed, exam Completed00:35CST, report Final00:36CST. Responsible physician sees explicit unchecked review confirmation and acknowledgement action; publication did not automatically acknowledge.",
+      "evidence_paths": [
+        "evidence/CFE3-218/01-final-history.jpg",
+        "evidence/CFE3-218/02-awaiting-physician-review.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-218/01-final-history.jpg",
+    "evidence/CFE3-218/02-awaiting-physician-review.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-219 acknowledge exact current Final revision3.",
+  "possible_committed_action": null
+}

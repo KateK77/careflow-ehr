@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-231",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:02:22.278372-06:00",
+  "finished_at": "2026-12-22T01:02:57.904247-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/",
+    "http://127.0.0.1:8015/app/patients/4/inpatient/stays/2/"
+  ],
+  "before_state": "Stay1Demo03 inD v2, Stay2Demo04 inBv1; Aavailable. Inspect occupied B availability in transfer UI and recheck both allocations.",
+  "after_state": "No writes. Stay1v2 BedD/Stay2v1 BedB unchanged; Aavailable, B/C/Doccupied.",
+  "actual_actions": [
+    "Opened actual destination selector and inspected offered options; occupied B/C excluded.",
+    "Did not inject options or force a hidden destination.",
+    "Reopened target occupant, capacity, and origin stay."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-231-AC01",
+      "status": "PASS",
+      "actual_observation": "Occupied Bed B (Demo04) is not offered in Stay1 transfer selector; the only selectable bed is available A. Tested the frozen inspect-denial branch; no occupied-bed POST was fabricated.",
+      "evidence_paths": [
+        "evidence/CFE3-231/01-destination-control.jpg",
+        "attempts/CFE3-231/visible-options.txt"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-231-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened Demo03 Stay1 remainsv2 BedD and Demo04 Stay2 remainsv1 BedB.",
+      "evidence_paths": [
+        "evidence/CFE3-231/02-occupied-bed-b-patient.jpg",
+        "evidence/CFE3-231/04-origin-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-231-AC03",
+      "status": "PASS",
+      "actual_observation": "Capacity remains AAvailable, B/C/DOccupied. No transfer submitted and no partial release.",
+      "evidence_paths": [
+        "evidence/CFE3-231/03-no-partial-release.jpg",
+        "attempts/CFE3-231/visible-options.txt"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-231/01-destination-control.jpg",
+    "evidence/CFE3-231/02-occupied-bed-b-patient.jpg",
+    "evidence/CFE3-231/03-no-partial-release.jpg",
+    "evidence/CFE3-231/04-origin-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-232 create another free destination so two actual stale transfer forms can select different valid beds.",
+  "possible_committed_action": null
+}

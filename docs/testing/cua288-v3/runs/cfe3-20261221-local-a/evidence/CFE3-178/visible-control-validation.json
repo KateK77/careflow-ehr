@@ -1,0 +1,23 @@
+{
+  "source": "Read-only DOM of visible number input through browser CUA; no hidden state",
+  "control": {
+    "type": "number",
+    "min": "1",
+    "max": "",
+    "step": "",
+    "required": true
+  },
+  "observations": [
+    {
+      "value": "-1",
+      "valid": false,
+      "message": "Value must be greater than or equal to 1."
+    },
+    {
+      "value": "0",
+      "valid": false,
+      "message": "Value must be greater than or equal to 1."
+    }
+  ],
+  "screenshot_note": "Screenshot02 retained the earlier -1 paint while the read-only DOM reported0. Decisive persisted no-dispense state captured separately."
+}

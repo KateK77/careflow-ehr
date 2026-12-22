@@ -1,0 +1,57 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-238",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:07:37.825086-06:00",
+  "finished_at": "2026-12-22T01:08:18.148650-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/7/ed/visits/1/"
+  ],
+  "before_state": "Visit1Demo07Triagev2DemoB with valid observation, no room. Blank default triage label is available for validation test; will not alter backend or invent hidden input.",
+  "after_state": "EDVisit1Triagev2 unchanged; no238event/room/clinician.",
+  "actual_actions": [
+    "Submitted Record fictional triage with defaultblank label and separate invalid-attempt text once.",
+    "Navigated through ED board to reopen same visit and original history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-238-AC01",
+      "status": "PASS",
+      "actual_observation": "Missing-label submission returned readable Select a fictional triage label.",
+      "evidence_paths": [
+        "evidence/CFE3-238/01-required-label-error.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-238-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened Visit1 remainsTriagev2DemoB with original237 observation/history; board RoomUnassigned and clinicianUnassigned; no incomplete transition.",
+      "evidence_paths": [
+        "evidence/CFE3-238/02-no-room-assignment.jpg",
+        "evidence/CFE3-238/03-original-v2.jpg",
+        "evidence/CFE3-238/04-original-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-238/01-required-label-error.jpg",
+    "evidence/CFE3-238/02-no-room-assignment.jpg",
+    "evidence/CFE3-238/03-original-v2.jpg",
+    "evidence/CFE3-238/04-original-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "239 needs UI-created Emergency ward/rooms before room assignment.",
+  "possible_committed_action": null
+}

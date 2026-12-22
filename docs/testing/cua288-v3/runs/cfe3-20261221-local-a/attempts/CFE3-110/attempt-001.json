@@ -1,0 +1,99 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-110",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:48:12.094449-06:00",
+  "finished_at": "2026-12-22T02:55:26.206808-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/chart/"
+  ],
+  "before_state": "Patient 2 signed SOAP 3 baseline captured. Create four dedicated synthetic history categories once; edit/review each and preserve audits.",
+  "after_state": "Patient 2 medical histories 5 Past medical,6 Past surgical,7 Family,8 Social all v3 Reviewed. Existing patient31 histories 1-4 untouched.",
+  "actual_actions": [
+    "Confirmed patient 2 medical history empty.",
+    "Created four separately tagged category entries once each.",
+    "For every entry reloaded baseline, edited comment/end date once, reloaded, reviewed once and reopened detail/audit.",
+    "Reopened complete four-row list."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-110-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient 2 history IDs 5/6/7/8 each reopened after changing distinct synthetic comments and end dates. Each persisted v3 following one edit and one review.",
+      "evidence_paths": [
+        "evidence/CFE3-110/02-past-medical-edited.jpg",
+        "evidence/CFE3-110/06-surgical-edited.jpg",
+        "evidence/CFE3-110/10-family-edited.jpg",
+        "evidence/CFE3-110/14-social-edited.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-110-AC02",
+      "status": "PASS",
+      "actual_observation": "All authored by Synthetic Physician: 5 at 02:51:40, 6 at 02:52:40, 7 at 02:53:33, 8 at 02:54:31 CST. Review times respectively 02:52:05,02:53:00,02:53:56,02:54:51. Original Documented/Documented/Family reported/Patient reported sources and details retained.",
+      "evidence_paths": [
+        "evidence/CFE3-110/03-past-medical-reviewed.jpg",
+        "evidence/CFE3-110/07-surgical-reviewed.jpg",
+        "evidence/CFE3-110/11-family-reviewed.jpg",
+        "evidence/CFE3-110/15-social-reviewed.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-110-AC03",
+      "status": "PASS",
+      "actual_observation": "Each detail contains separate recorded, updated and review-recorded events; expanded update audit preserves previous comment and timestamp/version values.",
+      "evidence_paths": [
+        "evidence/CFE3-110/04-past-medical-audit.jpg",
+        "evidence/CFE3-110/08-surgical-audit.jpg",
+        "evidence/CFE3-110/12-family-audit.jpg",
+        "evidence/CFE3-110/16-social-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-110-AC04",
+      "status": "PASS",
+      "actual_observation": "Past medical, Past surgical, Family and Social all independently created, edited, reviewed and reopened. Date pairs 2025-01-01/02-02,03-01/03-03,04-01/04-03,05-01/05-03; all four reviewed entries present in final list.",
+      "evidence_paths": [
+        "evidence/CFE3-110/02-past-medical-edited.jpg",
+        "evidence/CFE3-110/06-surgical-edited.jpg",
+        "evidence/CFE3-110/10-family-edited.jpg",
+        "evidence/CFE3-110/14-social-edited.jpg",
+        "evidence/CFE3-110/17-four-reviewed-categories.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-110/01-past-medical-baseline.jpg",
+    "evidence/CFE3-110/02-past-medical-edited.jpg",
+    "evidence/CFE3-110/03-past-medical-reviewed.jpg",
+    "evidence/CFE3-110/04-past-medical-audit.jpg",
+    "evidence/CFE3-110/05-surgical-baseline.jpg",
+    "evidence/CFE3-110/06-surgical-edited.jpg",
+    "evidence/CFE3-110/07-surgical-reviewed.jpg",
+    "evidence/CFE3-110/08-surgical-audit.jpg",
+    "evidence/CFE3-110/09-family-baseline.jpg",
+    "evidence/CFE3-110/10-family-edited.jpg",
+    "evidence/CFE3-110/11-family-reviewed.jpg",
+    "evidence/CFE3-110/12-family-audit.jpg",
+    "evidence/CFE3-110/13-social-baseline.jpg",
+    "evidence/CFE3-110/14-social-edited.jpg",
+    "evidence/CFE3-110/15-social-reviewed.jpg",
+    "evidence/CFE3-110/16-social-audit.jpg",
+    "evidence/CFE3-110/17-four-reviewed-categories.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue CFE3-116 own problem selection and CFE3-124 signed SOAP preservation.",
+  "possible_committed_action": null
+}

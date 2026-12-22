@@ -1,0 +1,61 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-012",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:03:53.259122-06:00",
+  "finished_at": "2026-12-21T15:05:33.832625-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "k7a",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/32/"
+  ],
+  "before_state": "31 visible patients after prior independent signup; three-character username k7a not submitted yet.",
+  "after_state": "One k7a account and one new chart persisted. Administrator reviewing patient32.",
+  "actual_actions": [
+    "Submitted k7a once and signed in.",
+    "Refreshed patient dashboard.",
+    "As Administrator checked count, filtered directory and refreshed new chart."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-012-AC01",
+      "status": "PASS",
+      "actual_observation": "Submitted unique three-character username k7a. Creation succeeded, k7a authenticated immediately, and the dashboard remained after refresh.",
+      "evidence_paths": [
+        "evidence/CFE3-012/01-created.jpg",
+        "evidence/CFE3-012/02-dashboard-refresh.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-012-AC02",
+      "status": "PASS",
+      "actual_observation": "Patient count rose 31 to 32 and the Visitor directory rose one to two distinct charts. Exactly one new row has MRN PORTAL-DF2F01EE8C9A44AFAA5F, patient 32, with one synthetic portal registration event at 15:04:19 CST; reopened and refreshed.",
+      "evidence_paths": [
+        "evidence/CFE3-012/03-directory-two-registrations.jpg",
+        "evidence/CFE3-012/04-chart-audit.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-012/01-created.jpg",
+    "evidence/CFE3-012/02-dashboard-refresh.jpg",
+    "evidence/CFE3-012/03-directory-two-registrations.jpg",
+    "evidence/CFE3-012/04-chart-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve k7a; continue maximum username boundary.",
+  "possible_committed_action": null
+}

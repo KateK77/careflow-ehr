@@ -1,0 +1,9 @@
+{
+  "state": "Two distinct medication orders Signedv2; pharmacy awaits claim. No dispense or MAR write yet.",
+  "omission_order": "b7dbef7b-6410-4b1b-945b-837b2f419b8c",
+  "refusal_order": "1640b260-41ba-4d34-8a24-799a8082b2cf",
+  "patient": 1,
+  "encounter": 5,
+  "timestamps_CST": "A created03:23:34/signed03:23:55; B created03:24:01/signed03:24:14 Dec22.",
+  "next": "Claim, verify, dispense each once through pharmacist UI; no recreate/sign again."
+}

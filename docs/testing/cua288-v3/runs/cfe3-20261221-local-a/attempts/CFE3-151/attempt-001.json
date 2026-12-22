@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-151",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.124076-06:00",
+  "finished_at": "2026-12-22T03:51:53.292553-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": "Order4e435ed0 Submittedv7, report r1 numeric15.82demo-U, valid publication confirmation open but not yet submitted.",
+  "actual_actions": [
+    "Administrator tried mixed numeric/coded/text then documented numeric/coded definitions; both rejected, no catalog created. Later numeric-only r2 creation recorded as144setup, not proof of other types.",
+    "On existing assigned/received order4e435ed0 used original numeric141r1 snapshot; saved15.82demo-U at acceptedperformed03:49CST once.",
+    "Reopened draft to verify value/unit/actor/time/version; opened genuine structured final-publication preview without publishing during this case."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-151-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Numeric SYN-A15.82demo-U persists in received assigned order4e435ed0 report r1 after save/reopen. Other supported types remain unverified; numeric-only evidence is not full type coverage.",
+      "evidence_paths": [
+        "evidence/CFE3-151/01-multitype-fixture-rejected.jpg",
+        "evidence/CFE3-151/02-coded-fixture-rejected.jpg",
+        "evidence/CFE3-151/03-numeric-draft-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-151-AC02",
+      "status": "PASS",
+      "actual_observation": "Genuine structured preview shows Demo02/DEMO-0002/DOB, encounter6, exact order, reportrevision1, specimenaccession ed23aef8, performed03:49CST and tableSYN-A15.82demo-U.",
+      "evidence_paths": [
+        "evidence/CFE3-151/04-preview-context.jpg",
+        "evidence/CFE3-151/05-preview-component.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-151-AC03",
+      "status": "PASS",
+      "actual_observation": "Reopened draft displays entered03:48:41CST bylab.demo, current unpublished revision1; saved audit03:50:11 and orderversion7. Preview separately labels reportrevision1 and performed03:49.",
+      "evidence_paths": [
+        "evidence/CFE3-151/03-numeric-draft-persisted.jpg",
+        "evidence/CFE3-151/04-preview-context.jpg",
+        "evidence/CFE3-151/05-preview-component.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-151/01-multitype-fixture-rejected.jpg",
+    "evidence/CFE3-151/02-coded-fixture-rejected.jpg",
+    "evidence/CFE3-151/03-numeric-draft-persisted.jpg",
+    "evidence/CFE3-151/04-preview-context.jpg",
+    "evidence/CFE3-151/05-preview-component.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Numeric report save/preview verified, but each supported component type cannot be established: coded/multitype catalog definitions submitted via displayed schema were rejected with a generic error, and no valid nonnumeric fixture or complete UI schema is available.",
+  "blocker_code": "BLOCKED_FIXTURE",
+  "safe_next_step": "158 may confirm publication once, explicitly release and observe patient visibility before context-error action. Nonnumeric type coverage needs documented valid fixture in new attempt.",
+  "possible_committed_action": null
+}

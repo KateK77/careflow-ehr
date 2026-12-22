@@ -1,0 +1,73 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-197",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:57:49.386779-06:00",
+  "finished_at": "2026-12-22T00:02:35.170284-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo",
+    "administrator.demo",
+    "patient1.demo"
+  ],
+  "roles": [
+    "BillingStaff",
+    "Administrator",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/",
+    "http://127.0.0.1:8015/portal/billing/"
+  ],
+  "before_state": "Dedicated synthetic billing workflow; inspect current UI records before setup. Patient1 demo binding and encounter2 known. No existing billing statement claimed; no real insurance or money.",
+  "after_state": "Catalog A r2 50c latest, r1 20c preserved; statement1 Finalized v3$1.00 unchanged. Statement2 Draft v1 for patient31 encounter1, line3 A r2 qty2$1.00.",
+  "actual_actions": [
+    "Created A catalog revision2 using current revision1 through BillingStaff UI.",
+    "Reopened finalized statement1 and compared original line snapshots.",
+    "Opened previously unbilled completed encounter1 and added one fresh draft line using A revision2 qty2.",
+    "Reloaded draft statement2."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-197-AC01",
+      "status": "PASS",
+      "actual_observation": "After A catalog r2 changes description and price20c\u219250c, finalized statement1 retains r1 description, qty2 at20c subtotal40c plus B60c,total$1.00.",
+      "evidence_paths": [
+        "evidence/CFE3-196/01-finalized-statement.jpg",
+        "evidence/CFE3-197/01-catalog-revision-two.jpg",
+        "evidence/CFE3-197/02-finalized-statement-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-197-AC02",
+      "status": "PASS",
+      "actual_observation": "Fresh statement2 for separate completed encounter1 uses explicitly selected A revision2: revised description, qty2, unit50c,total$1.00. Historical r1 also remains selectable; no claim that UI forces newest revision.",
+      "evidence_paths": [
+        "evidence/CFE3-197/03-fresh-draft-revised-price.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-197-AC03",
+      "status": "PASS",
+      "actual_observation": "Reopened finalized statement1 retains original quantities, prices, total and finalization history, with no reprice event.",
+      "evidence_paths": [
+        "evidence/CFE3-196/01-finalized-statement.jpg",
+        "evidence/CFE3-197/02-finalized-statement-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-196/01-finalized-statement.jpg",
+    "evidence/CFE3-197/01-catalog-revision-two.jpg",
+    "evidence/CFE3-197/02-finalized-statement-unchanged.jpg",
+    "evidence/CFE3-197/03-fresh-draft-revised-price.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve statement2 Draft; check patient1 unreleased statement1 before explicit release.",
+  "possible_committed_action": null
+}

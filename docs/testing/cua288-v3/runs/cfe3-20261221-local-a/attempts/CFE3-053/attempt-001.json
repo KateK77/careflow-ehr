@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-053",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.150449-06:00",
+  "finished_at": "2026-12-22T04:32:40.320370-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo",
+    "lab.demo",
+    "pharmacist.demo",
+    "billing.demo",
+    "radiology.demo",
+    "hospital.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Authorized synthetic role sessions"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": "SOAP 6 Draft v1 unchanged, unsigned; only original create event remains.",
+  "actual_actions": [
+    "Inspected original owner encounter, editor and review/sign page without changing or signing; confirmed unchanged draft through authorized Nurse read."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-053-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Physician A's genuine draft editor and sign page were observed, but no usable second Physician credential is available. No impersonation, password guessing or substitute-role result was used.",
+      "evidence_paths": [
+        "evidence/CFE3-055/01-authorized-edit-route.jpg",
+        "evidence/CFE3-162/01-approved-secondary-account.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-053-AC02",
+      "status": "PASS",
+      "actual_observation": "Existing encounter 6 remains In progress v1; SOAP 6 remains Draft v1, created/updated 2026-12-22 02:14:24 CST. All four CFE3-254 sections are intact. No write was attempted.",
+      "evidence_paths": [
+        "evidence/CFE3-053/01-owned-draft-baseline.jpg",
+        "evidence/CFE3-055/05-draft-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-053-AC03",
+      "status": "UNVERIFIED",
+      "actual_observation": "No Physician B session was available to distinguish permitted broad reads from restricted authoring. The permitted Nurse read is recorded separately under CFE3-055.",
+      "evidence_paths": [
+        "evidence/CFE3-162/01-approved-secondary-account.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-053/01-owned-draft-baseline.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Second Physician credential unavailable.",
+  "blocker_code": "BLOCKED_AUTH",
+  "safe_next_step": "Obtain an authorized second Physician session, then use the observed editor URL; never sign this baseline to compensate for missing credentials.",
+  "possible_committed_action": null
+}

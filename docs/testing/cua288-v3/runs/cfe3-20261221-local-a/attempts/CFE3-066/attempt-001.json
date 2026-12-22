@@ -1,0 +1,56 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-066",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:43:49.875481-06:00",
+  "finished_at": "2026-12-21T16:46:30.629682-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/45/"
+  ],
+  "before_state": "44patients; separate fresh CUA-C174A-066 keyboard-selection fixture.",
+  "after_state": "Patient45CUA-C174A-066v1 created16:45:35CST;45patients.",
+  "actual_actions": [
+    "Entered fresh identity.",
+    "Navigated to and selected Unknown using keyboard only.",
+    "Used Space for consent and Enter for Save once.",
+    "Refreshed/reopened via directory."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-066-AC01",
+      "status": "PASS",
+      "actual_observation": "Keyboard-selected Unknown saved to patient45; refresh and unique-MRN directory reopening retained Unknownv1.",
+      "evidence_paths": [
+        "evidence/CFE3-066/02-unknown-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-066-AC02",
+      "status": "PASS",
+      "actual_observation": "Tab navigation passed native date segments into Female radio; three ArrowRight presses selected and visibly focused Unknown. Six Tabs reached consent; Space then Tab/Enter saved. Radio accessible names matched visible labels.",
+      "evidence_paths": [
+        "evidence/CFE3-066/01-keyboard-unknown-selected.jpg",
+        "evidence/CFE3-066/02-unknown-persisted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-066/01-keyboard-unknown-selected.jpg",
+    "evidence/CFE3-066/02-unknown-persisted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "067 exactMRN collision with dedicated fixture.",
+  "possible_committed_action": null
+}

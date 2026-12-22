@@ -1,0 +1,70 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-235",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:04:58.626169-06:00",
+  "finished_at": "2026-12-22T01:05:59.536831-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "hospital.demo"
+  ],
+  "roles": [
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/3/inpatient/stays/1/"
+  ],
+  "before_state": "Stay1Admittedv4 BedA with saved physicianplan. Preserve same current discharge confirmation in second actual tab before CFE3-234 single discharge, then test one deliberate stale replay.",
+  "after_state": "Stay1stillDischargedv5, one discharge01:05; Aavailable; all history coherent.",
+  "actual_actions": [
+    "Held second actual discharge confirmation before234write.",
+    "Submitted deliberate stale discharge once after234; inspected denial.",
+    "Reopened capacity and stay/history; closed stale tab. No additional transfer submitted."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-235-AC01",
+      "status": "PASS",
+      "actual_observation": "Held actual Stay1v4 discharge form submitted after winning dischargev5; rejected This record changed. Reload before trying again. One effective discharge, no new transfer.",
+      "evidence_paths": [
+        "evidence/CFE3-235/01-replay-denied.jpg",
+        "evidence/CFE3-234/03-reopened-discharged.jpg",
+        "evidence/CFE3-234/04-documentation-history.jpg",
+        "evidence/CFE3-234/05-complete-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-235-AC02",
+      "status": "PASS",
+      "actual_observation": "After replay BedA staysAvailable and Stay1BedReleased.",
+      "evidence_paths": [
+        "evidence/CFE3-234/02-bed-released.jpg",
+        "evidence/CFE3-234/03-reopened-discharged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-235-AC03",
+      "status": "PASS",
+      "actual_observation": "History retains one discharge at01:05 plus original admission/two transfers/physicianplan; no duplicate event or lost context.",
+      "evidence_paths": [
+        "evidence/CFE3-234/04-documentation-history.jpg",
+        "evidence/CFE3-234/05-complete-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-235/01-replay-denied.jpg",
+    "evidence/CFE3-234/02-bed-released.jpg",
+    "evidence/CFE3-234/03-reopened-discharged.jpg",
+    "evidence/CFE3-234/04-documentation-history.jpg",
+    "evidence/CFE3-234/05-complete-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-236 ED registration with a separate fictional patient.",
+  "possible_committed_action": null
+}

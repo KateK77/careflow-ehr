@@ -1,0 +1,4 @@
+{
+  "superseded": true,
+  "reason": "Final screenshot after immediate login/reload shows blank login form. Do not treat attempt001 AC02 login persistence assertion as established. Proceed with read-only/login reconciliation, no signup repeat."
+}

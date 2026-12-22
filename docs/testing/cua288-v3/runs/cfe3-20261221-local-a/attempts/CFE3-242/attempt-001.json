@@ -1,0 +1,75 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-242",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:17:48.101244-06:00",
+  "finished_at": "2026-12-22T01:18:54.061112-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "nurse.demo",
+    "hospital.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Nurse",
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
+    "http://127.0.0.1:8015/app/inpatient/"
+  ],
+  "before_state": "Visit 1 Demo07 Observation v5 Room A. Inpatient stays known: Demo03 discharged, Demo04/06 admitted; no Demo07 stay. Will verify board before and after discharge.",
+  "after_state": "Visit 1 Discharged v6 at 01:18; Room A available; no new stay. Visit 3 Triage v2 remains unmodified, with Room A selected only locally.",
+  "actual_actions": [
+    "Captured all-stays baseline and Observation v5.",
+    "Submitted Discharge from ED exactly once with fictional summary.",
+    "Reopened ED visit, inspected timeline and inpatient list, then inspected available room on separate nurse form without committing it."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-242-AC01",
+      "status": "PASS",
+      "actual_observation": "Visit 1 persisted Discharged v6 with fictional disposition, physician.demo and 01:18 CST event after reopening.",
+      "evidence_paths": [
+        "evidence/CFE3-242/02-observation-before.jpg",
+        "evidence/CFE3-242/03-discharged-reopened.jpg",
+        "evidence/CFE3-242/04-discharge-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-242-AC02",
+      "status": "PASS",
+      "actual_observation": "ED board showed released room. Nurse's independent Visit 3 room picker offered Room A again (selected for inspection only, no submit).",
+      "evidence_paths": [
+        "evidence/CFE3-242/03-discharged-reopened.jpg",
+        "evidence/CFE3-242/06-room-available.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-242-AC03",
+      "status": "PASS",
+      "actual_observation": "All-stays list before and after contained only Stay 1 Demo03 discharged, Stay 2 Demo04 and Stay 3 Demo06 admitted. No Demo07 inpatient stay was created.",
+      "evidence_paths": [
+        "evidence/CFE3-242/01-stays-before.jpg",
+        "evidence/CFE3-242/05-stays-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-242/01-stays-before.jpg",
+    "evidence/CFE3-242/02-observation-before.jpg",
+    "evidence/CFE3-242/03-discharged-reopened.jpg",
+    "evidence/CFE3-242/04-discharge-history.jpg",
+    "evidence/CFE3-242/05-stays-unchanged.jpg",
+    "evidence/CFE3-242/06-room-available.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue ED-to-inpatient admission with Visit 2; preserve discharged Visit 1.",
+  "possible_committed_action": null
+}

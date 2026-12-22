@@ -1,0 +1,74 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-147",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:33:51.122331-06:00",
+  "finished_at": "2026-12-22T03:37:54.650432-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "lab.demo",
+    "physician.demo",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "LabStaff",
+    "Physician",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+    "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+  ],
+  "before_state": "Checkpoint224 verified d5c295636264b198fbeb6588c00ffe073e240bdf. Reconcile actual shared fixtures before mutation: Patient2enc6 two Submittedv2 orders991ec06f/4e435ed0 with distinct Pending specimenattempt1, unclaimed. Patient1labf94e6412Correctedr3 current; Patient31lab7c73b673Correctedr2 acknowledged. Catalog141r1 only prepared numeric component; other types not yet covered. Preserve existing SOAPs/orders/reports. Secondary lab/physician credentials not available; do not guess/reset.",
+  "after_state": "Original Submitted v2 and Pending attempt unchanged; no committed collection.",
+  "actual_actions": [
+    "Inspected existing Submitted v2/Pending attempt before mutation.",
+    "Clicked confirmation with identity absent; native validation blocked it.",
+    "Entered valid identifiers and checked identity confirmation, submitted future time once; inspected rejection.",
+    "Navigated directly to the known processing detail without reloading rejected POST; compared original state/history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-147-AC01",
+      "status": "PASS",
+      "actual_observation": "Empty patient identity was blocked by native required-field validation (Please fill out this field.). With DEMO-0002 / 1972-03-03 and identity confirmation checked, future collection 2026-12-23T03:00:00-06:00 was rejected: Use a non-future timestamp with an explicit timezone offset.",
+      "evidence_paths": [
+        "evidence/CFE3-147/02-missing-identity-rejected.jpg",
+        "evidence/CFE3-147/03-future-time-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-147-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened original order: one Pending attempt, accession 2877c97b-cc0c-40da-a4f2-02d5071f1130, Not collected / Not received; no report or added collection history.",
+      "evidence_paths": [
+        "evidence/CFE3-147/04-original-pending-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-147-AC03",
+      "status": "PASS",
+      "actual_observation": "Order 991ec06f remained Submitted v2, unassigned, with Collect specimen still offered and original creation/submission audits unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-147/01-pending-specimen-baseline.jpg",
+        "evidence/CFE3-147/04-original-pending-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-147/01-pending-specimen-baseline.jpg",
+    "evidence/CFE3-147/02-missing-identity-rejected.jpg",
+    "evidence/CFE3-147/03-future-time-rejected.jpg",
+    "evidence/CFE3-147/04-original-pending-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Prepare valid collection/receipt on this existing order for CFE3-149; do not repeat invalid attempts.",
+  "possible_committed_action": null
+}

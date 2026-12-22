@@ -1,0 +1,65 @@
+{
+  "checkpoint": 254,
+  "note": "Append-only provenance clarification: eight started/closed attempt actor_aliases fields contain the batch-wide available account roster rather than case-specific use. Original attempt files are preserved. The following observed actor mapping, per-criterion actual observations and screenshots are authoritative for which accounts were used. Cases 052 and 059 were narrowed before closing. No extra role subcheck is claimed from the broad roster.",
+  "observed_actor_aliases": {
+    "CFE3-005": [
+      "physician.demo"
+    ],
+    "CFE3-006": [
+      "administrator.demo",
+      "physician.demo",
+      "nurse.demo",
+      "frontdesk.demo",
+      "lab.demo",
+      "pharmacist.demo",
+      "billing.demo",
+      "radiology.demo",
+      "hospital.demo"
+    ],
+    "CFE3-010": [
+      "lab.demo"
+    ],
+    "CFE3-052": [
+      "patient1.demo",
+      "patient2.demo"
+    ],
+    "CFE3-053": [
+      "physician.demo",
+      "nurse.demo"
+    ],
+    "CFE3-055": [
+      "physician.demo",
+      "nurse.demo"
+    ],
+    "CFE3-056": [
+      "frontdesk.demo"
+    ],
+    "CFE3-057": [
+      "lab.demo",
+      "pharmacist.demo",
+      "radiology.demo"
+    ],
+    "CFE3-058": [
+      "billing.demo"
+    ],
+    "CFE3-059": [
+      "administrator.demo",
+      "hospital.demo",
+      "physician.demo",
+      "nurse.demo",
+      "pharmacist.demo",
+      "radiology.demo",
+      "billing.demo"
+    ]
+  },
+  "viewport_test": {
+    "case": "CFE3-010",
+    "requested_size": {
+      "width": 390,
+      "height": 844
+    },
+    "reset_after": true,
+    "note": "Screenshots are original browser JPEG bytes. Narrow images are intentionally below desktop width and have not been resized."
+  },
+  "route_limits": "CFE3-059 inspected genuine shared Radiology workflow route with Final r2/Corrected r3 history and active correction publication controls; claim1 was already Approved v7. Both complete routes were denied to Administrator and HospitalOperations. No new publication/claim decision or direct POST was performed."
+}

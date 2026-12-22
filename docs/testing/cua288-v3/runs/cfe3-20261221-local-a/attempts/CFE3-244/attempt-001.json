@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-244",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:20:13.891307-06:00",
+  "finished_at": "2026-12-22T01:21:52.715401-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo",
+    "hospital.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician",
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+    "http://127.0.0.1:8015/app/patients/5/inpatient/admissions/3/"
+  ],
+  "before_state": "Visit 3 Demo09 Triage v2 unassigned; Room A available. Pending Request 3 Demo05 has no stay. Bed D available. Prepare ED Provider state, hold real admission form and separate authorized admission page; document browser-session limitation explicitly.",
+  "after_state": "Visit 3 Provider v4 Room A unchanged by denied admission. Request 3 Admitted, Stay 5 Demo05 Admitted v1 Bed D. Only Bed E remains available. Independent-session variant still unverified.",
+  "actual_actions": [
+    "Prepared Visit 3 Roomed v3 then Provider v4 through nurse/physician UI.",
+    "Held genuine ED admission form for free Bed D; separate tab in shared hospital.demo login admitted existing Pending Request 3 Demo05 into Bed D.",
+    "Submitted held ED form once, observed denial, reopened both records and all-stays list. Closed temporary tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-244-AC01",
+      "status": "PASS",
+      "actual_observation": "Actual held Visit 3 admission form lost Bed D after Request 3 won in another tab. Safe unavailable error; fresh Visit 3 retained Provider v4, Room A, physician.demo and prior history.",
+      "evidence_paths": [
+        "evidence/CFE3-244/01-held-bed-d.jpg",
+        "evidence/CFE3-244/03-denied-ed.jpg",
+        "evidence/CFE3-244/04-ed-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-244-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "No partial stay or false ED admission was visible in the performed sequential two-form check: list contained Stay 5 Demo05 and prior 1-4, not Demo09. However the frozen step specifies a second authorized session; both actual tabs shared hospital.demo authentication, so independent-session variant was not established. This partial check is not promoted to complete PASS.",
+      "evidence_paths": [
+        "evidence/CFE3-244/03-denied-ed.jpg",
+        "evidence/CFE3-244/04-ed-unchanged.jpg",
+        "evidence/CFE3-244/06-no-partial-stay.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-244-AC03",
+      "status": "PASS",
+      "actual_observation": "Winning Stay 5 persisted Admitted v1 at 01:21 CST, Demo05, physician.demo, Bed D after losing ED submission.",
+      "evidence_paths": [
+        "evidence/CFE3-244/02-winning-admission.jpg",
+        "evidence/CFE3-244/05-winning-stay.jpg",
+        "evidence/CFE3-244/06-no-partial-stay.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-244/01-held-bed-d.jpg",
+    "evidence/CFE3-244/02-winning-admission.jpg",
+    "evidence/CFE3-244/03-denied-ed.jpg",
+    "evidence/CFE3-244/04-ed-unchanged.jpg",
+    "evidence/CFE3-244/05-winning-stay.jpg",
+    "evidence/CFE3-244/06-no-partial-stay.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Frozen second authorized session not available; real two-tab same-login stale-form variant executed and preserved.",
+  "blocker_code": "SECOND_SESSION_UNAVAILABLE",
+  "safe_next_step": "Preserve these records and avoid replaying admission. Continue clinical downstream preservation cases.",
+  "possible_committed_action": null
+}

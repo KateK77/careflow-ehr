@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-026",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:11:22.790675-06:00",
+  "finished_at": "2026-12-21T15:12:33.768917-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "cfe.c174a.026"
+  ],
+  "roles": [
+    "Visitor"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/35/"
+  ],
+  "before_state": "Baseline34 charts; numeric variant rejected. Common-password case not submitted.",
+  "after_state": "Unexpectedly accepted account cfe.c174a.026 and patient35 preserved. No code changes.",
+  "actual_actions": [
+    "Submitted frozen common-password variant once.",
+    "Observed unexpected success; authenticated and refreshed without resubmitting.",
+    "Administrator inspected new chart and registration history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-026-AC01",
+      "status": "FAIL",
+      "actual_observation": "Submitting the exact common-password value specified by the frozen case produced Patient account created. cfe.c174a.026 authenticated with that value and survived refresh. Directory grew34 to35; patient35 has a persisted synthetic portal registration event.",
+      "evidence_paths": [
+        "evidence/CFE3-026/01-unexpected-created.jpg",
+        "evidence/CFE3-026/02-unexpected-login.jpg",
+        "evidence/CFE3-026/03-count-after.jpg",
+        "evidence/CFE3-026/04-unexpected-chart-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-026-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "No error response was generated, so error-text non-disclosure was not exercised. The success page did not display the submitted value.",
+      "evidence_paths": [
+        "evidence/CFE3-026/01-unexpected-created.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-026/01-unexpected-created.jpg",
+    "evidence/CFE3-026/02-unexpected-login.jpg",
+    "evidence/CFE3-026/03-count-after.jpg",
+    "evidence/CFE3-026/04-unexpected-chart-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "The frozen common-password test string was accepted instead of rejected; the new account authenticated and created a persisted chart.",
+  "blocker_code": null,
+  "safe_next_step": "Preserve failure evidence and fixture; do not resubmit.",
+  "possible_committed_action": null
+}

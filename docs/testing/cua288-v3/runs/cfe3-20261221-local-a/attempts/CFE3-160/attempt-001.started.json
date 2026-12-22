@@ -1,0 +1,32 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-160",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:45:07.791996-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "lab.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/reports/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Current labreport r2 Corrected12.56demo-U published22:41:55; historicalr1Final12.34 and physician.demo acknowledgement22:40:41 retained. Current report review required. No r2 acknowledgement yet.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

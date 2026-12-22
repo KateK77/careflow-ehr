@@ -1,0 +1,31 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-205",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:17:54.481952-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/",
+    "http://127.0.0.1:8015/app/billing/payments/2/"
+  ],
+  "before_state": "Statement 1 outstanding $0.10 payer; statement 2 outstanding $0.70 ($0.30 patient/$0.40 payer). No SYN-C174A-205-GLOBAL payment exists. Use fresh reference on statement 2 then deliberate collision on statement 1.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

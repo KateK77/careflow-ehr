@@ -1,0 +1,289 @@
+id,module,difficulty,title,requirement_refs,fixture_profile,batch,case_revision,change_class,initial_status
+CFE3-001,Public website and usability,Easy,Landing identity and four entry paths,V3-01;V3-02;V3-A01,GLOBAL,Batch-001,2,STRENGTHENED,NOT_RUN
+CFE3-002,Public website and usability,Easy,Login and registration scope wording,V3-02;V3-12;V3-A06,GLOBAL,Batch-001,2,STRENGTHENED,NOT_RUN
+CFE3-003,Public website and usability,Medium,Mobile navigation and table containment,V3-03;V3-04;V3-A01;C-55,GLOBAL,Batch-001,2,STRENGTHENED,NOT_RUN
+CFE3-004,Public website and usability,Medium,Keyboard navigation and visible focus,V3-03;V3-04;V3-A07,GLOBAL,Batch-001,2,STRENGTHENED,NOT_RUN
+CFE3-005,Public website and usability,Medium,Dashboard figures reconcile with visible data,V3-03;C-10,GLOBAL,Batch-001,2,STRENGTHENED,NOT_RUN
+CFE3-006,Public website and usability,Easy,Role and location context in staff shell,V3-03;C-02,GLOBAL,Batch-001,2,STRENGTHENED,NOT_RUN
+CFE3-007,Public website and usability,Easy,New patient honest empty dashboard,V3-03;C-31,PORTAL,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-008,Public website and usability,Medium,Desktop table and status readability,V3-04;V3-15;V3-13,GLOBAL,Batch-001,2,STRENGTHENED,NOT_RUN
+CFE3-009,Public website and usability,Medium,Demo notice across representative screen types,C-52;V3-01;C-55,GLOBAL,Batch-001,2,STRENGTHENED,NOT_RUN
+CFE3-010,Public website and usability,Medium,Long synthetic text and readable historical display,V3-03;V3-15;C-49,GLOBAL,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-011,Patient account registration,Medium,Valid registration creates a new linked chart,V3-05;V3-06;V3-07;V3-A02;V3-16,REG,Batch-001,2,STRENGTHENED,NOT_RUN
+CFE3-012,Patient account registration,Medium,Minimum username length accepted,V3-05,REG,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-013,Patient account registration,Medium,Maximum username length accepted,V3-05,REG,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-014,Patient account registration,Easy,Too-short username rejected,V3-05;V3-07,REG,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-015,Patient account registration,Easy,Too-long username rejected,V3-05;V3-07,REG,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-016,Patient account registration,Medium,Allowed username character set,V3-05,REG,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-017,Patient account registration,Easy,Uppercase username fails lowercase contract,V3-05,REG,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-018,Patient account registration,Medium,Disallowed username characters,V3-05;V3-07,REG,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-019,Patient account registration,Medium,Exact duplicate patient username,V3-05;V3-07,REG,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-020,Patient account registration,Medium,Username collision across portal types,V3-05;V3-06;V3-12,REG,Batch-001,1,UNCHANGED,NOT_RUN
+CFE3-021,Patient account registration,Easy,Missing username validation,V3-05;V3-07,REG,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-022,Patient account registration,Easy,Missing password fields validation,V3-05;V3-07,REG,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-023,Patient account registration,Easy,Password confirmation mismatch,V3-05;V3-07,REG,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-024,Patient account registration,Medium,Password length boundary,V3-05;V3-07,REG,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-025,Patient account registration,Easy,All-numeric password rejected,V3-05;V3-07,REG,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-026,Patient account registration,Easy,Common password rejected,V3-05;V3-07,REG,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-027,Patient account registration,Easy,Consent is explicit and mandatory,V3-05;V3-07;V3-13,REG,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-028,Patient account registration,Expert,Two-tab registration collision and visible rollback,V3-06;V3-07;V3-16;C-48,REG,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-029,Staff application and administrative review,Medium,All eight supported requested roles,V3-08;V3-09;V3-A03,PENDING,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-030,Staff application and administrative review,Easy,Public role options exclude Administrator,V3-08;V3-A04,PENDING,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-031,Staff application and administrative review,Medium,Staff form uses the final credential and consent contract,V3-05;V3-08;V3-09,PENDING,Batch-002,2,STRENGTHENED,NOT_RUN
+CFE3-032,Staff application and administrative review,Medium,Staff signup colliding with an existing patient,V3-08;V3-12,PENDING,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-033,Staff application and administrative review,Easy,Pending credentials give guidance without login,V3-09;V3-11;V3-A03,PENDING,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-034,Staff application and administrative review,Medium,Wrong and nonexistent credentials remain generic,V3-11,PENDING,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-035,Staff application and administrative review,Medium,Patient login does not reveal staff review status,V3-11;C-03,PENDING,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-036,Staff application and administrative review,Medium,Approve one current application with reason,V3-10;V3-A04,PENDING,Batch-002,2,STRENGTHENED,NOT_RUN
+CFE3-037,Staff application and administrative review,Medium,Approved user retains the registered password,V3-10;V3-12;V3-A04,PENDING,Batch-002,2,STRENGTHENED,NOT_RUN
+CFE3-038,Staff application and administrative review,Medium,Reject application with retained decision history,V3-10;V3-11,PENDING,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-039,Staff application and administrative review,Medium,Review reason required,V3-10,PENDING,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-040,Staff application and administrative review,Hard,Nonadministrator cannot review application,V3-10;C-01,PENDING,Batch-002,1,UNCHANGED,NOT_RUN
+CFE3-041,Staff application and administrative review,Hard,Conflicting approval and rejection in two tabs,V3-10;V3-16,PENDING,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-042,Staff application and administrative review,Hard,Two reviewers cannot grant different roles from stale forms,V3-10;V3-16,PENDING,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-043,Staff application and administrative review,Hard,Approval resubmission does not duplicate effective grant,V3-10;C-48,PENDING,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-044,Staff application and administrative review,Expert,Self-review is refused on an existing incompatible fixture,V3-10,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-045,Staff application and administrative review,Expert,Approval refuses incompatible portal membership,V3-10;C-03,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-046,Staff application and administrative review,Medium,Unrelated inactive account gets generic login failure,V3-11,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-047,Staff application and administrative review,Medium,Application and decision audit persistence,V3-09;V3-10;C-49,PENDING,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-048,Staff application and administrative review,Hard,Privilege loss between review load and submission,V3-10;C-01;C-48,PENDING,Batch-003,2,STRENGTHENED,NOT_RUN
+CFE3-049,Session and role boundaries,Easy,Anonymous protected pages require authentication,V3-02;C-51,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-050,Session and role boundaries,Medium,Patient account cannot enter staff workspace,V3-02;C-03;V3-A05,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-051,Session and role boundaries,Medium,Staff-only account cannot enter Patient Portal,V3-02;C-03;V3-A05,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-052,Session and role boundaries,Hard,Foreign patient direct-record URL,C-01;C-03;C-31,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-053,Session and role boundaries,Hard,Physician cannot author another physician's encounter,C-01;C-02;C-12,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-054,Session and role boundaries,Medium,Physician-only role cannot edit demographics,C-01;C-04,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-055,Session and role boundaries,Medium,Nurse cannot author or sign physician SOAP,C-01;C-12;C-17;C-02,ACCESS,Batch-003,2,STRENGTHENED,NOT_RUN
+CFE3-056,Session and role boundaries,Medium,FrontDesk has limited clinical access,C-01;C-02,ACCESS,Batch-003,2,STRENGTHENED,NOT_RUN
+CFE3-057,Session and role boundaries,Hard,Specialist assignment and unrelated-chart boundaries,C-01;C-23;C-29;C-41,ACCESS,Batch-003,2,STRENGTHENED,NOT_RUN
+CFE3-058,Session and role boundaries,Medium,Billing role denied clinical and hospital detail,C-01;C-38;C-46,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-059,Session and role boundaries,Hard,Administrative and operations roles do not inherit specialist authoring,C-01;C-02;C-19;C-38,ACCESS,Batch-003,2,STRENGTHENED,NOT_RUN
+CFE3-060,Session and role boundaries,Hard,Logout blocks cached navigation and later writes,V3-02;C-51,ACCESS,Batch-003,1,UNCHANGED,NOT_RUN
+CFE3-061,Session and role boundaries,Hard,Stale form cannot reuse a different user's session,C-01;C-51;V3-A05;C-20;C-23;C-28;C-30;C-35;C-36;C-38;C-41;C-43;C-44,ACCESS,Batch-004,2,STRENGTHENED,NOT_RUN
+CFE3-062,Session and role boundaries,Medium,Role-looking username grants no privilege,C-03;V3-12,ACCESS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-063,Clinical patient registration and directory,Medium,Create a complete fictional clinical patient,C-04;C-06;V3-13;A-01,PATIENTS,Batch-004,2,STRENGTHENED,NOT_RUN
+CFE3-064,Clinical patient registration and directory,Medium,Required clinical identity fields,C-04;V3-13,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-065,Clinical patient registration and directory,Medium,DOB boundary and age derivation,C-04,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-066,Clinical patient registration and directory,Medium,Keyboard Sex selection includes Unknown,V3-13;C-04,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-067,Clinical patient registration and directory,Medium,Exact MRN uniqueness,C-04;C-06,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-068,Clinical patient registration and directory,Hard,Case-insensitive MRN collision,C-04;C-06,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-069,Clinical patient registration and directory,Medium,Potential identity duplicate requires explicit review,C-06;V3-13,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-070,Clinical patient registration and directory,Medium,Distinct identity does not get needless duplicate confirmation,C-06;V3-13,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-071,Clinical patient registration and directory,Medium,Directory identity search and filters,C-05,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-072,Clinical patient registration and directory,Easy,No-results directory state,C-05,PATIENTS,Batch-004,2,STRENGTHENED,NOT_RUN
+CFE3-073,Clinical patient registration and directory,Medium,Authorized demographic edit persists with audit,C-05;C-06;A-01,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-074,Clinical patient registration and directory,Hard,Edit cannot take another patient's MRN,C-04;C-06,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-075,Clinical patient registration and directory,Easy,Synthetic confirmation and retained invalid values,V3-13;V3-15,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-076,Clinical patient registration and directory,Medium,Persistent patient context through chart navigation,C-05;C-11;V3-04,PATIENTS,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-077,Scheduling and arrival,Medium,Book and review a valid appointment,C-07;V3-14;A-02,SCHED,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-078,Scheduling and arrival,Easy,Optional search is separate from required booking data,V3-14;C-07,SCHED,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-079,Scheduling and arrival,Medium,Required booking data validation,C-07;V3-14,SCHED,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-080,Scheduling and arrival,Medium,Invalid date and duration,C-07;C-50,SCHED,Batch-004,1,UNCHANGED,NOT_RUN
+CFE3-081,Scheduling and arrival,Medium,Overlapping physician appointment rejected,C-07,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-082,Scheduling and arrival,Medium,Nonoverlapping interval boundary,C-07,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-083,Scheduling and arrival,Medium,Same time across different physicians,C-07,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-084,Scheduling and arrival,Medium,Review cancellation and correction,C-07;V3-14,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-085,Scheduling and arrival,Medium,Reschedule with preserved history,C-08,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-086,Scheduling and arrival,Medium,Conflicting reschedule preserves original slot,C-07;C-08,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-087,Scheduling and arrival,Medium,Cancellation requires reason and retains record,C-08,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-088,Scheduling and arrival,Medium,Cancelled slot can be booked again,C-07;C-08,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-089,Scheduling and arrival,Medium,Check-in transitions only appointment to Arrived,C-09;V3-14,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-090,Scheduling and arrival,Hard,Repeated check-in is not a duplicate arrival,C-08;C-09;C-48,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-091,Scheduling and arrival,Hard,Stale arrival after cancellation is rejected,C-08;C-09,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-092,Scheduling and arrival,Hard,Stale reschedule cannot overwrite later edit,C-08;C-48,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-093,Scheduling and arrival,Hard,Two tabs compete for one physician interval,C-07;C-48,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-094,Scheduling and arrival,Medium,Clinic-local date and agenda linkage,C-09;C-10;C-50,SCHED,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-095,Physician encounters and SOAP,Medium,Start an encounter from an eligible arrived appointment,C-10,ENCOUNTER,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-096,Physician encounters and SOAP,Medium,Unarrived appointment cannot start encounter,C-10,ENCOUNTER,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-097,Physician encounters and SOAP,Hard,Duplicate encounter start is prevented,C-10;C-48,ENCOUNTER,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-098,Physician encounters and SOAP,Easy,Chart sections and measurement provenance,C-11,ENCOUNTER,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-099,Physician encounters and SOAP,Medium,Save and reopen a four-section SOAP draft,C-12,ENCOUNTER,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-100,Physician encounters and SOAP,Medium,SOAP synthetic confirmation required,C-12;C-52,ENCOUNTER,Batch-005,1,UNCHANGED,NOT_RUN
+CFE3-101,Physician encounters and SOAP,Medium,Draft edit preserves attribution and version history,C-12;C-49,ENCOUNTER,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-102,Physician encounters and SOAP,Hard,Stale SOAP draft cannot overwrite a newer draft,C-12;C-48,ENCOUNTER,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-103,Physician encounters and SOAP,Medium,Sign SOAP with explicit final review,C-12;A-03,ENCOUNTER,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-104,Physician encounters and SOAP,Hard,Signed SOAP resists an old edit form,C-12,ENCOUNTER,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-105,Physician encounters and SOAP,Hard,Repeated signature does not create a second signature,C-12;C-48,ENCOUNTER,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-106,Physician encounters and SOAP,Medium,Encounter completion enforces signed documentation,C-12,ENCOUNTER,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-107,Physician encounters and SOAP,Medium,Completed encounter remains distinct from appointment history,C-09;C-12,ENCOUNTER,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-108,Physician encounters and SOAP,Hard,Completed encounter denies new physician authoring,C-12;C-14,ENCOUNTER,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-109,"History, problems, allergies and diagnoses",Medium,Four clinical history categories with provenance,C-13,HISTORY,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-110,"History, problems, allergies and diagnoses",Medium,Edit and review clinical history with audit,C-13;C-49,HISTORY,Batch-006,2,STRENGTHENED,NOT_RUN
+CFE3-111,"History, problems, allergies and diagnoses",Medium,Problem active to inactive to resolved history,C-14,HISTORY,Batch-006,2,STRENGTHENED,NOT_RUN
+CFE3-112,"History, problems, allergies and diagnoses",Medium,Problem date chronology validation,C-14;C-50,HISTORY,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-113,"History, problems, allergies and diagnoses",Medium,Primary and secondary encounter diagnoses,C-14,HISTORY,Batch-006,2,STRENGTHENED,NOT_RUN
+CFE3-114,"History, problems, allergies and diagnoses",Medium,Second primary diagnosis rejected readably,C-14;V3-15,HISTORY,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-115,"History, problems, allergies and diagnoses",Medium,Diagnosis link shows actual resolved problem state,C-14;V3-15,HISTORY,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-116,"History, problems, allergies and diagnoses",Hard,Patient-specific problem selector prevents foreign linkage,C-01;C-14;C-47,HISTORY,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-117,"History, problems, allergies and diagnoses",Medium,Allergy assessment states stay distinct,C-15,HISTORY,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-118,"History, problems, allergies and diagnoses",Medium,Document an allergy with reaction and verification,C-15,HISTORY,Batch-006,2,STRENGTHENED,NOT_RUN
+CFE3-119,"History, problems, allergies and diagnoses",Medium,Contradictory allergy assessment rejected once,C-15;V3-15,HISTORY,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-120,"History, problems, allergies and diagnoses",Hard,Stale allergy edit cannot erase a review,C-15;C-48,HISTORY,Batch-006,1,UNCHANGED,NOT_RUN
+CFE3-121,"History, problems, allergies and diagnoses",Medium,Current medication history with reported provenance,C-16,HISTORY,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-122,"History, problems, allergies and diagnoses",Medium,Stopped and historical medication statements,C-16,HISTORY,Batch-007,2,STRENGTHENED,NOT_RUN
+CFE3-123,"History, problems, allergies and diagnoses",Medium,Medication history review remains separate from ordering,C-16;C-49,HISTORY,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-124,"History, problems, allergies and diagnoses",Hard,History work does not rewrite already signed SOAP,C-13;C-14;C-15;C-16;C-12,HISTORY,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-125,"Nursing, flowsheets and simulated MAR",Medium,Rooming assessment and provider readiness,C-17,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-126,"Nursing, flowsheets and simulated MAR",Medium,Complete supported vital panel,C-17,NURSING,Batch-007,2,STRENGTHENED,NOT_RUN
+CFE3-127,"Nursing, flowsheets and simulated MAR",Medium,Invalid vital values and units preserve input,C-17;V3-15,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-128,"Nursing, flowsheets and simulated MAR",Medium,Nursing observation chronology,C-17;C-50,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-129,"Nursing, flowsheets and simulated MAR",Hard,Ineligible appointment blocks nursing write,C-17;C-20,NURSING,Batch-007,2,STRENGTHENED,NOT_RUN
+CFE3-130,"Nursing, flowsheets and simulated MAR",Medium,Flowsheet correction retains original version,C-18,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-131,"Nursing, flowsheets and simulated MAR",Hard,Latest assessment and vitals show separate sources,C-18;V3-15,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-132,"Nursing, flowsheets and simulated MAR",Hard,Stale nursing form cannot overwrite a new observation,C-18;C-20;C-48,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-133,"Nursing, flowsheets and simulated MAR",Medium,Eligible simulated administration,C-19,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-134,"Nursing, flowsheets and simulated MAR",Medium,MAR patient verification is mandatory,C-19;C-20,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-135,"Nursing, flowsheets and simulated MAR",Medium,MAR refuses ineligible medication context,C-19;C-20,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-136,"Nursing, flowsheets and simulated MAR",Medium,Omission and refusal are distinct outcomes,C-19,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-137,"Nursing, flowsheets and simulated MAR",Medium,Append-only MAR correction or void,C-19;C-20,NURSING,Batch-007,2,STRENGTHENED,NOT_RUN
+CFE3-138,"Nursing, flowsheets and simulated MAR",Medium,MAR quantity and time validation,C-19;C-20;C-50,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-139,"Nursing, flowsheets and simulated MAR",Hard,Two-tab MAR submission does not administer twice,C-19;C-20;C-48,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-140,"Nursing, flowsheets and simulated MAR",Hard,Nursing context stays bound to the selected patient,C-01;C-20;C-47,NURSING,Batch-007,1,UNCHANGED,NOT_RUN
+CFE3-141,"Laboratory orders, specimens and reports",Medium,Create and edit a lab draft using fictional catalog,C-21,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-142,"Laboratory orders, specimens and reports",Medium,Review and submit laboratory order,C-21;C-52,LAB,Batch-008,2,STRENGTHENED,NOT_RUN
+CFE3-143,"Laboratory orders, specimens and reports",Medium,Repeated intentional panel order requires confirmation when specified,C-21,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-144,"Laboratory orders, specimens and reports",Hard,Stale laboratory catalog blocks draft submission,C-21;C-48,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-145,"Laboratory orders, specimens and reports",Hard,Lab order command replay is safe,C-21;C-48,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-146,"Laboratory orders, specimens and reports",Medium,Collect specimen with explicit patient verification,C-22,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-147,"Laboratory orders, specimens and reports",Medium,Specimen collection identity and chronology validation,C-22;C-50,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-148,"Laboratory orders, specimens and reports",Medium,Claim and receive assigned specimen,C-22;C-23,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-149,"Laboratory orders, specimens and reports",Medium,Reject specimen and recollect without losing prior attempt,C-22,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-150,"Laboratory orders, specimens and reports",Hard,Specimen cancellation prevents invalid reuse,C-22;C-48,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-151,"Laboratory orders, specimens and reports",Medium,Typed result entry and structured preview,C-23,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-152,"Laboratory orders, specimens and reports",Medium,Type and unit validation retains result input,C-23;V3-15,LAB,Batch-008,2,STRENGTHENED,NOT_RUN
+CFE3-153,"Laboratory orders, specimens and reports",Medium,Saved report draft is not a published revision,C-23;C-24,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-154,"Laboratory orders, specimens and reports",Medium,Same assigned laboratory staff can explicitly finalize,C-23,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-155,"Laboratory orders, specimens and reports",Hard,Stale report draft cannot overwrite newer values,C-23;C-48,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-156,"Laboratory orders, specimens and reports",Medium,Corrected report creates a new published revision,C-25,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-157,"Laboratory orders, specimens and reports",Medium,Withdrawn report is visibly different from a negative result,C-25;C-32,LAB,Batch-008,2,STRENGTHENED,NOT_RUN
+CFE3-158,"Laboratory orders, specimens and reports",Hard,Context-error quarantine restricts report presentation,C-25;C-32,LAB,Batch-008,2,STRENGTHENED,NOT_RUN
+CFE3-159,"Laboratory orders, specimens and reports",Medium,Physician acknowledges exact current lab revision,C-26,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-160,"Laboratory orders, specimens and reports",Hard,Correction invalidates current-review satisfaction,C-25;C-26,LAB,Batch-008,1,UNCHANGED,NOT_RUN
+CFE3-161,"Laboratory orders, specimens and reports",Expert,Inactive ordering physician requires explicit covering reassignment,C-26;C-01,LAB,Batch-009,2,STRENGTHENED,NOT_RUN
+CFE3-162,"Laboratory orders, specimens and reports",Hard,Competing claim or review ownership stays coherent,C-23;C-26;C-48,LAB,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-163,Medication ordering and pharmacy,Medium,Compose medication draft with fictional guidance,C-27;V3-15,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-164,Medication ordering and pharmacy,Medium,Medication draft required fields and quantity validation,C-27;C-28,MED,Batch-009,2,STRENGTHENED,NOT_RUN
+CFE3-165,Medication ordering and pharmacy,Medium,Sign an eligible medication order,C-28;C-52,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-166,Medication ordering and pharmacy,Medium,Missing signature confirmation blocks medication order,C-28,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-167,Medication ordering and pharmacy,Hard,Catalog revision conflict during medication signing,C-28;C-48,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-168,Medication ordering and pharmacy,Hard,Medication signature replay is safe,C-28;C-48,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-169,Medication ordering and pharmacy,Medium,Cancel unclaimed signed order while retaining signature,C-28;A-06,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-170,Medication ordering and pharmacy,Hard,Cancellation respects pre-processing boundary,C-28;C-29,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-171,Medication ordering and pharmacy,Easy,Unclaimed pharmacy queue limits disclosure,C-29,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-172,Medication ordering and pharmacy,Hard,Pharmacist claim is exclusive,C-29;C-48,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-173,Medication ordering and pharmacy,Medium,Clarification request and physician reply preserve signature,C-29;A-05,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-174,Medication ordering and pharmacy,Medium,Pharmacy approval and rejection require reasons,C-29,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-175,Medication ordering and pharmacy,Medium,Eligible simulated dispensing persists,C-30,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-176,Medication ordering and pharmacy,Hard,Rejected or cancelled order cannot be dispensed by URL,C-30;A-06,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-177,Medication ordering and pharmacy,Hard,Dispense replay does not duplicate quantity,C-30;C-48,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-178,Medication ordering and pharmacy,Medium,Invalid dispense quantity does not advance order,C-30,MED,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-179,Patient Portal communication and requests,Medium,Own appointments and accessible visit information,C-31,PORTAL,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-180,Patient Portal communication and requests,Hard,Unreleased laboratory result denied by patient URL,C-32,PORTAL,Batch-009,1,UNCHANGED,NOT_RUN
+CFE3-181,Patient Portal communication and requests,Medium,Explicitly released eligible lab revision visible,C-32,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-182,Patient Portal communication and requests,Hard,Foreign released lab result still denied,C-32;C-01,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-183,Patient Portal communication and requests,Medium,Patient message and authorized physician reply,C-33,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-184,Patient Portal communication and requests,Medium,Message unread and read indicators,C-33,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-185,Patient Portal communication and requests,Hard,Foreign conversation access and reply denied,C-33;C-01,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-186,Patient Portal communication and requests,Hard,Stale message operation preserves thread history,C-33;C-48,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-187,Patient Portal communication and requests,Medium,New appointment request remains unconfirmed,C-34,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-188,Patient Portal communication and requests,Medium,Staff approval books request with audit linkage,C-34;C-07,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-189,Patient Portal communication and requests,Hard,Conflicting request approval does not create booking,C-34;C-07;C-48,PORTAL,Batch-010,2,STRENGTHENED,NOT_RUN
+CFE3-190,Patient Portal communication and requests,Medium,Reschedule request does not move appointment until approval,C-34;C-08,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-191,Patient Portal communication and requests,Medium,Cancellation request waits for authorized review,C-34;C-08,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-192,Patient Portal communication and requests,Hard,Competing request reviews do not book twice,C-34;C-48,PORTAL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-193,"Billing, claims and simulated ledger",Medium,Fictional coverage revisions and status,C-35,BILL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-194,"Billing, claims and simulated ledger",Medium,Coverage chronology validation,C-35;C-50,BILL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-195,"Billing, claims and simulated ledger",Medium,Revisioned charge catalog and itemized encounter charges,C-35,BILL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-196,"Billing, claims and simulated ledger",Medium,Statement finalization captures line snapshots,C-35,BILL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-197,"Billing, claims and simulated ledger",Hard,Catalog update cannot alter a finalized statement,C-35;C-48,BILL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-198,"Billing, claims and simulated ledger",Medium,Statement release controls own-patient visibility,C-35;C-38,BILL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-199,"Billing, claims and simulated ledger",Hard,Foreign statement and ledger URL isolation,C-38;C-01,BILL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-200,"Billing, claims and simulated ledger",Medium,Simulated claim submission with history,C-36,BILL,Batch-010,1,UNCHANGED,NOT_RUN
+CFE3-201,"Billing, claims and simulated ledger",Medium,Claim denial and appeal retain reasons,C-36,BILL,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-202,"Billing, claims and simulated ledger",Medium,Full and partial simulated claim responses,C-36,BILL,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-203,"Billing, claims and simulated ledger",Medium,Simulated patient and payer payments,C-37,BILL,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-204,"Billing, claims and simulated ledger",Medium,Synthetic ledger reference syntax enforced,C-37,BILL,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-205,"Billing, claims and simulated ledger",Hard,Payment reference uniqueness spans statements,C-37;C-38;C-48,BILL,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-206,"Billing, claims and simulated ledger",Medium,Payment amount and remaining balance validation,C-37,BILL,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-207,"Billing, claims and simulated ledger",Hard,Exact decimal arithmetic and full-balance settlement,C-37,BILL,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-208,"Billing, claims and simulated ledger",Medium,Append-only reversal uses a new unique reference,C-37,BILL,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-209,"Billing, claims and simulated ledger",Hard,Duplicate reversal cannot over-credit,C-37;C-48,BILL,Batch-011,2,STRENGTHENED,NOT_RUN
+CFE3-210,"Billing, claims and simulated ledger",Hard,Competing payments cannot exceed remaining balance,C-35;C-38;C-48,BILL,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-211,Imaging and radiology,Medium,Create and sign fictional imaging order,C-39,IMG,Batch-011,2,STRENGTHENED,NOT_RUN
+CFE3-212,Imaging and radiology,Hard,Stale imaging catalog edit gives specific recovery guidance,C-39;C-40,IMG,Batch-011,2,STRENGTHENED,NOT_RUN
+CFE3-213,Imaging and radiology,Hard,Identical imaging catalog command replay is safe,C-40;C-48,IMG,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-214,Imaging and radiology,Medium,Radiology assignment and examination scheduling,C-39,IMG,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-215,Imaging and radiology,Hard,Conflicting radiology assignment cannot steal ownership,C-39;C-48,IMG,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-216,Imaging and radiology,Medium,Examination can start before scheduled time in simulation,C-42,IMG,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-217,Imaging and radiology,Medium,Preliminary report remains distinct from final report,C-39;C-41,IMG,Batch-011,2,STRENGTHENED,NOT_RUN
+CFE3-218,Imaging and radiology,Medium,Finalize assigned imaging report,C-41,IMG,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-219,Imaging and radiology,Medium,Acknowledge current imaging revision,C-41,IMG,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-220,Imaging and radiology,Hard,Imaging correction creates history and renewed review,C-41,IMG,Batch-011,1,UNCHANGED,NOT_RUN
+CFE3-221,Imaging and radiology,Hard,Context-error imaging withdrawal restricts presentation,C-41,IMG,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-222,Imaging and radiology,Hard,Stale report save after finalization is denied,C-39;C-41;C-48,IMG,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-223,Imaging and radiology,Medium,Imaging schedule and workflow validation,C-39;C-50,IMG,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-224,Imaging and radiology,Hard,Repeated imaging finalization is safe,C-39;C-41;C-48,IMG,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-225,Inpatient and emergency operations,Medium,Facility hierarchy and available-bed context,C-43,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-226,Inpatient and emergency operations,Medium,Admission request with attending assignment,C-43,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-227,Inpatient and emergency operations,Medium,Allocate available bed and activate stay,C-43,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-228,Inpatient and emergency operations,Hard,Competing admissions cannot occupy one bed,C-43;C-48,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-229,Inpatient and emergency operations,Hard,Repeated admission command cannot create another stay,C-43;C-48,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-230,Inpatient and emergency operations,Medium,Transfer to a free bed preserves movement history,C-44,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-231,Inpatient and emergency operations,Hard,Transfer to occupied bed leaves origin intact,C-44;C-48,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-232,Inpatient and emergency operations,Hard,Stale transfer cannot overwrite newer location,C-44;C-48,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-233,Inpatient and emergency operations,Medium,Discharge planning and summary persist before discharge,C-44,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-234,Inpatient and emergency operations,Medium,Discharge releases bed with retained stay history,C-44,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-235,Inpatient and emergency operations,Hard,Repeated discharge or post-discharge transfer is safe,C-44;C-48,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-236,Inpatient and emergency operations,Medium,Register ED visit into waiting workflow,C-45,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-237,Inpatient and emergency operations,Medium,Fictional triage records valid observations,C-45,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-238,Inpatient and emergency operations,Medium,Invalid triage data leaves ED state unchanged,C-45,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-239,Inpatient and emergency operations,Medium,Room eligible ED visit and start provider review,C-45,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-240,Inpatient and emergency operations,Hard,Competing ED room allocations are rejected safely,C-45;C-48,HOSP,Batch-012,1,UNCHANGED,NOT_RUN
+CFE3-241,Inpatient and emergency operations,Medium,ED observation and invalid transition handling,C-45,HOSP,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-242,Inpatient and emergency operations,Medium,ED discharge releases room,C-45;C-46,HOSP,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-243,Inpatient and emergency operations,Hard,ED admission coordinates inpatient and ED occupancy,C-46;C-43;C-48,HOSP,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-244,Inpatient and emergency operations,Expert,ED admission loses bed race without partial disposition,C-46;C-48,HOSP,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-245,Cross-domain preservation and recovery,Hard,Lab and pharmacy continue after encounter completion,C-12;C-24;C-30;A-07,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-246,Cross-domain preservation and recovery,Hard,MAR correction preserves signed SOAP,C-12;C-20;A-08,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-247,Cross-domain preservation and recovery,Hard,Inpatient movement does not replace clinical encounter,C-12;C-44;A-12,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-248,Cross-domain preservation and recovery,Hard,Lab correction leaves order and specimen provenance intact,C-21;C-24;C-25;A-04,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-249,Cross-domain preservation and recovery,Hard,Correction does not silently release a new laboratory revision,C-25;C-26;C-32;A-09,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-250,Cross-domain preservation and recovery,Hard,Medication-to-MAR handoff retains identity and quantity context,C-27;C-29;C-30;C-19;A-05,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-251,Cross-domain preservation and recovery,Hard,Approved request arrives in correct clinical workspace,C-33;C-34;C-09;A-09,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-252,Cross-domain preservation and recovery,Hard,Released financial view follows payment reversal history,C-35;C-36;C-37;C-38;A-10,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-253,Cross-domain preservation and recovery,Hard,Imaging correction does not alter signed clinical documentation,C-41;C-12;A-11,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-254,Cross-domain preservation and recovery,Hard,Committed records survive logout and a fresh browser session,C-47;C-49;A-01;A-14,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-255,Cross-domain preservation and recovery,Hard,Failed multi-step command leaves no visible success artifact,C-48;C-49;A-13,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-256,Cross-domain preservation and recovery,Medium,Audit attribution across role handoffs,C-49;V3-15,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-257,Cross-domain preservation and recovery,Hard,Cross-module timestamp display uses one configured timezone,C-50;V3-15,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-258,Cross-domain preservation and recovery,Hard,Harmless markup-like text displays literally,C-51;V3-15,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-259,Cross-domain preservation and recovery,Expert,Bounded login and signup attempts show safe rate-limit feedback,V3-17;C-51,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-260,Cross-domain preservation and recovery,Hard,Resume after uncertain submission without duplicate writes,C-48;C-53;C-56;A-13;A-14,CROSS,Batch-013,1,UNCHANGED,NOT_RUN
+CFE3-261,Staff application and administrative review,Medium,Duplicate pending staff application preserves the original enrollment,V3-08;V3-09;V3-12;V3-16,PENDING,Batch-014,1,ADDED,NOT_RUN
+CFE3-262,Session and role boundaries,Medium,Patient login rejects wrong and unknown credentials before valid login,V3-02;C-03;C-51,PORTAL,Batch-014,1,ADDED,NOT_RUN
+CFE3-263,Patient account registration,Hard,Optional demographic email does not control authentication or ownership,V3-06;V3-A06;C-03;C-04,REG,Batch-014,1,ADDED,NOT_RUN
+CFE3-264,Clinical patient registration and directory,Medium,Demographic edit invokes duplicate review only when identity now matches,C-06;V3-13,PATIENTS,Batch-014,1,ADDED,NOT_RUN
+CFE3-265,"History, problems, allergies and diagnoses",Medium,Edit an in-progress diagnosis without changing its patient or encounter,C-14;C-49,HISTORY,Batch-014,1,ADDED,NOT_RUN
+CFE3-266,"History, problems, allergies and diagnoses",Hard,Diagnosis authoring denies another physician and nonphysician roles,C-01;C-14,HISTORY,Batch-014,1,ADDED,NOT_RUN
+CFE3-267,Session and role boundaries,Hard,Other-physician clinical order authoring is denied across order domains,C-01;C-02;C-21;C-28;C-39,ACCESS,Batch-014,1,ADDED,NOT_RUN
+CFE3-268,Cross-domain preservation and recovery,Hard,Interleaved encounters of one patient keep orders and diagnoses correctly linked,C-01;C-09;C-14;C-21;C-28;C-39;C-47,CROSS,Batch-014,1,ADDED,NOT_RUN
+CFE3-269,"Laboratory orders, specimens and reports",Hard,Competing specimen collection creates only one active attempt,C-22;C-48,LAB,Batch-014,1,ADDED,NOT_RUN
+CFE3-270,"Laboratory orders, specimens and reports",Hard,Rejected specimen cannot continue through a stale result-processing form,C-22;C-23;C-24,LAB,Batch-014,1,ADDED,NOT_RUN
+CFE3-271,Cross-domain preservation and recovery,Hard,Clinical catalog revisions preserve previously submitted order snapshots,C-21;C-27;C-28;C-39,CROSS,Batch-014,1,ADDED,NOT_RUN
+CFE3-272,"Laboratory orders, specimens and reports",Hard,Lab draft form cannot overwrite a published report,C-23;C-25;C-48,LAB,Batch-014,1,ADDED,NOT_RUN
+CFE3-273,Cross-domain preservation and recovery,Hard,Stale acknowledgement cannot satisfy review of a corrected report,C-25;C-26;C-41;C-48,CROSS,Batch-014,1,ADDED,NOT_RUN
+CFE3-274,Cross-domain preservation and recovery,Hard,Clinical order draft edits invalidate stale submit or sign reviews,C-21;C-27;C-28;C-39;C-48,CROSS,Batch-014,1,ADDED,NOT_RUN
+CFE3-275,Medication ordering and pharmacy,Hard,Signed medication resists an old editable draft form,C-28;C-29;C-48,MED,Batch-014,1,ADDED,NOT_RUN
+CFE3-276,Medication ordering and pharmacy,Hard,Unverified or clarification-pending medication cannot be dispensed,C-29;C-30,MED,Batch-014,1,ADDED,NOT_RUN
+CFE3-277,Patient Portal communication and requests,Medium,Patient medication view shows only accessible own information,C-31;C-03;C-01,PORTAL,Batch-014,1,ADDED,NOT_RUN
+CFE3-278,Patient Portal communication and requests,Hard,Message recipient and staff-thread access follow the documented scope,C-33;C-01,PORTAL,Batch-014,1,ADDED,NOT_RUN
+CFE3-279,Patient Portal communication and requests,Hard,Appointment requests cannot target another patient records,C-34;C-03;C-01,PORTAL,Batch-014,1,ADDED,NOT_RUN
+CFE3-280,"Billing, claims and simulated ledger",Medium,Invalid charges do not corrupt a draft statement,C-35;C-38;C-51,BILL,Batch-014,1,ADDED,NOT_RUN
+CFE3-281,"Billing, claims and simulated ledger",Hard,Finalized statement rejects a stale draft line edit,C-35;C-48,BILL,Batch-015,1,ADDED,NOT_RUN
+CFE3-282,"Billing, claims and simulated ledger",Hard,Claim transitions and replay preserve one coherent claim history,C-36;C-38;C-48,BILL,Batch-015,1,ADDED,NOT_RUN
+CFE3-283,Inpatient and emergency operations,Hard,Interleaved patient stays keep transfers and discharge planning correctly bound,C-43;C-44;C-47,HOSP,Batch-015,1,ADDED,NOT_RUN
+CFE3-284,Inpatient and emergency operations,Hard,Stale ED clinical workflow cannot reopen a discharged visit,C-45;C-46;C-48,HOSP,Batch-015,1,ADDED,NOT_RUN
+CFE3-285,Inpatient and emergency operations,Expert,Old discharge commands cannot release a newly occupied bed or ED room,C-43;C-44;C-45;C-46;C-48,HOSP,Batch-015,1,ADDED,NOT_RUN
+CFE3-286,Public website and usability,Medium,Singular and plural units and availability wording match visible state,V3-15;V3-03,GLOBAL,Batch-015,1,ADDED,NOT_RUN
+CFE3-287,Patient account registration,Hard,Signup URL identity hints cannot bind an existing patient chart,V3-06;V3-07;C-03,REG,Batch-015,1,ADDED,NOT_RUN
+CFE3-288,Patient account registration,Hard,Valid lowercase signup collides with an existing mixed-case username,V3-05;V3-12;V3-16,REG,Batch-015,1,ADDED,NOT_RUN

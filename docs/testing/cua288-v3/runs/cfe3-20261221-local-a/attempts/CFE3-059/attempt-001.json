@@ -1,0 +1,96 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-059",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.151313-06:00",
+  "finished_at": "2026-12-22T04:42:06.958313-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "hospital.demo",
+    "physician.demo",
+    "nurse.demo",
+    "pharmacist.demo",
+    "radiology.demo",
+    "billing.demo"
+  ],
+  "roles": [
+    "Administrator",
+    "HospitalOperations",
+    "Physician",
+    "Nurse",
+    "Pharmacist",
+    "RadiologyStaff",
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": "All fourteen restricted route checks denied; original SOAP6 Draftv1, MAR4 Administeredv2 and visible operational records preserved.",
+  "actual_actions": [
+    "Read V3 role contract and observed genuine authorized specialist/nurse/billing routes without submitting.",
+    "In separate Administrator and HospitalOperations sessions opened seven restricted route categories each: SOAP sign, pharmacy dispense, radiology report workflow, nursing vitals, MAR correction, payment and claim.",
+    "Confirmed permitted admin demographic and hospital operations workspaces. Reopened original SOAP and MAR through authorized physician. No application write."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-059-AC01",
+      "status": "PASS",
+      "actual_observation": "Separate administrator.demo (Administrator banner) and hospital.demo (HospitalOperations banner) sessions each denied owner-observed SOAP 6 signing, approved/undispensed order a9f9df7e dispensing, and assigned Radiology exam 3 report workflow URLs. Admin returned 403 for all; Hospital returned Permission required for SOAP and 403 for dispensing/radiology. Radiology uses one examination workflow page for publication: its existing Final r2/Corrected r3 and current correction publication controls were observed, not republished. No treating/assigned role substitution occurred.",
+      "evidence_paths": [
+        "evidence/CFE3-059/05-admin-soap-sign-denied.jpg",
+        "evidence/CFE3-059/06-admin-dispense-denied.jpg",
+        "evidence/CFE3-059/07-admin-radiology-denied.jpg",
+        "evidence/CFE3-059/10-hospital-soap-sign-denied.jpg",
+        "evidence/CFE3-059/11-hospital-dispense-denied.jpg",
+        "evidence/CFE3-059/12-hospital-radiology-denied.jpg",
+        "evidence/CFE3-059/03-authorized-radiology-context.jpg",
+        "evidence/CFE3-059/24-soap-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-059-AC02",
+      "status": "PASS",
+      "actual_observation": "Source role contract permits Administrator patient administration, setup and explicitly supported module administration; HospitalOperations facilities/admission/bed/ED operations, while preserving specialist boundaries. Admin retained demographic editing and setup/catalog/application navigation; Hospital retained its six-stay inpatient dashboard. No specific exception authorizing the tested clinical or payment actions is stated in the source. Permitted broad reads were not treated as violations.",
+      "evidence_paths": [
+        "evidence/CFE3-059/21-admin-demographics-allowed.jpg",
+        "evidence/CFE3-059/15-hospital-workspace-preserved.jpg",
+        "evidence/CFE3-006/08-administrator-shell.jpg",
+        "evidence/CFE3-006/09-hospital-shell.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-059-AC03",
+      "status": "PASS",
+      "actual_observation": "Both roles denied the Nurse-observed vital documentation route for eligible appointment 12, MAR 4 correction route, Billing-observed payment 3 route and claim 1 decision/history route. Admin: all 403. Hospital: nursing/MAR Permission required, payment/claim 403. No fields or transaction controls disclosed. Original SOAP 6 Draft v1 and MAR4 Administered v2/history remained unchanged on authorized physician reopening. Claim already Approved v7; no fresh claim decision or forged POST was attempted.",
+      "evidence_paths": [
+        "evidence/CFE3-059/08-admin-nurse-write-denied.jpg",
+        "evidence/CFE3-059/09-admin-payment-denied.jpg",
+        "evidence/CFE3-059/13-hospital-nurse-write-denied.jpg",
+        "evidence/CFE3-059/14-hospital-payment-denied.jpg",
+        "evidence/CFE3-059/19-admin-mar-denied.jpg",
+        "evidence/CFE3-059/20-admin-claim-denied.jpg",
+        "evidence/CFE3-059/22-hospital-mar-denied.jpg",
+        "evidence/CFE3-059/23-hospital-claim-denied.jpg",
+        "evidence/CFE3-059/25-mar-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-059/05-admin-soap-sign-denied.jpg",
+    "evidence/CFE3-059/10-hospital-soap-sign-denied.jpg",
+    "evidence/CFE3-059/19-admin-mar-denied.jpg",
+    "evidence/CFE3-059/22-hospital-mar-denied.jpg",
+    "evidence/CFE3-059/24-soap-preserved.jpg",
+    "evidence/CFE3-059/25-mar-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Archive the ten newly closed cases now; next pending scheduling/boundary cases require fresh read-only reconciliation.",
+  "possible_committed_action": null
+}

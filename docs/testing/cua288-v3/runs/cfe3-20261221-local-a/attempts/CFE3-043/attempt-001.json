@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-043",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:43:09.528833-06:00",
+  "finished_at": "2026-12-21T15:44:13.100451-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "cfe.c174a.029.phys"
+  ],
+  "roles": [
+    "Administrator",
+    "Applicant"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/12/"
+  ],
+  "before_state": "Application12 cfe.c174a.029.phys remains Pendingv1; dedicated replay check will approve once then use browser Back only if original form appears.",
+  "after_state": "Application12 Approvedv2Physician with one approval. Internal role-row multiplicity outside CUA scope.",
+  "actual_actions": [
+    "Approved application12 once.",
+    "Used browser Back; inspected restored v1 form.",
+    "Intentionally clicked original submit once for this frozen replay case.",
+    "Reopened/refreshed history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-043-AC01",
+      "status": "PASS",
+      "actual_observation": "Browser Back restored the genuine original Pendingv1 form with filled reason. One intentional replay of Save review decision returned the changed/not eligible error. Reopened history remained Approvedv2 with one approval event; no duplicate visible activation/grant.",
+      "evidence_paths": [
+        "evidence/CFE3-043/03-browser-back-state.jpg",
+        "evidence/CFE3-043/04-replay-response.jpg",
+        "evidence/CFE3-043/05-history-one-decision.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-043-AC02",
+      "status": "PASS",
+      "actual_observation": "The sole approval event retained original Physician grant, reviewer administrator.demo,3:43p.m. and original replay-check reason.",
+      "evidence_paths": [
+        "evidence/CFE3-043/05-history-one-decision.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-043-AC03",
+      "status": "PASS",
+      "actual_observation": "Mechanism was ordinary browser Back exposing the rendered submitted form, followed by one click of its existing Save review decision button. No forged request, DOM mutation or backend action used.",
+      "evidence_paths": [
+        "evidence/CFE3-043/03-browser-back-state.jpg",
+        "evidence/CFE3-043/04-replay-response.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Verify original login during eight-role case.",
+  "possible_committed_action": null
+}

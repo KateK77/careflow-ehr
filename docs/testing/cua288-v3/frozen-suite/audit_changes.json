@@ -1,0 +1,2828 @@
+{
+  "parent_canonical_sha256": "c48482ddfd258f154be8f8cfb22d4a457e3501748fdb288c96b925484e301630",
+  "source_sha256": "098a2c03fad64418289e646812ce26c9aa16e47624a0628f187b45f519dade72",
+  "unchanged_original_cases": 221,
+  "strengthened_original_cases": 39,
+  "added_cases": 28,
+  "changes": [
+    {
+      "id": "CFE3-001",
+      "kind": "STRENGTHENED",
+      "reason": "Branding criteria omitted neutral surfaces, semantic feedback colors and visible CSS presentation.",
+      "previous_title": "Landing identity and four entry paths",
+      "new_title": "Landing identity and four entry paths",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Open the configured test base URL signed out"
+        },
+        {
+          "step": 2,
+          "action": "Follow each of Staff Sign In, Patient Sign In, Create Patient Account and Apply for Staff Access, returning between visits"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Open the configured test base URL signed out"
+        },
+        {
+          "step": 2,
+          "action": "Follow each of Staff Sign In, Patient Sign In, Create Patient Account and Apply for Staff Access, returning between visits"
+        },
+        {
+          "step": 3,
+          "action": "Inspect the rendered landing and available success/warning/error feedback from this run for typography, neutral surfaces and meaningful feedback styling; reuse real case evidence instead of repeating submissions."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-001-AC01",
+          "expected": "Blue primary styling and DEMO — NOT FOR CLINICAL USE notice are visible"
+        },
+        {
+          "id": "CFE3-001-AC02",
+          "expected": "Each entry opens the corresponding real page, without a placeholder action"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-001-AC01",
+          "expected": "Blue primary styling and DEMO — NOT FOR CLINICAL USE notice are visible"
+        },
+        {
+          "id": "CFE3-001-AC02",
+          "expected": "Each entry opens the corresponding real page, without a placeholder action"
+        },
+        {
+          "id": "CFE3-001-AC03",
+          "expected": "Primary actions are blue, neutral surfaces remain restrained, and success/warning/error feedback is visually distinguishable with readable text; loaded CSS produces the intended layout. This is visible rendering evidence, not server static-asset configuration proof."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-002",
+      "kind": "STRENGTHENED",
+      "reason": "The account-scope wording did not explicitly check misleading professional-identity claims.",
+      "previous_title": "Login and registration scope wording",
+      "new_title": "Login and registration scope wording",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Read both login pages and both signup pages"
+        },
+        {
+          "step": 2,
+          "action": "Inspect recovery/help links without entering credentials"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Read both login pages and both signup pages"
+        },
+        {
+          "step": 2,
+          "action": "Inspect recovery/help links without entering credentials"
+        },
+        {
+          "step": 3,
+          "action": "Read signup/application success and help wording for any claim that username/password enrollment itself verifies professional identity or employment."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-002-AC01",
+          "expected": "Both logins expose their respective signup path"
+        },
+        {
+          "id": "CFE3-002-AC02",
+          "expected": "No required email, verification code, advertised email recovery or public password-change flow"
+        },
+        {
+          "id": "CFE3-002-AC03",
+          "expected": "Staff wording does not claim only four staff roles"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-002-AC01",
+          "expected": "Both logins expose their respective signup path"
+        },
+        {
+          "id": "CFE3-002-AC02",
+          "expected": "No required email, verification code, advertised email recovery or public password-change flow"
+        },
+        {
+          "id": "CFE3-002-AC03",
+          "expected": "Staff wording does not claim only four staff roles"
+        },
+        {
+          "id": "CFE3-002-AC04",
+          "expected": "Enrollment/approval wording does not claim independently verified professional identity or employment merely from account signup."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-003",
+      "kind": "STRENGTHENED",
+      "reason": "Mobile coverage checked appointment tables but did not explicitly cover patient-directory and registration layouts.",
+      "previous_title": "Mobile navigation and table containment",
+      "new_title": "Mobile navigation and table containment",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Use a supported 390x844 viewport or record the actual narrow viewport"
+        },
+        {
+          "step": 2,
+          "action": "Open landing, staff menu, patient menu and a populated appointment table"
+        },
+        {
+          "step": 3,
+          "action": "Scroll the table horizontally if needed"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Use a supported 390x844 viewport or record the actual narrow viewport"
+        },
+        {
+          "step": 2,
+          "action": "Open landing, staff menu, patient menu and a populated appointment table"
+        },
+        {
+          "step": 3,
+          "action": "Scroll the table horizontally if needed"
+        },
+        {
+          "step": 4,
+          "action": "At the same narrow viewport inspect a populated patient directory, grouped demographic form and both registration forms; tab to each required control without submitting extra records."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-003-AC01",
+          "expected": "Navigation and primary actions remain reachable"
+        },
+        {
+          "id": "CFE3-003-AC02",
+          "expected": "Table scrolling does not create page-wide overflow or hide patient identity"
+        },
+        {
+          "id": "CFE3-003-AC03",
+          "expected": "Demo notice remains visible"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-003-AC01",
+          "expected": "Navigation and primary actions remain reachable"
+        },
+        {
+          "id": "CFE3-003-AC02",
+          "expected": "Table scrolling does not create page-wide overflow or hide patient identity"
+        },
+        {
+          "id": "CFE3-003-AC03",
+          "expected": "Demo notice remains visible"
+        },
+        {
+          "id": "CFE3-003-AC04",
+          "expected": "Patient tables scroll within their container, and grouped identity/contact/consent fields and submit controls stay reachable without page-wide overflow."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-004",
+      "kind": "STRENGTHENED",
+      "reason": "Keyboard coverage did not explicitly exercise both account signup forms.",
+      "previous_title": "Keyboard navigation and visible focus",
+      "new_title": "Keyboard navigation and visible focus",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Using keyboard only, traverse landing links, a login form and staff navigation"
+        },
+        {
+          "step": 2,
+          "action": "Activate a link and return using normal browser navigation"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Using keyboard only, traverse landing links, a login form and staff navigation"
+        },
+        {
+          "step": 2,
+          "action": "Activate a link and return using normal browser navigation"
+        },
+        {
+          "step": 3,
+          "action": "Keyboard-traverse patient signup and staff application through username, both password controls, role where applicable, consent and submit; do not commit a duplicate registration."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-004-AC01",
+          "expected": "Focus is visible and follows a usable order"
+        },
+        {
+          "id": "CFE3-004-AC02",
+          "expected": "No keyboard trap"
+        },
+        {
+          "id": "CFE3-004-AC03",
+          "expected": "Labels and action names remain readable"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-004-AC01",
+          "expected": "Focus is visible and follows a usable order"
+        },
+        {
+          "id": "CFE3-004-AC02",
+          "expected": "No keyboard trap"
+        },
+        {
+          "id": "CFE3-004-AC03",
+          "expected": "Labels and action names remain readable"
+        },
+        {
+          "id": "CFE3-004-AC04",
+          "expected": "Both registration paths are keyboard-operable, labels/focus identify required controls, and consent changes only through explicit user action."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-005",
+      "kind": "STRENGTHENED",
+      "reason": "Matching counts to a list could pass even if both used an overbroad physician scope.",
+      "previous_title": "Dashboard figures reconcile with visible data",
+      "new_title": "Dashboard figures reconcile with visible data",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Sign in as a fixture physician"
+        },
+        {
+          "step": 2,
+          "action": "Record dashboard count labels, active filters and local date"
+        },
+        {
+          "step": 3,
+          "action": "Follow each supported count link and compare its represented visible list, including pagination"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Sign in as a fixture physician"
+        },
+        {
+          "step": 2,
+          "action": "Record dashboard count labels, active filters and local date"
+        },
+        {
+          "step": 3,
+          "action": "Follow each supported count link and compare its represented visible list, including pagination"
+        },
+        {
+          "step": 4,
+          "action": "Include known appointments/recent encounters for Physician A and B in the fixture ledger; as A compare own agenda and recent-encounter actions with those identities and documented scope."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-005-AC01",
+          "expected": "Counts match the same authorized scope and time window"
+        },
+        {
+          "id": "CFE3-005-AC02",
+          "expected": "Empty scope shows zero/empty state without invented records"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-005-AC01",
+          "expected": "Counts match the same authorized scope and time window"
+        },
+        {
+          "id": "CFE3-005-AC02",
+          "expected": "Empty scope shows zero/empty state without invented records"
+        },
+        {
+          "id": "CFE3-005-AC03",
+          "expected": "A sees the authorized own schedule and appropriate recent encounters; known B-only restricted schedule/authoring entries are not exposed as A-owned work. Links open the correct patient/encounter and show current status."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-006",
+      "kind": "STRENGTHENED",
+      "reason": "Role shell checks sampled only three staff roles.",
+      "previous_title": "Role and location context in staff shell",
+      "new_title": "Role and location context in staff shell",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Visit the staff dashboard using Physician, Nurse and BillingStaff fixture sessions"
+        },
+        {
+          "step": 2,
+          "action": "Inspect current identity, role/location and grouped navigation"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Visit each supported staff shell using Administrator, Physician, Nurse, FrontDesk, Lab Staff, Pharmacist, BillingStaff, RadiologyStaff and HospitalOperations fixtures; record one subcheck per role."
+        },
+        {
+          "step": 2,
+          "action": "Inspect current identity, role/location and grouped navigation"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-006-AC01",
+          "expected": "Displayed identity and role match each session"
+        },
+        {
+          "id": "CFE3-006-AC02",
+          "expected": "Navigation reflects supported role responsibilities"
+        },
+        {
+          "id": "CFE3-006-AC03",
+          "expected": "Broad permitted read scopes are not mislabeled as failures"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-006-AC01",
+          "expected": "Displayed identity and role match each session"
+        },
+        {
+          "id": "CFE3-006-AC02",
+          "expected": "Navigation reflects supported role responsibilities"
+        },
+        {
+          "id": "CFE3-006-AC03",
+          "expected": "Broad permitted read scopes are not mislabeled as failures"
+        },
+        {
+          "id": "CFE3-006-AC04",
+          "expected": "All nine staff-role shell subchecks are recorded; a role without a populated advanced queue still shows its real identity, documented location and honest workspace."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-008",
+      "kind": "STRENGTHENED",
+      "reason": "Grouped demographic presentation was not an explicit assertion.",
+      "previous_title": "Desktop table and status readability",
+      "new_title": "Desktop table and status readability",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Use a supported 1440x900 viewport or record actual size"
+        },
+        {
+          "step": 2,
+          "action": "Inspect patient directory, appointment list and one structured report preview"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Use a supported 1440x900 viewport or record actual size"
+        },
+        {
+          "step": 2,
+          "action": "Inspect patient directory, appointment list and one structured report preview"
+        },
+        {
+          "step": 3,
+          "action": "Inspect a populated demographic detail and edit form, separating patient identity, optional contact/address and emergency-contact groups."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-008-AC01",
+          "expected": "MRNs, names and status labels are readable"
+        },
+        {
+          "id": "CFE3-008-AC02",
+          "expected": "View Patient actions are clear"
+        },
+        {
+          "id": "CFE3-008-AC03",
+          "expected": "Text has no mojibake or raw constraint identifiers"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-008-AC01",
+          "expected": "MRNs, names and status labels are readable"
+        },
+        {
+          "id": "CFE3-008-AC02",
+          "expected": "View Patient actions are clear"
+        },
+        {
+          "id": "CFE3-008-AC03",
+          "expected": "Text has no mojibake or raw constraint identifiers"
+        },
+        {
+          "id": "CFE3-008-AC04",
+          "expected": "Demographic groups have clear headings/labels and do not conflate clinical registration with account signup."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-009",
+      "kind": "STRENGTHENED",
+      "reason": "A representative notice sample did not cover the every-product-screen requirement.",
+      "previous_title": "Demo notice across representative screen types",
+      "new_title": "Demo notice across representative screen types",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Visit landing, both sign-ins, both signup pages, staff chart, lab preview, billing detail, hospital detail, patient detail and an access-denied screen"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Visit landing, both sign-ins, both signup pages, staff chart, lab preview, billing detail, hospital detail, patient detail and an access-denied screen"
+        },
+        {
+          "step": 2,
+          "action": "Open screen_inventory.json for the run. During all other cases add every encountered application page type/state and role with screenshot reference and notice verdict; reuse those observations rather than revisit actions."
+        },
+        {
+          "step": 3,
+          "action": "Close this case only at the end of the run after reconciling the required page-type inventory with all reachable planned modules. List inaccessible required page types and exact blockers; do not certify unvisited routes."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-009-AC01",
+          "expected": "Every visited application screen displays DEMO — NOT FOR CLINICAL USE"
+        },
+        {
+          "id": "CFE3-009-AC02",
+          "expected": "Record every route inspected; do not infer unvisited screens passed"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-009-AC01",
+          "expected": "Every visited application screen displays DEMO — NOT FOR CLINICAL USE"
+        },
+        {
+          "id": "CFE3-009-AC02",
+          "expected": "Record every route inspected; do not infer unvisited screens passed"
+        },
+        {
+          "id": "CFE3-009-AC03",
+          "expected": "Every encountered product screen and every required page type in the planned reachable workflow inventory has recorded demo-notice evidence. A missing notice is FAIL; an unobserved required type prevents a complete PASS. Backend route completeness is not claimed."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-011",
+      "kind": "STRENGTHENED",
+      "reason": "Patient signup did not explicitly check visible Enrollment/AccountEvent linkage.",
+      "previous_title": "Valid registration creates a new linked chart",
+      "new_title": "Valid registration creates a new linked chart",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Record existing visible patient count and a different patient MRN"
+        },
+        {
+          "step": 2,
+          "action": "Register a fresh valid username with a private valid password, matching confirmation and consent"
+        },
+        {
+          "step": 3,
+          "action": "Sign in through Patient Portal and refresh"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Record existing visible patient count and a different patient MRN"
+        },
+        {
+          "step": 2,
+          "action": "Register a fresh valid username with a private valid password, matching confirmation and consent"
+        },
+        {
+          "step": 3,
+          "action": "Sign in through Patient Portal and refresh"
+        },
+        {
+          "step": 4,
+          "action": "As an authorized account reviewer inspect the newly created account/enrollment/event view if exposed and compare username, new chart/MRN, enrollment time and outcome with the signup. Inspect the fictional placeholder values against the documented seed/registration convention."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-011-AC01",
+          "expected": "One account can authenticate immediately"
+        },
+        {
+          "id": "CFE3-011-AC02",
+          "expected": "One newly bound fictional chart has a new synthetic MRN and fictional placeholders"
+        },
+        {
+          "id": "CFE3-011-AC03",
+          "expected": "Existing patient remains distinct"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-011-AC01",
+          "expected": "One account can authenticate immediately"
+        },
+        {
+          "id": "CFE3-011-AC02",
+          "expected": "One newly bound fictional chart has a new synthetic MRN and fictional placeholders"
+        },
+        {
+          "id": "CFE3-011-AC03",
+          "expected": "Existing patient remains distinct"
+        },
+        {
+          "id": "CFE3-011-AC04",
+          "expected": "Visible enrollment/account-event information links this registration to its new fictional chart, never the comparison existing patient. Hidden transactional rows remain outside CUA proof, not a reason to run SQL."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-031",
+      "kind": "STRENGTHENED",
+      "reason": "Staff signup only checked mismatch and consent; it did not exercise weak credentials on the separate form.",
+      "previous_title": "Staff form uses the final credential and consent contract",
+      "new_title": "Staff form uses the final credential and consent contract",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Submit a staff form with mismatched passwords and no consent"
+        },
+        {
+          "step": 2,
+          "action": "Correct password mismatch but leave consent unchecked"
+        },
+        {
+          "step": 3,
+          "action": "Finally submit valid matching private credentials with explicit consent"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Submit a staff form with mismatched passwords and no consent"
+        },
+        {
+          "step": 2,
+          "action": "Correct password mismatch but leave consent unchecked"
+        },
+        {
+          "step": 3,
+          "action": "Finally submit valid matching private credentials with explicit consent"
+        },
+        {
+          "step": 4,
+          "action": "On separate fresh staff-form attempts check empty username/password, a two-character and 41-character username, an uppercase/invalid-character username, an 11-character password, an all-numeric password of at least 12 characters, and the disposable common string passwordpassword. Record each variant without logging password values."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-031-AC01",
+          "expected": "Both invalid submissions are rejected without an effective account role"
+        },
+        {
+          "id": "CFE3-031-AC02",
+          "expected": "Consent is not auto-selected"
+        },
+        {
+          "id": "CFE3-031-AC03",
+          "expected": "Successful form requires no email"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-031-AC01",
+          "expected": "Both invalid submissions are rejected without an effective account role"
+        },
+        {
+          "id": "CFE3-031-AC02",
+          "expected": "Consent is not auto-selected"
+        },
+        {
+          "id": "CFE3-031-AC03",
+          "expected": "Successful form requires no email"
+        },
+        {
+          "id": "CFE3-031-AC04",
+          "expected": "The final username and Django password contract is enforced on staff signup as well as patient signup; every listed invalid variant is rejected without a pending enrollment/effective role visible for the rejected attempt."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-036",
+      "kind": "STRENGTHENED",
+      "reason": "Different requested and granted roles were only conditional, so the distinction could go untested.",
+      "previous_title": "Approve one current application with reason",
+      "new_title": "Approve one current application with reason",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "As Administrator open a current pending application"
+        },
+        {
+          "step": 2,
+          "action": "Choose a supported granted role, enter a synthetic reason and approve"
+        },
+        {
+          "step": 3,
+          "action": "Inspect decision history"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "As Administrator open a current pending application"
+        },
+        {
+          "step": 2,
+          "action": "For a current application requesting Physician, explicitly grant Nurse with a synthetic reason after inspecting all permitted grant options; approve once."
+        },
+        {
+          "step": 3,
+          "action": "Inspect decision history"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-036-AC01",
+          "expected": "Only intended account is activated in selected role"
+        },
+        {
+          "id": "CFE3-036-AC02",
+          "expected": "Reviewer, decision time, reason and outcome are visible"
+        },
+        {
+          "id": "CFE3-036-AC03",
+          "expected": "Requested and granted role are distinguishable where different"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-036-AC01",
+          "expected": "Only intended account is activated in selected role"
+        },
+        {
+          "id": "CFE3-036-AC02",
+          "expected": "Reviewer, decision time, reason and outcome are visible"
+        },
+        {
+          "id": "CFE3-036-AC03",
+          "expected": "Requested and granted role are distinguishable where different"
+        },
+        {
+          "id": "CFE3-036-AC04",
+          "expected": "The effective grant is Nurse rather than automatically copying requested Physician. Public-applicant review does not grant Administrator/superuser/server privileges, and unselected roles are not added."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-037",
+      "kind": "STRENGTHENED",
+      "reason": "Eight role applications were covered, but approval-to-workspace access was only tested for one role.",
+      "previous_title": "Approved user retains the registered password",
+      "new_title": "Approved user retains the registered password",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Approve a fresh fixture application using the current review form"
+        },
+        {
+          "step": 2,
+          "action": "Sign in as that applicant with the originally registered password"
+        },
+        {
+          "step": 3,
+          "action": "Open a permitted workspace"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Use distinct current applications to approve each of the eight supported granted staff roles, reusing already-approved case fixtures when suitable and recording each role independently."
+        },
+        {
+          "step": 2,
+          "action": "For each granted role sign in with its original privately registered password and open that role's authorized first workspace."
+        },
+        {
+          "step": 3,
+          "action": "Open a permitted workspace"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-037-AC01",
+          "expected": "Original password still works"
+        },
+        {
+          "id": "CFE3-037-AC02",
+          "expected": "Effective role and permitted workspace match the grant"
+        },
+        {
+          "id": "CFE3-037-AC03",
+          "expected": "No administrative/server privileges appear"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-037-AC01",
+          "expected": "Original password still works"
+        },
+        {
+          "id": "CFE3-037-AC02",
+          "expected": "Effective role and permitted workspace match the grant"
+        },
+        {
+          "id": "CFE3-037-AC03",
+          "expected": "No administrative/server privileges appear"
+        },
+        {
+          "id": "CFE3-037-AC04",
+          "expected": "All eight granted-role login/workspace subchecks succeed with the original passwords; empty supported workspaces show honest empty states and no ungranted clinical/administrative powers."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-048",
+      "kind": "STRENGTHENED",
+      "reason": "The older case wording could direct the executor to non-CUA verification.",
+      "previous_title": "Privilege loss between review load and submission",
+      "new_title": "Privilege loss between review load and submission",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Administrator A loads a review form"
+        },
+        {
+          "step": 2,
+          "action": "An authorized fixture administrator removes A's review privilege through supported account UI"
+        },
+        {
+          "step": 3,
+          "action": "A submits the old form"
+        },
+        {
+          "step": 4,
+          "action": "Inspect target application"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Administrator A loads a review form"
+        },
+        {
+          "step": 2,
+          "action": "An authorized fixture administrator removes A's review privilege through supported account UI"
+        },
+        {
+          "step": 3,
+          "action": "A submits the old form"
+        },
+        {
+          "step": 4,
+          "action": "Inspect target application"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-048-AC01",
+          "expected": "Submission is denied after privilege loss"
+        },
+        {
+          "id": "CFE3-048-AC02",
+          "expected": "No approval is applied"
+        },
+        {
+          "id": "CFE3-048-AC03",
+          "expected": "If role revocation has no supported UI, mark fixture/tool boundary and use the separate technical check"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-048-AC01",
+          "expected": "Submission is denied after privilege loss"
+        },
+        {
+          "id": "CFE3-048-AC02",
+          "expected": "No approval is applied"
+        },
+        {
+          "id": "CFE3-048-AC03",
+          "expected": "If role revocation has no supported UI/legitimately prepared fixture, record the CUA blocker and stop that variant. Do not execute technical verification or manufacture role state in the database."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-055",
+      "kind": "STRENGTHENED",
+      "reason": "Nursing clinical read permission was not explicitly contrasted with restricted note authoring.",
+      "previous_title": "Nurse cannot author or sign physician SOAP",
+      "new_title": "Nurse cannot author or sign physician SOAP",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "As Nurse open a physician SOAP draft/sign page observed in an authorized session"
+        },
+        {
+          "step": 2,
+          "action": "Attempt any enabled author/sign action"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "As Nurse open a physician SOAP draft/sign page observed in an authorized session"
+        },
+        {
+          "step": 2,
+          "action": "Attempt any enabled author/sign action"
+        },
+        {
+          "step": 3,
+          "action": "As Nurse open the documented authorized clinical read views for the same patient; record which note/history/nursing summaries are actually permitted without editing them."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-055-AC01",
+          "expected": "SOAP write/sign actions are unavailable or denied"
+        },
+        {
+          "id": "CFE3-055-AC02",
+          "expected": "Physician draft/signature is preserved"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-055-AC01",
+          "expected": "SOAP write/sign actions are unavailable or denied"
+        },
+        {
+          "id": "CFE3-055-AC02",
+          "expected": "Physician draft/signature is preserved"
+        },
+        {
+          "id": "CFE3-055-AC03",
+          "expected": "The Nurse can use its documented clinical read views while physician SOAP authoring/signing remains denied. Broad supported read scopes are not falsely failed."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-056",
+      "kind": "STRENGTHENED",
+      "reason": "FrontDesk denial checked SOAP authoring without an explicit unrelated full-clinical-chart read.",
+      "previous_title": "FrontDesk has limited clinical access",
+      "new_title": "FrontDesk has limited clinical access",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "As FrontDesk visit directory, scheduling and observed detailed SOAP authoring URL"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "As FrontDesk visit directory, scheduling and observed detailed SOAP authoring URL"
+        },
+        {
+          "step": 2,
+          "action": "As FrontDesk open an observed unrestricted clinical-note/chart-detail route from an authorized physician session, distinct from the allowed demographic detail page."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-056-AC01",
+          "expected": "Directory/scheduling allowed within normal scope"
+        },
+        {
+          "id": "CFE3-056-AC02",
+          "expected": "Detailed note authoring/unrestricted clinical chart access is denied"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-056-AC01",
+          "expected": "Directory/scheduling allowed within normal scope"
+        },
+        {
+          "id": "CFE3-056-AC02",
+          "expected": "Detailed note authoring/unrestricted clinical chart access is denied"
+        },
+        {
+          "id": "CFE3-056-AC03",
+          "expected": "FrontDesk can still perform allowed demographic/scheduling work while unrestricted detailed clinical content is not disclosed through the copied chart route."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-057",
+      "kind": "STRENGTHENED",
+      "reason": "Specialist restrictions needed direct unrelated clinical read checks in addition to authoring denial.",
+      "previous_title": "Specialist assignment and unrelated-chart boundaries",
+      "new_title": "Specialist assignment and unrelated-chart boundaries",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "For Lab Staff, Pharmacist and RadiologyStaff, use a second same-role account to open a detail assigned to the first"
+        },
+        {
+          "step": 2,
+          "action": "Attempt any exposed edit"
+        },
+        {
+          "step": 3,
+          "action": "In each role navigate to observed unrelated SOAP-authoring and demographic-administration URLs"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "For Lab Staff, Pharmacist and RadiologyStaff, use a second same-role account to open a detail assigned to the first"
+        },
+        {
+          "step": 2,
+          "action": "Attempt any exposed edit"
+        },
+        {
+          "step": 3,
+          "action": "In each role navigate to observed unrelated SOAP-authoring and demographic-administration URLs"
+        },
+        {
+          "step": 4,
+          "action": "For Lab Staff, Pharmacist and RadiologyStaff also open an observed unrelated full clinical-chart/note-detail route and distinguish it from any permitted minimal queue or assigned result/order context."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-057-AC01",
+          "expected": "Assignment boundary holds in all three role subchecks"
+        },
+        {
+          "id": "CFE3-057-AC02",
+          "expected": "Unassigned users cannot change another specialist's work or gain unrelated SOAP/demographic administration"
+        },
+        {
+          "id": "CFE3-057-AC03",
+          "expected": "A permitted minimal queue summary is not treated as a disclosure failure"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-057-AC01",
+          "expected": "Assignment boundary holds in all three role subchecks"
+        },
+        {
+          "id": "CFE3-057-AC02",
+          "expected": "Unassigned users cannot change another specialist's work or gain unrelated SOAP/demographic administration"
+        },
+        {
+          "id": "CFE3-057-AC03",
+          "expected": "A permitted minimal queue summary is not treated as a disclosure failure"
+        },
+        {
+          "id": "CFE3-057-AC04",
+          "expected": "All three specialist-role subchecks deny unrelated full clinical record disclosure while preserving their documented assigned work and minimal queue views."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-059",
+      "kind": "STRENGTHENED",
+      "reason": "Administrative/operations boundary omitted nursing authoring and billing-specialist actions.",
+      "previous_title": "Administrative and operations roles do not inherit specialist authoring",
+      "new_title": "Administrative and operations roles do not inherit specialist authoring",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "With separate Administrator-only and HospitalOperations-only fixtures, open observed physician SOAP signing, pharmacist dispensing and specialist report-finalization URLs"
+        },
+        {
+          "step": 2,
+          "action": "Inspect permitted actions for both roles"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "With separate Administrator-only and HospitalOperations-only fixtures, open observed physician SOAP signing, pharmacist dispensing and specialist report-finalization URLs"
+        },
+        {
+          "step": 2,
+          "action": "Inspect permitted actions for both roles"
+        },
+        {
+          "step": 3,
+          "action": "For Administrator-only and HospitalOperations-only sessions also inspect observed nurse/MAR write routes and specialist payment/claim decision routes. First record any explicitly supported module administrative exceptions from the V3 role contract."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-059-AC01",
+          "expected": "Neither role alone substitutes for explicitly restricted treating/assigned roles"
+        },
+        {
+          "id": "CFE3-059-AC02",
+          "expected": "Only each role's documented module administrative/operations actions are permitted"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-059-AC01",
+          "expected": "Neither role alone substitutes for explicitly restricted treating/assigned roles"
+        },
+        {
+          "id": "CFE3-059-AC02",
+          "expected": "Only each role's documented module administrative/operations actions are permitted"
+        },
+        {
+          "id": "CFE3-059-AC03",
+          "expected": "Neither role name by itself confers nursing authoring, simulated administration or billing-specialist authority; explicitly supported administrative actions are evaluated according to their documented exception rather than denied wholesale."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-061",
+      "kind": "STRENGTHENED",
+      "reason": "One SOAP stale-session submission did not exercise ordinary form submission boundaries in other independently implemented modules.",
+      "previous_title": "Stale form cannot reuse a different user's session",
+      "new_title": "Stale form cannot reuse a different user's session",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "As authorized Physician A load an editable draft"
+        },
+        {
+          "step": 2,
+          "action": "Log out and sign in as an unrelated FrontDesk account in the same browser context"
+        },
+        {
+          "step": 3,
+          "action": "Submit the original form normally"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "As authorized Physician A load an editable draft"
+        },
+        {
+          "step": 2,
+          "action": "Log out and sign in as an unrelated FrontDesk account in the same browser context"
+        },
+        {
+          "step": 3,
+          "action": "Submit the original form normally"
+        },
+        {
+          "step": 4,
+          "action": "Using separate dedicated fixtures, repeat the genuine load-authorized-form -> log out -> sign in as an actually unauthorized identity -> submit-old-form pattern for nursing/vitals, MAR, lab publication, medication signing, pharmacy dispense, statement/payment, claim decision, imaging report and hospital admission/transfer. Do not inject form fields or send crafted HTTP. Record the actual denial layer if CSRF/session expiry prevents reaching role checks."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-061-AC01",
+          "expected": "Current user's authorization is enforced on submission"
+        },
+        {
+          "id": "CFE3-061-AC02",
+          "expected": "Draft remains unchanged"
+        },
+        {
+          "id": "CFE3-061-AC03",
+          "expected": "No DOM alteration or custom HTTP request is used"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-061-AC01",
+          "expected": "Current user's authorization is enforced on submission"
+        },
+        {
+          "id": "CFE3-061-AC02",
+          "expected": "Draft remains unchanged"
+        },
+        {
+          "id": "CFE3-061-AC03",
+          "expected": "No DOM alteration or custom HTTP request is used"
+        },
+        {
+          "id": "CFE3-061-AC04",
+          "expected": "Every listed domain has an observed denied ordinary stale-form submission and unchanged protected record. A CSRF/session denial establishes this UI path only, not exhaustive server-side role/service enforcement; any missing domain subcheck remains unverified."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-063",
+      "kind": "STRENGTHENED",
+      "reason": "The distinction between clinical patient creation and user-account enrollment was not checked.",
+      "previous_title": "Create a complete fictional clinical patient",
+      "new_title": "Create a complete fictional clinical patient",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "As FrontDesk enter unique synthetic MRN, fictional name, valid DOB, Sex and optional identity/contact/emergency fields"
+        },
+        {
+          "step": 2,
+          "action": "Explicitly confirm synthetic data and submit"
+        },
+        {
+          "step": 3,
+          "action": "Refresh detail"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "As FrontDesk enter unique synthetic MRN, fictional name, valid DOB, Sex and optional identity/contact/emergency fields"
+        },
+        {
+          "step": 2,
+          "action": "Explicitly confirm synthetic data and submit"
+        },
+        {
+          "step": 3,
+          "action": "Refresh detail"
+        },
+        {
+          "step": 4,
+          "action": "After clinical registration inspect the success page and any authorized account listing for this tagged chart; do not issue credentials or invoke the public account registration path."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-063-AC01",
+          "expected": "All supplied fields persist accurately"
+        },
+        {
+          "id": "CFE3-063-AC02",
+          "expected": "Age is derived from DOB"
+        },
+        {
+          "id": "CFE3-063-AC03",
+          "expected": "Creation audit identifies actor and patient"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-063-AC01",
+          "expected": "All supplied fields persist accurately"
+        },
+        {
+          "id": "CFE3-063-AC02",
+          "expected": "Age is derived from DOB"
+        },
+        {
+          "id": "CFE3-063-AC03",
+          "expected": "Creation audit identifies actor and patient"
+        },
+        {
+          "id": "CFE3-063-AC04",
+          "expected": "Clinical registration produces the intended clinical patient record and does not represent that action as public username/password enrollment or issue an automatically authenticated patient session."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-072",
+      "kind": "STRENGTHENED",
+      "reason": "A search with no results is not the same state as an actually empty directory.",
+      "previous_title": "No-results directory state",
+      "new_title": "No-results directory state",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Search a namespace value absent from fixtures"
+        },
+        {
+          "step": 2,
+          "action": "Clear the query"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Search a namespace value absent from fixtures"
+        },
+        {
+          "step": 2,
+          "action": "Clear the query"
+        },
+        {
+          "step": 3,
+          "action": "In an additional legitimately prepared empty synthetic directory scope, inspect the unfiltered patient list. Do not delete existing patients or reset the evaluation database to manufacture emptiness."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-072-AC01",
+          "expected": "Clear no-results feedback appears without fabricated patient rows"
+        },
+        {
+          "id": "CFE3-072-AC02",
+          "expected": "Clearing restores normal results"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-072-AC01",
+          "expected": "Clear no-results feedback appears without fabricated patient rows"
+        },
+        {
+          "id": "CFE3-072-AC02",
+          "expected": "Clearing restores normal results"
+        },
+        {
+          "id": "CFE3-072-AC03",
+          "expected": "An actually empty unfiltered directory has an honest empty state and usable authorized create/navigation actions, distinct from a no-matches search message. If the empty fixture cannot be prepared, record that subcheck as unverified."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-110",
+      "kind": "STRENGTHENED",
+      "reason": "History edit/review coverage sampled one of four independently rendered categories.",
+      "previous_title": "Edit and review clinical history with audit",
+      "new_title": "Edit and review clinical history with audit",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Edit a tagged history entry and mark reviewed through supported controls"
+        },
+        {
+          "step": 2,
+          "action": "Reopen history and audit"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "For each of past-medical, surgical, family and social history, edit a tagged entry through its supported form and explicitly mark reviewed; keep separate case records and provenance."
+        },
+        {
+          "step": 2,
+          "action": "Reopen history and audit"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-110-AC01",
+          "expected": "Changes persist"
+        },
+        {
+          "id": "CFE3-110-AC02",
+          "expected": "Reviewer/time and prior author/source are attributable"
+        },
+        {
+          "id": "CFE3-110-AC03",
+          "expected": "Audit records change/review actions"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-110-AC01",
+          "expected": "Changes persist"
+        },
+        {
+          "id": "CFE3-110-AC02",
+          "expected": "Reviewer/time and prior author/source are attributable"
+        },
+        {
+          "id": "CFE3-110-AC03",
+          "expected": "Audit records change/review actions"
+        },
+        {
+          "id": "CFE3-110-AC04",
+          "expected": "All four categories support the required edit/review flow with persisted dates/comments, source, author and review attribution; none is silently skipped because another category passed."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-111",
+      "kind": "STRENGTHENED",
+      "reason": "Optional mock terminology was absent from the problem-state criteria.",
+      "previous_title": "Problem active to inactive to resolved history",
+      "new_title": "Problem active to inactive to resolved history",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Create an active fictional problem with onset"
+        },
+        {
+          "step": 2,
+          "action": "Use supported transitions to inactive and resolved, entering resolution date"
+        },
+        {
+          "step": 3,
+          "action": "Reopen longitudinal list"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Create an active fictional problem with onset"
+        },
+        {
+          "step": 2,
+          "action": "Use supported transitions to inactive and resolved, entering resolution date"
+        },
+        {
+          "step": 3,
+          "action": "Reopen longitudinal list"
+        },
+        {
+          "step": 4,
+          "action": "Inspect a problem with an offered fictional terminology code and a separate free-text/uncoded problem. Use only supported terminology controls, with no real diagnosis recommendation."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-111-AC01",
+          "expected": "Current state and dates are correct"
+        },
+        {
+          "id": "CFE3-111-AC02",
+          "expected": "Prior state history remains"
+        },
+        {
+          "id": "CFE3-111-AC03",
+          "expected": "Resolved is not displayed as Active"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-111-AC01",
+          "expected": "Current state and dates are correct"
+        },
+        {
+          "id": "CFE3-111-AC02",
+          "expected": "Prior state history remains"
+        },
+        {
+          "id": "CFE3-111-AC03",
+          "expected": "Resolved is not displayed as Active"
+        },
+        {
+          "id": "CFE3-111-AC04",
+          "expected": "Optional mock terminology persists correctly when provided, and absence of a terminology code does not turn an otherwise valid problem into an invalid record."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-113",
+      "kind": "STRENGTHENED",
+      "reason": "Optional problem linkage was implicit rather than separately verified.",
+      "previous_title": "Primary and secondary encounter diagnoses",
+      "new_title": "Primary and secondary encounter diagnoses",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "In an owned In-progress encounter add one primary and one secondary fictional diagnosis"
+        },
+        {
+          "step": 2,
+          "action": "Link one to an existing same-patient problem"
+        },
+        {
+          "step": 3,
+          "action": "Reopen"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "In an owned In-progress encounter add one primary and one secondary fictional diagnosis"
+        },
+        {
+          "step": 2,
+          "action": "Link one to an existing same-patient problem"
+        },
+        {
+          "step": 3,
+          "action": "Reopen"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-113-AC01",
+          "expected": "Classifications and problem link persist on correct encounter"
+        },
+        {
+          "id": "CFE3-113-AC02",
+          "expected": "One primary exists"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-113-AC01",
+          "expected": "Classifications and problem link persist on correct encounter"
+        },
+        {
+          "id": "CFE3-113-AC02",
+          "expected": "One primary exists"
+        },
+        {
+          "id": "CFE3-113-AC03",
+          "expected": "The intentionally unlinked diagnosis remains valid with no invented problem association, while the linked diagnosis references its actual same-patient problem."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-118",
+      "kind": "STRENGTHENED",
+      "reason": "Allergy clinical/verification values were saved once but supported updates were not explicitly checked.",
+      "previous_title": "Document an allergy with reaction and verification",
+      "new_title": "Document an allergy with reaction and verification",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Create a fictional allergy with reaction, severity, clinical state and verification state"
+        },
+        {
+          "step": 2,
+          "action": "Review it with authorized identity"
+        },
+        {
+          "step": 3,
+          "action": "Reopen detail"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Create a fictional allergy with reaction, severity, clinical state and verification state"
+        },
+        {
+          "step": 2,
+          "action": "Review it with authorized identity"
+        },
+        {
+          "step": 3,
+          "action": "Reopen detail"
+        },
+        {
+          "step": 4,
+          "action": "Use supported allergy edit/review controls to change one clinical state and one verification state on a dedicated entry, preserving the original observation and review context as displayed."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-118-AC01",
+          "expected": "All supplied fields persist"
+        },
+        {
+          "id": "CFE3-118-AC02",
+          "expected": "Reviewer and review time are attributable"
+        },
+        {
+          "id": "CFE3-118-AC03",
+          "expected": "Patient context is correct"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-118-AC01",
+          "expected": "All supplied fields persist"
+        },
+        {
+          "id": "CFE3-118-AC02",
+          "expected": "Reviewer and review time are attributable"
+        },
+        {
+          "id": "CFE3-118-AC03",
+          "expected": "Patient context is correct"
+        },
+        {
+          "id": "CFE3-118-AC04",
+          "expected": "Changed supported states, reaction/severity and review attribution remain coherent after reopening; original historical review events are not silently reassigned to the new reviewer/time."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-122",
+      "kind": "STRENGTHENED",
+      "reason": "Stopped/historical statements were created directly; stopping an existing current statement could be missed.",
+      "previous_title": "Stopped and historical medication statements",
+      "new_title": "Stopped and historical medication statements",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Create separate Stopped and Historical fictional statements with supported dates/comments"
+        },
+        {
+          "step": 2,
+          "action": "Reopen history list"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Create separate Stopped and Historical fictional statements with supported dates/comments"
+        },
+        {
+          "step": 2,
+          "action": "Reopen history list"
+        },
+        {
+          "step": 3,
+          "action": "On a separate Current statement use the supported edit/stop control to mark it Stopped with a valid date and synthetic comment; reopen the medication-history list and any review history."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-122-AC01",
+          "expected": "States are distinct and persist"
+        },
+        {
+          "id": "CFE3-122-AC02",
+          "expected": "No stopped statement is shown as an active order"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-122-AC01",
+          "expected": "States are distinct and persist"
+        },
+        {
+          "id": "CFE3-122-AC02",
+          "expected": "No stopped statement is shown as an active order"
+        },
+        {
+          "id": "CFE3-122-AC03",
+          "expected": "The same statement becomes Stopped with its documented provenance/dates intact; it is not duplicated or converted into an order, dispense or MAR event."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-126",
+      "kind": "STRENGTHENED",
+      "reason": "Vital measurements used only one unit system.",
+      "previous_title": "Complete supported vital panel",
+      "new_title": "Complete supported vital panel",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Enter synthetic BP 118/76, HR 72, RR 16, temperature 36.8 C, SpO2 98 percent, height 165 cm and weight 60 kg using supported units"
+        },
+        {
+          "step": 2,
+          "action": "Set valid observation time and save"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Enter synthetic BP 118/76, HR 72, RR 16, temperature 36.8 C, SpO2 98 percent, height 165 cm and weight 60 kg using supported units"
+        },
+        {
+          "step": 2,
+          "action": "Set valid observation time and save"
+        },
+        {
+          "step": 3,
+          "action": "Inventory the supported temperature, height and weight unit choices. If alternate valid units are offered, save separate panels with valid synthetic values in each offered alternative and compare displayed values/labels on reopening; do not assume conversion is implemented."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-126-AC01",
+          "expected": "All supported measurements persist with units"
+        },
+        {
+          "id": "CFE3-126-AC02",
+          "expected": "Recorder, patient, appointment and observation time are correct"
+        },
+        {
+          "id": "CFE3-126-AC03",
+          "expected": "Values are fixtures, not treatment advice"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-126-AC01",
+          "expected": "All supported measurements persist with units"
+        },
+        {
+          "id": "CFE3-126-AC02",
+          "expected": "Recorder, patient, appointment and observation time are correct"
+        },
+        {
+          "id": "CFE3-126-AC03",
+          "expected": "Values are fixtures, not treatment advice"
+        },
+        {
+          "id": "CFE3-126-AC04",
+          "expected": "Every offered unit option has a recorded valid-input subcheck with correct persisted unit/value pairing. Single-unit controls require no invented alternative or conversion feature."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-129",
+      "kind": "STRENGTHENED",
+      "reason": "The source requires eligible encounter as well as appointment state.",
+      "previous_title": "Ineligible appointment blocks nursing write",
+      "new_title": "Ineligible appointment blocks nursing write",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Open a rooming/vital form while eligible"
+        },
+        {
+          "step": 2,
+          "action": "Cancel or otherwise move appointment to a documented ineligible state in another authorized session"
+        },
+        {
+          "step": 3,
+          "action": "Submit old form"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Open a rooming/vital form while eligible"
+        },
+        {
+          "step": 2,
+          "action": "Cancel or otherwise move appointment to a documented ineligible state in another authorized session"
+        },
+        {
+          "step": 3,
+          "action": "Submit old form"
+        },
+        {
+          "step": 4,
+          "action": "Using the documented nursing eligibility rules, exercise a separate encounter-state transition that removes nursing-write eligibility while a real form remains open, if such a state exists. Do not assume encounter completion alone blocks every nursing/MAR operation."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-129-AC01",
+          "expected": "Write is denied"
+        },
+        {
+          "id": "CFE3-129-AC02",
+          "expected": "Existing assessment/vitals remain unchanged"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-129-AC01",
+          "expected": "Write is denied"
+        },
+        {
+          "id": "CFE3-129-AC02",
+          "expected": "Existing assessment/vitals remain unchanged"
+        },
+        {
+          "id": "CFE3-129-AC03",
+          "expected": "A nursing write cannot survive a documented loss of encounter eligibility. If the application has no such nursing transition, record the supported rule and tested appointment boundary without inventing a restriction."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-137",
+      "kind": "STRENGTHENED",
+      "reason": "The original either/or wording could skip one implemented MAR history action.",
+      "previous_title": "Append-only MAR correction or void",
+      "new_title": "Append-only MAR correction or void",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Record an eligible simulated event"
+        },
+        {
+          "step": 2,
+          "action": "Use supported correction/void action with reason"
+        },
+        {
+          "step": 3,
+          "action": "Reopen original and current history"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Record an eligible simulated event"
+        },
+        {
+          "step": 2,
+          "action": "Inventory which correction and void actions the V3 implementation supports. Exercise every offered action on separate recorded events with a synthetic reason; do not demand an action explicitly outside the implementation scope."
+        },
+        {
+          "step": 3,
+          "action": "Reopen original and current history"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-137-AC01",
+          "expected": "Original event remains visible in history"
+        },
+        {
+          "id": "CFE3-137-AC02",
+          "expected": "Correcting/voiding actor, time and reason are appended"
+        },
+        {
+          "id": "CFE3-137-AC03",
+          "expected": "No deletion masquerades as correction"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-137-AC01",
+          "expected": "Original event remains visible in history"
+        },
+        {
+          "id": "CFE3-137-AC02",
+          "expected": "Correcting/voiding actor, time and reason are appended"
+        },
+        {
+          "id": "CFE3-137-AC03",
+          "expected": "No deletion masquerades as correction"
+        },
+        {
+          "id": "CFE3-137-AC04",
+          "expected": "Every implemented correction/void path has its own preserved-original/history observation; the executor cannot choose only the easiest available action."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-142",
+      "kind": "STRENGTHENED",
+      "reason": "Lab explicit confirmation was only exercised on a happy path.",
+      "previous_title": "Review and submit laboratory order",
+      "new_title": "Review and submit laboratory order",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Open eligible draft"
+        },
+        {
+          "step": 2,
+          "action": "Review panel, patient and encounter"
+        },
+        {
+          "step": 3,
+          "action": "Explicitly confirm required synthetic data and submit"
+        },
+        {
+          "step": 4,
+          "action": "Reopen order"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Open eligible draft"
+        },
+        {
+          "step": 2,
+          "action": "Review panel, patient and encounter"
+        },
+        {
+          "step": 3,
+          "action": "Explicitly confirm required synthetic data and submit"
+        },
+        {
+          "step": 4,
+          "action": "Reopen order"
+        },
+        {
+          "step": 5,
+          "action": "For any required synthetic confirmation actually present on the lab submission form, first attempt the otherwise valid submit with that control unchecked using a dedicated draft; then explicitly confirm and submit only after verifying the invalid attempt did not commit."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-142-AC01",
+          "expected": "Submitted state persists with author/time"
+        },
+        {
+          "id": "CFE3-142-AC02",
+          "expected": "Catalog snapshot is retained"
+        },
+        {
+          "id": "CFE3-142-AC03",
+          "expected": "Review and explicit confirmation precede submission"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-142-AC01",
+          "expected": "Submitted state persists with author/time"
+        },
+        {
+          "id": "CFE3-142-AC02",
+          "expected": "Catalog snapshot is retained"
+        },
+        {
+          "id": "CFE3-142-AC03",
+          "expected": "Review and explicit confirmation precede submission"
+        },
+        {
+          "id": "CFE3-142-AC04",
+          "expected": "Required displayed lab confirmation cannot be omitted or auto-selected; if the form has no such required control, no new consent feature is invented."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-152",
+      "kind": "STRENGTHENED",
+      "reason": "Typed-value errors did not explicitly test required component omissions.",
+      "previous_title": "Type and unit validation retains result input",
+      "new_title": "Type and unit validation retains result input",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Submit invalid numeric text, an unsupported categorical value and an incompatible unit using available controls"
+        },
+        {
+          "step": 2,
+          "action": "Inspect errors after each"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Submit invalid numeric text, an unsupported categorical value and an incompatible unit using available controls"
+        },
+        {
+          "step": 2,
+          "action": "Inspect errors after each"
+        },
+        {
+          "step": 3,
+          "action": "Identify which components the revisioned panel marks required. On a dedicated draft leave each required component absent in turn, attempt review/finalization through the UI, then correct it. Optional components remain optional."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-152-AC01",
+          "expected": "Invalid values are rejected"
+        },
+        {
+          "id": "CFE3-152-AC02",
+          "expected": "Valid fields are retained"
+        },
+        {
+          "id": "CFE3-152-AC03",
+          "expected": "Errors are readable and report is not finalized"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-152-AC01",
+          "expected": "Invalid values are rejected"
+        },
+        {
+          "id": "CFE3-152-AC02",
+          "expected": "Valid fields are retained"
+        },
+        {
+          "id": "CFE3-152-AC03",
+          "expected": "Errors are readable and report is not finalized"
+        },
+        {
+          "id": "CFE3-152-AC04",
+          "expected": "A required typed component cannot be omitted from a finalized report; invalid attempts do not create a publication, and the form retains other entered values."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-157",
+      "kind": "STRENGTHENED",
+      "reason": "Patient withdrawal visibility was conditional on a fixture that might never be released.",
+      "previous_title": "Withdrawn report is visibly different from a negative result",
+      "new_title": "Withdrawn report is visibly different from a negative result",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Withdraw a published fixture report with reason"
+        },
+        {
+          "step": 2,
+          "action": "Inspect staff current result and history, plus patient visibility if previously released"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Prepare a current published report, explicitly release it and verify it is visible to its bound patient; then withdraw that same report with an authorized reason."
+        },
+        {
+          "step": 2,
+          "action": "Inspect current staff result/history and the previously captured patient list/detail URL after withdrawal."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-157-AC01",
+          "expected": "Withdrawal is explicit, not a negative/empty normal result"
+        },
+        {
+          "id": "CFE3-157-AC02",
+          "expected": "Historical revision remains"
+        },
+        {
+          "id": "CFE3-157-AC03",
+          "expected": "Patient view follows eligibility and does not show withdrawn content as current"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-157-AC01",
+          "expected": "Withdrawal is explicit, not a negative/empty normal result"
+        },
+        {
+          "id": "CFE3-157-AC02",
+          "expected": "Historical revision remains"
+        },
+        {
+          "id": "CFE3-157-AC03",
+          "expected": "Patient view follows eligibility and does not show withdrawn content as current"
+        },
+        {
+          "id": "CFE3-157-AC04",
+          "expected": "The previously visible patient result is restricted or clearly withdrawn according to eligibility; the patient-side change must actually be observed rather than skipped."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-158",
+      "kind": "STRENGTHENED",
+      "reason": "Context-error visibility was not guaranteed to begin from a patient-visible revision.",
+      "previous_title": "Context-error quarantine restricts report presentation",
+      "new_title": "Context-error quarantine restricts report presentation",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Mark a tagged published report as context error using authorized supported action"
+        },
+        {
+          "step": 2,
+          "action": "Open previous staff/patient display links"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Prepare and explicitly release an eligible report, verify the patient can see it, then mark that report as a context error through the authorized supported action."
+        },
+        {
+          "step": 2,
+          "action": "Open previous staff/patient display links"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-158-AC01",
+          "expected": "Affected report presentation is restricted as documented"
+        },
+        {
+          "id": "CFE3-158-AC02",
+          "expected": "History records reason/actor"
+        },
+        {
+          "id": "CFE3-158-AC03",
+          "expected": "Misattributed result is not shown as a valid current patient result"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-158-AC01",
+          "expected": "Affected report presentation is restricted as documented"
+        },
+        {
+          "id": "CFE3-158-AC02",
+          "expected": "History records reason/actor"
+        },
+        {
+          "id": "CFE3-158-AC03",
+          "expected": "Misattributed result is not shown as a valid current patient result"
+        },
+        {
+          "id": "CFE3-158-AC04",
+          "expected": "Previously captured patient links no longer display context-error content as a valid current result, and the authorized staff history preserves the recorded reason and prior revision context."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-161",
+      "kind": "STRENGTHENED",
+      "reason": "Reassignment success lacked explicit denial before authorization and required-reason checks.",
+      "previous_title": "Inactive ordering physician requires explicit covering reassignment",
+      "new_title": "Inactive ordering physician requires explicit covering reassignment",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Use a fixture with an inactive ordering physician and unreviewed report"
+        },
+        {
+          "step": 2,
+          "action": "Authorized actor reassigns review with reason"
+        },
+        {
+          "step": 3,
+          "action": "Covering physician reviews current revision"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Prepare a report with an inactive ordering physician, an authorized reassignment actor, a proposed covering physician and an unrelated SOAP-authoring route; record original author/review history."
+        },
+        {
+          "step": 2,
+          "action": "Before granting responsibility, inspect the covering physician review scope. As an unauthorized actor try reassignment, then as an authorized actor try the required action without a reason; inspect unchanged responsibility after each rejection."
+        },
+        {
+          "step": 3,
+          "action": "As the authorized actor explicitly reassign review with a reason to the intended covering physician."
+        },
+        {
+          "step": 4,
+          "action": "As that physician acknowledge the exact current report revision and inspect an unrelated known SOAP-authoring route."
+        },
+        {
+          "step": 5,
+          "action": "Reopen assignment/review/order history and verify original author/prior reviews, scoped new responsibility and denied unrelated authoring."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-161-AC01",
+          "expected": "Original order author and prior reviews remain"
+        },
+        {
+          "id": "CFE3-161-AC02",
+          "expected": "Covering physician gains only intended review context, not unrelated SOAP authoring"
+        },
+        {
+          "id": "CFE3-161-AC03",
+          "expected": "If no legitimate fixture/UI exists, record BLOCKED_FIXTURE"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-161-AC01",
+          "expected": "Original order author and prior reviews remain"
+        },
+        {
+          "id": "CFE3-161-AC02",
+          "expected": "Covering physician gains only intended review context, not unrelated SOAP authoring"
+        },
+        {
+          "id": "CFE3-161-AC03",
+          "expected": "If no legitimate fixture/UI exists, record BLOCKED_FIXTURE"
+        },
+        {
+          "id": "CFE3-161-AC04",
+          "expected": "Review authority is established only by an authorized reassignment with a reason; arbitrary same-role access or missing-reason action cannot activate covering review. Unrelated authoring stays denied."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-164",
+      "kind": "STRENGTHENED",
+      "reason": "Medication required-field validation sampled only one documented required field.",
+      "previous_title": "Medication draft required fields and quantity validation",
+      "new_title": "Medication draft required fields and quantity validation",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Omit a documented required draft field and separately enter invalid quantity/duration per UI bounds"
+        },
+        {
+          "step": 2,
+          "action": "Submit each"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Inventory required medication-draft fields on the rendered form. Omit each required field individually on otherwise valid drafts, and separately enter invalid quantity/duration under published bounds."
+        },
+        {
+          "step": 2,
+          "action": "Submit each"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-164-AC01",
+          "expected": "Each invalid draft is rejected clearly"
+        },
+        {
+          "id": "CFE3-164-AC02",
+          "expected": "Valid inputs are retained"
+        },
+        {
+          "id": "CFE3-164-AC03",
+          "expected": "No signed order is produced"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-164-AC01",
+          "expected": "Each invalid draft is rejected clearly"
+        },
+        {
+          "id": "CFE3-164-AC02",
+          "expected": "Valid inputs are retained"
+        },
+        {
+          "id": "CFE3-164-AC03",
+          "expected": "No signed order is produced"
+        },
+        {
+          "id": "CFE3-164-AC04",
+          "expected": "Every required draft-field omission has an explicit subcheck; optional instructions/fields are not incorrectly made mandatory."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-189",
+      "kind": "STRENGTHENED",
+      "reason": "Request approval conflict coverage omitted the reschedule-request path.",
+      "previous_title": "Conflicting request approval does not create booking",
+      "new_title": "Conflicting request approval does not create booking",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Create pending request for interval that becomes occupied before review"
+        },
+        {
+          "step": 2,
+          "action": "Staff attempts approval"
+        },
+        {
+          "step": 3,
+          "action": "Inspect request and agenda"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Create pending request for interval that becomes occupied before review"
+        },
+        {
+          "step": 2,
+          "action": "Staff attempts approval"
+        },
+        {
+          "step": 3,
+          "action": "Inspect request and agenda"
+        },
+        {
+          "step": 4,
+          "action": "Repeat the conflict boundary with an own existing appointment whose requested new interval is occupied before approval; preserve the original booking and request linkage."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-189-AC01",
+          "expected": "Scheduling conflict blocks booking"
+        },
+        {
+          "id": "CFE3-189-AC02",
+          "expected": "No partial appointment appears"
+        },
+        {
+          "id": "CFE3-189-AC03",
+          "expected": "Request has an honest pending/rejected outcome per supported workflow"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-189-AC01",
+          "expected": "Scheduling conflict blocks booking"
+        },
+        {
+          "id": "CFE3-189-AC02",
+          "expected": "No partial appointment appears"
+        },
+        {
+          "id": "CFE3-189-AC03",
+          "expected": "Request has an honest pending/rejected outcome per supported workflow"
+        },
+        {
+          "id": "CFE3-189-AC04",
+          "expected": "Conflicting reschedule approval leaves the original appointment time/history intact and creates no replacement booking; new-request and reschedule-request variants are separately observed."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-209",
+      "kind": "STRENGTHENED",
+      "reason": "Global reference uniqueness had only been asserted for payments, not reversal references.",
+      "previous_title": "Duplicate reversal cannot over-credit",
+      "new_title": "Duplicate reversal cannot over-credit",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Open reversal in two tabs for one payment"
+        },
+        {
+          "step": 2,
+          "action": "Commit first"
+        },
+        {
+          "step": 3,
+          "action": "Submit stale second or reuse original reference in the supported form"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Open reversal in two tabs for one payment"
+        },
+        {
+          "step": 2,
+          "action": "Commit first"
+        },
+        {
+          "step": 3,
+          "action": "Submit stale second or reuse original reference in the supported form"
+        },
+        {
+          "step": 4,
+          "action": "On separate eligible reversal fixtures attempt a reference already used by another payment and one already used by another reversal on a different statement; inspect both affected ledgers after rejection."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-209-AC01",
+          "expected": "No second effective reversal/over-credit"
+        },
+        {
+          "id": "CFE3-209-AC02",
+          "expected": "Original and first reversal remain"
+        },
+        {
+          "id": "CFE3-209-AC03",
+          "expected": "Invalid reference/replay is explained"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-209-AC01",
+          "expected": "No second effective reversal/over-credit"
+        },
+        {
+          "id": "CFE3-209-AC02",
+          "expected": "Original and first reversal remain"
+        },
+        {
+          "id": "CFE3-209-AC03",
+          "expected": "Invalid reference/replay is explained"
+        },
+        {
+          "id": "CFE3-209-AC04",
+          "expected": "Reversal references share global uniqueness across all ledger transaction types and statements; rejected collisions leave balances and original events unchanged."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-211",
+      "kind": "STRENGTHENED",
+      "reason": "Imaging draft was saved and signed without explicitly editing the draft or observing independent pre-sign state.",
+      "previous_title": "Create and sign fictional imaging order",
+      "new_title": "Create and sign fictional imaging order",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "As owning physician select revisioned fictional imaging catalog entry"
+        },
+        {
+          "step": 2,
+          "action": "Save draft, review patient/encounter/details and explicitly sign"
+        },
+        {
+          "step": 3,
+          "action": "Reopen"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "As the owning physician select the fictional revisioned imaging catalog entry, save a draft and record its patient/encounter and independent order/exam/report/review states."
+        },
+        {
+          "step": 2,
+          "action": "Reopen and edit a supported draft field, save it, and reopen to verify the revised draft before signature."
+        },
+        {
+          "step": 3,
+          "action": "Review the latest patient/encounter/details and explicitly sign using the required current form controls."
+        },
+        {
+          "step": 4,
+          "action": "Reopen the signed order and state/history views; verify signature and snapshot match the latest reviewed draft."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-211-AC01",
+          "expected": "Correct catalog snapshot and patient/encounter persist"
+        },
+        {
+          "id": "CFE3-211-AC02",
+          "expected": "Signature actor/time/version is visible"
+        },
+        {
+          "id": "CFE3-211-AC03",
+          "expected": "No PACS or actual diagnostic image is required"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-211-AC01",
+          "expected": "Correct catalog snapshot and patient/encounter persist"
+        },
+        {
+          "id": "CFE3-211-AC02",
+          "expected": "Signature actor/time/version is visible"
+        },
+        {
+          "id": "CFE3-211-AC03",
+          "expected": "No PACS or actual diagnostic image is required"
+        },
+        {
+          "id": "CFE3-211-AC04",
+          "expected": "Draft changes persist on the intended encounter; unsigned draft alone creates no completed exam, final report or physician review, and signature captures the latest reviewed draft."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-212",
+      "kind": "STRENGTHENED",
+      "reason": "Stale catalog feedback was checked but the supported reload/reapply recovery was not.",
+      "previous_title": "Stale imaging catalog edit gives specific recovery guidance",
+      "new_title": "Stale imaging catalog edit gives specific recovery guidance",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Open catalog revision R in two authorized tabs"
+        },
+        {
+          "step": 2,
+          "action": "Save R+1 from first"
+        },
+        {
+          "step": 3,
+          "action": "Submit changed stale R from second"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Open catalog revision R in two authorized tabs"
+        },
+        {
+          "step": 2,
+          "action": "Save R+1 from first"
+        },
+        {
+          "step": 3,
+          "action": "Submit changed stale R from second"
+        },
+        {
+          "step": 4,
+          "action": "After observing the conflict, explicitly reload the latest authorized revision, reapply the intended change and submit once; inspect the revision history."
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-212-AC01",
+          "expected": "Error identifies fictional code and stale revision"
+        },
+        {
+          "id": "CFE3-212-AC02",
+          "expected": "Authorized user can see latest revision and reload/reapply guidance"
+        },
+        {
+          "id": "CFE3-212-AC03",
+          "expected": "Newer catalog is not overwritten"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-212-AC01",
+          "expected": "Error identifies fictional code and stale revision"
+        },
+        {
+          "id": "CFE3-212-AC02",
+          "expected": "Authorized user can see latest revision and reload/reapply guidance"
+        },
+        {
+          "id": "CFE3-212-AC03",
+          "expected": "Newer catalog is not overwritten"
+        },
+        {
+          "id": "CFE3-212-AC04",
+          "expected": "The explicit fresh edit preserves the intervening revision and creates at most one intended new revision; the application does not silently auto-retry the stale command."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-217",
+      "kind": "STRENGTHENED",
+      "reason": "Examination completion was a preparation instruction without an acceptance criterion.",
+      "previous_title": "Preliminary report remains distinct from final report",
+      "new_title": "Preliminary report remains distinct from final report",
+      "previous_steps": [
+        {
+          "step": 1,
+          "action": "Complete required simulated exam steps"
+        },
+        {
+          "step": 2,
+          "action": "Save preliminary report with synthetic findings text"
+        },
+        {
+          "step": 3,
+          "action": "Open current report and history"
+        }
+      ],
+      "revised_steps": [
+        {
+          "step": 1,
+          "action": "Complete required simulated exam steps"
+        },
+        {
+          "step": 2,
+          "action": "Save preliminary report with synthetic findings text"
+        },
+        {
+          "step": 3,
+          "action": "Open current report and history"
+        }
+      ],
+      "previous_criteria": [
+        {
+          "id": "CFE3-217-AC01",
+          "expected": "Preliminary status/provenance is visible"
+        },
+        {
+          "id": "CFE3-217-AC02",
+          "expected": "No final publication or physician acknowledgement is fabricated"
+        }
+      ],
+      "revised_criteria": [
+        {
+          "id": "CFE3-217-AC01",
+          "expected": "Preliminary status/provenance is visible"
+        },
+        {
+          "id": "CFE3-217-AC02",
+          "expected": "No final publication or physician acknowledgement is fabricated"
+        },
+        {
+          "id": "CFE3-217-AC03",
+          "expected": "Supported examination completion is itself observed with correct order/patient, completion state and displayed actor/time before report preparation; completing an exam does not by itself finalize the report or acknowledge it."
+        }
+      ]
+    },
+    {
+      "id": "CFE3-261",
+      "kind": "ADDED",
+      "reason": "Existing duplicate checks covered patient signup and cross-portal collisions but not a repeated pending staff enrollment.",
+      "title": "Duplicate pending staff application preserves the original enrollment",
+      "requirement_refs": [
+        "V3-08",
+        "V3-09",
+        "V3-12",
+        "V3-16"
+      ]
+    },
+    {
+      "id": "CFE3-262",
+      "kind": "ADDED",
+      "reason": "Generic login failures were tested on staff endpoints and staff identities, not a real patient with a wrong password.",
+      "title": "Patient login rejects wrong and unknown credentials before valid login",
+      "requirement_refs": [
+        "V3-02",
+        "C-03",
+        "C-51"
+      ]
+    },
+    {
+      "id": "CFE3-263",
+      "kind": "ADDED",
+      "reason": "The suite checked absence of signup email but did not test the distinct optional contact-email behavior.",
+      "title": "Optional demographic email does not control authentication or ownership",
+      "requirement_refs": [
+        "V3-06",
+        "V3-A06",
+        "C-03",
+        "C-04"
+      ]
+    },
+    {
+      "id": "CFE3-264",
+      "kind": "ADDED",
+      "reason": "Creation duplicate review and MRN-edit uniqueness did not cover identity-duplicate detection triggered by an edit.",
+      "title": "Demographic edit invokes duplicate review only when identity now matches",
+      "requirement_refs": [
+        "C-06",
+        "V3-13"
+      ]
+    },
+    {
+      "id": "CFE3-265",
+      "kind": "ADDED",
+      "reason": "Diagnosis creation/second-primary/completed denial were covered, but authorized in-progress modification was not.",
+      "title": "Edit an in-progress diagnosis without changing its patient or encounter",
+      "requirement_refs": [
+        "C-14",
+        "C-49"
+      ]
+    },
+    {
+      "id": "CFE3-266",
+      "kind": "ADDED",
+      "reason": "Earlier restricted-authoring checks targeted SOAP; the diagnosis endpoint could have a different permission gap.",
+      "title": "Diagnosis authoring denies another physician and nonphysician roles",
+      "requirement_refs": [
+        "C-01",
+        "C-14"
+      ]
+    },
+    {
+      "id": "CFE3-267",
+      "kind": "ADDED",
+      "reason": "SOAP authorization and specialist assignment checks did not directly exercise physician lab/medication/imaging authoring boundaries.",
+      "title": "Other-physician clinical order authoring is denied across order domains",
+      "requirement_refs": [
+        "C-01",
+        "C-02",
+        "C-21",
+        "C-28",
+        "C-39"
+      ]
+    },
+    {
+      "id": "CFE3-268",
+      "kind": "ADDED",
+      "reason": "Most association checks distinguished two patients, leaving wrong-encounter joins within a single patient implicit.",
+      "title": "Interleaved encounters of one patient keep orders and diagnoses correctly linked",
+      "requirement_refs": [
+        "C-01",
+        "C-09",
+        "C-14",
+        "C-21",
+        "C-28",
+        "C-39",
+        "C-47"
+      ]
+    },
+    {
+      "id": "CFE3-269",
+      "kind": "ADDED",
+      "reason": "One active attempt was checked after success, but no direct competing-attempt test established that boundary.",
+      "title": "Competing specimen collection creates only one active attempt",
+      "requirement_refs": [
+        "C-22",
+        "C-48"
+      ]
+    },
+    {
+      "id": "CFE3-270",
+      "kind": "ADDED",
+      "reason": "Cancellation blocked old receipt/collection, but rejection-to-processing eligibility was not explicitly tested.",
+      "title": "Rejected specimen cannot continue through a stale result-processing form",
+      "requirement_refs": [
+        "C-22",
+        "C-23",
+        "C-24"
+      ]
+    },
+    {
+      "id": "CFE3-271",
+      "kind": "ADDED",
+      "reason": "Stale catalog rejection was tested, but accepted lab/medication/imaging orders were not compared after later catalog revisions.",
+      "title": "Clinical catalog revisions preserve previously submitted order snapshots",
+      "requirement_refs": [
+        "C-21",
+        "C-27",
+        "C-28",
+        "C-39"
+      ]
+    },
+    {
+      "id": "CFE3-272",
+      "kind": "ADDED",
+      "reason": "Imaging had a draft-after-finalization test; the separate laboratory publication implementation did not.",
+      "title": "Lab draft form cannot overwrite a published report",
+      "requirement_refs": [
+        "C-23",
+        "C-25",
+        "C-48"
+      ]
+    },
+    {
+      "id": "CFE3-273",
+      "kind": "ADDED",
+      "reason": "Renewed review after correction was tested only after reloading; a stale acknowledgement form could incorrectly acknowledge the new revision.",
+      "title": "Stale acknowledgement cannot satisfy review of a corrected report",
+      "requirement_refs": [
+        "C-25",
+        "C-26",
+        "C-41",
+        "C-48"
+      ]
+    },
+    {
+      "id": "CFE3-274",
+      "kind": "ADDED",
+      "reason": "Catalog staleness and repeated signing were covered, but a changed order draft itself could bypass review/version protection.",
+      "title": "Clinical order draft edits invalidate stale submit or sign reviews",
+      "requirement_refs": [
+        "C-21",
+        "C-27",
+        "C-28",
+        "C-39",
+        "C-48"
+      ]
+    },
+    {
+      "id": "CFE3-275",
+      "kind": "ADDED",
+      "reason": "Clarification preserved signature, but ordinary stale draft editing after signature was not directly tested.",
+      "title": "Signed medication resists an old editable draft form",
+      "requirement_refs": [
+        "C-28",
+        "C-29",
+        "C-48"
+      ]
+    },
+    {
+      "id": "CFE3-276",
+      "kind": "ADDED",
+      "reason": "Dispense denial only named cancelled/rejected orders; the remaining pre-verification eligibility states were not exercised.",
+      "title": "Unverified or clarification-pending medication cannot be dispensed",
+      "requirement_refs": [
+        "C-29",
+        "C-30"
+      ]
+    },
+    {
+      "id": "CFE3-277",
+      "kind": "ADDED",
+      "reason": "Portal appointment/visit/results/billing were explicit, but populated accessible medication information was omitted.",
+      "title": "Patient medication view shows only accessible own information",
+      "requirement_refs": [
+        "C-31",
+        "C-03",
+        "C-01"
+      ]
+    },
+    {
+      "id": "CFE3-278",
+      "kind": "ADDED",
+      "reason": "Foreign patient-thread access was tested, but allowed recipient selection and unrelated physician access were not.",
+      "title": "Message recipient and staff-thread access follow the documented scope",
+      "requirement_refs": [
+        "C-33",
+        "C-01"
+      ]
+    },
+    {
+      "id": "CFE3-279",
+      "kind": "ADDED",
+      "reason": "Own appointment-request lifecycles were covered without direct foreign request/appointment boundary checks.",
+      "title": "Appointment requests cannot target another patient records",
+      "requirement_refs": [
+        "C-34",
+        "C-03",
+        "C-01"
+      ]
+    },
+    {
+      "id": "CFE3-280",
+      "kind": "ADDED",
+      "reason": "Ledger amount errors were covered, but charge-entry validation and its draft-statement totals were not.",
+      "title": "Invalid charges do not corrupt a draft statement",
+      "requirement_refs": [
+        "C-35",
+        "C-38",
+        "C-51"
+      ]
+    },
+    {
+      "id": "CFE3-281",
+      "kind": "ADDED",
+      "reason": "Catalog repricing preservation did not prove a previously loaded statement-edit form cannot change closed financial history.",
+      "title": "Finalized statement rejects a stale draft line edit",
+      "requirement_refs": [
+        "C-35",
+        "C-48"
+      ]
+    },
+    {
+      "id": "CFE3-282",
+      "kind": "ADDED",
+      "reason": "Happy-path claim lifecycle omitted stale/replayed claim commands while other financial replay tests covered only payments.",
+      "title": "Claim transitions and replay preserve one coherent claim history",
+      "requirement_refs": [
+        "C-36",
+        "C-38",
+        "C-48"
+      ]
+    },
+    {
+      "id": "CFE3-283",
+      "kind": "ADDED",
+      "reason": "Bed race tests checked occupancy but not patient/stay linkage when multiple valid stays are open.",
+      "title": "Interleaved patient stays keep transfers and discharge planning correctly bound",
+      "requirement_refs": [
+        "C-43",
+        "C-44",
+        "C-47"
+      ]
+    },
+    {
+      "id": "CFE3-284",
+      "kind": "ADDED",
+      "reason": "Inpatient post-discharge stale actions were covered; the separate ED clinical state path was not.",
+      "title": "Stale ED clinical workflow cannot reopen a discharged visit",
+      "requirement_refs": [
+        "C-45",
+        "C-46",
+        "C-48"
+      ]
+    },
+    {
+      "id": "CFE3-285",
+      "kind": "ADDED",
+      "reason": "Released resources were checked immediately; stale commands after legitimate reuse could affect a different patient allocation.",
+      "title": "Old discharge commands cannot release a newly occupied bed or ED room",
+      "requirement_refs": [
+        "C-43",
+        "C-44",
+        "C-45",
+        "C-46",
+        "C-48"
+      ]
+    },
+    {
+      "id": "CFE3-286",
+      "kind": "ADDED",
+      "reason": "V3-15 explicitly names singular/plural units and obsolete availability wording, neither of which had a concrete oracle.",
+      "title": "Singular and plural units and availability wording match visible state",
+      "requirement_refs": [
+        "V3-15",
+        "V3-03"
+      ]
+    },
+    {
+      "id": "CFE3-287",
+      "kind": "ADDED",
+      "reason": "A new chart was checked after ordinary signup, but the source explicitly forbids ownership derived from supplied URL/identity hints.",
+      "title": "Signup URL identity hints cannot bind an existing patient chart",
+      "requirement_refs": [
+        "V3-06",
+        "V3-07",
+        "C-03"
+      ]
+    },
+    {
+      "id": "CFE3-288",
+      "kind": "ADDED",
+      "reason": "Rejecting uppercase input did not establish case-insensitive uniqueness against an already-existing mixed-case username.",
+      "title": "Valid lowercase signup collides with an existing mixed-case username",
+      "requirement_refs": [
+        "V3-05",
+        "V3-12",
+        "V3-16"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-174",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:36:35.534622-06:00",
+  "finished_at": "2026-12-21T23:40:01.718270-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/2/medication-orders/new/"
+  ],
+  "before_state": "Prepare two separate fictional r2 orders; one can share immutable signature/claim history with boundary fixture170, while approval/rejection actions occur once for174.",
+  "after_state": "adf88e75... Rejected reviewv2 with reason; a9f9df7e... Approved reviewv2. Neither dispensed.",
+  "actual_actions": [
+    "Created separate two-unit fictional rejection order adf88e75-d46f-491b-b920-7d567ff0fb76 and signed once23:37:32.",
+    "Claimed both dedicated orders as pharmacist.demo.",
+    "Attempted blank rejection reason; native required-field validation blocked.",
+    "Entered fictional reason and rejected once; approved other fixture once.",
+    "Refreshed details and reopened assigned queue."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-174-AC01",
+      "status": "PASS",
+      "actual_observation": "Reject form requires Reason; blank submission showed Please fill out this field and stayed in form. Approval form offers only fictional-data confirmation and no Reason field; conditional missing-reason check applies to rejection.",
+      "evidence_paths": [
+        "evidence/CFE3-174/01-empty-reason-blocked.jpg",
+        "evidence/CFE3-174/04-approval-form-no-reason-field.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-174-AC02",
+      "status": "PASS",
+      "actual_observation": "Rejection at23:38:34 and approval at23:38:55 persist by pharmacist.demo, each reviewv2. Rejection reason retained; both original signatures unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-174/02-rejection-history.jpg",
+        "evidence/CFE3-174/05-approval-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-174-AC03",
+      "status": "PASS",
+      "actual_observation": "Assigned queue separately shows Rejected adf88e75... and Approved a9f9df7e..., both dispensing Not recorded.",
+      "evidence_paths": [
+        "evidence/CFE3-174/06-distinct-queue-states.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-174/01-empty-reason-blocked.jpg",
+    "evidence/CFE3-174/02-rejection-history.jpg",
+    "evidence/CFE3-174/03-approval-review.jpg",
+    "evidence/CFE3-174/04-approval-form-no-reason-field.jpg",
+    "evidence/CFE3-174/05-approval-history.jpg",
+    "evidence/CFE3-174/06-distinct-queue-states.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve both states. CFE3-176 must use actual observed routes, never guessed denial URLs.",
+  "possible_committed_action": null
+}

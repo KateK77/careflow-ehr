@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-186",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:40:37.392808-06:00",
+  "finished_at": "2026-12-21T23:43:11.158370-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Patient",
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Will use a newly created tagged patient1 thread. Preserve earlier messages, hold two genuine UI reply forms in same authenticated session.",
+  "after_state": "Thread1 contains initial patient entry and one physician reply A; stale B absent.",
+  "actual_actions": [
+    "Marked thread1 read before opening both current reply forms.",
+    "Sent winning reply A once; reloaded persisted thread.",
+    "Submitted held old form containing distinct B once; visible version-conflict response.",
+    "Reloaded original thread and confirmed two entries; closed stale tab without resubmission."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-186-AC01",
+      "status": "PASS",
+      "actual_observation": "Two real same-session reply forms loaded before first reply. Old distinct reply B was rejected with 'This record changed. Reload before trying again.' Captured browser DOM contains decisive validation; viewport screenshot shows upper history, not lower error.",
+      "evidence_paths": [
+        "evidence/CFE3-186/04-stale-response-and-reopened-dom.txt",
+        "evidence/CFE3-186/02-old-form-current-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-186-AC02",
+      "status": "PASS",
+      "actual_observation": "Reloaded thread1 retains initial patient message23:41 and winning physician reply23:42 only; no overwrite.",
+      "evidence_paths": [
+        "evidence/CFE3-186/03-reopened-original-history.jpg",
+        "evidence/CFE3-186/04-stale-response-and-reopened-dom.txt"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-186-AC03",
+      "status": "PASS",
+      "actual_observation": "Attempted stale text explicitly tagged distinct reply B. It was not appended; winning reply A remains a single entry. No inference about replay deduplication from a different message.",
+      "evidence_paths": [
+        "evidence/CFE3-186/04-stale-response-and-reopened-dom.txt"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-186/01-winning-reply.jpg",
+    "evidence/CFE3-186/02-old-form-current-history.jpg",
+    "evidence/CFE3-186/03-reopened-original-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Use patient portal to verify reply visibility and unread/read indicators; do not resubmit B.",
+  "possible_committed_action": null
+}

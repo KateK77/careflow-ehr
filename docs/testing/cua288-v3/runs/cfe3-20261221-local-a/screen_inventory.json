@@ -751,6 +751,38 @@
       ],
       "notice_verdict": "UNVERIFIED",
       "note": "Screenshots focus on appended/original history; banner outside viewport."
+    },
+    {
+      "page_type": "Patient message history",
+      "observed_urls": [
+        "http://127.0.0.1:8015/portal/messages/1/",
+        "http://127.0.0.1:8015/portal/messages/2/"
+      ],
+      "role_aliases": [
+        "patient1.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-185/03-original-thread-unchanged.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Full-page screenshot includes synthetic/nonurgent warning and DEMO banner."
+    },
+    {
+      "page_type": "Portal appointment request review",
+      "observed_urls": [
+        "http://127.0.0.1:8015/portal/requests/1/",
+        "http://127.0.0.1:8015/app/portal/requests/1/"
+      ],
+      "role_aliases": [
+        "frontdesk.demo",
+        "patient1.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-188/01-pending-review.jpg",
+        "evidence/CFE3-188/05-portal-request-and-booking-status.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Request and appointment statuses separately displayed."
     }
   ]
 }

@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-187",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:44:25.561327-06:00",
+  "finished_at": "2026-12-21T23:45:58.675994-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Patient",
+    "FrontDesk"
+  ],
+  "fixture_urls": [],
+  "before_state": "patient1 has only existing Arrived appointment1 and no new request submitted in this continuation. Inspect request list and prepare one tagged request.",
+  "after_state": "Request1 remains Pending; no appointment linked yet.",
+  "actual_actions": [
+    "Confirmed no previous requests.",
+    "Submitted one new request for Dec22 09:00CST30min with physician.demo.",
+    "Reloaded request; inspected own appointments before approval.",
+    "Staff opened pending queue and same request details without submitting decision."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-187-AC01",
+      "status": "PASS",
+      "actual_observation": "Request1 Pending after reload; staff queue also shows Pending, submitted patient1.demo23:45CST.",
+      "evidence_paths": [
+        "evidence/CFE3-187/02-persisted-pending-request.jpg",
+        "evidence/CFE3-187/04-staff-pending-queue.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-187-AC02",
+      "status": "PASS",
+      "actual_observation": "Before approval, own appointments retain only preexisting Dec21 appointment1; no Dec22 confirmed booking or new Arrived entry. UI explicitly distinguishes request from confirmed appointment.",
+      "evidence_paths": [
+        "evidence/CFE3-187/03-no-new-appointment.jpg",
+        "evidence/CFE3-187/04-staff-pending-queue.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-187-AC03",
+      "status": "PASS",
+      "actual_observation": "Demo01 patient binding, physician.demo, Dec22 09:00CST/30min and tagged synthetic reason match patient and staff details.",
+      "evidence_paths": [
+        "evidence/CFE3-187/02-persisted-pending-request.jpg",
+        "evidence/CFE3-188/01-pending-review.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-187/01-empty-request-baseline.jpg",
+    "evidence/CFE3-187/02-persisted-pending-request.jpg",
+    "evidence/CFE3-187/03-no-new-appointment.jpg",
+    "evidence/CFE3-187/04-staff-pending-queue.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-188 may approve this exact request once after schedule check. Do not recreate request.",
+  "possible_committed_action": null
+}

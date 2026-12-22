@@ -811,7 +811,7 @@
         "catalog": 1
       },
       "current_state": "Signedv2 at22:17:59 unchanged. Claim22:27:28; clarification request22:32:44 bypharmacist.demo; reply22:33:19 byphysician.demo; approval22:34:16; one6-unit simulated dispense22:35:30. Reviewv5 Approved. Negative/zero quantities and genuine stale dispensing form rejected; no duplicate quantity.",
-      "catalog": "SYN-C174A-163r1 Active; Demo tablet10demo units; Oral simulated Daily",
+      "catalog": "Original signed snapshot SYN-C174A-163 r1 retained. Catalog r1 retired in167; r2 Active. Do not change historical order snapshot.",
       "object_urls": [
         "http://127.0.0.1:8015/app/medication-orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
       ],
@@ -888,6 +888,113 @@
       ],
       "current_state": "Cancelledv3 at22:59:42 with reason; original signature22:59:14 retained. Never claimed or dispensed. Removed from unclaimed queue.",
       "visible_version": 3
+    },
+    {
+      "fixture_key": "MED-CATALOG-167",
+      "owning_case": "CFE3-167",
+      "visible_ids": {
+        "catalog_old": 1,
+        "catalog_current": 2
+      },
+      "current_state": "SYN-C174A-163 r1 Inactive; r2 Active, Synthetic CFE3-167 revised fictional tablet, Demo tablet12demo units, Oral simulated Daily.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medications/catalog/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MED-STALE-DRAFT-167",
+      "owning_case": "CFE3-167",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "order": "f8bebadc-cb6c-4ad6-af65-d0f04c8d468d"
+      },
+      "visible_version": 1,
+      "current_state": "Draftv1 created23:31:42CST, r1snapshot10demo units. Retired-revision signing rejected. No signature.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/f8bebadc-cb6c-4ad6-af65-d0f04c8d468d/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MED-APPROVED-170-174",
+      "owning_case": "CFE3-170/CFE3-174",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "order": "a9f9df7e-f5b6-40a2-8cae-58702757a4f0"
+      },
+      "visible_version": 2,
+      "pharmacy_review_version": 2,
+      "current_state": "Signed23:37:02; pharmacist.demo claim23:38:00 and approval23:38:55. Approvedreviewv2; not dispensed. Claimed-order cancellation denied, signature unchanged.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/a9f9df7e-f5b6-40a2-8cae-58702757a4f0/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/a9f9df7e-f5b6-40a2-8cae-58702757a4f0/dispense/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MED-REJECTED-174",
+      "owning_case": "CFE3-174",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 2,
+        "order": "adf88e75-d46f-491b-b920-7d567ff0fb76"
+      },
+      "visible_version": 2,
+      "pharmacy_review_version": 2,
+      "current_state": "Signed23:37:32; pharmacist.demo claim23:38:16; rejection23:38:34 with synthetic reason. No dispense. No actual dispense URL observed for this object.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/pharmacy/orders/adf88e75-d46f-491b-b920-7d567ff0fb76/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "PORTAL-MESSAGES-183-186",
+      "owning_case": "CFE3-183/CFE3-184/CFE3-185/CFE3-186",
+      "visible_ids": {
+        "patient": 1,
+        "threads": [
+          1,
+          2
+        ]
+      },
+      "role_aliases_without_passwords": [
+        "patient1.demo",
+        "physician.demo",
+        "patient2.demo"
+      ],
+      "current_state": "Thread1 patient23:41, physician23:42; thread2 patient23:42, physician23:43. Exactly two entries each; both read by patient and physician. Stale distinct replyB rejected; patient2 denied thread1. No duplicate sends.",
+      "object_urls": [
+        "http://127.0.0.1:8015/portal/messages/1/",
+        "http://127.0.0.1:8015/portal/messages/2/",
+        "http://127.0.0.1:8015/app/portal/messages/1/",
+        "http://127.0.0.1:8015/app/portal/messages/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "PORTAL-REQUEST-187-188",
+      "owning_case": "CFE3-187/CFE3-188",
+      "visible_ids": {
+        "patient": 1,
+        "request": 1,
+        "appointment": 6
+      },
+      "visible_version": 1,
+      "role_aliases_without_passwords": [
+        "patient1.demo",
+        "frontdesk.demo",
+        "physician.demo"
+      ],
+      "current_state": "Request1 submitted23:45 Pending with no booking; approvedonce23:46 by frontdesk.demo. Appointment6 booked23:46:15CST, Scheduledv1 Dec22 09:00-09:30CST, Portal request type, not checked in. Prior appointment1 remains Arrived.",
+      "object_urls": [
+        "http://127.0.0.1:8015/portal/requests/1/",
+        "http://127.0.0.1:8015/app/portal/requests/1/",
+        "http://127.0.0.1:8015/app/appointments/6/"
+      ],
+      "setup_method": "CUA"
     }
   ],
   "record_fields": [

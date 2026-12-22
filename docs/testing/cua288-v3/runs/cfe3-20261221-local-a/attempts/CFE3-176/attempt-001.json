@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-176",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:40:37.389745-06:00",
+  "finished_at": "2026-12-21T23:41:14.652945-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Pharmacist"
+  ],
+  "fixture_urls": [],
+  "before_state": "Eligible approved fixture a9f9df7e... has observed dispense route. Rejected adf88e75... has no dispense link in current UI; cancelled e9a57e3a... never claimed. Must not guess disallowed-object URLs.",
+  "after_state": "All three objects unchanged; approved fixture remains undispensed.",
+  "actual_actions": [
+    "Reopened actual cancelled order as author; signature/cancellation unchanged.",
+    "Reopened rejected pharmacy detail as assigned pharmacist; no dispense link.",
+    "Followed actual approved-order dispense link for route provenance; did not submit dispensing."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-176-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Rejected object exposes no dispense action; cancelled object never entered pharmacy assignment. Only approved a9f9df7e... exposes an actual dispense URL. Direct-route denial for both required states cannot be evidenced without guessing.",
+      "evidence_paths": [
+        "evidence/CFE3-176/01-cancelled-original-history.jpg",
+        "evidence/CFE3-176/02-rejected-no-dispense-control.jpg",
+        "evidence/CFE3-176/03-eligible-observed-dispense-page.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-176-AC02",
+      "status": "PASS",
+      "actual_observation": "Read-only reconciliation shows no dispensing event/quantity added: rejected detail says Not recorded; cancelled history ends with original cancellation.",
+      "evidence_paths": [
+        "evidence/CFE3-176/01-cancelled-original-history.jpg",
+        "evidence/CFE3-176/02-rejected-no-dispense-control.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-176-AC03",
+      "status": "PASS",
+      "actual_observation": "No guessed dispense route requested; case remains blocked rather than reporting an unsupported passing denial.",
+      "evidence_paths": [
+        "evidence/CFE3-176/03-eligible-observed-dispense-page.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-176/01-cancelled-original-history.jpg",
+    "evidence/CFE3-176/02-rejected-no-dispense-control.jpg",
+    "evidence/CFE3-176/03-eligible-observed-dispense-page.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "No actual previously observed dispense URL exists for the rejected and cancelled fixture objects. Frozen case prohibits constructing a guessed route and treating denial as passing evidence.",
+  "blocker_code": "BLOCKED_EVIDENCE",
+  "safe_next_step": "Resume only with genuine observed rejected/cancelled dispense routes or explicitly approved frozen-case clarification; do not infer passing URL denials.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,57 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-185",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:44:25.560945-06:00",
+  "finished_at": "2026-12-21T23:45:03.296095-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Patient"
+  ],
+  "fixture_urls": [],
+  "before_state": "Actual authorized patient1 thread1 URL /portal/messages/1/ captured; two existing messages. Use patient2.demo as foreign requester and compare original after denial.",
+  "after_state": "Thread1 remains unchanged; patient2 sees none of patient1 conversations.",
+  "actual_actions": [
+    "Captured owner thread URL from authorized patient1 session.",
+    "Signed in as existing patient2, confirmed Demo02 binding, visited exact known foreign thread URL.",
+    "Inspected own empty list.",
+    "Restored patient1 and reopened original unchanged two-message history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-185-AC01",
+      "status": "PASS",
+      "actual_observation": "patient2.demo (requester A for this case) visited actual /portal/messages/1/ owned by patient1.demo (owner B); only Portal access / This page is unavailable shown. No body or reply control.",
+      "evidence_paths": [
+        "evidence/CFE3-185/01-foreign-thread-denied.jpg",
+        "evidence/CFE3-185/02-foreign-account-empty-list.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-185-AC02",
+      "status": "PASS",
+      "actual_observation": "No reply form exposed, so no unauthorized submission attempted. Owner reopened original thread with exactly original patient and physician entries; no foreign entry.",
+      "evidence_paths": [
+        "evidence/CFE3-185/01-foreign-thread-denied.jpg",
+        "evidence/CFE3-185/03-original-thread-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-185/01-foreign-thread-denied.jpg",
+    "evidence/CFE3-185/02-foreign-account-empty-list.jpg",
+    "evidence/CFE3-185/03-original-thread-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue pending appointment request fixture as patient1; do not repeat messages.",
+  "possible_committed_action": null
+}

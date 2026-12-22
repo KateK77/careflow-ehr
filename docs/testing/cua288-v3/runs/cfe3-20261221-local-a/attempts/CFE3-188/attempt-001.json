@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-188",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:44:25.561612-06:00",
+  "finished_at": "2026-12-21T23:47:03.964797-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Patient",
+    "FrontDesk"
+  ],
+  "fixture_urls": [],
+  "before_state": "Will review the dedicated pending CFE3-187 request after verifying no existing booking at proposed time; approve once through normal staff UI.",
+  "after_state": "Request1 Approved; appointment6 Scheduledv1 Dec22 09:00-09:30CST, not checked in. Original appointment1 and message threads unchanged.",
+  "actual_actions": [
+    "Checked empty Dec22 staff schedule before decision.",
+    "Approved exact existing request1 once, with tagged staff response.",
+    "Reloaded approval; inspected sole new appointment6 and booking audit.",
+    "Patient reopened approved request and separate appointment list."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-188-AC01",
+      "status": "PASS",
+      "actual_observation": "Dec22 schedule had zero appointments before approval and exactly one afterward. Request1 now references Scheduled Dec22 09:00; appointment6 Scheduledv1 is Portal request type, with same patient, physician, duration and tagged reason.",
+      "evidence_paths": [
+        "evidence/CFE3-188/02-empty-schedule-before-approval.jpg",
+        "evidence/CFE3-188/03-approved-request-audit.jpg",
+        "evidence/CFE3-188/04-single-appointment6-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-188-AC02",
+      "status": "PASS",
+      "actual_observation": "Request history retains patient1 Submitted23:45 and frontdesk.demo Approved23:46; appointment6 records booking by Synthetic FrontDesk at23:46:15CST.",
+      "evidence_paths": [
+        "evidence/CFE3-188/03-approved-request-audit.jpg",
+        "evidence/CFE3-188/04-single-appointment6-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-188-AC03",
+      "status": "PASS",
+      "actual_observation": "Patient request detail distinguishes Request status Approved from Current appointment status Scheduled and shows staff response/history. Separate appointment history contains new Dec22 booking plus original Dec21 appointment.",
+      "evidence_paths": [
+        "evidence/CFE3-188/05-portal-request-and-booking-status.jpg",
+        "evidence/CFE3-188/06-portal-appointment-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-188/01-pending-review.jpg",
+    "evidence/CFE3-188/02-empty-schedule-before-approval.jpg",
+    "evidence/CFE3-188/03-approved-request-audit.jpg",
+    "evidence/CFE3-188/04-single-appointment6-history.jpg",
+    "evidence/CFE3-188/05-portal-request-and-booking-status.jpg",
+    "evidence/CFE3-188/06-portal-appointment-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Checkpoint 10 newly closed cases now. Preserve appointment6 for later reschedule/conflict tests; never approve request1 again.",
+  "possible_committed_action": null
+}

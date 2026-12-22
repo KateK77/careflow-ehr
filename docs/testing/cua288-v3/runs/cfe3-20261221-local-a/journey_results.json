@@ -351,7 +351,10 @@
         "CFE3-175/attempt-001",
         "CFE3-177/attempt-001",
         "CFE3-168/attempt-001",
-        "CFE3-250/attempt-001"
+        "CFE3-250/attempt-001",
+        "CFE3-167/attempt-001",
+        "CFE3-170/attempt-001",
+        "CFE3-174/attempt-001"
       ],
       "object_chain": [
         {
@@ -404,6 +407,67 @@
             "evidence/fixtures/MAR-Appt1/03-encounter2-started.jpg",
             "evidence/CFE3-137/03-original-event-retained.jpg"
           ]
+        },
+        {
+          "fixture_key": "MED-CATALOG-167",
+          "owning_case": "CFE3-167",
+          "visible_ids": {
+            "catalog_old": 1,
+            "catalog_current": 2
+          },
+          "current_state": "SYN-C174A-163 r1 Inactive; r2 Active, Synthetic CFE3-167 revised fictional tablet, Demo tablet12demo units, Oral simulated Daily.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/medications/catalog/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "MED-STALE-DRAFT-167",
+          "owning_case": "CFE3-167",
+          "visible_ids": {
+            "patient": 1,
+            "encounter": 2,
+            "order": "f8bebadc-cb6c-4ad6-af65-d0f04c8d468d"
+          },
+          "visible_version": 1,
+          "current_state": "Draftv1 created23:31:42CST, r1snapshot10demo units. Retired-revision signing rejected. No signature.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/medication-orders/f8bebadc-cb6c-4ad6-af65-d0f04c8d468d/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "MED-APPROVED-170-174",
+          "owning_case": "CFE3-170/CFE3-174",
+          "visible_ids": {
+            "patient": 1,
+            "encounter": 2,
+            "order": "a9f9df7e-f5b6-40a2-8cae-58702757a4f0"
+          },
+          "visible_version": 2,
+          "pharmacy_review_version": 2,
+          "current_state": "Signed23:37:02; pharmacist.demo claim23:38:00 and approval23:38:55. Approvedreviewv2; not dispensed. Claimed-order cancellation denied, signature unchanged.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/medication-orders/a9f9df7e-f5b6-40a2-8cae-58702757a4f0/",
+            "http://127.0.0.1:8015/app/pharmacy/orders/a9f9df7e-f5b6-40a2-8cae-58702757a4f0/dispense/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "MED-REJECTED-174",
+          "owning_case": "CFE3-174",
+          "visible_ids": {
+            "patient": 1,
+            "encounter": 2,
+            "order": "adf88e75-d46f-491b-b920-7d567ff0fb76"
+          },
+          "visible_version": 2,
+          "pharmacy_review_version": 2,
+          "current_state": "Signed23:37:32; pharmacist.demo claim23:38:16; rejection23:38:34 with synthetic reason. No dispense. No actual dispense URL observed for this object.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/pharmacy/orders/adf88e75-d46f-491b-b920-7d567ff0fb76/"
+          ],
+          "setup_method": "CUA"
         }
       ],
       "branch_links": [],
@@ -449,10 +513,28 @@
           "action": "Medication/clarification/dispense/MAR continuity verified on independent active encounter",
           "actor": "nurse.demo",
           "case": "CFE3-250"
+        },
+        {
+          "at": "2026-12-21T23:36:08.945790-06:00",
+          "action": "Order f8bebadc-cb6c-4ad6-af65-d0f04c8d468d remains Draft v1 unsigned; catalog SYN-C174A-163 r2 Active and r1 Inactive.",
+          "actor": "physician.demo/administrator.demo",
+          "case": "CFE3-167"
+        },
+        {
+          "at": "2026-12-21T23:40:01.715573-06:00",
+          "action": "a9f9df7e-f5b6-40a2-8cae-58702757a4f0 Signedv2, Approved reviewv2, not dispensed. No cancellation succeeded.",
+          "actor": "physician.demo/pharmacist.demo",
+          "case": "CFE3-170"
+        },
+        {
+          "at": "2026-12-21T23:40:01.718270-06:00",
+          "action": "adf88e75... Rejected reviewv2 with reason; a9f9df7e... Approved reviewv2. Neither dispensed.",
+          "actor": "physician.demo/pharmacist.demo",
+          "case": "CFE3-174"
         }
       ],
       "unverified_ui_steps": [
-        "Exclusive two-pharmacist claim172 and approval/rejection174; no whole-journey PASS"
+        "Exclusive two-pharmacist claim172: original second pharmacist private credential provenance not recovered; no same-actor substitute or password reset."
       ],
       "non_cua_limit": ""
     },
@@ -460,7 +542,8 @@
       "journey_id": "A-06",
       "status": "NOT_RUN",
       "case_attempt_refs": [
-        "CFE3-169/attempt-001"
+        "CFE3-169/attempt-001",
+        "CFE3-176/attempt-001"
       ],
       "object_chain": [
         {
@@ -481,6 +564,22 @@
           ],
           "current_state": "Cancelledv3 at22:59:42 with reason; original signature22:59:14 retained. Never claimed or dispensed. Removed from unclaimed queue.",
           "visible_version": 3
+        },
+        {
+          "fixture_key": "MED-REJECTED-174",
+          "owning_case": "CFE3-174",
+          "visible_ids": {
+            "patient": 1,
+            "encounter": 2,
+            "order": "adf88e75-d46f-491b-b920-7d567ff0fb76"
+          },
+          "visible_version": 2,
+          "pharmacy_review_version": 2,
+          "current_state": "Signed23:37:32; pharmacist.demo claim23:38:16; rejection23:38:34 with synthetic reason. No dispense. No actual dispense URL observed for this object.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/pharmacy/orders/adf88e75-d46f-491b-b920-7d567ff0fb76/"
+          ],
+          "setup_method": "CUA"
         }
       ],
       "branch_links": [],
@@ -490,10 +589,16 @@
           "action": "Cancelled unclaimed signed order; original signature retained and queue entry removed",
           "actor": "physician.demo",
           "case": "CFE3-169"
+        },
+        {
+          "at": "2026-12-21T23:41:14.652945-06:00",
+          "action": "All three objects unchanged; approved fixture remains undispensed.",
+          "actor": "physician.demo/pharmacist.demo",
+          "case": "CFE3-176"
         }
       ],
       "unverified_ui_steps": [
-        "Rejected-order branch and observed-route direct dispensing checks176 remain untested"
+        "176 blocked: rejected/cancelled actual dispense URLs unavailable; no guessed-route passing result."
       ],
       "non_cua_limit": ""
     },
@@ -637,11 +742,104 @@
     {
       "journey_id": "A-09",
       "status": "NOT_RUN",
-      "case_attempt_refs": [],
-      "object_chain": [],
+      "case_attempt_refs": [
+        "CFE3-183/attempt-001",
+        "CFE3-184/attempt-001",
+        "CFE3-185/attempt-001",
+        "CFE3-186/attempt-001",
+        "CFE3-187/attempt-001",
+        "CFE3-188/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "fixture_key": "PORTAL-MESSAGES-183-186",
+          "owning_case": "CFE3-183/CFE3-184/CFE3-185/CFE3-186",
+          "visible_ids": {
+            "patient": 1,
+            "threads": [
+              1,
+              2
+            ]
+          },
+          "role_aliases_without_passwords": [
+            "patient1.demo",
+            "physician.demo",
+            "patient2.demo"
+          ],
+          "current_state": "Thread1 patient23:41, physician23:42; thread2 patient23:42, physician23:43. Exactly two entries each; both read by patient and physician. Stale distinct replyB rejected; patient2 denied thread1. No duplicate sends.",
+          "object_urls": [
+            "http://127.0.0.1:8015/portal/messages/1/",
+            "http://127.0.0.1:8015/portal/messages/2/",
+            "http://127.0.0.1:8015/app/portal/messages/1/",
+            "http://127.0.0.1:8015/app/portal/messages/2/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "PORTAL-REQUEST-187-188",
+          "owning_case": "CFE3-187/CFE3-188",
+          "visible_ids": {
+            "patient": 1,
+            "request": 1,
+            "appointment": 6
+          },
+          "visible_version": 1,
+          "role_aliases_without_passwords": [
+            "patient1.demo",
+            "frontdesk.demo",
+            "physician.demo"
+          ],
+          "current_state": "Request1 submitted23:45 Pending with no booking; approvedonce23:46 by frontdesk.demo. Appointment6 booked23:46:15CST, Scheduledv1 Dec22 09:00-09:30CST, Portal request type, not checked in. Prior appointment1 remains Arrived.",
+          "object_urls": [
+            "http://127.0.0.1:8015/portal/requests/1/",
+            "http://127.0.0.1:8015/app/portal/requests/1/",
+            "http://127.0.0.1:8015/app/appointments/6/"
+          ],
+          "setup_method": "CUA"
+        }
+      ],
       "branch_links": [],
-      "timeline": [],
-      "unverified_ui_steps": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T23:44:25.558888-06:00",
+          "action": "Thread1 two persisted entries; no duplicate sends.",
+          "actor": "patient1.demo/physician.demo",
+          "case": "CFE3-183"
+        },
+        {
+          "at": "2026-12-21T23:44:25.559383-06:00",
+          "action": "Threads1/2 each contain patient message and one physician reply; patient and physician have explicitly read both.",
+          "actor": "patient1.demo/physician.demo",
+          "case": "CFE3-184"
+        },
+        {
+          "at": "2026-12-21T23:45:03.296095-06:00",
+          "action": "Thread1 remains unchanged; patient2 sees none of patient1 conversations.",
+          "actor": "patient1.demo/patient2.demo",
+          "case": "CFE3-185"
+        },
+        {
+          "at": "2026-12-21T23:43:11.158370-06:00",
+          "action": "Thread1 contains initial patient entry and one physician reply A; stale B absent.",
+          "actor": "patient1.demo/physician.demo",
+          "case": "CFE3-186"
+        },
+        {
+          "at": "2026-12-21T23:45:58.675994-06:00",
+          "action": "Request1 remains Pending; no appointment linked yet.",
+          "actor": "patient1.demo/frontdesk.demo",
+          "case": "CFE3-187"
+        },
+        {
+          "at": "2026-12-21T23:47:03.964797-06:00",
+          "action": "Request1 Approved; appointment6 Scheduledv1 Dec22 09:00-09:30CST, not checked in. Original appointment1 and message threads unchanged.",
+          "actor": "patient1.demo/frontdesk.demo",
+          "case": "CFE3-188"
+        }
+      ],
+      "unverified_ui_steps": [
+        "179 complete portal state inventory;180-182 lab release;189 onward request branches; no whole-journey PASS."
+      ],
       "non_cua_limit": ""
     },
     {

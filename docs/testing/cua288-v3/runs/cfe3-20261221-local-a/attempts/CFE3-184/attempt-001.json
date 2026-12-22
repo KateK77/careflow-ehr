@@ -1,0 +1,63 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-184",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:40:37.392462-06:00",
+  "finished_at": "2026-12-21T23:44:25.559383-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Patient",
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Prepare distinct new message threads after checking current lists; record recipient-specific read markers before opening.",
+  "after_state": "Threads1/2 each contain patient message and one physician reply; patient and physician have explicitly read both.",
+  "actual_actions": [
+    "Created second independent thread2 with patient message23:42.",
+    "Observed both physician unread indicators; marked A then B using explicit controls.",
+    "Physician replied to B23:43; patient saw both incoming replies unread.",
+    "Marked A read and checked B remained unread; then marked B read and refreshed list."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-184-AC01",
+      "status": "PASS",
+      "actual_observation": "Both incoming patient threads initially Unread for physician; explicit Mark as read clears only opened thread. After one physician reply in each, patient list shows both Unread; marking each and refreshing clears its indicator.",
+      "evidence_paths": [
+        "evidence/CFE3-184/01-two-staff-unread.jpg",
+        "evidence/CFE3-184/02-staff-one-read-other-unread.jpg",
+        "evidence/CFE3-184/03-patient-two-unread.jpg",
+        "evidence/CFE3-184/05-patient-both-read.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-184-AC02",
+      "status": "PASS",
+      "actual_observation": "For each recipient, marking A read leaves B Unread. Explicit control is required; opening alone did not clear unread. Final both-read patient list captured with full-page screenshot after lagged viewport captures were discarded.",
+      "evidence_paths": [
+        "evidence/CFE3-184/02-staff-one-read-other-unread.jpg",
+        "evidence/CFE3-184/04-patient-one-read-other-unread.jpg",
+        "evidence/CFE3-184/05-patient-both-read.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-184/01-two-staff-unread.jpg",
+    "evidence/CFE3-184/02-staff-one-read-other-unread.jpg",
+    "evidence/CFE3-184/03-patient-two-unread.jpg",
+    "evidence/CFE3-184/04-patient-one-read-other-unread.jpg",
+    "evidence/CFE3-184/05-patient-both-read.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Retain both conversations; test foreign access without posting to unauthorized thread.",
+  "possible_committed_action": null
+}

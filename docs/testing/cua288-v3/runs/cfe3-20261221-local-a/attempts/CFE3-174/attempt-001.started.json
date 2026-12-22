@@ -1,0 +1,32 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-174",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:36:35.534622-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/2/medication-orders/new/"
+  ],
+  "before_state": "Prepare two separate fictional r2 orders; one can share immutable signature/claim history with boundary fixture170, while approval/rejection actions occur once for174.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

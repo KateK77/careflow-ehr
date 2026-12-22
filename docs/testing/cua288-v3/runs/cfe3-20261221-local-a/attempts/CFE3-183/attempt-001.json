@@ -1,0 +1,57 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-183",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T23:40:37.391947-06:00",
+  "finished_at": "2026-12-21T23:44:25.558888-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Patient",
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Use existing patient1.demo bound to Demo01, with physician.demo. No message submission in current continuation. Inspect current thread list first.",
+  "after_state": "Thread1 two persisted entries; no duplicate sends.",
+  "actual_actions": [
+    "Confirmed empty patient1 conversation list.",
+    "Chose allowed physician.demo from existing appointment history; sent tagged synthetic message once.",
+    "Physician read and replied once.",
+    "Patient reopened and refreshed same thread."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-183-AC01",
+      "status": "PASS",
+      "actual_observation": "Thread1 created by patient1.demo23:41; physician.demo reply23:42. Bound patient reopened same conversation with both bodies, actors and chronology intact.",
+      "evidence_paths": [
+        "evidence/CFE3-183/02-patient-message-persisted.jpg",
+        "evidence/CFE3-183/03-patient-reopened-reply.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-183-AC02",
+      "status": "PASS",
+      "actual_observation": "Completed entirely in simulated local portal and physician UI without email delivery or outside communication.",
+      "evidence_paths": [
+        "evidence/CFE3-183/03-patient-reopened-reply.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-183/01-empty-before.jpg",
+    "evidence/CFE3-183/02-patient-message-persisted.jpg",
+    "evidence/CFE3-183/03-patient-reopened-reply.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve thread1 as foreign-access fixture; no further reply needed.",
+  "possible_committed_action": null
+}

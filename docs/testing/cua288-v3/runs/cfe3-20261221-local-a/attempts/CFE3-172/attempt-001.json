@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-172",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.213193-06:00",
+  "finished_at": "2026-12-22T04:14:03.538874-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Resume from verified checkpoint234 (83cfa55ed77d2dfc41ec06a55c785d7b0956047d). No mutation for this case yet. Reconcile the relevant existing record and role before action; preserve old medication draft f8bebadc v1, SOAP6 v1 and terminal withdrawn laboratory orders. Dedicated fixtures will be recorded before each write.",
+  "after_state": "025628d4 remains Signed v2 and unclaimed, preserving a valid retry fixture.",
+  "actual_actions": [
+    "Inspect unclaimed pharmacy queue and open genuine claim form.",
+    "Verify connected browser inventory has one profile; consult existing approved staff account evidence without exposing or guessing passwords.",
+    "Leave claim unchecked and unsubmitted."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-172-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "One assigned pharmacist after competing claim remains unverified: genuine unclaimed order025628d4 and claim form observed as pharmacist.demo, but no authorized second pharmacist session could be established. Claim was not submitted; same-actor replay is not substituted.",
+      "evidence_paths": [
+        "evidence/CFE3-172/01-unclaimed-signed-order.jpg",
+        "evidence/CFE3-172/02-genuine-unsubmitted-claim.jpg",
+        "evidence/CFE3-162/01-approved-secondary-account.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-172-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "Losing claimant cannot alter or dispense remains unverified: genuine unclaimed order025628d4 and claim form observed as pharmacist.demo, but no authorized second pharmacist session could be established. Claim was not submitted; same-actor replay is not substituted.",
+      "evidence_paths": [
+        "evidence/CFE3-172/01-unclaimed-signed-order.jpg",
+        "evidence/CFE3-172/02-genuine-unsubmitted-claim.jpg",
+        "evidence/CFE3-162/01-approved-secondary-account.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-172/01-unclaimed-signed-order.jpg",
+    "evidence/CFE3-172/02-genuine-unsubmitted-claim.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Two distinct pharmacists are required. Only pharmacist.demo credentials are available; approved secondary cfe.c174a.029.pharm has no available private credential. Connected browser inventory exposes one shared-authentication Chrome profile.",
+  "blocker_code": "BLOCKED_AUTH",
+  "safe_next_step": "Retry only with legitimate second pharmacist credentials and independent role sessions.",
+  "possible_committed_action": null
+}

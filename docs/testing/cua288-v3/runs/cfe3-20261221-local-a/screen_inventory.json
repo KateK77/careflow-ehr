@@ -1081,6 +1081,34 @@
       ],
       "notice_verdict": "PASS",
       "note": "Portal inaccessible-result pages retain demo notice. Previously released withdrawn reports disappear with generic no-reports-have-been-released empty text; detail links correctlyrestricted. Numeric input is a strictJSON textarea; categoricalcatalogschema not sufficiently described to preparevalidfixture. Required orderreview still omitscomponents perexisting141FAIL."
+    },
+    {
+      "page_type": "Medication validation and stale editor; explicit patient report release; collection and report stale forms",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/025628d4-212c-45a7-83f3-8cff824b10d1/claim/",
+        "http://127.0.0.1:8015/app/lab/orders/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/lab/processing/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/portal/results/5/"
+      ],
+      "role_aliases": [
+        "physician.demo",
+        "nurse.demo",
+        "lab.demo",
+        "pharmacist.demo",
+        "radiology.demo",
+        "patient1.demo",
+        "patient2.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-164/10-empty-instructions.jpg",
+        "evidence/CFE3-275/04-stale-edit-denied.jpg",
+        "evidence/CFE3-182/02-foreign-detail-denied.jpg",
+        "evidence/CFE3-272/07-values-history-unchanged.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Observed workflow pages and generic portal denial retained the synthetic/demo notice. Instructions field is mandatory contrary to frozen AC04. No editable specimen accession in the collection UI. Only one connected shared-authentication Chrome profile."
     }
   ]
 }

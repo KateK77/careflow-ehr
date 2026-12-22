@@ -279,7 +279,10 @@
         "CFE3-157/attempt-001",
         "CFE3-158/attempt-001",
         "CFE3-161/attempt-001",
-        "CFE3-162/attempt-001"
+        "CFE3-162/attempt-001",
+        "CFE3-269/attempt-001",
+        "CFE3-270/attempt-001",
+        "CFE3-272/attempt-001"
       ],
       "object_chain": [
         {
@@ -310,6 +313,10 @@
             "CFE3-158"
           ],
           "state": "Both original orders retained but now terminal Withdrawn r2. First991ec06f:147 invalid identity/time rejected without mutation;149 originalattempt1 accession2877c97b collected03:38:01, received03:39:07, rejected03:39:23lab with reason; newattempt2 accessionf1e3ab16-b9bc-4bd8-b4a1-ff3446e065bd prepared03:40:10, collected03:40:12(recorded03:40:25), received03:52:26. Report r1 entered/performed03:52:38, saved03:52:54, published03:53:08 value15.71demo-U; explicitly released and patient2 viewed /portal/results/7/. Withdrawnreport_error r2 bylab03:55:35; priorr1 retained/notusable, patientlinkrestricted. Second4e435ed0:150 no cancellation made; collected03:47:11(recorded03:47:22), claimed03:48:07lab, received03:48:26; reportentered03:48:41, performed03:49, saved03:50:11, published03:52:05(audit03:52:06),15.82demo-U; explicitlyreleased, patient2 viewed /portal/results/6/. Withdrawncontext_error r2 bylab03:56:03; physicianvalues/reasonswithheld, authorizedLabhistoryretained, patientlinkrestricted. All timesDec22CST. No acknowledgement added; original orderingphysician/assignment1 retained. Last displayed order versions beforewithdrawal12/8; postwithdrawal numericversions not reread. SOAP6 not modified."
+        },
+        {
+          "fixture_key": "LAB-STALE-SPECIMEN-269-270-272",
+          "state": "Fulfilled v14. Catalog SYN-C174A-141 r2; created 04:14:27, submitted 04:14:49, assigned lab.demo 04:16:40 CST on Dec22. Attempt1 collected 04:15:10 (recorded 04:15:23), received 04:16:56, rejected 04:18:05. Genuine competing collection form was denied; distinct-accession input variant unavailable in UI. Report r1 created 04:17:11, explicitly abandoned 04:17:55 as the required prerequisite to specimen rejection. Original report editor was denied after rejection and created no publication. Recollection attempt2 prepared 04:19:02, collected 04:19:11 (recorded 04:19:46), received 04:20:02. Report r2 entered/performed 04:20:11, saved 04:20:22, published Final 04:20:49 by lab.demo, SYN-A 27.20 demo-U and SYN-B 27.21 demo-V. Genuine v13 old editor tried 99.20/99.21 after publication; denied, v14 and published values/time unchanged. r1 Abandoned and attempt1 Rejected retained. Assignment1 physician.demo from submission; no acknowledgement or patient release."
         }
       ],
       "timeline": [
@@ -426,6 +433,24 @@
           "action": "Order4e435ed0 Withdrawn currentr2 context_error03:56:03CST; originalr1 retained in authorizedLabhistory; physicianpayloadswithheld; patientdetail6restricted. No acknowledgement added.",
           "actor": "nurse.demo/lab.demo/physician.demo/administrator.demo",
           "case": "CFE3-158"
+        },
+        {
+          "at": "2026-12-22T04:16:04.168100-06:00",
+          "action": "Order11c47f7c Submittedv3; attempt1 Collected accessiond15a25dd, no reports; Lab unassigned.",
+          "actor": "physician.demo/nurse.demo/lab.demo",
+          "case": "CFE3-269"
+        },
+        {
+          "at": "2026-12-22T04:19:29.578180-06:00",
+          "action": "11c47f7c Submittedv9; attempt1Rejected04:18:05, r1Abandoned04:17:55. Attempt2Pendingdf17ea43 prepared04:19:02. Nurse collection form open, unsubmitted.",
+          "actor": "physician.demo/nurse.demo/lab.demo",
+          "case": "CFE3-270"
+        },
+        {
+          "at": "2026-12-22T04:21:31.606738-06:00",
+          "action": "11c47f7cFulfilledv14, r2Final04:20:49lab.demo values27.20/27.21, no acknowledgement or release. r1Abandoned/attempt1Rejected preserved. Only main tab open as lab.demo.",
+          "actor": "physician.demo/nurse.demo/lab.demo",
+          "case": "CFE3-272"
         }
       ],
       "unverified_ui_steps": [
@@ -451,7 +476,10 @@
         "CFE3-250/attempt-001",
         "CFE3-167/attempt-001",
         "CFE3-170/attempt-001",
-        "CFE3-174/attempt-001"
+        "CFE3-174/attempt-001",
+        "CFE3-164/attempt-001",
+        "CFE3-172/attempt-001",
+        "CFE3-275/attempt-001"
       ],
       "object_chain": [
         {
@@ -567,7 +595,12 @@
           "setup_method": "CUA"
         }
       ],
-      "branch_links": [],
+      "branch_links": [
+        {
+          "fixture_key": "MED-VALIDATION-164-STALE-SIGN-275",
+          "state": "Signed v2 at 2026-12-22 04:12:22 CST by physician.demo; draft created 04:11:24. SYN-C174A-163 r2, Demo tablet 12 demo units; dose 2 demo units, Oral (simulated), Daily, duration 1 day, quantity 2. Instructions: CFE3-164 validation fixture for CFE3-275 stale draft; fictional data only. Old edit form tried dose 3 and changed instructions after signature, rejected record-changed; original signature and history preserved. Pharmacy queue shows unclaimed; claim form inspected but not submitted in CFE3-172. No dispensing or MAR. Old f8bebadc draft remains v1."
+        }
+      ],
       "timeline": [
         {
           "at": "2026-12-21T22:17:59-06:00",
@@ -628,6 +661,24 @@
           "action": "adf88e75... Rejected reviewv2 with reason; a9f9df7e... Approved reviewv2. Neither dispensed.",
           "actor": "physician.demo/pharmacist.demo",
           "case": "CFE3-174"
+        },
+        {
+          "at": "2026-12-22T04:12:02.165586-06:00",
+          "action": "Validation produced one dedicated Draft v1 025628d4 at04:11:24; original f8bebadc unchanged. No signed order during this case.",
+          "actor": "physician.demo/pharmacist.demo",
+          "case": "CFE3-164"
+        },
+        {
+          "at": "2026-12-22T04:13:02.223121-06:00",
+          "action": "025628d4 Signed v2 at04:12:22CST, Awaiting claim; no dispensing/MAR. Original f8bebadc unchanged.",
+          "actor": "physician.demo",
+          "case": "CFE3-275"
+        },
+        {
+          "at": "2026-12-22T04:14:03.538874-06:00",
+          "action": "025628d4 remains Signed v2 and unclaimed, preserving a valid retry fixture.",
+          "actor": "physician.demo/pharmacist.demo",
+          "case": "CFE3-172"
         }
       ],
       "unverified_ui_steps": [
@@ -888,7 +939,10 @@
         "CFE3-191/attempt-001",
         "CFE3-192/attempt-001",
         "CFE3-249/attempt-001",
-        "CFE3-251/attempt-001"
+        "CFE3-251/attempt-001",
+        "CFE3-180/attempt-001",
+        "CFE3-181/attempt-001",
+        "CFE3-182/attempt-001"
       ],
       "object_chain": [
         {
@@ -1061,6 +1115,24 @@
           "action": "Order f94e6412-0359-46fc-8d6b-3caf446cb5b0 Fulfilled; current Corrected r2 24.60 published 2026-12-22 01:42:35 CST, explicitly patient-released. Physician review remains required; only r1 acknowledged. Specimen attempt1 unchanged.",
           "actor": "physician.demo/lab.demo/patient1.demo",
           "case": "CFE3-249"
+        },
+        {
+          "at": "2026-12-22T04:06:46.970287-06:00",
+          "action": "Patient1 r3 remains published but unreleased; no acknowledgements, releases or report edits submitted.",
+          "actor": "physician.demo/patient1.demo/patient2.demo",
+          "case": "CFE3-180"
+        },
+        {
+          "at": "2026-12-22T04:08:30.239551-06:00",
+          "action": "Patient1 f94e6412 r3 explicitly released; portal result5 displays 24.70. No report changes or acknowledgements.",
+          "actor": "physician.demo/patient1.demo/patient2.demo",
+          "case": "CFE3-181"
+        },
+        {
+          "at": "2026-12-22T04:08:30.242475-06:00",
+          "action": "Patient-specific release preserved; no second release, no report mutation.",
+          "actor": "physician.demo/patient1.demo/patient2.demo",
+          "case": "CFE3-182"
         }
       ],
       "unverified_ui_steps": [
@@ -1360,7 +1432,8 @@
         "CFE3-222/attempt-001",
         "CFE3-223/attempt-001",
         "CFE3-224/attempt-001",
-        "CFE3-253/attempt-001"
+        "CFE3-253/attempt-001",
+        "CFE3-215/attempt-001"
       ],
       "object_chain": [
         {
@@ -1511,6 +1584,12 @@
           "action": "Imagingorder3 Correctedrevision3 published/acknowledged01:51 CST; Finalrevision2 acknowledgement01:50 preserved. SOAP4Signedv2 and encounter4Completedv2 unchanged.",
           "actor": "physician.demo/radiology.demo",
           "case": "CFE3-253"
+        },
+        {
+          "at": "2026-12-22T04:14:03.541844-06:00",
+          "action": "All imaging assignments and reports unchanged; no new order or assignment created for an unexecutable race.",
+          "actor": "administrator.demo/radiology.demo",
+          "case": "CFE3-215"
         }
       ],
       "unverified_ui_steps": [

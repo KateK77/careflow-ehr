@@ -1,0 +1,74 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-181",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.214920-06:00",
+  "finished_at": "2026-12-22T04:08:30.239551-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Resume from verified checkpoint234 (83cfa55ed77d2dfc41ec06a55c785d7b0956047d). No mutation for this case yet. Reconcile the relevant existing record and role before action; preserve old medication draft f8bebadc v1, SOAP6 v1 and terminal withdrawn laboratory orders. Dedicated fixtures will be recorded before each write.",
+  "after_state": "Patient1 f94e6412 r3 explicitly released; portal result5 displays 24.70. No report changes or acknowledgements.",
+  "actual_actions": [
+    "Confirm Demo01 r3 in release queue.",
+    "Check its confirmation and submit Release report once.",
+    "Reload successful queue; sign in as patient1, follow observed /portal/results/5/ and refresh.",
+    "Verify foreign access denied in shared CFE3-182 exercise."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-181-AC01",
+      "status": "PASS",
+      "actual_observation": "Physician released Demo01 current Corrected r3 exactly once. Reload retained Released. Bound patient1.demo followed actual list link /portal/results/5/ and refreshed: SYN-A 24.70 demo-U, Corrected 2026-12-22 01:48 CST. Foreign patient2.demo was denied the same observed URL; owner content remained unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-181/01-explicit-release-success.jpg",
+        "evidence/CFE3-181/02-release-reloaded.jpg",
+        "evidence/CFE3-181/03-bound-patient-list.jpg",
+        "evidence/CFE3-181/04-observed-detail.jpg",
+        "evidence/CFE3-181/05-detail-reloaded-value.jpg",
+        "evidence/CFE3-182/01-foreign-patient-identity.jpg",
+        "evidence/CFE3-182/02-foreign-detail-denied.jpg",
+        "evidence/CFE3-182/03-owner-detail-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-181-AC02",
+      "status": "PASS",
+      "actual_observation": "Current corrected r3 was independently absent before release (CFE3-180), then explicitly released. Earlier r2 release did not automatically expose r3. Withdrawn Patient2 reports remained absent, as independently verified in CFE3-157/158; no withdrawn revision was assumed eligible or released here.",
+      "evidence_paths": [
+        "evidence/CFE3-180/02-r3-awaits-explicit-release.jpg",
+        "evidence/CFE3-180/03-patient1-results-empty.jpg",
+        "evidence/CFE3-181/01-explicit-release-success.jpg",
+        "evidence/CFE3-181/02-release-reloaded.jpg",
+        "evidence/CFE3-181/03-bound-patient-list.jpg",
+        "evidence/CFE3-181/04-observed-detail.jpg",
+        "evidence/CFE3-181/05-detail-reloaded-value.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-181/01-explicit-release-success.jpg",
+    "evidence/CFE3-181/02-release-reloaded.jpg",
+    "evidence/CFE3-181/03-bound-patient-list.jpg",
+    "evidence/CFE3-181/04-observed-detail.jpg",
+    "evidence/CFE3-181/05-detail-reloaded-value.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue medication validation; preserve current report.",
+  "possible_committed_action": null
+}

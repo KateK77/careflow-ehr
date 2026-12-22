@@ -1,0 +1,30 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-275",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.219572-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Owning Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/"
+  ],
+  "before_state": "Dedicated medication 025628d4-212c-45a7-83f3-8cff824b10d1 created via CFE3-164 valid control at 04:11:24 CST; Draft v1, Patient1 encounter5, catalog r2, dose2 demo units, duration1, quantity2. Old f8bebadc draft remains v1. Hold genuine edit form before signing from second same-actor tab.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

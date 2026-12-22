@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-215",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.215982-06:00",
+  "finished_at": "2026-12-22T04:14:03.541844-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "administrator.demo",
+    "radiology.demo"
+  ],
+  "roles": [
+    "Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Resume from verified checkpoint234 (83cfa55ed77d2dfc41ec06a55c785d7b0956047d). No mutation for this case yet. Reconcile the relevant existing record and role before action; preserve old medication draft f8bebadc v1, SOAP6 v1 and terminal withdrawn laboratory orders. Dedicated fixtures will be recorded before each write.",
+  "after_state": "All imaging assignments and reports unchanged; no new order or assignment created for an unexecutable race.",
+  "actual_actions": [
+    "Sign in as radiology.demo; inspect available and own examination queues.",
+    "Consult approved secondary role account evidence and current one-profile inventory.",
+    "Preserve all existing assignments and reports."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-215-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Radiology workspace shows no signed orders waiting assignment and completed own examinations1\u20133. A second distinct authorized radiology actor cannot be established. Competing assignment, loser authorship denial and stale conflict were not attempted; no same-actor substitute or existing-assignment mutation.",
+      "evidence_paths": [
+        "evidence/CFE3-215/01-radiology-queue-baseline.jpg",
+        "evidence/CFE3-162/01-approved-secondary-account.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-215-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "Radiology workspace shows no signed orders waiting assignment and completed own examinations1\u20133. A second distinct authorized radiology actor cannot be established. Competing assignment, loser authorship denial and stale conflict were not attempted; no same-actor substitute or existing-assignment mutation.",
+      "evidence_paths": [
+        "evidence/CFE3-215/01-radiology-queue-baseline.jpg",
+        "evidence/CFE3-162/01-approved-secondary-account.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-215-AC03",
+      "status": "UNVERIFIED",
+      "actual_observation": "Radiology workspace shows no signed orders waiting assignment and completed own examinations1\u20133. A second distinct authorized radiology actor cannot be established. Competing assignment, loser authorship denial and stale conflict were not attempted; no same-actor substitute or existing-assignment mutation.",
+      "evidence_paths": [
+        "evidence/CFE3-215/01-radiology-queue-baseline.jpg",
+        "evidence/CFE3-162/01-approved-secondary-account.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-215/01-radiology-queue-baseline.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Distinct losing RadiologyStaff session unavailable: only radiology.demo credential and one shared-authentication Chrome profile. Approved cfe.c174a.029.rad credential unavailable. Current queue has no unassigned order.",
+  "blocker_code": "BLOCKED_AUTH",
+  "safe_next_step": "Provide legitimate second RadiologyStaff session before preparing a dedicated unassigned fixture.",
+  "possible_committed_action": null
+}

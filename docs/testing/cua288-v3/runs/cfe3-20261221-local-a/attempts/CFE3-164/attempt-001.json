@@ -1,0 +1,112 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-164",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.211992-06:00",
+  "finished_at": "2026-12-22T04:12:02.165586-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "physician.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Resume from verified checkpoint234 (83cfa55ed77d2dfc41ec06a55c785d7b0956047d). No mutation for this case yet. Reconcile the relevant existing record and role before action; preserve old medication draft f8bebadc v1, SOAP6 v1 and terminal withdrawn laboratory orders. Dedicated fixtures will be recorded before each write.",
+  "after_state": "Validation produced one dedicated Draft v1 025628d4 at04:11:24; original f8bebadc unchanged. No signed order during this case.",
+  "actual_actions": [
+    "Read original draft without editing it.",
+    "Inventory rendered controls and HTML validation attributes; eight individual omissions.",
+    "Test negative duration/quantity and server zero boundaries separately.",
+    "Save one corrected valid control and reload before any signing."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-164-AC01",
+      "status": "PASS",
+      "actual_observation": "Individually omitted catalog, dose, route, frequency, duration, quantity and fictional-data confirmation with all other inputs valid. Each was clearly rejected by native validation. Negative duration and quantity were separately rejected; zero duration and zero quantity each received server >=1 error.",
+      "evidence_paths": [
+        "evidence/CFE3-164/03-missing-catalog.jpg",
+        "evidence/CFE3-164/04-missing-dose.jpg",
+        "evidence/CFE3-164/05-missing-route.jpg",
+        "evidence/CFE3-164/06-missing-frequency.jpg",
+        "evidence/CFE3-164/07-missing-duration.jpg",
+        "evidence/CFE3-164/08-missing-quantity.jpg",
+        "evidence/CFE3-164/09-missing-confirmation.jpg",
+        "evidence/CFE3-164/10-empty-instructions.jpg",
+        "evidence/CFE3-164/11-negative-duration.jpg",
+        "evidence/CFE3-164/12-negative-quantity.jpg",
+        "evidence/CFE3-164/13-zero-duration-server-denied.jpg",
+        "evidence/CFE3-164/14-zero-quantity-server-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-164-AC02",
+      "status": "PASS",
+      "actual_observation": "Every omission retained other inputs. Server zero-boundary rejections retained catalog r2, dose2 demo units, oral/daily, the valid counterpart numeric field, tagged instructions and confirmation. Corrected valid control saved exactly once and reopened as dedicated Draft v1.",
+      "evidence_paths": [
+        "evidence/CFE3-164/03-missing-catalog.jpg",
+        "evidence/CFE3-164/04-missing-dose.jpg",
+        "evidence/CFE3-164/13-zero-duration-server-denied.jpg",
+        "evidence/CFE3-164/14-zero-quantity-server-denied.jpg",
+        "evidence/CFE3-164/15-valid-draft-created.jpg",
+        "evidence/CFE3-164/16-draft-reloaded-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-164-AC03",
+      "status": "PASS",
+      "actual_observation": "No signature action was performed during validation. Only the final valid control created order025628d4, Draft v1 with a single creation event at04:11:24CST. Pre-existing f8bebadc remained Draft v1.",
+      "evidence_paths": [
+        "evidence/CFE3-164/01-original-draft-v1.jpg",
+        "evidence/CFE3-164/15-valid-draft-created.jpg",
+        "evidence/CFE3-164/16-draft-reloaded-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-164-AC04",
+      "status": "FAIL",
+      "actual_observation": "All eight rendered required controls were explicitly omitted one at a time. Instructions was required=true and an otherwise valid empty-instructions draft was blocked with 'Please fill out this field', contrary to the frozen optional-instructions acceptance clause. C-27 lists composing instructions without explicitly stating optionality; the failure is against frozen AC04, not an invented source quotation.",
+      "evidence_paths": [
+        "evidence/CFE3-164/02-required-form-inventory.jpg",
+        "evidence/CFE3-164/03-missing-catalog.jpg",
+        "evidence/CFE3-164/04-missing-dose.jpg",
+        "evidence/CFE3-164/05-missing-route.jpg",
+        "evidence/CFE3-164/06-missing-frequency.jpg",
+        "evidence/CFE3-164/07-missing-duration.jpg",
+        "evidence/CFE3-164/08-missing-quantity.jpg",
+        "evidence/CFE3-164/09-missing-confirmation.jpg",
+        "evidence/CFE3-164/10-empty-instructions.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-164/01-original-draft-v1.jpg",
+    "evidence/CFE3-164/02-required-form-inventory.jpg",
+    "evidence/CFE3-164/03-missing-catalog.jpg",
+    "evidence/CFE3-164/04-missing-dose.jpg",
+    "evidence/CFE3-164/05-missing-route.jpg",
+    "evidence/CFE3-164/06-missing-frequency.jpg",
+    "evidence/CFE3-164/07-missing-duration.jpg",
+    "evidence/CFE3-164/08-missing-quantity.jpg",
+    "evidence/CFE3-164/09-missing-confirmation.jpg",
+    "evidence/CFE3-164/10-empty-instructions.jpg",
+    "evidence/CFE3-164/11-negative-duration.jpg",
+    "evidence/CFE3-164/12-negative-quantity.jpg",
+    "evidence/CFE3-164/13-zero-duration-server-denied.jpg",
+    "evidence/CFE3-164/14-zero-quantity-server-denied.jpg",
+    "evidence/CFE3-164/15-valid-draft-created.jpg",
+    "evidence/CFE3-164/16-draft-reloaded-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Frozen AC04 requires optional instructions/fields not to be made mandatory. Fictional instructions is rendered required=true; otherwise valid draft with empty instructions is blocked by native validation.",
+  "blocker_code": null,
+  "safe_next_step": "Use dedicated 025628d4 for CFE3-275; keep old genuine edit form open while signing in second physician tab.",
+  "possible_committed_action": null
+}

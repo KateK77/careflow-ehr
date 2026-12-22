@@ -1303,7 +1303,7 @@
         "med245": "2d015226-7149-438f-b7a6-8d0709b6fa24",
         "med246": "752b5506-d6db-4c38-a18f-0072c30a5c96"
       },
-      "current_state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes. Later248: lab current Corrected r3 24.70, published01:48:55, Fulfilledv15; r3unreleased/reviewrequired; original specimen/order provenance unchanged. r2 is now historical.",
+      "current_state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes. Later248: lab current Corrected r3 24.70, published01:48:55, Fulfilledv15; r3unreleased/reviewrequired; original specimen/order provenance unchanged. r2 is now historical. At checkpoint 244, Patient1 f94e6412 current Corrected r3 was explicitly released exactly once in CFE3-181 after the unreleased baseline in CFE3-180. Bound patient1.demo followed observed /portal/results/5/ and refreshed 24.70 demo-U. Patient2 was denied the same URL; owner content unchanged. Report, acknowledgement and assignment states were not modified.",
       "object_urls": [
         "http://127.0.0.1:8015/app/patients/1/encounters/4/",
         "http://127.0.0.1:8015/app/patients/1/encounters/5/",
@@ -1312,7 +1312,13 @@
         "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
         "http://127.0.0.1:8015/portal/results/4/"
       ],
-      "setup_method": "CUA"
+      "setup_method": "CUA",
+      "state_history": [
+        {
+          "checkpoint_closed": 234,
+          "state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes. Later248: lab current Corrected r3 24.70, published01:48:55, Fulfilledv15; r3unreleased/reviewrequired; original specimen/order provenance unchanged. r2 is now historical."
+        }
+      ]
     },
     {
       "fixture_key": "CONTACT-260-263",
@@ -1621,6 +1627,39 @@
       "current_state": "r2 Active activationv2 created03:44CSTDec22; r1 Inactive activationv3, immutable definitions retained. r2 contains requirednumericSYN-A demo-U and requirednumericSYN-B demo-V, bounds0\u20139999 precision4. Mixednumeric/coded/text then numeric/coded creation attempts rejected before anyr2record; numeric-onlyschema then succeeded once. Initialactivate rejected becausecurrentr1active; an unconditionalreload may have repeated that rejected POST; catalogunchanged verified before r1deactivate/r2activate once each. No uncertain committedwrite. This is not all-types coverage. Existing submittedr1 snapshots stillprocessable.",
       "object_urls": [
         "http://127.0.0.1:8015/app/lab/catalog/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MED-VALIDATION-164-STALE-SIGN-275",
+      "owning_case": "CFE3-164/CFE3-275",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 5,
+        "order": "025628d4-212c-45a7-83f3-8cff824b10d1"
+      },
+      "current_state": "Signed v2 at 2026-12-22 04:12:22 CST by physician.demo; draft created 04:11:24. SYN-C174A-163 r2, Demo tablet 12 demo units; dose 2 demo units, Oral (simulated), Daily, duration 1 day, quantity 2. Instructions: CFE3-164 validation fixture for CFE3-275 stale draft; fictional data only. Old edit form tried dose 3 and changed instructions after signature, rejected record-changed; original signature and history preserved. Pharmacy queue shows unclaimed; claim form inspected but not submitted in CFE3-172. No dispensing or MAR. Old f8bebadc draft remains v1.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/",
+        "http://127.0.0.1:8015/app/pharmacy/orders/025628d4-212c-45a7-83f3-8cff824b10d1/claim/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "LAB-STALE-SPECIMEN-269-270-272",
+      "owning_case": "CFE3-269/CFE3-270/CFE3-272",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 5,
+        "order": "11c47f7c-5ce1-4127-b332-dd646b7f124d",
+        "original_accession": "d15a25dd-98eb-4aac-98b0-8e501b772082",
+        "recollection_accession": "df17ea43-bb1b-45f6-beb2-0053dca0930c"
+      },
+      "current_state": "Fulfilled v14. Catalog SYN-C174A-141 r2; created 04:14:27, submitted 04:14:49, assigned lab.demo 04:16:40 CST on Dec22. Attempt1 collected 04:15:10 (recorded 04:15:23), received 04:16:56, rejected 04:18:05. Genuine competing collection form was denied; distinct-accession input variant unavailable in UI. Report r1 created 04:17:11, explicitly abandoned 04:17:55 as the required prerequisite to specimen rejection. Original report editor was denied after rejection and created no publication. Recollection attempt2 prepared 04:19:02, collected 04:19:11 (recorded 04:19:46), received 04:20:02. Report r2 entered/performed 04:20:11, saved 04:20:22, published Final 04:20:49 by lab.demo, SYN-A 27.20 demo-U and SYN-B 27.21 demo-V. Genuine v13 old editor tried 99.20/99.21 after publication; denied, v14 and published values/time unchanged. r1 Abandoned and attempt1 Rejected retained. Assignment1 physician.demo from submission; no acknowledgement or patient release.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/orders/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/lab/processing/11c47f7c-5ce1-4127-b332-dd646b7f124d/",
+        "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/"
       ],
       "setup_method": "CUA"
     }

@@ -1,0 +1,79 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-270",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.218289-06:00",
+  "finished_at": "2026-12-22T04:19:29.578180-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "nurse.demo",
+    "lab.demo"
+  ],
+  "roles": [
+    "Owning Physician",
+    "Nurse",
+    "Assigned Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/11c47f7c-5ce1-4127-b332-dd646b7f124d/"
+  ],
+  "before_state": "Resume from verified checkpoint234 (83cfa55ed77d2dfc41ec06a55c785d7b0956047d). No mutation for this case yet. Reconcile the relevant existing record and role before action; preserve old medication draft f8bebadc v1, SOAP6 v1 and terminal withdrawn laboratory orders. Dedicated fixtures will be recorded before each write.",
+  "after_state": "11c47f7c Submittedv9; attempt1Rejected04:18:05, r1Abandoned04:17:55. Attempt2Pendingdf17ea43 prepared04:19:02. Nurse collection form open, unsubmitted.",
+  "actual_actions": [
+    "Claim11c47f7c as lab.demo; receive existing accession once; create result draft and hold real editor.",
+    "Attempt fresh normal rejection: explicit abandon-first error, no mutation.",
+    "Follow required abandonment then reject once with reason.",
+    "Submit original stale editor with valid numeric inputs and valid performed timestamp; capture conflict and unchanged state.",
+    "Prepare separate Nurse recollection; refresh distinct attempts."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-270-AC01",
+      "status": "PASS",
+      "actual_observation": "Held genuine assigned Lab result editor atv6 for Received attempt1. Fresh rejection was initially refused because a draft must first be explicitly abandoned. Per documented UI workflow, abandoned r1 then rejected specimen at04:18:05. Original editor submitted valid numeric27.01/27.02 and performed04:17:00; denied record-changed. Reopenedv8 retained Rejected attempt and abandoned r1, no current publication. The rejection exercised combined version/state protection after prerequisite abandonment, not rejection in isolation.",
+      "evidence_paths": [
+        "evidence/CFE3-270/01-received-specimen.jpg",
+        "evidence/CFE3-270/02-unpublished-draft.jpg",
+        "evidence/CFE3-270/03-genuine-old-result-editor.jpg",
+        "evidence/CFE3-270/04-rejection-requires-abandonment.jpg",
+        "evidence/CFE3-270/05-explicit-abandonment.jpg",
+        "evidence/CFE3-270/06-rejection-recorded.jpg",
+        "evidence/CFE3-270/07-stale-editor-denied.jpg",
+        "evidence/CFE3-270/08-rejected-attempt-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-270-AC02",
+      "status": "PASS",
+      "actual_observation": "Rejected accessiond15a25dd/history and reason remained. Authorized Nurse Prepare recollection created only attempt2 Pending with distinct accessiondf17ea43-bb1b-45f6-beb2-0053dca0930c at04:19:02; refreshed history preserved attempt1 Rejected and no publication. Legitimate recollection is explicitly distinguished from replay.",
+      "evidence_paths": [
+        "evidence/CFE3-270/06-rejection-recorded.jpg",
+        "evidence/CFE3-270/07-stale-editor-denied.jpg",
+        "evidence/CFE3-270/08-rejected-attempt-preserved.jpg",
+        "evidence/CFE3-270/09-recollection-prepared.jpg",
+        "evidence/CFE3-270/10-distinct-attempt-reloaded.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-270/01-received-specimen.jpg",
+    "evidence/CFE3-270/02-unpublished-draft.jpg",
+    "evidence/CFE3-270/03-genuine-old-result-editor.jpg",
+    "evidence/CFE3-270/04-rejection-requires-abandonment.jpg",
+    "evidence/CFE3-270/05-explicit-abandonment.jpg",
+    "evidence/CFE3-270/06-rejection-recorded.jpg",
+    "evidence/CFE3-270/07-stale-editor-denied.jpg",
+    "evidence/CFE3-270/08-rejected-attempt-preserved.jpg",
+    "evidence/CFE3-270/09-recollection-prepared.jpg",
+    "evidence/CFE3-270/10-distinct-attempt-reloaded.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Collect attempt2 once for CFE3-272 publication stale-write verification.",
+  "possible_committed_action": null
+}

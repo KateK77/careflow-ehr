@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-275",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:03:10.219572-06:00",
+  "finished_at": "2026-12-22T04:13:02.223121-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Owning Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/medication-orders/025628d4-212c-45a7-83f3-8cff824b10d1/"
+  ],
+  "before_state": "Dedicated medication 025628d4-212c-45a7-83f3-8cff824b10d1 created via CFE3-164 valid control at 04:11:24 CST; Draft v1, Patient1 encounter5, catalog r2, dose2 demo units, duration1, quantity2. Old f8bebadc draft remains v1. Hold genuine edit form before signing from second same-actor tab.",
+  "after_state": "025628d4 Signed v2 at04:12:22CST, Awaiting claim; no dispensing/MAR. Original f8bebadc unchanged.",
+  "actual_actions": [
+    "Keep genuine draft-v1 edit tab; change dose to3 demo units and tagged instructions without saving.",
+    "Sign original draft once in main physician tab and reload.",
+    "Submit old editor once with fictional confirmation.",
+    "Capture conflict; reload original signed record and history; close stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-275-AC01",
+      "status": "PASS",
+      "actual_observation": "After genuine old editable form submitted changed dose3/instructions, current order025628d4 remained Signed v2, catalog SYN-C174A-163 r2/12 demo units, dose2, duration1, quantity2, original CFE3-164 instructions and signing time04:12:22CST. Only creation v1 and signature v2 remained in history.",
+      "evidence_paths": [
+        "evidence/CFE3-275/01-genuine-old-editor.jpg",
+        "evidence/CFE3-275/02-single-signature.jpg",
+        "evidence/CFE3-275/03-signature-reloaded.jpg",
+        "evidence/CFE3-275/04-stale-edit-denied.jpg",
+        "evidence/CFE3-275/05-signed-values-unchanged.jpg",
+        "evidence/CFE3-275/06-signature-history-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-275-AC02",
+      "status": "PASS",
+      "actual_observation": "Old edit form was opened before signing in a second same-physician tab; submission after signature was denied with 'This record changed. Reload before trying again.' No silent rewrite, extra version or history entry occurred.",
+      "evidence_paths": [
+        "evidence/CFE3-275/01-genuine-old-editor.jpg",
+        "evidence/CFE3-275/04-stale-edit-denied.jpg",
+        "evidence/CFE3-275/05-signed-values-unchanged.jpg",
+        "evidence/CFE3-275/06-signature-history-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-275/01-genuine-old-editor.jpg",
+    "evidence/CFE3-275/02-single-signature.jpg",
+    "evidence/CFE3-275/03-signature-reloaded.jpg",
+    "evidence/CFE3-275/04-stale-edit-denied.jpg",
+    "evidence/CFE3-275/05-signed-values-unchanged.jpg",
+    "evidence/CFE3-275/06-signature-history-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Inspect pharmacy unclaimed queue for CFE3-172 without consuming the fixture if second pharmacist is unavailable.",
+  "possible_committed_action": null
+}

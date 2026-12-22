@@ -7,22 +7,24 @@
   "base_url": "http://127.0.0.1:8015/",
   "instance_identity": "cfe3-local-c17488af629b",
   "clinic_timezone": "America/Chicago",
-  "last_closed_case": "CFE3-163",
-  "next_case": "CFE3-165",
+  "last_closed_case": "CFE3-108",
+  "next_case": "CFE3-173",
   "pending_uncertain_commits": [],
   "counts": {
-    "PASS": 72,
+    "PASS": 81,
     "FAIL": 6,
-    "NOT_RUN": 202,
+    "NOT_RUN": 192,
     "IN_PROGRESS": 2,
-    "BLOCKED": 6
+    "BLOCKED": 7
   },
-  "last_verified_archive_commit": "a863239f983cdfda61f1d13848a78db8f18339c1",
-  "last_saved_at": "2026-12-21T21:32:26.739765-06:00",
+  "last_verified_archive_commit": "908cc990da64a613c9e508467fcc333fe610b2d2",
+  "last_saved_at": "2026-12-21T22:28:38.627355-06:00",
   "journey_results_path": "journey_results.json",
   "screen_inventory_path": "screen_inventory.json",
   "last_visible_patient_count": 51,
   "last_visible_patient_url": "http://127.0.0.1:8015/app/patients/31/",
-  "resume_note": "Medication order cbff02d0-d2e8-46f8-9e4d-b416a231661b Draftv1, not signed. SOAPnote1Draftv3; lab order Submittedv3 Pending specimen. Encounter1 In progress. 165 sign existing medication draft and verify pharmacy queue. Do not recreate. Then103/107 before downstream lab/pharmacy processing.",
-  "pending_verifications": []
+  "resume_note": "Reconcile medication cbff02d0 Signed v2 and pharmacy review v1 Awaiting verification, claimed once at22:27:28 CST. SOAP1 Signed v4; encounter1 Completed v2. Lab7c73b673 Submitted v4; specimen attempt1 Collected22:25:53 CST, not received. No uncertain write. Do not repeat signature, completion, collection or claim.",
+  "pending_verifications": [],
+  "github_checkpoint_cadence": "Every 10 newly closed cases, with per-case local persistence",
+  "closed_cases_since_previous_archive": 10
 }

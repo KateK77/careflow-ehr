@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-165",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:17:39.990817-06:00",
+  "finished_at": "2026-12-21T22:18:54.212753-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Refreshed medication cbff02d0 Draftv1 matches baseline; SOAPnote1 Draftv3 markerA unchanged. No sign issued.",
+  "after_state": "Medication Signedv2 awaitingclaim. SOAPDraftv3,encounter1Inprogress. LabSubmittedv3Pending.",
+  "actual_actions": [
+    "Refreshed signed order v2, physician.demo signature22:17:59CST and catalog SYN-C174A-163r1 retained.",
+    "Signed dose2demo units,form Demo tablet10demo units, simulatedOral/Daily,3days,quantity6,instructions equal review.",
+    "Pharmacist queue shows exact cbff02d0-d2e8-46f8-9e4d-b416a231661b as unclaimed, with no assigned order. No claim made."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-165-AC01",
+      "status": "PASS",
+      "actual_observation": "Refreshed signed order v2, physician.demo signature22:17:59CST and catalog SYN-C174A-163r1 retained.",
+      "evidence_paths": [
+        "evidence/CFE3-165/01-signed-version.jpg",
+        "evidence/CFE3-165/02-signature-history.jpg",
+        "evidence/CFE3-165/03-unclaimed-queue.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-165-AC02",
+      "status": "PASS",
+      "actual_observation": "Signed dose2demo units,form Demo tablet10demo units, simulatedOral/Daily,3days,quantity6,instructions equal review.",
+      "evidence_paths": [
+        "evidence/CFE3-165/01-signed-version.jpg",
+        "evidence/CFE3-165/02-signature-history.jpg",
+        "evidence/CFE3-165/03-unclaimed-queue.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-165-AC03",
+      "status": "PASS",
+      "actual_observation": "Pharmacist queue shows exact cbff02d0-d2e8-46f8-9e4d-b416a231661b as unclaimed, with no assigned order. No claim made.",
+      "evidence_paths": [
+        "evidence/CFE3-165/01-signed-version.jpg",
+        "evidence/CFE3-165/02-signature-history.jpg",
+        "evidence/CFE3-165/03-unclaimed-queue.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-165/01-signed-version.jpg",
+    "evidence/CFE3-165/02-signature-history.jpg",
+    "evidence/CFE3-165/03-unclaimed-queue.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "103/104/105 genuine stale forms;106/107 before lab/pharmacy processing.",
+  "possible_committed_action": null
+}

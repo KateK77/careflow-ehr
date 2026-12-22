@@ -1,0 +1,56 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-104",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:18:54.739216-06:00",
+  "finished_at": "2026-12-21T22:23:06.145402-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Same patient31 encounter1Inprogressv1 note1Draftv3. Linked labSubmittedv3 and medSignedv2 exist. Preserve genuine old edit and signing forms before shared103 signature.106 unsigned completion prerequisite first;107 completion shared once.",
+  "after_state": "No stale edit accepted; note remains Signed v4.",
+  "actual_actions": [
+    "Retained actual v3 draft edit form before signing in another tab.",
+    "Submitted changed Plan once after signature.",
+    "Read denial and reloaded original note; closed stale test tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-104-AC01",
+      "status": "PASS",
+      "actual_observation": "Following an old v3 edit submission after signing, the original note remains Signed v4 at 22:19:22 CST with CFE3-102 marker A Plan and all other sections unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-103/01-signed-readonly.jpg",
+        "evidence/CFE3-103/02-retained-plan.jpg",
+        "evidence/CFE3-103/03-single-signature-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-104-AC02",
+      "status": "PASS",
+      "actual_observation": "Submitting the genuine old v3 edit form with a changed Plan was denied: Signed notes and completed encounters cannot be edited. Your saved content was not changed.",
+      "evidence_paths": [
+        "evidence/CFE3-104/01-stale-edit-rejected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-104/01-stale-edit-rejected.jpg",
+    "evidence/CFE3-103/01-signed-readonly.jpg",
+    "evidence/CFE3-103/02-retained-plan.jpg",
+    "evidence/CFE3-103/03-single-signature-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not retry stale edit.",
+  "possible_committed_action": null
+}

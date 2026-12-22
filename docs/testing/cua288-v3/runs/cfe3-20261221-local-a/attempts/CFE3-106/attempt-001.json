@@ -1,0 +1,60 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-106",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:18:54.740860-06:00",
+  "finished_at": "2026-12-21T22:24:16.196601-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Same patient31 encounter1Inprogressv1 note1Draftv3. Linked labSubmittedv3 and medSignedv2 exist. Preserve genuine old edit and signing forms before shared103 signature.106 unsigned completion prerequisite first;107 completion shared once.",
+  "after_state": "Encounter1 Completed v2; unsigned submission denial not directly exercised.",
+  "actual_actions": [
+    "Inspected unsigned encounter controls and retained baseline.",
+    "Signed SOAP using the actual review form.",
+    "Completed once using newly available button; reopened."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-106-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Before signing, full visible encounter UI exposed no completion control. The unsigned fixture remained In progress v1. No request was fabricated; actual unsigned completion rejection is unverified.",
+      "evidence_paths": [
+        "evidence/CFE3-106/01-unsigned-controls.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-106-AC02",
+      "status": "PASS",
+      "actual_observation": "After signing SOAP as v4, Complete encounter appeared and one click completed encounter1 as v2 at 22:23:18 CST; reload persisted.",
+      "evidence_paths": [
+        "evidence/CFE3-107/02-completed-reopened.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-106-AC03",
+      "status": "PASS",
+      "actual_observation": "No additional clinical requirement was invented. The UI-supported signature prerequisite was fulfilled and completion succeeded while lab publication and pharmacy work remained pending.",
+      "evidence_paths": [
+        "evidence/CFE3-107/02-completed-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-106/01-unsigned-controls.jpg",
+    "evidence/CFE3-107/02-completed-reopened.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Unsigned encounter showed no Complete encounter control. An actual unsigned completion submission/denial could not be observed through CUA. Positive signed completion was verified.",
+  "blocker_code": "BLOCKED_EVIDENCE",
+  "safe_next_step": "Preserve gap for a separately observable unsigned UI submission fixture; never downgrade completed encounter.",
+  "possible_committed_action": null
+}

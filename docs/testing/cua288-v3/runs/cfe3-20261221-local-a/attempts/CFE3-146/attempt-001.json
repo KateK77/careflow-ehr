@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-146",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:25:20.927916-06:00",
+  "finished_at": "2026-12-21T22:26:45.350099-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Encounter1 Completed v2; order7c73b673 Submitted v3; one Pending specimen attempt1 accession87727faf-09ff-469e-aefa-13403aa6b1a3. No collection performed.",
+  "after_state": "Laborder7c73b673 Submitted v4; attempt1 Collected22:25:53 CST nurse.demo; no receipt or report.",
+  "actual_actions": [
+    "Reconciled original Pending attempt and accession before action.",
+    "Confirmed MRN, DOB, synthetic use and both identifiers; used explicit offset collection time.",
+    "Submitted collection once and reopened processing/history. Intermediate screenshot was a stale paint before final confirmation state; decisive persisted outcome screenshots were separately inspected."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-146-AC01",
+      "status": "PASS",
+      "actual_observation": "Nurse collected order7c73b673 for Synthetic Visitor, MRN PORTAL-B9E0754E074A46199970, DOB2000-01-01, after confirming both identifiers and synthetic-only action. Completed encounter1 did not prevent downstream collection.",
+      "evidence_paths": [
+        "evidence/CFE3-146/01-pending-after-completion.jpg",
+        "evidence/CFE3-146/03-collection-recorded.jpg",
+        "evidence/CFE3-146/04-collection-reopened.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-146-AC02",
+      "status": "PASS",
+      "actual_observation": "Reload shows collector nurse.demo, collected2026-12-21 22:25:53 CST, existing accession87727faf-09ff-469e-aefa-13403aa6b1a3. Audit recorded22:26:09 CST. UI supplies existing accession; it has no editable accession field.",
+      "evidence_paths": [
+        "evidence/CFE3-146/04-collection-reopened.jpg",
+        "evidence/CFE3-146/05-collection-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-146-AC03",
+      "status": "PASS",
+      "actual_observation": "Exactly one specimen attempt is visible: Attempt1 Collected, not received, no report revisions. Order is Submitted v4.",
+      "evidence_paths": [
+        "evidence/CFE3-146/04-collection-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-146/01-pending-after-completion.jpg",
+    "evidence/CFE3-146/02-identity-form-intermediate.jpg",
+    "evidence/CFE3-146/03-collection-recorded.jpg",
+    "evidence/CFE3-146/04-collection-reopened.jpg",
+    "evidence/CFE3-146/05-collection-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not collect again; lab receiving and claiming remain to be tested.",
+  "possible_committed_action": null
+}

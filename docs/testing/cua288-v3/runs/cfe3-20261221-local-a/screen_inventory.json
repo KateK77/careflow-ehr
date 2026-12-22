@@ -598,6 +598,90 @@
         "evidence/CFE3-068/03-case-collision-rejected.jpg"
       ],
       "notice_verdict": "PASS"
+    },
+    {
+      "page_type": "Completed encounter and signed SOAP",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/"
+      ],
+      "role_aliases": [
+        "physician.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-107/01-completed.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Observed during ten-case checkpoint."
+    },
+    {
+      "page_type": "Completed note edit denial",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/note/"
+      ],
+      "role_aliases": [
+        "physician.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-108/01-note-denied.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Observed during ten-case checkpoint."
+    },
+    {
+      "page_type": "Completed diagnosis creation denial",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/new/"
+      ],
+      "role_aliases": [
+        "physician.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-108/03-new-diagnosis-denied.jpg"
+      ],
+      "notice_verdict": "FAIL",
+      "note": "Raw 403 has no synthetic notice; retain for open CFE3-009 inventory."
+    },
+    {
+      "page_type": "Specimen collection processing",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/lab/processing/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+      ],
+      "role_aliases": [
+        "nurse.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-146/03-collection-recorded.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Observed during ten-case checkpoint."
+    },
+    {
+      "page_type": "Pharmacy claim preview",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/pharmacy/orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/claim/"
+      ],
+      "role_aliases": [
+        "pharmacist.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-171/02-claim-preview.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Observed during ten-case checkpoint."
+    },
+    {
+      "page_type": "Pharmacy assigned detail",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/pharmacy/orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
+      ],
+      "role_aliases": [
+        "pharmacist.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-171/04-assigned-detail.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Observed during ten-case checkpoint."
     }
   ]
 }

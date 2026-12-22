@@ -1,0 +1,75 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-108",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:24:16.198587-06:00",
+  "finished_at": "2026-12-21T22:28:38.627355-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/"
+  ],
+  "before_state": "Encounter1 Completed v2 at22:23:18; SOAP1 Signed v4 at22:19:22; diagnosis1 Primary v1 and diagnosis2 Secondary v1. Lab submitted v3 and medication signed v2 await downstream processing.",
+  "after_state": "Completed encounter physician authoring is blocked; signed note and diagnoses preserved; laboratory and pharmacy downstream tasks are independently eligible.",
+  "actual_actions": [
+    "Opened observed note and diagnosis creation routes as owning physician after completion.",
+    "Reopened both original diagnoses and signed SOAP.",
+    "Separately performed CFE3-146 collection and CFE3-171 claim after completion."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-108-AC01",
+      "status": "PASS",
+      "actual_observation": "On Completed encounter1, actual prior SOAP edit route denies authoring. Known diagnosis/new route returns403; diagnosis list/detail show read-only and no authoring controls.",
+      "evidence_paths": [
+        "evidence/CFE3-108/01-note-denied.jpg",
+        "evidence/CFE3-108/02-diagnoses-readonly.jpg",
+        "evidence/CFE3-108/03-new-diagnosis-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-108-AC02",
+      "status": "PASS",
+      "actual_observation": "SOAP remains Signedv4 at22:19:22 with markerA Plan; primary diagnosis1 and secondary2 retain original fields, v1, authors/times and single creation histories.",
+      "evidence_paths": [
+        "evidence/CFE3-107/03-soap-unchanged.jpg",
+        "evidence/CFE3-108/04-primary-retained.jpg",
+        "evidence/CFE3-108/05-primary-version.jpg",
+        "evidence/CFE3-108/06-secondary-version.jpg",
+        "evidence/CFE3-108/07-lab-independent.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-108-AC03",
+      "status": "PASS",
+      "actual_observation": "Downstream eligibility was tested separately after completion: nurse collected existing specimen and pharmacist claimed signed medication. Both persisted while encounter remains Completed; no physician authoring reopening was needed.",
+      "evidence_paths": [
+        "evidence/CFE3-146/04-collection-reopened.jpg",
+        "evidence/CFE3-171/04-assigned-detail.jpg",
+        "evidence/CFE3-171/07-claim-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-108/01-note-denied.jpg",
+    "evidence/CFE3-108/02-diagnoses-readonly.jpg",
+    "evidence/CFE3-108/03-new-diagnosis-denied.jpg",
+    "evidence/CFE3-108/04-primary-retained.jpg",
+    "evidence/CFE3-108/05-primary-version.jpg",
+    "evidence/CFE3-108/06-secondary-version.jpg",
+    "evidence/CFE3-108/07-lab-independent.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue frozen downstream cases; preserve original signed note and completed encounter.",
+  "possible_committed_action": null
+}

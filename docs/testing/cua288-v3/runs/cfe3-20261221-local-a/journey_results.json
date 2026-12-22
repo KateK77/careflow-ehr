@@ -131,7 +131,9 @@
         "CFE3-099/attempt-001",
         "CFE3-100/attempt-001",
         "CFE3-101/attempt-001",
-        "CFE3-102/attempt-001"
+        "CFE3-102/attempt-001",
+        "CFE3-103/attempt-001",
+        "CFE3-107/attempt-001"
       ],
       "object_chain": [
         {
@@ -160,7 +162,9 @@
             2
           ],
           "soap_note": 1,
-          "soap_note_version": 3
+          "soap_note_version": 4,
+          "encounter_version": 2,
+          "encounter_status": "Completed"
         }
       ],
       "branch_links": [],
@@ -224,11 +228,23 @@
           "action": "Note1Draftv2,not signed;encounter1Inprogressv1.",
           "actor": "physician.demo",
           "case": "CFE3-101"
+        },
+        {
+          "at": "2026-12-21T22:19:22-06:00",
+          "action": "SOAP1 Signed v4; one effective signature",
+          "actor": "physician.demo",
+          "case": "CFE3-103"
+        },
+        {
+          "at": "2026-12-21T22:23:18-06:00",
+          "action": "Encounter1 Completed v2; appointment5 Arrived v2 preserved",
+          "actor": "physician.demo",
+          "case": "CFE3-107"
         }
       ],
       "unverified_ui_steps": [
-        "103/106/107 sign/completion after linked lab/medication orders",
-        "131 latest observation branch"
+        "CFE3-106 unsigned completion submission unavailable: control absent",
+        "CFE3-131 latest observation branch"
       ],
       "non_cua_limit": ""
     },
@@ -237,7 +253,8 @@
       "status": "FAIL_UI",
       "case_attempt_refs": [
         "CFE3-141/attempt-001",
-        "CFE3-142/attempt-001"
+        "CFE3-142/attempt-001",
+        "CFE3-146/attempt-001"
       ],
       "object_chain": [
         {
@@ -250,26 +267,36 @@
             "order": "7c73b673-a0a6-413d-bd45-215a8bb8d216",
             "accession": "87727faf-09ff-469e-aefa-13403aa6b1a3"
           },
-          "current_state": "Order7c73b673-a0a6-413d-bd45-215a8bb8d216 Submittedv3, pending specimen87727faf-09ff-469e-aefa-13403aa6b1a3 attempt1. No collection/receipt/processing.",
+          "current_state": "Submitted v4; specimen attempt1 Collected at2026-12-21 22:25:53 CST by nurse.demo; audit22:26:09. Same accession87727faf-09ff-469e-aefa-13403aa6b1a3. Not received; unassigned laboratory; no report.",
           "catalog": "SYN-C174A-141 r1 Active activationv2; numeric SYN-A demo-U; other component types not prepared",
           "object_urls": [
             "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
-          ]
+          ],
+          "visible_version": 4
         }
       ],
       "branch_links": [],
-      "timeline": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T22:26:09-06:00",
+          "action": "Attempt1 collected at22:25:53 CST after encounter completion",
+          "actor": "nurse.demo",
+          "case": "CFE3-146"
+        }
+      ],
       "unverified_ui_steps": [
-        "146/148/151/154/159/156/160 and branches; do not process before encounter completion forA07"
+        "148/151/154/159/156/160 and remaining branches"
       ],
       "non_cua_limit": "",
-      "failure_detail": "141 component type/unit missing from order review. Remaining chain unexecuted."
+      "failure_detail": "141 component type/unit missing from order review. Collection passed; remaining chain incomplete."
     },
     {
       "journey_id": "A-05",
       "status": "IN_PROGRESS",
       "case_attempt_refs": [
-        "CFE3-163/attempt-001"
+        "CFE3-163/attempt-001",
+        "CFE3-165/attempt-001",
+        "CFE3-171/attempt-001"
       ],
       "object_chain": [
         {
@@ -282,17 +309,32 @@
             "order": "cbff02d0-d2e8-46f8-9e4d-b416a231661b",
             "catalog": 1
           },
-          "current_state": "Medication order cbff02d0-d2e8-46f8-9e4d-b416a231661b Draftv1, not signed. SOAPnote1Draftv3; lab order Submittedv3 Pending specimen. Encounter1 In progress.",
+          "current_state": "Signed v2 at2026-12-21 22:17:59 CST by physician.demo. Claimed by pharmacist.demo22:27:28 CST after encounter completion; review v1 Awaiting verification; no dispense. Original catalog r1 and all medication fields retained.",
           "catalog": "SYN-C174A-163r1 Active; Demo tablet10demo units; Oral simulated Daily",
           "object_urls": [
             "http://127.0.0.1:8015/app/medication-orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
-          ]
+          ],
+          "visible_version": 2,
+          "pharmacy_review_version": 1
         }
       ],
       "branch_links": [],
-      "timeline": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T22:17:59-06:00",
+          "action": "Medication signed v2 before encounter completion",
+          "actor": "physician.demo",
+          "case": "CFE3-165"
+        },
+        {
+          "at": "2026-12-21T22:27:28-06:00",
+          "action": "Claimed after completion; task disclosure comparison passed",
+          "actor": "pharmacist.demo",
+          "case": "CFE3-171"
+        }
+      ],
       "unverified_ui_steps": [
-        "165/171/172/173/174/175 and250"
+        "172 exclusive claim requires separate fixture;173 clarification;174 decisions;175 dispense;250 continuity"
       ],
       "non_cua_limit": ""
     },
@@ -308,12 +350,48 @@
     },
     {
       "journey_id": "A-07",
-      "status": "NOT_RUN",
-      "case_attempt_refs": [],
-      "object_chain": [],
+      "status": "IN_PROGRESS",
+      "case_attempt_refs": [
+        "CFE3-107/attempt-001",
+        "CFE3-146/attempt-001",
+        "CFE3-171/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "patient": 31,
+          "appointment": 5,
+          "encounter": 1,
+          "encounter_status": "Completed",
+          "soap_note": 1,
+          "soap_note_version": 4,
+          "lab_order": "7c73b673-a0a6-413d-bd45-215a8bb8d216",
+          "medication_order": "cbff02d0-d2e8-46f8-9e4d-b416a231661b"
+        }
+      ],
       "branch_links": [],
-      "timeline": [],
-      "unverified_ui_steps": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T22:23:18-06:00",
+          "action": "Completed with linked submitted laboratory and signed medication orders",
+          "actor": "physician.demo",
+          "case": "CFE3-107"
+        },
+        {
+          "at": "2026-12-21T22:26:09-06:00",
+          "action": "Specimen collection succeeds after completion",
+          "actor": "nurse.demo",
+          "case": "CFE3-146"
+        },
+        {
+          "at": "2026-12-21T22:27:28-06:00",
+          "action": "Pharmacy claim succeeds after completion",
+          "actor": "pharmacist.demo",
+          "case": "CFE3-171"
+        }
+      ],
+      "unverified_ui_steps": [
+        "Remaining post-completion laboratory report and pharmacy dispense workflow; do not claim full journey pass"
+      ],
       "non_cua_limit": ""
     },
     {

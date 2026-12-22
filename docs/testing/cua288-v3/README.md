@@ -2,4 +2,4 @@
 
 [Current report](runs/cfe3-20261221-local-a/CHECKPOINT_REPORT.md) | [Results](runs/cfe3-20261221-local-a/results.jsonl) | [Screenshots](runs/cfe3-20261221-local-a/evidence/)
 
-84 closed:72 PASS,6 FAIL,6 BLOCKED;2 IN_PROGRESS,202 NOT_RUN.382 screenshots. Next165; preserve medication Draftv1, SOAPDraftv3, labSubmittedv3.
+94 closed: 81 PASS, 6 FAIL, 7 BLOCKED; 2 IN_PROGRESS, 192 NOT_RUN. 419 screenshots. Checkpoint every 10 newly closed cases. Next CFE3-173; reconcile existing claimed medication review v1.

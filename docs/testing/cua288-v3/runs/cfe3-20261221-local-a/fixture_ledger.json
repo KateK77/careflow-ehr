@@ -678,11 +678,12 @@
       "object_urls": [
         "http://127.0.0.1:8015/app/patients/31/encounters/1/"
       ],
-      "current_state": "In progress v1; started 18:19:37 CST; appointment5 remains Arrived v2; prior nursing retained.",
+      "current_state": "Completed v2 at2026-12-21 22:23:18 CST by physician.demo. Appointment5 remains Arrived v2, check-in17:17:05 CST by Synthetic FrontDesk; both original appointment events retained.",
       "evidence_paths": [
         "evidence/CFE3-095/01-arrived-before-start.jpg",
         "evidence/CFE3-095/02-persisted-encounter.jpg"
-      ]
+      ],
+      "visible_version": 2
     },
     {
       "fixture_key": "A03-MEDICAL-HISTORY",
@@ -774,12 +775,12 @@
       "object_urls": [
         "http://127.0.0.1:8015/app/patients/31/encounters/1/note/"
       ],
-      "current_state": "Note1 Draft v3; marker A Plan retained; stale B rejected. Encounter1 In progress v1. No lab or medication orders yet.",
+      "current_state": "Signed v4 at2026-12-21 22:19:22 CST by physician.demo. CFE3-099 S/O/A and CFE3-102 marker A Plan retained. Stale edit and stale signing rejected. Completed encounter1 denies authoring.",
       "evidence_paths": [
         "evidence/CFE3-099/01-draft-author-subjective.jpg",
         "evidence/CFE3-099/02-draft-sections.jpg"
       ],
-      "visible_version": 3
+      "visible_version": 4
     },
     {
       "fixture_key": "A04-LAB-141",
@@ -791,11 +792,12 @@
         "order": "7c73b673-a0a6-413d-bd45-215a8bb8d216",
         "accession": "87727faf-09ff-469e-aefa-13403aa6b1a3"
       },
-      "current_state": "Order7c73b673-a0a6-413d-bd45-215a8bb8d216 Submittedv3, pending specimen87727faf-09ff-469e-aefa-13403aa6b1a3 attempt1. No collection/receipt/processing.",
+      "current_state": "Submitted v4; specimen attempt1 Collected at2026-12-21 22:25:53 CST by nurse.demo; audit22:26:09. Same accession87727faf-09ff-469e-aefa-13403aa6b1a3. Not received; unassigned laboratory; no report.",
       "catalog": "SYN-C174A-141 r1 Active activationv2; numeric SYN-A demo-U; other component types not prepared",
       "object_urls": [
         "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
-      ]
+      ],
+      "visible_version": 4
     },
     {
       "fixture_key": "A05-MED-163",
@@ -807,11 +809,13 @@
         "order": "cbff02d0-d2e8-46f8-9e4d-b416a231661b",
         "catalog": 1
       },
-      "current_state": "Medication order cbff02d0-d2e8-46f8-9e4d-b416a231661b Draftv1, not signed. SOAPnote1Draftv3; lab order Submittedv3 Pending specimen. Encounter1 In progress.",
+      "current_state": "Signed v2 at2026-12-21 22:17:59 CST by physician.demo. Claimed by pharmacist.demo22:27:28 CST after encounter completion; review v1 Awaiting verification; no dispense. Original catalog r1 and all medication fields retained.",
       "catalog": "SYN-C174A-163r1 Active; Demo tablet10demo units; Oral simulated Daily",
       "object_urls": [
         "http://127.0.0.1:8015/app/medication-orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
-      ]
+      ],
+      "visible_version": 2,
+      "pharmacy_review_version": 1
     }
   ],
   "record_fields": [

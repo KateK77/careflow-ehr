@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-107",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:18:54.741116-06:00",
+  "finished_at": "2026-12-21T22:24:16.197996-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [],
+  "before_state": "Same patient31 encounter1Inprogressv1 note1Draftv3. Linked labSubmittedv3 and medSignedv2 exist. Preserve genuine old edit and signing forms before shared103 signature.106 unsigned completion prerequisite first;107 completion shared once.",
+  "after_state": "Encounter1 Completed v2; appointment5 Arrived v2; SOAP1 Signed v4.",
+  "actual_actions": [
+    "Clicked Complete encounter once on signed encounter.",
+    "Reopened encounter, note and original appointment.",
+    "Compared preserved check-in actor/time and both appointment history events."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-107-AC01",
+      "status": "PASS",
+      "actual_observation": "Encounter1 completed once at 22:23:18 CST by Synthetic Physician, v2, and persisted on reopen.",
+      "evidence_paths": [
+        "evidence/CFE3-107/01-completed.jpg",
+        "evidence/CFE3-107/02-completed-reopened.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-107-AC02",
+      "status": "PASS",
+      "actual_observation": "Appointment5 remains Arrived v2. Original FrontDesk booking at17:15:22 and check-in at17:17:05 CST remain, including Scheduled\u2192Arrived history; encounter completion did not rewrite appointment.",
+      "evidence_paths": [
+        "evidence/CFE3-107/04-appointment-unchanged.jpg",
+        "evidence/CFE3-107/05-arrival-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-107-AC03",
+      "status": "PASS",
+      "actual_observation": "SOAP remains Signed\u2014read-only v4 at22:19:22 CST with original content and signer.",
+      "evidence_paths": [
+        "evidence/CFE3-107/03-soap-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-107/01-completed.jpg",
+    "evidence/CFE3-107/02-completed-reopened.jpg",
+    "evidence/CFE3-107/03-soap-unchanged.jpg",
+    "evidence/CFE3-107/04-appointment-unchanged.jpg",
+    "evidence/CFE3-107/05-arrival-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Test completed-authoring denials, then downstream pharmacy and laboratory actions.",
+  "possible_committed_action": null
+}

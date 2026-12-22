@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-078",
+  "attempt_id": "attempt-001",
+  "started_at": null,
+  "finished_at": "2026-12-22T11:03:47.180Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/new/",
+    "http://127.0.0.1:8015/app/schedule/"
+  ],
+  "before_state": "Empty optional filter; valid Demo12 / physician.demo / Dec22 17:30 / duration30. No new booking.",
+  "after_state": "Returned from review without confirming. Dec22 agenda remained eight original bookings.",
+  "actual_actions": [
+    "Left optional filter empty/collapsed; selected required fields directly; opened review; returned to editing without confirming."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-078-AC01",
+      "status": "PASS",
+      "actual_observation": "Empty optional search did not prevent reviewing Demo12 / physician.demo / Dec22 17:30 CST / 30 minutes; Back to editing preserved fields without creation.",
+      "evidence_paths": [
+        "evidence/CFE3-078/01-optional-filter.jpg",
+        "evidence/CFE3-078/02-review-without-filter.jpg",
+        "evidence/CFE3-078/03-returned-to-edit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-078-AC02",
+      "status": "PASS",
+      "actual_observation": "Optional filter is a separate disclosure above the required Appointment details form; Patient, Physician, clinic-local start and Review appointment are separately labelled.",
+      "evidence_paths": [
+        "evidence/CFE3-078/01-optional-filter.jpg",
+        "evidence/CFE3-079/01-patient-required.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-078/01-optional-filter.jpg",
+    "evidence/CFE3-078/02-review-without-filter.jpg",
+    "evidence/CFE3-078/03-returned-to-edit.jpg",
+    "evidence/CFE3-079/01-patient-required.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve existing records. Continue only unfinished frozen cases; never repeat successful confirmations to recreate evidence.",
+  "possible_committed_action": null,
+  "recovery_provenance": "Recovered from inspected original connected-Chrome captures during executor outage. The batch had been marked STARTED locally before UI actions. Exact local started_at values are currently inaccessible, so null is retained rather than invented. finished_at is archive reconstruction time, not a claimed application event time. Original application audit timestamps appear in observations."
+}

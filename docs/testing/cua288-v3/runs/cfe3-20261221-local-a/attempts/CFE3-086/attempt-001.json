@@ -1,0 +1,69 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-086",
+  "attempt_id": "attempt-001",
+  "started_at": null,
+  "finished_at": "2026-12-22T11:03:47.180Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/14/",
+    "http://127.0.0.1:8015/app/appointments/10/"
+  ],
+  "before_state": "Appointment14 Scheduledv1 at17:30–18:00; appointment10 Arrivedv2 occupies17:00–17:30 samephysician.",
+  "after_state": "Conflict denied. Both original versions/times preserved;14 has only original booking04:51:26;10 keeps check-in02:13:46.",
+  "actual_actions": [
+    "Reviewed14 at17:00 overlapping10; confirmed once; observed conflict; reopened both appointments."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-086-AC01",
+      "status": "PASS",
+      "actual_observation": "Confirmation rejected: The physician is unavailable during this interval. Choose another time.",
+      "evidence_paths": [
+        "evidence/CFE3-086/02-conflicting-review.jpg",
+        "evidence/CFE3-086/03-conflict-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-086-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened14 stillScheduledv1 at17:30–18:00, original booking04:51:26 and no reschedule audit.",
+      "evidence_paths": [
+        "evidence/CFE3-086/01-original-edit.jpg",
+        "evidence/CFE3-086/04-original-slot-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-086-AC03",
+      "status": "PASS",
+      "actual_observation": "Appointment10 unchanged Arrivedv2 Demo02/physician.demo17:00–17:30, check-in02:13:46 and booking02:13:32.",
+      "evidence_paths": [
+        "evidence/CFE3-082/01-existing-boundary.jpg",
+        "evidence/CFE3-086/05-other-appointment-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-086/02-conflicting-review.jpg",
+    "evidence/CFE3-086/03-conflict-rejected.jpg",
+    "evidence/CFE3-086/01-original-edit.jpg",
+    "evidence/CFE3-086/04-original-slot-unchanged.jpg",
+    "evidence/CFE3-082/01-existing-boundary.jpg",
+    "evidence/CFE3-086/05-other-appointment-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve existing records. Continue only unfinished frozen cases; never repeat successful confirmations to recreate evidence.",
+  "possible_committed_action": null,
+  "recovery_provenance": "Recovered from inspected original connected-Chrome captures during executor outage. The batch had been marked STARTED locally before UI actions. Exact local started_at values are currently inaccessible, so null is retained rather than invented. finished_at is archive reconstruction time, not a claimed application event time. Original application audit timestamps appear in observations."
+}

@@ -1140,6 +1140,29 @@
       ],
       "notice_verdict": "PARTIAL",
       "note": "Normal staff/portal and styled denial pages show synthetic/demo context. Bare 403 Forbidden pages omit the demo notice and application navigation; retain this observation for CFE3-009 final inventory, without silently claiming universal notice coverage."
+    },
+    {
+      "page_type": "Booking review/edit, native required validation, conflict/stale denial, cancellation and arrival history, owning physician empty encounter chart",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/appointments/new/",
+        "http://127.0.0.1:8015/app/appointments/14/",
+        "http://127.0.0.1:8015/app/appointments/15/",
+        "http://127.0.0.1:8015/app/appointments/16/",
+        "http://127.0.0.1:8015/app/patients/12/chart/"
+      ],
+      "role_aliases": [
+        "frontdesk.demo",
+        "physician.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-078/02-review-without-filter.jpg",
+        "evidence/CFE3-086/03-conflict-rejected.jpg",
+        "evidence/CFE3-092/04-stale-rejected.jpg",
+        "evidence/CFE3-091/05-stale-arrival-denied.jpg",
+        "evidence/CFE3-090/05-own-physician-start-available.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Normal application shells show demo context. This does not resolve previously observed bare403 missing notices; CFE3-009 remains IN_PROGRESS."
     }
   ]
 }

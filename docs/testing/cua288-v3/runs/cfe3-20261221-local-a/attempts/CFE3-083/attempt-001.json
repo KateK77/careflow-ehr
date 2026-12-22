@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-083",
+  "attempt_id": "attempt-001",
+  "started_at": null,
+  "finished_at": "2026-12-22T11:03:47.180Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/15/",
+    "http://127.0.0.1:8015/app/appointments/16/"
+  ],
+  "before_state": "Dec23 initially empty. Appointment15 Demo13/cfe.c174a.029.phys established09:00–09:30 Scheduledv1 through documented CFE3-084 UI setup.",
+  "after_state": "Appointment16 Demo14/physician.demo persisted Scheduledv1 Dec23 09:00–09:30, created04:58:10. Both physician agendas contained their own same-time booking. Later CFE3-091 explicitly rescheduled/cancelled15 after these observations.",
+  "actual_actions": [
+    "Reviewed and confirmed identical interval for another patient and authorized physician; refreshed16; filtered each physician agenda; reopened15."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-083-AC01",
+      "status": "PASS",
+      "actual_observation": "Two authorized physician slots independently persisted: appointment15 Demo13/cfe.c174a.029.phys and16 Demo14/physician.demo, both Dec23 09:00–09:30 CST. Each filtered agenda showed its own booking;16 refreshed and15 reopened.",
+      "evidence_paths": [
+        "evidence/CFE3-084/07-reopened.jpg",
+        "evidence/CFE3-083/02-independent-slot-saved.jpg",
+        "evidence/CFE3-083/05-physician-a-agenda.jpg",
+        "evidence/CFE3-083/06-physician-b-agenda.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-083-AC02",
+      "status": "PASS",
+      "actual_observation": "Second physician booking was accepted despite identical interval, with no unintended global conflict. Separate patients and distinct physician identities confirmed through selected form and agenda.",
+      "evidence_paths": [
+        "evidence/CFE3-083/01-identical-time-review.jpg",
+        "evidence/CFE3-083/02-independent-slot-saved.jpg",
+        "evidence/CFE3-084/04-revised-form.jpg",
+        "evidence/CFE3-083/06-physician-b-agenda.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-084/07-reopened.jpg",
+    "evidence/CFE3-083/02-independent-slot-saved.jpg",
+    "evidence/CFE3-083/05-physician-a-agenda.jpg",
+    "evidence/CFE3-083/06-physician-b-agenda.jpg",
+    "evidence/CFE3-083/01-identical-time-review.jpg",
+    "evidence/CFE3-084/04-revised-form.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve existing records. Continue only unfinished frozen cases; never repeat successful confirmations to recreate evidence.",
+  "possible_committed_action": null,
+  "recovery_provenance": "Recovered from inspected original connected-Chrome captures during executor outage. The batch had been marked STARTED locally before UI actions. Exact local started_at values are currently inaccessible, so null is retained rather than invented. finished_at is archive reconstruction time, not a claimed application event time. Original application audit timestamps appear in observations."
+}

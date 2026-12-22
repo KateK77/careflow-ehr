@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-092",
+  "attempt_id": "attempt-001",
+  "started_at": null,
+  "finished_at": "2026-12-22T11:03:47.180Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/14/"
+  ],
+  "before_state": "Appointment14 Scheduledv1 at17:30–18:00, two genuine independent editforms. Both proposed18:00 and19:00 free.",
+  "after_state": "A saved18:00–18:30v2 at04:52:58; oldB19:00 denied. Reopened14 remainsAwithone reschedule audit.",
+  "actual_actions": [
+    "Opened two v1editforms; reviewed18:00Aand19:00Bbeforeeithercommit; confirmedAthenstaleB; reloaded authoritative14; closed stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-092-AC01",
+      "status": "PASS",
+      "actual_observation": "Both genuine old forms reviewed before mutation; after Aconfirmed, Bconfirmation rejected: This appointment changed or can no longer be rescheduled. Reload before retrying.",
+      "evidence_paths": [
+        "evidence/CFE3-092/01-tab-a-review.jpg",
+        "evidence/CFE3-092/02-tab-b-old-review.jpg",
+        "evidence/CFE3-092/04-stale-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-092-AC02",
+      "status": "PASS",
+      "actual_observation": "Reloaded14 Scheduledv2 retains winning18:00–18:30 and exactlyone reschedule04:52:58 plus originalbooking04:51:26; no19:00overwrite.",
+      "evidence_paths": [
+        "evidence/CFE3-092/03-winning-edit.jpg",
+        "evidence/CFE3-092/05-winning-edit-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-092/01-tab-a-review.jpg",
+    "evidence/CFE3-092/02-tab-b-old-review.jpg",
+    "evidence/CFE3-092/04-stale-rejected.jpg",
+    "evidence/CFE3-092/03-winning-edit.jpg",
+    "evidence/CFE3-092/05-winning-edit-reopened.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve existing records. Continue only unfinished frozen cases; never repeat successful confirmations to recreate evidence.",
+  "possible_committed_action": null,
+  "recovery_provenance": "Recovered from inspected original connected-Chrome captures during executor outage. The batch had been marked STARTED locally before UI actions. Exact local started_at values are currently inaccessible, so null is retained rather than invented. finished_at is archive reconstruction time, not a claimed application event time. Original application audit timestamps appear in observations."
+}

@@ -1420,7 +1420,7 @@
         "request": 6,
         "appointment": 2
       },
-      "current_state": "Cancellation request6 Pending, one Submitted event patient2.demo Dec22 02:35 CST. Appointment2 remains Scheduled Dec21 16:48\u201317:18 CST. Patient1 denied actual request6 detail; reschedule/cancel selectors never offer Patient2 appointment. Patient1 retains requests1\u20135. Do not resubmit or approve.",
+      "current_state": "Cancellation request6 Pending, one Submitted event patient2.demo Dec22 02:35 CST. Appointment2 remains Scheduled Dec21 16:48–17:18 CST. Patient1 denied actual request6 detail; reschedule/cancel selectors never offer Patient2 appointment. Patient1 retains requests1–5. Do not resubmit or approve.",
       "object_urls": [
         "http://127.0.0.1:8015/portal/requests/6/"
       ],
@@ -1549,7 +1549,7 @@
         "appointment_B": 13,
         "vital": 5
       },
-      "current_state": "Assessment3 v1 appointment9 observed03:18, created03:20:44 Dec22 CST; Ready, pain1, fictional complaint. Appointment13 created03:21:46 for Dec22 15:00\u201315:30, arrived03:21:55 v2; no encounter. Vital5 v1 appointment13 observed03:21, created03:22:13, Patient reported HR76/pain2. Physician summary labels both distinct sources. Initial assessment setup03:20 was rejected as future; reload may replay rejected POST but zero record verified. CFE3-128 attempt002 subsequently verified explicit future rule; only valid131 assessment saved once.",
+      "current_state": "Assessment3 v1 appointment9 observed03:18, created03:20:44 Dec22 CST; Ready, pain1, fictional complaint. Appointment13 created03:21:46 for Dec22 15:00–15:30, arrived03:21:55 v2; no encounter. Vital5 v1 appointment13 observed03:21, created03:22:13, Patient reported HR76/pain2. Physician summary labels both distinct sources. Initial assessment setup03:20 was rejected as future; reload may replay rejected POST but zero record verified. CFE3-128 attempt002 subsequently verified explicit future rule; only valid131 assessment saved once.",
       "object_urls": [
         "http://127.0.0.1:8015/app/patients/1/nursing/appointments/9/assessment/3/",
         "http://127.0.0.1:8015/app/appointments/13/",
@@ -1624,7 +1624,7 @@
         "code": "SYN-C174A-141",
         "revision": 2
       },
-      "current_state": "r2 Active activationv2 created03:44CSTDec22; r1 Inactive activationv3, immutable definitions retained. r2 contains requirednumericSYN-A demo-U and requirednumericSYN-B demo-V, bounds0\u20139999 precision4. Mixednumeric/coded/text then numeric/coded creation attempts rejected before anyr2record; numeric-onlyschema then succeeded once. Initialactivate rejected becausecurrentr1active; an unconditionalreload may have repeated that rejected POST; catalogunchanged verified before r1deactivate/r2activate once each. No uncertain committedwrite. This is not all-types coverage. Existing submittedr1 snapshots stillprocessable.",
+      "current_state": "r2 Active activationv2 created03:44CSTDec22; r1 Inactive activationv3, immutable definitions retained. r2 contains requirednumericSYN-A demo-U and requirednumericSYN-B demo-V, bounds0–9999 precision4. Mixednumeric/coded/text then numeric/coded creation attempts rejected before anyr2record; numeric-onlyschema then succeeded once. Initialactivate rejected becausecurrentr1active; an unconditionalreload may have repeated that rejected POST; catalogunchanged verified before r1deactivate/r2activate once each. No uncertain committedwrite. This is not all-types coverage. Existing submittedr1 snapshots stillprocessable.",
       "object_urls": [
         "http://127.0.0.1:8015/app/lab/catalog/"
       ],
@@ -1662,6 +1662,59 @@
         "http://127.0.0.1:8015/app/lab/reports/11c47f7c-5ce1-4127-b332-dd646b7f124d/"
       ],
       "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "SCHED-082-086-092-090",
+      "owning_case": "CFE3-082/CFE3-086/CFE3-092/CFE3-090",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo",
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 12,
+        "appointment": 14
+      },
+      "visible_version": 3,
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/14/",
+        "http://127.0.0.1:8015/app/patients/12/chart/"
+      ],
+      "setup_method": "CUA",
+      "current_state": "Arrived v3, physician.demo, Dec22 18:00–18:30 CST. Created04:51:26 at17:30–18:00 adjacent to appointment10. Conflicting17:00 change rejected v1unchanged. Winning18:00 reschedule04:52:58v2, stale19:00 denied. One arrival04:53:27v3; stalearrivaldenied. Owning physician chart shows no encounters. Preserve for eligible start-encounter case097."
+    },
+    {
+      "fixture_key": "SCHED-084-083-091",
+      "owning_case": "CFE3-084/CFE3-083/CFE3-091",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "visible_ids": {
+        "patient": 13,
+        "appointment": 15
+      },
+      "visible_version": 3,
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/15/"
+      ],
+      "setup_method": "CUA",
+      "current_state": "Cancelled v3, cfe.c174a.029.phys, Dec22 09:00–09:30 CST. Initial preview physician.demoDec23 08:00creatednone. Revised confirmed booking04:54:11v1wasDec23 09:00–09:30. Both different-physician agendas inspected before later setup. Normally rescheduled to eligible same-day Dec22 at04:59:14v2, then cancelled04:59:33v3 with reason CFE3-091 synthetic cancellation; old arrival form must not revive appointment. Old arrival denied; no check-in."
+    },
+    {
+      "fixture_key": "SCHED-083-PHYSICIAN-A",
+      "owning_case": "CFE3-083",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "visible_ids": {
+        "patient": 14,
+        "appointment": 16
+      },
+      "visible_version": 1,
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/16/"
+      ],
+      "setup_method": "CUA",
+      "current_state": "Scheduled v1, physician.demo, Dec23 09:00–09:30 CST, created04:58:10, typeCFE3-083 independent physician slot. Reopened and filtered agenda; identical interval with distinct physician15 accepted. No check-in/encounter."
     }
   ],
   "record_fields": [

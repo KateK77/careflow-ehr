@@ -7,24 +7,24 @@
   "base_url": "http://127.0.0.1:8015/",
   "instance_identity": "cfe3-local-c17488af629b",
   "clinic_timezone": "America/Chicago",
-  "last_closed_case": "CFE3-059",
-  "next_case": "CFE3-061",
+  "last_closed_case": "CFE3-090",
+  "next_case": "CFE3-093",
   "pending_uncertain_commits": [],
   "counts": {
-    "PASS": 216,
+    "PASS": 226,
     "FAIL": 12,
     "BLOCKED": 26,
     "IN_PROGRESS": 2,
-    "NOT_RUN": 32
+    "NOT_RUN": 22
   },
-  "last_verified_archive_commit": "b0d43f31e66ea4b2986ca2e11c370893dfc3981a",
-  "last_saved_at": "2026-12-22T04:42:06.958313-06:00",
+  "last_verified_archive_commit": "0163b524378b2e242efb49446ed6ec135fd2b473",
+  "last_saved_at": "2026-12-22T11:03:47.180Z",
   "journey_results_path": "journey_results.json",
   "screen_inventory_path": "screen_inventory.json",
   "last_visible_patient_count": 51,
   "last_visible_patient_url": "http://127.0.0.1:8015/app/patients/31/",
-  "resume_note": "254 closed:216 PASS,12 FAIL,26 BLOCKED;008/009 IN_PROGRESS;32 NOT_RUN. Current physician.demo on MAR4. New batch performed only reads/login/filter/viewport; no clinical, financial, scheduling or account writes. Preserve SOAP6 Draftv1, SOAP5 Signedv2, MAR4 v2 and medication f8bebadc Draftv1. Continue remaining frozen cases from061, do not repeat prior commits.",
+  "resume_note": "264 closed:226 PASS,12 FAIL,26 BLOCKED;008/009 IN_PROGRESS;22 NOT_RUN. Current physician.demo on Demo12 chart. Appointment14 Arrivedv3 Dec22 18:00–18:30; one check-in04:53:27, no encounter. Appointment15 Cancelledv3 Dec22 09:00–09:30; reason/history04:59:33 preserved. Appointment16 Scheduledv1 Dec23 09:00–09:30. Do not recreate bookings/arrivals. Executor is offline; GitHub connector checkpoint is authoritative, reconcile local scratch if it returns.",
   "pending_verifications": [],
-  "github_checkpoint_cadence": "Every 10 newly closed cases, with per-case local persistence",
+  "github_checkpoint_cadence": "Every 10 newly closed cases; directly preserve original browser captures through GitHub during executor outage.",
   "closed_cases_since_previous_archive": 10
 }

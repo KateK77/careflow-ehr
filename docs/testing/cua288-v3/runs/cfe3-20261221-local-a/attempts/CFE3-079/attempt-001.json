@@ -1,0 +1,58 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-079",
+  "attempt_id": "attempt-001",
+  "started_at": null,
+  "finished_at": "2026-12-22T11:03:47.180Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/new/",
+    "http://127.0.0.1:8015/app/schedule/"
+  ],
+  "before_state": "Otherwise valid Demo12 / physician.demo / Dec22 17:30 / 30 minutes. Eight original day appointments.",
+  "after_state": "All three missing-value submissions stayed on form; agenda remained eight original appointments and no Demo12 booking.",
+  "actual_actions": [
+    "Omitted patient, physician and start separately; clicked Review each time; restored other values before the next check; returned to agenda."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-079-AC01",
+      "status": "PASS",
+      "actual_observation": "Missing patient and physician each produced native Please select an item in the list; blank datetime-local required input produced Please fill out this field. Values were restored between individual checks.",
+      "evidence_paths": [
+        "evidence/CFE3-079/01-patient-required.jpg",
+        "evidence/CFE3-079/02-physician-required.jpg",
+        "evidence/CFE3-079/03-start-required.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-079-AC02",
+      "status": "PASS",
+      "actual_observation": "Invalid Review submissions never reached confirmation. All-physician Dec22 schedule still listed the original eight bookings and no Demo12/CFE3-078 booking.",
+      "evidence_paths": [
+        "evidence/CFE3-079/04-agenda-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-079/01-patient-required.jpg",
+    "evidence/CFE3-079/02-physician-required.jpg",
+    "evidence/CFE3-079/03-start-required.jpg",
+    "evidence/CFE3-079/04-agenda-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve existing records. Continue only unfinished frozen cases; never repeat successful confirmations to recreate evidence.",
+  "possible_committed_action": null,
+  "recovery_provenance": "Recovered from inspected original connected-Chrome captures during executor outage. The batch had been marked STARTED locally before UI actions. Exact local started_at values are currently inaccessible, so null is retained rather than invented. finished_at is archive reconstruction time, not a claimed application event time. Original application audit timestamps appear in observations."
+}

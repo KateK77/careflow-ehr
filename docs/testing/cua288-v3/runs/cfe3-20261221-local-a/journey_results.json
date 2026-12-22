@@ -56,7 +56,14 @@
         "CFE3-085/attempt-001",
         "CFE3-087/attempt-001",
         "CFE3-088/attempt-001",
-        "CFE3-089/attempt-001"
+        "CFE3-089/attempt-001",
+        "CFE3-078/attempt-001",
+        "CFE3-079/attempt-001",
+        "CFE3-080/attempt-001",
+        "CFE3-082/attempt-001",
+        "CFE3-083/attempt-001",
+        "CFE3-084/attempt-001",
+        "CFE3-086/attempt-001"
       ],
       "object_chain": [
         {
@@ -114,11 +121,58 @@
           "action": "Marked5Arrived",
           "actor": "frontdesk.demo",
           "case": "CFE3-089"
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-078",
+          "actor": "frontdesk.demo",
+          "action": "Returned from review without confirming. Dec22 agenda remained eight original bookings."
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-079",
+          "actor": "frontdesk.demo",
+          "action": "All three missing-value submissions stayed on form; agenda remained eight original appointments and no Demo12 booking."
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-080",
+          "actor": "frontdesk.demo",
+          "action": "Zero, negative and over-limit durations rejected; no added booking."
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-082",
+          "actor": "frontdesk.demo",
+          "action": "Appointment14 created once at04:51:26 CST, Demo12 physician.demo Scheduledv1 17:30–18:00; refreshed/reopened. Appointment10 preserved."
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-083",
+          "actor": "frontdesk.demo",
+          "action": "Appointment16 Demo14/physician.demo persisted Scheduledv1 Dec23 09:00–09:30, created04:58:10. Both physician agendas contained their own same-time booking. Later CFE3-091 explicitly rescheduled/cancelled15 after these observations."
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-084",
+          "actor": "frontdesk.demo",
+          "action": "Appointment15 Scheduledv1 Demo13/cfe.c174a.029.phys Dec23 09:00–09:30, created04:54:11. Only revised details confirmed."
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-086",
+          "actor": "frontdesk.demo",
+          "action": "Conflict denied. Both original versions/times preserved;14 has only original booking04:51:26;10 keeps check-in02:13:46."
         }
       ],
-      "unverified_ui_steps": [
-        "084boundarybranchpending"
-      ],
+      "unverified_ui_steps": [],
       "non_cua_limit": "",
       "failure_detail": "085AC02priorappointmenttime missing from visiblehistory. Mainlifecycle traversed;notfulljourneypass."
     },
@@ -1850,11 +1904,14 @@
     },
     {
       "journey_id": "A-13",
-      "status": "NOT_RUN",
+      "status": "IN_PROGRESS",
       "case_attempt_refs": [
         "CFE3-260/attempt-001",
         "CFE3-255/attempt-001",
-        "CFE3-053/attempt-001"
+        "CFE3-053/attempt-001",
+        "CFE3-090/attempt-001",
+        "CFE3-091/attempt-001",
+        "CFE3-092/attempt-001"
       ],
       "object_chain": [],
       "branch_links": [],
@@ -1876,6 +1933,27 @@
           "action": "SOAP 6 Draft v1 unchanged, unsigned; only original create event remains.",
           "actor": "physician.demo/nurse.demo",
           "case": "CFE3-053"
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-090",
+          "actor": "frontdesk.demo/physician.demo",
+          "action": "One arrival04:53:27, Arrivedv3. Stale arrival rejected. Owning physician chart shows no encounters and original Start encounter remains available; no downstream encounter created."
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-091",
+          "actor": "frontdesk.demo",
+          "action": "Cancelledv3 at04:59:33 with preserved reason, no check-in. Stale arrival denied; refreshed history retains cancellation/reschedule/booking only."
+        },
+        {
+          "at": "2026-12-22T11:03:47.180Z",
+          "time_semantics": "archive reconstruction time; application event times included in action",
+          "case": "CFE3-092",
+          "actor": "frontdesk.demo",
+          "action": "A saved18:00–18:30v2 at04:52:58; oldB19:00 denied. Reopened14 remainsAwithone reschedule audit."
         }
       ],
       "unverified_ui_steps": [],

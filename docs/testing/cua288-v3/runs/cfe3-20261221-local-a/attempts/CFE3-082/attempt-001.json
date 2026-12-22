@@ -1,0 +1,59 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-082",
+  "attempt_id": "attempt-001",
+  "started_at": null,
+  "finished_at": "2026-12-22T11:03:47.180Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/10/",
+    "http://127.0.0.1:8015/app/appointments/14/"
+  ],
+  "before_state": "Appointment10 Demo02 physician.demo Arrivedv2 Dec22 17:00–17:30; eight existing bookings, no17:30start.",
+  "after_state": "Appointment14 created once at04:51:26 CST, Demo12 physician.demo Scheduledv1 17:30–18:00; refreshed/reopened. Appointment10 preserved.",
+  "actual_actions": [
+    "Read existing appointment10; selected direct adjacent 17:30start; reviewed and confirmed once; reloaded appointment14."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-082-AC01",
+      "status": "PASS",
+      "actual_observation": "Appointment14 for Demo12 persisted Scheduled v1 at17:30–18:00 CST, same physician as appointment10 ending exactly17:30. Both intervals inspected; adjacency accepted.",
+      "evidence_paths": [
+        "evidence/CFE3-082/01-existing-boundary.jpg",
+        "evidence/CFE3-082/03-adjacent-saved.jpg",
+        "evidence/CFE3-082/04-adjacent-reopened.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-082-AC02",
+      "status": "PASS",
+      "actual_observation": "No buffer is documented in frozen scheduling requirement or exposed booking/review UI. Recorded no published buffer and used actual30-minute duration.",
+      "evidence_paths": [
+        "evidence/CFE3-082/02-adjacent-review.jpg",
+        "evidence/CFE3-082/04-adjacent-reopened.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-082/01-existing-boundary.jpg",
+    "evidence/CFE3-082/03-adjacent-saved.jpg",
+    "evidence/CFE3-082/04-adjacent-reopened.jpg",
+    "evidence/CFE3-082/02-adjacent-review.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve existing records. Continue only unfinished frozen cases; never repeat successful confirmations to recreate evidence.",
+  "possible_committed_action": null,
+  "recovery_provenance": "Recovered from inspected original connected-Chrome captures during executor outage. The batch had been marked STARTED locally before UI actions. Exact local started_at values are currently inaccessible, so null is retained rather than invented. finished_at is archive reconstruction time, not a claimed application event time. Original application audit timestamps appear in observations."
+}

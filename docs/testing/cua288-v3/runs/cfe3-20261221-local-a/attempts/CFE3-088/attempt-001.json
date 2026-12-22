@@ -1,0 +1,60 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-088",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:13:33.514584-06:00",
+  "finished_at": "2026-12-21T17:16:32.314084-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/4/",
+    "http://127.0.0.1:8015/app/appointments/5/"
+  ],
+  "before_state": "Journey-linked setup:087will cancel original4Scheduledv2,19:30-20:00Dec21withreason. Reuse that actualcancellation action,then book distinctID for samepatient31physician.demo freedinterval;never recancel.",
+  "after_state": "Appointment5Scheduledv1 newpositivechain;4Cancelledv3historical preserved.",
+  "actual_actions": [
+    "Reused087singlecancellation as linkedsetup.",
+    "Reviewed andconfirmedone distinctlytaggedrebooking in freedslot.",
+    "Refreshedrebooking,viewedbothrecordsand reopenedboth."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-088-AC01",
+      "status": "PASS",
+      "actual_observation": "Reused actual087cancellation; newbooking throughreview/finalconfirm succeeded in identicalphysician.demo19:30-20:00CSTslot forpatient31. Newappointment5Scheduledv1,booked17:15:22; refreshedandreopened.",
+      "evidence_paths": [
+        "evidence/CFE3-087/03-cancellation-history.jpg",
+        "evidence/CFE3-088/01-freed-slot-review.jpg",
+        "evidence/CFE3-088/02-distinct-rebooking-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-088-AC02",
+      "status": "PASS",
+      "actual_observation": "Patientdetail displayed separateScheduled5andCancelled4. Original4remainedCancelledv3withitsoriginalbooking,reschedule,cancellationaudit and reason after reopening.",
+      "evidence_paths": [
+        "evidence/CFE3-088/03-original-and-rebooking-retained.jpg",
+        "evidence/CFE3-088/04-cancelled-original-still-retained.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-088/01-freed-slot-review.jpg",
+    "evidence/CFE3-088/02-distinct-rebooking-persisted.jpg",
+    "evidence/CFE3-088/03-original-and-rebooking-retained.jpg",
+    "evidence/CFE3-088/04-cancelled-original-still-retained.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "089arrivalon5only; retain4cancelled.",
+  "possible_committed_action": null
+}

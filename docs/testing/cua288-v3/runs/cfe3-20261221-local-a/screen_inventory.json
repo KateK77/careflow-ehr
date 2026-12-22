@@ -1,0 +1,603 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "case_id": "CFE3-009",
+  "policy": "Every encountered application screen plus every reachable planned page type must have actual notice evidence. A single rendered page may satisfy several types; do not invent a separate route per type.",
+  "planned_types": [
+    {
+      "page_type": "public landing",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/"
+      ],
+      "role_aliases": [
+        "anonymous"
+      ],
+      "evidence_paths": [
+        "evidence/public/01-landing.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "staff login",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/login/"
+      ],
+      "role_aliases": [
+        "anonymous"
+      ],
+      "evidence_paths": [
+        "evidence/public/02-staff-login.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "patient login",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/portal/login/"
+      ],
+      "role_aliases": [
+        "anonymous"
+      ],
+      "evidence_paths": [
+        "evidence/public/04-patient-login.jpg",
+        "evidence/CFE3-014/03-invalid-login-denied.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "patient signup",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/accounts/register/patient/"
+      ],
+      "role_aliases": [
+        "anonymous"
+      ],
+      "evidence_paths": [
+        "evidence/public/05-patient-signup.jpg",
+        "evidence/public/06-patient-signup-mobile.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "staff application",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/accounts/register/staff/"
+      ],
+      "role_aliases": [
+        "anonymous"
+      ],
+      "evidence_paths": [
+        "evidence/public/03-staff-signup.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "application review and decisions",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/13/"
+      ],
+      "role_aliases": [
+        "administrator.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-037/23-original-application-unchanged.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "staff dashboard and grouped navigation",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/dashboard/"
+      ],
+      "role_aliases": [
+        "administrator.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-014/05-count-after.jpg",
+        "evidence/public/07-admin-mobile.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "patient directory",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/"
+      ],
+      "role_aliases": [
+        "administrator.demo",
+        "frontdesk.demo"
+      ],
+      "evidence_paths": [
+        "evidence/registration/first-five-directory.jpg",
+        "evidence/public/08-mobile-directory.jpg",
+        "evidence/CFE3-071/07-cleared-50-records.jpg",
+        "evidence/CFE3-072/01-no-matching-records.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "clinical patient registration/edit/detail",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/new/",
+        "http://127.0.0.1:8015/app/patients/1/edit/",
+        "http://127.0.0.1:8015/app/patients/31/",
+        "http://127.0.0.1:8015/app/patients/43/",
+        "http://127.0.0.1:8015/app/patients/46/edit/"
+      ],
+      "role_aliases": [
+        "administrator.demo",
+        "frontdesk.demo"
+      ],
+      "evidence_paths": [
+        "evidence/public/10-mobile-demographics.jpg",
+        "evidence/CFE3-008/01-desktop-demographics.jpg",
+        "evidence/CFE3-011/06-new-chart-audit.jpg",
+        "evidence/CFE3-064/07-optional-contacts-persisted.jpg",
+        "evidence/CFE3-074/03-edit-collision-rejected.jpg",
+        "evidence/CFE3-069/02-warning-review-required.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "appointment list/agenda",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "booking and review",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "appointment state/check-in/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "physician recent encounters",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/physician/"
+      ],
+      "role_aliases": [
+        "cfe.c174a.029.phys"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-037/07-physician-workspace.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "encounter chart and tabs",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "SOAP draft/sign/read-only",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "four history category forms and review",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "problem/diagnosis views",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "allergy views",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "medication history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "nursing worklist/assessment/vitals",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/nursing/"
+      ],
+      "role_aliases": [
+        "cfe.c174a.031.valid"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-037/09-nurse-workspace.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null,
+      "note": "Workspace/list observed; downstream forms remain to be inventoried separately."
+    },
+    {
+      "page_type": "nursing flowsheet/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "MAR administration/exceptions/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "lab catalog selection and order",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "specimen collection/receipt/rejection",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "lab assigned queue",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/lab/workspace/"
+      ],
+      "role_aliases": [
+        "cfe.c174a.029.lab"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-037/13-lab-workspace.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "lab entry/preview/publication/review/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "medication catalog/draft/sign",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "pharmacy unclaimed/assigned queue",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/pharmacy/"
+      ],
+      "role_aliases": [
+        "cfe.c174a.029.pharm"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-037/15-pharmacist-workspace.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "clarification and dispense",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient dashboard",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/portal/"
+      ],
+      "role_aliases": [
+        "cfe.c174a.011",
+        "k7a"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-011/04-patient-dashboard.jpg",
+        "evidence/CFE3-012/02-dashboard-refresh.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    },
+    {
+      "page_type": "patient appointments/visits/medication",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient results",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient messages",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient requests",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "patient released billing",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "coverage and charge catalog",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "statement draft/final/release",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "claim and ledger/reversal",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "imaging order and catalog revision",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "imaging queue/scheduling/exam",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/radiology/"
+      ],
+      "role_aliases": [
+        "cfe.c174a.029.rad"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-037/19-radiology-workspace.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null,
+      "note": "Workspace/list observed; downstream forms remain to be inventoried separately."
+    },
+    {
+      "page_type": "imaging report/review/history",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "facility and bed views",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "admission/stay/transfer/discharge",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "ED waiting/triage/room/provider/observation/disposition",
+      "status": "NOT_OBSERVED",
+      "observed_urls": [],
+      "role_aliases": [],
+      "evidence_paths": [],
+      "notice_verdict": "UNVERIFIED",
+      "blocker": null
+    },
+    {
+      "page_type": "validation and access-denied application screens",
+      "status": "OBSERVED",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/13/"
+      ],
+      "role_aliases": [
+        "cfe.c174a.029.hosp"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-037/22-hospital-admin-denied.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "blocker": null
+    }
+  ],
+  "additional_observed_screens": [
+    {
+      "page_type": "patient registration success",
+      "observed_urls": [
+        "http://127.0.0.1:8015/accounts/register/patient/"
+      ],
+      "role_aliases": [
+        "anonymous"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-011/03-created.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Success screen following signup; no hidden route assumed."
+    },
+    {
+      "page_type": "signup and login validation feedback",
+      "observed_urls": [
+        "http://127.0.0.1:8015/accounts/register/patient/",
+        "http://127.0.0.1:8015/portal/login/"
+      ],
+      "role_aliases": [
+        "anonymous"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-014/01-too-short-error.jpg",
+        "evidence/CFE3-015/02-length-error.jpg",
+        "evidence/CFE3-021/01-required-username.jpg",
+        "evidence/CFE3-025/01-numeric-error.jpg",
+        "evidence/CFE3-014/03-invalid-login-denied.jpg"
+      ],
+      "notice_verdict": "PASS"
+    },
+    {
+      "page_type": "Billing worklist",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/billing/"
+      ],
+      "role_aliases": [
+        "cfe.c174a.029.bill"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-037/17-billing-workspace.jpg"
+      ],
+      "notice_verdict": "PASS"
+    },
+    {
+      "page_type": "Inpatient dashboard",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/inpatient/"
+      ],
+      "role_aliases": [
+        "cfe.c174a.029.hosp"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-037/21-hospital-workspace.jpg"
+      ],
+      "notice_verdict": "PASS"
+    },
+    {
+      "page_type": "Clinical registration duplicate review and MRN collision feedback",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/new/"
+      ],
+      "role_aliases": [
+        "frontdesk.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-069/02-warning-review-required.jpg",
+        "evidence/CFE3-068/03-case-collision-rejected.jpg"
+      ],
+      "notice_verdict": "PASS"
+    }
+  ]
+}

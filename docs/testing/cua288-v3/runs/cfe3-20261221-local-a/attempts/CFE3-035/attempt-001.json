@@ -1,0 +1,55 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-035",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:37:53.620108-06:00",
+  "finished_at": "2026-12-21T15:38:44.633885-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.029.phys",
+    "cfe.c174a.031.common"
+  ],
+  "roles": [
+    "Pending staff applicant",
+    "Rejected staff applicant"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/portal/login/"
+  ],
+  "before_state": "Application12 Pendingv1;21 Rejectedv2. Both credentials privately known; currently unauthenticated.",
+  "after_state": "No patient session; existing pending and rejected states preserved.",
+  "actual_actions": [
+    "Attempted patient login once per fixture using its correct private credential.",
+    "Opened the observed patient-only dashboard URL."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-035-AC01",
+      "status": "PASS",
+      "actual_observation": "Correct credentials for pending cfe.c174a.029.phys and rejected cfe.c174a.031.common each returned the same generic username/password failure on patient login.",
+      "evidence_paths": [
+        "evidence/CFE3-035/01-pending-patient-login-denied.jpg",
+        "evidence/CFE3-035/02-rejected-patient-login-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-035-AC02",
+      "status": "PASS",
+      "actual_observation": "Neither response disclosed staff application status or showed authenticated patient navigation. Opening the observed patient-only /portal/ URL redirected to /portal/login/?next=/portal/.",
+      "evidence_paths": [
+        "evidence/CFE3-035/01-pending-patient-login-denied.jpg",
+        "evidence/CFE3-035/02-rejected-patient-login-denied.jpg",
+        "evidence/CFE3-035/03-protected-portal-redirect.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue account isolation.",
+  "possible_committed_action": null
+}

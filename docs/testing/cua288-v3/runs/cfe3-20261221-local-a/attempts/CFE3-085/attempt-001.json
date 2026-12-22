@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-085",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:11:04.912783-06:00",
+  "finished_at": "2026-12-21T17:13:07.431300-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/4/"
+  ],
+  "before_state": "A-02original4Scheduledv1,patient31physician.demo18:30-19:00Dec21CST;solebookingaudit17:07:07. Reschedule same4to19:30-20:00 after confirmed original preserved081.",
+  "after_state": "Appointment4Scheduledv2at19:30-20:00;historymissingpriortime defect retained.",
+  "actual_actions": [
+    "Reviewed19:30startforsame4.",
+    "Confirmedonce;v2visible.",
+    "Refresheddetail/historyandagenda;reopened4."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-085-AC01",
+      "status": "PASS",
+      "actual_observation": "Sameappointment4 nowScheduledv2with19:30-20:00Dec21CST, refreshed and reopened fromagenda.",
+      "evidence_paths": [
+        "evidence/CFE3-085/02-new-time-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-085-AC02",
+      "status": "FAIL",
+      "actual_observation": "History retained actorSyntheticFrontDesk andrescheduled17:11:35event,plus original17:07:07booking, but displays only states and no prior18:30-19:00 interval. No history detaillink/control exposed.",
+      "evidence_paths": [
+        "evidence/CFE3-077/03-scheduled-persisted.jpg",
+        "evidence/CFE3-085/03-prior-time-missing-from-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-085-AC03",
+      "status": "PASS",
+      "actual_observation": "Filtereddayagenda showed1appointment, same4newtime; no secondrecord.",
+      "evidence_paths": [
+        "evidence/CFE3-085/04-one-rescheduled-agenda-record.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-085/01-reschedule-review.jpg",
+    "evidence/CFE3-085/02-new-time-persisted.jpg",
+    "evidence/CFE3-085/03-prior-time-missing-from-history.jpg",
+    "evidence/CFE3-085/04-one-rescheduled-agenda-record.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Appointment history shows rescheduled event,actor,time andScheduled→Scheduled, but omits prior appointment interval18:30-19:00. ExplicitAC02requires prior time retained in visible history.",
+  "blocker_code": null,
+  "safe_next_step": "087cancel4withrequiredreason; continuejourneydespitehistorydefect.",
+  "possible_committed_action": null
+}

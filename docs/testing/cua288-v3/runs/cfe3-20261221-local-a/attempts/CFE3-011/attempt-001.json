@@ -1,0 +1,84 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-011",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T14:57:52.417551-06:00",
+  "finished_at": "2026-12-21T15:03:53.257385-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "anonymous"
+  ],
+  "roles": [
+    "Administrator",
+    "Visitor"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/",
+    "http://127.0.0.1:8015/app/patients/1/"
+  ],
+  "before_state": "Administrator dashboard and directory show 30 synthetic patients; DEMO-0001 is an existing distinct comparison patient. No signup submitted yet.",
+  "after_state": "One new account/chart persisted; original patient unchanged; reviewer signed out.",
+  "actual_actions": [
+    "Recorded 30-patient baseline and patient 1 identity.",
+    "Submitted one consented signup, then signed in as cfe.c174a.011 and refreshed.",
+    "Signed in as administrator.demo; inspected count, new directory row, new demographic registration event and chart.",
+    "Refreshed the new chart summary and reopened the comparison patient."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-011-AC01",
+      "status": "PASS",
+      "actual_observation": "One signup of cfe.c174a.011 returned Patient account created. The account immediately signed into Patient Portal and remained authenticated after refresh.",
+      "evidence_paths": [
+        "evidence/CFE3-011/03-created.jpg",
+        "evidence/CFE3-011/04-patient-dashboard.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-011-AC02",
+      "status": "PASS",
+      "actual_observation": "Directory increased from 30 to 31. Searching Visitor returned exactly one new Synthetic Visitor chart, patient 31, MRN PORTAL-B9E0754E074A46199970, DOB 2000-01-01, Unknown sex, empty contact placeholders. Its chart reopened and refreshed.",
+      "evidence_paths": [
+        "evidence/CFE3-011/01-baseline-directory.jpg",
+        "evidence/CFE3-011/05-new-chart-directory.jpg",
+        "evidence/CFE3-011/06-new-chart-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-011-AC03",
+      "status": "PASS",
+      "actual_observation": "The reopened comparison patient 1 remains Demo01 Synthetic, DEMO-0001, DOB 1971-02-02, v1, with its original scheduled appointment and no registration changes.",
+      "evidence_paths": [
+        "evidence/CFE3-011/02-existing-patient.jpg",
+        "evidence/CFE3-011/07-original-patient-after.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-011-AC04",
+      "status": "PASS",
+      "actual_observation": "The new chart displays Patient registered / Synthetic portal registration at 2026-12-21 15:01:46 CST, matching this sole signup and new chart creation time. The comparison chart has no such event. The event displays Synthetic Visitor, not a login username; no hidden enrollment or transaction rows were inspected.",
+      "evidence_paths": [
+        "evidence/CFE3-011/06-new-chart-audit.jpg",
+        "evidence/CFE3-011/07-original-patient-after.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-011/01-baseline-directory.jpg",
+    "evidence/CFE3-011/02-existing-patient.jpg",
+    "evidence/CFE3-011/03-created.jpg",
+    "evidence/CFE3-011/04-patient-dashboard.jpg",
+    "evidence/CFE3-011/05-new-chart-directory.jpg",
+    "evidence/CFE3-011/06-new-chart-audit.jpg",
+    "evidence/CFE3-011/07-original-patient-after.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve registration; never resubmit CFE3-011.",
+  "possible_committed_action": null
+}

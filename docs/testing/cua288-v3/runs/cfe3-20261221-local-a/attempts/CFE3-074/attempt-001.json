@@ -1,0 +1,72 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-074",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:00:10.034698-06:00",
+  "finished_at": "2026-12-21T17:02:03.506339-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/46/",
+    "http://127.0.0.1:8015/app/patients/47/"
+  ],
+  "before_state": "Use dedicated collision-test originals46(CUA-C174A-067,v1) and47(CUA-C174A-068,v1); both contactsblank. Attempt46with47MRN and nonsecretphone202-555-0174, expect rejection and retention.",
+  "after_state": "Both46/47unchangedv1;50patients total.",
+  "actual_actions": [
+    "Read bothoriginalbaselines.",
+    "Submitted one planned collision edit on46 with retained-input markerphone.",
+    "Recordederror.",
+    "Reopened bothoriginals; no repeatedSave."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-074-AC01",
+      "status": "PASS",
+      "actual_observation": "Editingpatient46 to patient47MRN returned 'A patient with this MRN already exists.'",
+      "evidence_paths": [
+        "evidence/CFE3-074/03-edit-collision-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-074-AC02",
+      "status": "PASS",
+      "actual_observation": "Both reopened originals remainedv1 with ownMRNs, originalname/DOB/sex and initialregistration timestamps46=16:47:03,47=16:49:32. Phone on46 remainedNotrecorded; attempted0174didnotcommit.",
+      "evidence_paths": [
+        "evidence/CFE3-074/01-patient-b-baseline.jpg",
+        "evidence/CFE3-074/02-patient-a-baseline.jpg",
+        "evidence/CFE3-074/05-patient-a-unchanged.jpg",
+        "evidence/CFE3-074/06-patient-b-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-074-AC03",
+      "status": "PASS",
+      "actual_observation": "Error form retained attemptedMRNCUA-C174A-068, originalidentity and entered nonsecretphone202-555-0174; no reentry needed.",
+      "evidence_paths": [
+        "evidence/CFE3-074/03-edit-collision-rejected.jpg",
+        "evidence/CFE3-074/04-nonsecret-input-retained.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-074/01-patient-b-baseline.jpg",
+    "evidence/CFE3-074/02-patient-a-baseline.jpg",
+    "evidence/CFE3-074/03-edit-collision-rejected.jpg",
+    "evidence/CFE3-074/04-nonsecret-input-retained.jpg",
+    "evidence/CFE3-074/05-patient-a-unchanged.jpg",
+    "evidence/CFE3-074/06-patient-b-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "075 synthetic confirmation;073 alreadyPASSdo not repeat.",
+  "possible_committed_action": null
+}

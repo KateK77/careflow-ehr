@@ -1,0 +1,93 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-029",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:23:36.029130-06:00",
+  "finished_at": "2026-12-21T15:30:41.442290-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.029.phys",
+    "cfe.c174a.029.nurse",
+    "cfe.c174a.029.front",
+    "cfe.c174a.029.lab",
+    "cfe.c174a.029.pharm",
+    "cfe.c174a.029.bill",
+    "cfe.c174a.029.rad",
+    "cfe.c174a.029.hosp",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/12/",
+    "http://127.0.0.1:8015/app/accounts/applications/13/",
+    "http://127.0.0.1:8015/app/accounts/applications/14/",
+    "http://127.0.0.1:8015/app/accounts/applications/15/",
+    "http://127.0.0.1:8015/app/accounts/applications/16/",
+    "http://127.0.0.1:8015/app/accounts/applications/17/",
+    "http://127.0.0.1:8015/app/accounts/applications/18/",
+    "http://127.0.0.1:8015/app/accounts/applications/19/"
+  ],
+  "before_state": "Staff account application queue shows No staff applications yet, Page1of1. All8 names fresh and unsubmitted.",
+  "after_state": "Eight pending v1 applications preserved at IDs12-19. Current page staff login, no staff session.",
+  "actual_actions": [
+    "Observed empty administrator application queue.",
+    "Submitted eight distinct applications once each using the UI and private runtime credentials.",
+    "Reopened each persisted application as Administrator.",
+    "Signed out and attempted each applicant's correct credentials once; all returned the pending approval message."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-029-AC01",
+      "status": "PASS",
+      "actual_observation": "Submitted one distinct application for each of Physician, Nurse, FrontDesk, Lab Staff, Pharmacist, BillingStaff, RadiologyStaff and HospitalOperations. Each displayed the success page; administrator list contained exactly these eight new applications.",
+      "evidence_paths": [
+        "evidence/CFE3-029/10-eight-pending-applications.jpg",
+        "evidence/CFE3-029/02-physician-submitted.jpg",
+        "evidence/CFE3-029/09-hospital-submitted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-029-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened all eight application detail pages: requested role matched, Pending v1, one Account registered history event, no approval. Correct original credentials for every applicant returned awaiting Administrator approval and did not enter a staff workspace. Inactive/no effective role is verified through this visible access behavior; internal flags were not queried.",
+      "evidence_paths": [
+        "evidence/CFE3-029/11-physician-review.jpg",
+        "evidence/CFE3-029/12-nurse-review.jpg",
+        "evidence/CFE3-029/13-frontdesk-review.jpg",
+        "evidence/CFE3-029/14-lab-review.jpg",
+        "evidence/CFE3-029/15-pharmacist-review.jpg",
+        "evidence/CFE3-029/16-billing-review.jpg",
+        "evidence/CFE3-029/17-radiology-review.jpg",
+        "evidence/CFE3-029/18-hospital-review.jpg",
+        "evidence/CFE3-029/19-physician-pending-login.jpg",
+        "evidence/CFE3-029/20-nurse-pending-login.jpg",
+        "evidence/CFE3-029/21-frontdesk-pending-login.jpg",
+        "evidence/CFE3-029/22-lab-pending-login.jpg",
+        "evidence/CFE3-029/23-pharmacist-pending-login.jpg",
+        "evidence/CFE3-029/24-billing-pending-login.jpg",
+        "evidence/CFE3-029/25-radiology-pending-login.jpg",
+        "evidence/CFE3-029/26-hospital-pending-login.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-029-AC03",
+      "status": "PASS",
+      "actual_observation": "All eight role subchecks are recorded under this one frozen case. The test count remains 288.",
+      "evidence_paths": [
+        "evidence/CFE3-029/10-eight-pending-applications.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve eight pending fixtures for authorized role review tests.",
+  "possible_committed_action": null
+}

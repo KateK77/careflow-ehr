@@ -1,0 +1,46 @@
+{
+  "suite_id": "careflow-ehr-v3-independent-cua-288",
+  "run_id": "cfe3-20261221-local-a",
+  "source_commit": "f7e171e0f25606b3635aae36fde1102493d68789",
+  "source_branch": "feature/v3-account-registration",
+  "base_url": "http://127.0.0.1:8015/",
+  "instance_identity": "cfe3-local-c17488af629b",
+  "database_path_private_record": "D:\\CareFlow_EHR_288_Isolated_Setup\\CareFlow_EHR_288_Isolated\\source\\.venv\\uat-followup\\v2-preview-4h1b9_jn\\preview.sqlite3",
+  "timezone": "America/Chicago",
+  "role_aliases_without_secrets": {
+    "Administrator": "administrator.demo",
+    "FrontDesk": "frontdesk.demo",
+    "Physician": "physician.demo",
+    "Nurse": "nurse.demo",
+    "Lab Staff": "lab.demo",
+    "Pharmacist": "pharmacist.demo",
+    "BillingStaff": "billing.demo",
+    "RadiologyStaff": "radiology.demo",
+    "HospitalOperations": "hospital.demo",
+    "Patient A": "patient1.demo",
+    "Patient B": "patient2.demo"
+  },
+  "fixture_ledger_path": "fixture_ledger.json",
+  "startup_command_without_secrets": "START_CUA.cmd",
+  "same_database_resume_procedure": "Keep current Windows server open. If stopped, reopen the same START_CUA.cmd in the existing extracted folder. Verify instance cfe3-local-c17488af629b and the recorded database path; never delete/reset/reseed.",
+  "tool_name": "mcp__codex_apps__browser_js, connected Chrome extension",
+  "interaction_mode": "mixed",
+  "setup_assistance": [
+    {
+      "type": "SETUP_ASSISTANCE",
+      "method": "User ran delivered START_CUA.cmd; persistent new local preview database; no application code modification."
+    }
+  ],
+  "github_archival_authorized": true,
+  "github_repository": "KateK77/careflow-ehr",
+  "github_branch": "evaluation/careflow-v3-independent-cua-288",
+  "started_at": "2026-12-21T14:50:24.408405-06:00",
+  "suite_version": "1.1.0",
+  "source_suite_for_migration": null,
+  "journey_results_path": "journey_results.json",
+  "screen_inventory_path": "screen_inventory.json",
+  "source_confirmation": "User startup receipt confirms exact frozen commit and new local instance",
+  "authentication_assistance": "User supplied initial synthetic demo password privately in conversation; password excluded from all evidence/result/archive files.",
+  "github_issue": "https://github.com/KateK77/careflow-ehr/issues/70",
+  "github_authorization": "User explicitly requested uploading existing results and screenshots to the previous GitHub repository before continuing CUA testing, 2026-12-21."
+}

@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-020",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:19:02.294733-06:00",
+  "finished_at": "2026-12-21T15:20:10.197679-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "Existing administrator.demo login and Administrator membership verified repeatedly;40charts before collision. No020 signup attempted.",
+  "after_state": "Administrator password/membership preserved, patient access denied, count40.",
+  "actual_actions": [
+    "Submitted existing staff username on patient signup once.",
+    "Attempted Patient Portal login with original staff credentials.",
+    "Verified original staff login, role header and patient count."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-020-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient signup with existing administrator.demo and otherwise valid inputs was rejected as username unavailable.",
+      "evidence_paths": [
+        "evidence/CFE3-020/01-staff-collision-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-020-AC02",
+      "status": "PASS",
+      "actual_observation": "Original staff password still authenticated. Staff header displays Synthetic Administrator / Administrator and authorized staff navigation.",
+      "evidence_paths": [
+        "evidence/CFE3-020/03-staff-preserved-count40.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-020-AC03",
+      "status": "PASS",
+      "actual_observation": "Patient Portal login with administrator.demo and its original valid staff password was denied. Patient count remained40; no new chart/access granted.",
+      "evidence_paths": [
+        "evidence/CFE3-020/02-patient-access-denied.jpg",
+        "evidence/CFE3-020/03-staff-preserved-count40.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-020/01-staff-collision-rejected.jpg",
+    "evidence/CFE3-020/02-patient-access-denied.jpg",
+    "evidence/CFE3-020/03-staff-preserved-count40.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue two-tab collision with fresh028 username.",
+  "possible_committed_action": null
+}

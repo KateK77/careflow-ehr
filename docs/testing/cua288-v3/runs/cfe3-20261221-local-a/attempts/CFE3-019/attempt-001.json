@@ -1,0 +1,73 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-019",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:17:36.963783-06:00",
+  "finished_at": "2026-12-21T15:20:10.197094-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.019",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/40/"
+  ],
+  "before_state": "Last reviewer37 plus accepted024 and027; obtain current39 count before new019 signup.",
+  "after_state": "Original019 account/chart preserved; planned duplicate rejected.",
+  "actual_actions": [
+    "Registered new019 once and inspected original chart.",
+    "Submitted exact duplicate with different private password as required by frozen case.",
+    "Reauthenticated with original value, refreshed, checked count40 and unchanged chart40."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-019-AC01",
+      "status": "PASS",
+      "actual_observation": "After registering cfe.c174a.019 once, a second signup with exact same username and a different private value returned This username is unavailable. Choose another.",
+      "evidence_paths": [
+        "evidence/CFE3-019/02-original-created.jpg",
+        "evidence/CFE3-019/04-duplicate-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-019-AC02",
+      "status": "PASS",
+      "actual_observation": "Original password continued to authenticate and survived refresh. Original patient40, MRN PORTAL-0817F50CF09F4025802F, v1 and its single15:18:02 CST registration event remained unchanged before/after duplicate attempt.",
+      "evidence_paths": [
+        "evidence/CFE3-019/03-original-chart-before.jpg",
+        "evidence/CFE3-019/05-original-login-after.jpg",
+        "evidence/CFE3-019/06-original-chart-after.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-019-AC03",
+      "status": "PASS",
+      "actual_observation": "Count39 before first signup became40 after it and remained40 after duplicate and cross-portal rejection; no extra visible chart.",
+      "evidence_paths": [
+        "evidence/CFE3-019/01-baseline-count.jpg",
+        "evidence/CFE3-020/03-staff-preserved-count40.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-019/02-original-created.jpg",
+    "evidence/CFE3-019/03-original-chart-before.jpg",
+    "evidence/CFE3-019/04-duplicate-rejected.jpg",
+    "evidence/CFE3-019/05-original-login-after.jpg",
+    "evidence/CFE3-019/06-original-chart-after.jpg",
+    "evidence/CFE3-020/03-staff-preserved-count40.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "No repeat submissions.",
+  "possible_committed_action": null
+}

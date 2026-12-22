@@ -1,0 +1,101 @@
+requirement,cua_case_ids,scope,technical_reference_only,journey_evidence_required,claim_limit
+V3-01,CFE3-001;CFE3-009,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-02,CFE3-001;CFE3-002;CFE3-049;CFE3-050;CFE3-051;CFE3-060;CFE3-262,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-03,CFE3-003;CFE3-004;CFE3-005;CFE3-006;CFE3-007;CFE3-010;CFE3-286,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-04,CFE3-003;CFE3-004;CFE3-008;CFE3-076,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-05,CFE3-011;CFE3-012;CFE3-013;CFE3-014;CFE3-015;CFE3-016;CFE3-017;CFE3-018;CFE3-019;CFE3-020;CFE3-021;CFE3-022;CFE3-023;CFE3-024;CFE3-025;CFE3-026;CFE3-027;CFE3-031;CFE3-288,MIXED,TECH-02,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-06,CFE3-011;CFE3-020;CFE3-028;CFE3-263;CFE3-287,MIXED,TECH-02;TECH-11,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-07,CFE3-011;CFE3-014;CFE3-015;CFE3-018;CFE3-019;CFE3-021;CFE3-022;CFE3-023;CFE3-024;CFE3-025;CFE3-026;CFE3-027;CFE3-028;CFE3-287,MIXED,TECH-02,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-08,CFE3-029;CFE3-030;CFE3-031;CFE3-032;CFE3-261,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-09,CFE3-029;CFE3-031;CFE3-033;CFE3-047;CFE3-261,MIXED,,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-10,CFE3-036;CFE3-037;CFE3-038;CFE3-039;CFE3-040;CFE3-041;CFE3-042;CFE3-043;CFE3-044;CFE3-045;CFE3-047;CFE3-048,MIXED,TECH-03,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-11,CFE3-033;CFE3-034;CFE3-035;CFE3-038;CFE3-046,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-12,CFE3-002;CFE3-020;CFE3-032;CFE3-037;CFE3-062;CFE3-261;CFE3-288,MIXED,,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-13,CFE3-008;CFE3-027;CFE3-063;CFE3-064;CFE3-066;CFE3-069;CFE3-070;CFE3-075;CFE3-264,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-14,CFE3-077;CFE3-078;CFE3-079;CFE3-084;CFE3-089,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-15,CFE3-008;CFE3-010;CFE3-075;CFE3-114;CFE3-115;CFE3-119;CFE3-127;CFE3-131;CFE3-152;CFE3-163;CFE3-256;CFE3-257;CFE3-258;CFE3-286,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-16,CFE3-011;CFE3-028;CFE3-041;CFE3-042;CFE3-261;CFE3-288,MIXED,TECH-01;TECH-02;TECH-03,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-17,CFE3-259,MIXED,TECH-04;TECH-05;TECH-06,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-18,,OPS,TECH-07,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-19,,OPS,TECH-08;TECH-09;TECH-10;TECH-14,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-20,,OPS,TECH-08;TECH-10,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-21,,GOV,TECH-10,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-01,CFE3-040;CFE3-048;CFE3-052;CFE3-053;CFE3-054;CFE3-055;CFE3-056;CFE3-057;CFE3-058;CFE3-059;CFE3-061;CFE3-116;CFE3-140;CFE3-161;CFE3-182;CFE3-185;CFE3-199;CFE3-266;CFE3-267;CFE3-268;CFE3-277;CFE3-278;CFE3-279,MIXED,TECH-11,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-02,CFE3-006;CFE3-053;CFE3-055;CFE3-056;CFE3-059;CFE3-267,UI,,False,Design only; actual application results remain NOT_RUN.
+C-03,CFE3-035;CFE3-045;CFE3-050;CFE3-051;CFE3-052;CFE3-062;CFE3-262;CFE3-263;CFE3-277;CFE3-279;CFE3-287,MIXED,TECH-11,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-04,CFE3-054;CFE3-063;CFE3-064;CFE3-065;CFE3-066;CFE3-067;CFE3-068;CFE3-074;CFE3-263,MIXED,TECH-02,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-05,CFE3-071;CFE3-072;CFE3-073;CFE3-076,UI,,False,Design only; actual application results remain NOT_RUN.
+C-06,CFE3-063;CFE3-067;CFE3-068;CFE3-069;CFE3-070;CFE3-073;CFE3-074;CFE3-264,MIXED,,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-07,CFE3-077;CFE3-078;CFE3-079;CFE3-080;CFE3-081;CFE3-082;CFE3-083;CFE3-084;CFE3-086;CFE3-088;CFE3-093;CFE3-188;CFE3-189,UI,,False,Design only; actual application results remain NOT_RUN.
+C-08,CFE3-085;CFE3-086;CFE3-087;CFE3-088;CFE3-090;CFE3-091;CFE3-092;CFE3-190;CFE3-191,MIXED,,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-09,CFE3-089;CFE3-090;CFE3-091;CFE3-094;CFE3-107;CFE3-251;CFE3-268,UI,,False,Design only; actual application results remain NOT_RUN.
+C-10,CFE3-005;CFE3-094;CFE3-095;CFE3-096;CFE3-097,UI,,False,Design only; actual application results remain NOT_RUN.
+C-11,CFE3-076;CFE3-098,UI,,False,Design only; actual application results remain NOT_RUN.
+C-12,CFE3-053;CFE3-055;CFE3-099;CFE3-100;CFE3-101;CFE3-102;CFE3-103;CFE3-104;CFE3-105;CFE3-106;CFE3-107;CFE3-108;CFE3-124;CFE3-245;CFE3-246;CFE3-247;CFE3-253,MIXED,,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-13,CFE3-109;CFE3-110;CFE3-124,UI,,False,Design only; actual application results remain NOT_RUN.
+C-14,CFE3-108;CFE3-111;CFE3-112;CFE3-113;CFE3-114;CFE3-115;CFE3-116;CFE3-124;CFE3-265;CFE3-266;CFE3-268,UI,,False,Design only; actual application results remain NOT_RUN.
+C-15,CFE3-117;CFE3-118;CFE3-119;CFE3-120;CFE3-124,UI,,False,Design only; actual application results remain NOT_RUN.
+C-16,CFE3-121;CFE3-122;CFE3-123;CFE3-124,UI,,False,Design only; actual application results remain NOT_RUN.
+C-17,CFE3-055;CFE3-125;CFE3-126;CFE3-127;CFE3-128;CFE3-129,UI,,False,Design only; actual application results remain NOT_RUN.
+C-18,CFE3-130;CFE3-131;CFE3-132,UI,,False,Design only; actual application results remain NOT_RUN.
+C-19,CFE3-059;CFE3-133;CFE3-134;CFE3-135;CFE3-136;CFE3-137;CFE3-138;CFE3-139;CFE3-250,UI,,False,Design only; actual application results remain NOT_RUN.
+C-20,CFE3-061;CFE3-129;CFE3-132;CFE3-134;CFE3-135;CFE3-137;CFE3-138;CFE3-139;CFE3-140;CFE3-246,MIXED,TECH-11,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-21,CFE3-141;CFE3-142;CFE3-143;CFE3-144;CFE3-145;CFE3-248;CFE3-267;CFE3-268;CFE3-271;CFE3-274,MIXED,TECH-12,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-22,CFE3-146;CFE3-147;CFE3-148;CFE3-149;CFE3-150;CFE3-269;CFE3-270,UI,,False,Design only; actual application results remain NOT_RUN.
+C-23,CFE3-057;CFE3-061;CFE3-148;CFE3-151;CFE3-152;CFE3-153;CFE3-154;CFE3-155;CFE3-162;CFE3-270;CFE3-272,UI,,False,Design only; actual application results remain NOT_RUN.
+C-24,CFE3-153;CFE3-245;CFE3-248;CFE3-270,UI,,False,Design only; actual application results remain NOT_RUN.
+C-25,CFE3-156;CFE3-157;CFE3-158;CFE3-160;CFE3-248;CFE3-249;CFE3-272;CFE3-273,UI,,False,Design only; actual application results remain NOT_RUN.
+C-26,CFE3-159;CFE3-160;CFE3-161;CFE3-162;CFE3-249;CFE3-273,UI,,False,Design only; actual application results remain NOT_RUN.
+C-27,CFE3-163;CFE3-164;CFE3-250;CFE3-271;CFE3-274,UI,,False,Design only; actual application results remain NOT_RUN.
+C-28,CFE3-061;CFE3-164;CFE3-165;CFE3-166;CFE3-167;CFE3-168;CFE3-169;CFE3-170;CFE3-267;CFE3-268;CFE3-271;CFE3-274;CFE3-275,MIXED,TECH-12,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-29,CFE3-057;CFE3-170;CFE3-171;CFE3-172;CFE3-173;CFE3-174;CFE3-250;CFE3-275;CFE3-276,UI,,False,Design only; actual application results remain NOT_RUN.
+C-30,CFE3-061;CFE3-175;CFE3-176;CFE3-177;CFE3-178;CFE3-245;CFE3-250;CFE3-276,MIXED,,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-31,CFE3-007;CFE3-052;CFE3-179;CFE3-277,UI,,False,Design only; actual application results remain NOT_RUN.
+C-32,CFE3-157;CFE3-158;CFE3-180;CFE3-181;CFE3-182;CFE3-249,UI,,False,Design only; actual application results remain NOT_RUN.
+C-33,CFE3-183;CFE3-184;CFE3-185;CFE3-186;CFE3-251;CFE3-278,UI,,False,Design only; actual application results remain NOT_RUN.
+C-34,CFE3-187;CFE3-188;CFE3-189;CFE3-190;CFE3-191;CFE3-192;CFE3-251;CFE3-279,UI,,False,Design only; actual application results remain NOT_RUN.
+C-35,CFE3-061;CFE3-193;CFE3-194;CFE3-195;CFE3-196;CFE3-197;CFE3-198;CFE3-210;CFE3-252;CFE3-280;CFE3-281,UI,,False,Design only; actual application results remain NOT_RUN.
+C-36,CFE3-061;CFE3-200;CFE3-201;CFE3-202;CFE3-252;CFE3-282,UI,,False,Design only; actual application results remain NOT_RUN.
+C-37,CFE3-203;CFE3-204;CFE3-205;CFE3-206;CFE3-207;CFE3-208;CFE3-209;CFE3-252,MIXED,TECH-20,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-38,CFE3-058;CFE3-059;CFE3-061;CFE3-198;CFE3-199;CFE3-205;CFE3-210;CFE3-252;CFE3-280;CFE3-282,MIXED,TECH-11,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-39,CFE3-211;CFE3-212;CFE3-214;CFE3-215;CFE3-217;CFE3-222;CFE3-223;CFE3-224;CFE3-267;CFE3-268;CFE3-271;CFE3-274,UI,,False,Design only; actual application results remain NOT_RUN.
+C-40,CFE3-212;CFE3-213,UI,TECH-12,False,Design only; actual application results remain NOT_RUN.
+C-41,CFE3-057;CFE3-061;CFE3-217;CFE3-218;CFE3-219;CFE3-220;CFE3-221;CFE3-222;CFE3-224;CFE3-253;CFE3-273,UI,,False,Design only; actual application results remain NOT_RUN.
+C-42,CFE3-216,UI,,False,Design only; actual application results remain NOT_RUN.
+C-43,CFE3-061;CFE3-225;CFE3-226;CFE3-227;CFE3-228;CFE3-229;CFE3-243;CFE3-283;CFE3-285,MIXED,TECH-13,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-44,CFE3-061;CFE3-230;CFE3-231;CFE3-232;CFE3-233;CFE3-234;CFE3-235;CFE3-247;CFE3-283;CFE3-285,MIXED,TECH-13,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-45,CFE3-236;CFE3-237;CFE3-238;CFE3-239;CFE3-240;CFE3-241;CFE3-242;CFE3-284;CFE3-285,UI,TECH-13,False,Design only; actual application results remain NOT_RUN.
+C-46,CFE3-058;CFE3-242;CFE3-243;CFE3-244;CFE3-284;CFE3-285,MIXED,TECH-13,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-47,CFE3-116;CFE3-140;CFE3-254;CFE3-268;CFE3-283,MIXED,TECH-11;TECH-14,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-48,CFE3-028;CFE3-043;CFE3-048;CFE3-090;CFE3-092;CFE3-093;CFE3-097;CFE3-102;CFE3-105;CFE3-120;CFE3-132;CFE3-139;CFE3-144;CFE3-145;CFE3-150;CFE3-155;CFE3-162;CFE3-167;CFE3-168;CFE3-172;CFE3-177;CFE3-186;CFE3-189;CFE3-192;CFE3-197;CFE3-205;CFE3-209;CFE3-210;CFE3-213;CFE3-215;CFE3-222;CFE3-224;CFE3-228;CFE3-229;CFE3-231;CFE3-232;CFE3-235;CFE3-240;CFE3-243;CFE3-244;CFE3-255;CFE3-260;CFE3-269;CFE3-272;CFE3-273;CFE3-274;CFE3-275;CFE3-281;CFE3-282;CFE3-284;CFE3-285,MIXED,TECH-02;TECH-03;TECH-12;TECH-13,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-49,CFE3-010;CFE3-047;CFE3-101;CFE3-110;CFE3-123;CFE3-254;CFE3-255;CFE3-256;CFE3-265,MIXED,TECH-17,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-50,CFE3-080;CFE3-094;CFE3-112;CFE3-128;CFE3-138;CFE3-147;CFE3-194;CFE3-223;CFE3-257,MIXED,TECH-15;TECH-16;TECH-19,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-51,CFE3-049;CFE3-060;CFE3-061;CFE3-258;CFE3-259;CFE3-262;CFE3-280,MIXED,TECH-04;TECH-05;TECH-11,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-52,CFE3-009;CFE3-100;CFE3-142;CFE3-165,UI,,False,Design only; actual application results remain NOT_RUN.
+C-53,CFE3-260,GOV,TECH-07;TECH-15;TECH-17,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-54,,GOV,TECH-18,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-55,CFE3-003;CFE3-009,MIXED,TECH-01;TECH-16;TECH-18,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+C-56,CFE3-260,GOV,TECH-18,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+A-01,CFE3-063;CFE3-073;CFE3-254;CFE3-256,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-02,CFE3-077;CFE3-081;CFE3-085;CFE3-087;CFE3-088;CFE3-089;CFE3-084,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-03,CFE3-125;CFE3-126;CFE3-095;CFE3-109;CFE3-113;CFE3-099;CFE3-103;CFE3-106;CFE3-107;CFE3-131;CFE3-114;CFE3-115,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-04,CFE3-141;CFE3-142;CFE3-146;CFE3-148;CFE3-151;CFE3-154;CFE3-159;CFE3-156;CFE3-160;CFE3-149;CFE3-157;CFE3-158;CFE3-248;CFE3-273,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-05,CFE3-163;CFE3-165;CFE3-171;CFE3-172;CFE3-173;CFE3-174;CFE3-175;CFE3-250,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-06,CFE3-165;CFE3-169;CFE3-176;CFE3-174,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-07,CFE3-142;CFE3-165;CFE3-103;CFE3-107;CFE3-245,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-08,CFE3-133;CFE3-137;CFE3-246;CFE3-136,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-09,CFE3-179;CFE3-180;CFE3-181;CFE3-183;CFE3-187;CFE3-188;CFE3-052;CFE3-182;CFE3-185;CFE3-190;CFE3-191;CFE3-249;CFE3-251;CFE3-277;CFE3-279,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-10,CFE3-193;CFE3-195;CFE3-196;CFE3-200;CFE3-201;CFE3-202;CFE3-203;CFE3-208;CFE3-198;CFE3-252;CFE3-199;CFE3-207,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-11,CFE3-211;CFE3-214;CFE3-216;CFE3-217;CFE3-218;CFE3-219;CFE3-220;CFE3-221;CFE3-253;CFE3-273,JOURNEY,,True,Design only; actual application results remain NOT_RUN.
+A-12,CFE3-226;CFE3-227;CFE3-230;CFE3-233;CFE3-234;CFE3-236;CFE3-237;CFE3-239;CFE3-241;CFE3-242;CFE3-243;CFE3-247;CFE3-283;CFE3-284;CFE3-285,MIXED,TECH-13,True,Non-CUA clauses are outside execution scope; no product verification claimed.
+A-13,CFE3-053;CFE3-061;CFE3-081;CFE3-092;CFE3-090;CFE3-255;CFE3-260;CFE3-267;CFE3-268;CFE3-269;CFE3-274,MIXED,TECH-11;TECH-12,True,Non-CUA clauses are outside execution scope; no product verification claimed.
+A-14,CFE3-124;CFE3-245;CFE3-246;CFE3-247;CFE3-248;CFE3-253;CFE3-254;CFE3-260,MIXED,TECH-15,True,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-A01,CFE3-001;CFE3-003;CFE3-009,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-A02,CFE3-011;CFE3-019;CFE3-023;CFE3-024;CFE3-027;CFE3-028;CFE3-287;CFE3-288,MIXED,,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-A03,CFE3-029;CFE3-033;CFE3-034;CFE3-038;CFE3-046;CFE3-261,MIXED,,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-A04,CFE3-030;CFE3-036;CFE3-037;CFE3-039;CFE3-040;CFE3-041;CFE3-042;CFE3-044;CFE3-045,MIXED,,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-A05,CFE3-050;CFE3-051;CFE3-061;CFE3-049;CFE3-052;CFE3-060;CFE3-267;CFE3-279;CFE3-287,MIXED,TECH-04;TECH-11,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-A06,CFE3-002;CFE3-263,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-A07,CFE3-004;CFE3-008;CFE3-064;CFE3-066;CFE3-069;CFE3-075;CFE3-077;CFE3-119;CFE3-264;CFE3-286,UI,,False,Design only; actual application results remain NOT_RUN.
+V3-A08,,OPS,TECH-08;TECH-09,False,Non-CUA clauses are outside execution scope; no product verification claimed.
+V3-A09,CFE3-063;CFE3-073;CFE3-254;CFE3-256;CFE3-077;CFE3-081;CFE3-085;CFE3-087;CFE3-088;CFE3-089;CFE3-084;CFE3-125;CFE3-126;CFE3-095;CFE3-109;CFE3-113;CFE3-099;CFE3-103;CFE3-106;CFE3-107;CFE3-131;CFE3-114;CFE3-115;CFE3-141;CFE3-142;CFE3-146;CFE3-148;CFE3-151;CFE3-154;CFE3-159;CFE3-156;CFE3-160;CFE3-149;CFE3-157;CFE3-158;CFE3-248;CFE3-273;CFE3-163;CFE3-165;CFE3-171;CFE3-172;CFE3-173;CFE3-174;CFE3-175;CFE3-250;CFE3-169;CFE3-176;CFE3-245;CFE3-133;CFE3-137;CFE3-246;CFE3-136;CFE3-179;CFE3-180;CFE3-181;CFE3-183;CFE3-187;CFE3-188;CFE3-052;CFE3-182;CFE3-185;CFE3-190;CFE3-191;CFE3-249;CFE3-251;CFE3-277;CFE3-279;CFE3-193;CFE3-195;CFE3-196;CFE3-200;CFE3-201;CFE3-202;CFE3-203;CFE3-208;CFE3-198;CFE3-252;CFE3-199;CFE3-207;CFE3-211;CFE3-214;CFE3-216;CFE3-217;CFE3-218;CFE3-219;CFE3-220;CFE3-221;CFE3-253;CFE3-226;CFE3-227;CFE3-230;CFE3-233;CFE3-234;CFE3-236;CFE3-237;CFE3-239;CFE3-241;CFE3-242;CFE3-243;CFE3-247;CFE3-283;CFE3-284;CFE3-285;CFE3-053;CFE3-061;CFE3-092;CFE3-090;CFE3-255;CFE3-260;CFE3-267;CFE3-268;CFE3-269;CFE3-274;CFE3-124,MIXED,TECH-18,True,Non-CUA clauses are outside execution scope; no product verification claimed.

@@ -1,0 +1,56 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-115",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:25:28.813248-06:00",
+  "finished_at": "2026-12-21T18:27:02.034932-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/1/",
+    "http://127.0.0.1:8015/app/patients/31/history/problems/1/"
+  ],
+  "before_state": "Reuse planned113primarylink tosamepatientproblem1Resolvedv3;no extra diagnosis for115. Inspectactual link/stateaftercreation.",
+  "after_state": "Sameproblem1Resolvedv3/diagnosis1Primaryv1.",
+  "actual_actions": [
+    "Linkedresolvedproblem during113singlecreation;reusedsameevidence.",
+    "Reopeneddiagnosisandactualproblemandcomparedstate."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-115-AC01",
+      "status": "PASS",
+      "actual_observation": "Reused113diagnosis1 association tosamepatientproblem1;reopeneddiagnosispreviewandproblem1viachartProblemslist. No extra diagnosiscreated.",
+      "evidence_paths": [
+        "evidence/CFE3-113/01-primary-linked.jpg",
+        "evidence/CFE3-115/01-linked-problem-resolved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-115-AC02",
+      "status": "PASS",
+      "actual_observation": "Diagnosis preview explicitlyshowsCFE3-111syntheticcodedproblem(Resolved),matchingactualproblem1Resolvedv3,onset2026-01-01,resolution2026-12-01.",
+      "evidence_paths": [
+        "evidence/CFE3-113/01-primary-linked.jpg",
+        "evidence/CFE3-115/01-linked-problem-resolved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-113/01-primary-linked.jpg",
+    "evidence/CFE3-115/01-linked-problem-resolved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "114.",
+  "possible_committed_action": null
+}

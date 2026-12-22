@@ -1,0 +1,53 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-037",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:45:09.039021-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "administrator.demo",
+    "cfe.c174a.029.phys",
+    "cfe.c174a.031.valid",
+    "cfe.c174a.029.front",
+    "cfe.c174a.029.lab",
+    "cfe.c174a.029.pharm",
+    "cfe.c174a.029.bill",
+    "cfe.c174a.029.rad",
+    "cfe.c174a.029.hosp"
+  ],
+  "roles": [
+    "Administrator",
+    "Physician",
+    "Nurse",
+    "FrontDesk",
+    "Lab Staff",
+    "Pharmacist",
+    "BillingStaff",
+    "RadiologyStaff",
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/12/",
+    "http://127.0.0.1:8015/app/accounts/applications/20/",
+    "http://127.0.0.1:8015/app/accounts/applications/14/",
+    "http://127.0.0.1:8015/app/accounts/applications/15/",
+    "http://127.0.0.1:8015/app/accounts/applications/16/",
+    "http://127.0.0.1:8015/app/accounts/applications/17/",
+    "http://127.0.0.1:8015/app/accounts/applications/18/",
+    "http://127.0.0.1:8015/app/accounts/applications/19/"
+  ],
+  "before_state": "Reuse legitimate already-approved Physician12 andNurse20, as frozen037 explicitly permits. Six029 applications14-19 remainPendingv1. Each has its original private registered credential.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-089",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:16:32.473367-06:00",
+  "finished_at": "2026-12-21T17:18:39.139605-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/5/",
+    "http://127.0.0.1:8015/app/patients/31/chart/"
+  ],
+  "before_state": "NewA-02appointment5Scheduledv1 patient31physician.demo19:30-20:00Dec21CST;notcheckedin; original4Cancelledv3preserved. Review5thenMarkArrivedonce; laterreadphysiciancharttoexclude fabricatedcompletedencounter.",
+  "after_state": "5Arrivedv2,4Cancelledv3; patient31noencounters/notesyet. Physician signedin. Nursingmustprecedeencounterstart.",
+  "actual_actions": [
+    "Reviewedcurrent5Scheduledv1andlinks.",
+    "ClickedMarkArrivedonce andrefreshed.",
+    "Signedinresponsiblephysician;readpatient31chartandEncounterhistory."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-089-AC01",
+      "status": "PASS",
+      "actual_observation": "OneMarkArrived changedappointment5v1→v2Arrived; check-inSyntheticFrontDeskDec21 17:17:05CST persistedafterrefresh,historyScheduled→Arrived.",
+      "evidence_paths": [
+        "evidence/CFE3-089/02-arrived-persisted.jpg",
+        "evidence/CFE3-089/03-arrival-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-089-AC02",
+      "status": "PASS",
+      "actual_observation": "Patient31MRNPORTAL-B9E0754E074A46199970 andphysician.demo retained, same19:30-20:00interval/type/reason; physicianpatientdetail/chartlinkedarrived5andcancelled4.",
+      "evidence_paths": [
+        "evidence/CFE3-089/01-scheduled-baseline.jpg",
+        "evidence/CFE3-089/02-arrived-persisted.jpg",
+        "evidence/CFE3-089/04-chart-after-arrival.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-089-AC03",
+      "status": "PASS",
+      "actual_observation": "Responsiblephysician signedin and openedactualpatient31chart; Encounterhistory reportedNoencountersrecordedwithinyouraccess, andnoclinicalnotes. Noencounterstart/completionactionissued.",
+      "evidence_paths": [
+        "evidence/CFE3-089/05-no-fabricated-encounter.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-089/01-scheduled-baseline.jpg",
+    "evidence/CFE3-089/02-arrived-persisted.jpg",
+    "evidence/CFE3-089/03-arrival-history.jpg",
+    "evidence/CFE3-089/04-chart-after-arrival.jpg",
+    "evidence/CFE3-089/05-no-fabricated-encounter.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "076read-onlychartnavigation then125/126nursingbefore095.",
+  "possible_committed_action": null
+}

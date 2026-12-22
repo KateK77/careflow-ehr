@@ -1,0 +1,61 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-100",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:28:56.255249-06:00",
+  "finished_at": "2026-12-21T18:29:29.598675-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/encounters/1/"
+  ],
+  "before_state": "SOAPnote1Draftv1S/O/A/P099markers. Fresh EditSOAPform syntheticcheckbox observed unchecked. AttemptchangedPlanwithoutconsent.",
+  "after_state": "Note1Draftv1unchanged.",
+  "actual_actions": [
+    "Openedfresh099draftform;changedPlanonly,leftconfirmationunchecked,clickedSaveonce.",
+    "Returnedwithoutsaveandreloadedoriginalsummary."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-100-AC01",
+      "status": "PASS",
+      "actual_observation": "Save with changedPlan anduncheckedsyntheticconfirmation was blockedby nativecheckboxrequiredmessage;no navigationtosuccess.",
+      "evidence_paths": [
+        "evidence/CFE3-100/01-consent-required.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-100-AC02",
+      "status": "PASS",
+      "actual_observation": "Returnedandreloadedencounter:note1remainsDraftv1withall099markers,originalupdated18:28:18,100UNSAVEDmarkerabsent.",
+      "evidence_paths": [
+        "evidence/CFE3-100/02-original-v1-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-100-AC03",
+      "status": "PASS",
+      "actual_observation": "Fresh editformcheckboxwasuncheckedandremaineduncheckedafterblockedSave.",
+      "evidence_paths": [
+        "evidence/CFE3-100/01-consent-required.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-100/01-consent-required.jpg",
+    "evidence/CFE3-100/02-original-v1-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "101explicitdraftedit.",
+  "possible_committed_action": null
+}

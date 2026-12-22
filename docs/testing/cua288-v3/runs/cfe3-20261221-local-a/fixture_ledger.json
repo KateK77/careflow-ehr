@@ -1,0 +1,802 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "fixtures": [
+    {
+      "fixture_key": "REG-011",
+      "owning_case": "CFE3-011",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.011"
+      ],
+      "baseline_patient_count": 30,
+      "comparison_mrn": "DEMO-0001",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/"
+      ],
+      "current_state": "Created; immediate patient login verified; patient chart and event persisted",
+      "setup_method": "CUA",
+      "synthetic_patient_mrn": "PORTAL-B9E0754E074A46199970",
+      "visible_ids": {
+        "patient": 31
+      },
+      "visible_version": 1
+    },
+    {
+      "fixture_key": "REG-012",
+      "owning_case": "CFE3-012",
+      "role_aliases_without_passwords": [
+        "k7a"
+      ],
+      "current_state": "Created; immediate login and refreshed chart verified",
+      "baseline_patient_count": 31,
+      "setup_method": "CUA",
+      "synthetic_patient_mrn": "PORTAL-DF2F01EE8C9A44AFAA5F",
+      "visible_ids": {
+        "patient": 32
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/32/"
+      ],
+      "visible_version": 1
+    },
+    {
+      "fixture_key": "REG-013",
+      "owning_case": "CFE3-013",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.013.aaaaaaaaaaaaaaaaaaaaaaaaaz"
+      ],
+      "synthetic_patient_mrn": "PORTAL-2F3C8C5164A34938B029",
+      "visible_ids": {
+        "patient": 33
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/33/"
+      ],
+      "current_state": "Created; login persisted after refresh; preserve record",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "evidence": [
+        "evidence/registration/first-five-directory.jpg"
+      ]
+    },
+    {
+      "fixture_key": "REG-014",
+      "owning_case": "CFE3-014",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.014"
+      ],
+      "synthetic_patient_mrn": "PORTAL-0C2140E5DD9D4AEEA7FA",
+      "visible_ids": {
+        "patient": 34
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/34/"
+      ],
+      "current_state": "Created; login persisted after refresh; preserve record",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "evidence": [
+        "evidence/registration/first-five-directory.jpg"
+      ]
+    },
+    {
+      "fixture_key": "REG-026",
+      "owning_case": "CFE3-026",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.026"
+      ],
+      "synthetic_patient_mrn": "PORTAL-DCDC7B3588A3491281B6",
+      "visible_ids": {
+        "patient": 35
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/35/"
+      ],
+      "current_state": "Created; login persisted after refresh; preserve record",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "evidence": [
+        "evidence/registration/first-five-directory.jpg"
+      ]
+    },
+    {
+      "fixture_key": "REG-016",
+      "owning_case": "CFE3-016",
+      "role_aliases_without_passwords": [
+        "cfe.c174a-016_ok9"
+      ],
+      "synthetic_patient_mrn": "PORTAL-92800657194141C1A9A7",
+      "visible_ids": {
+        "patient": 36
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/36/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-023",
+      "owning_case": "CFE3-023",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.023"
+      ],
+      "synthetic_patient_mrn": "PORTAL-E298A0726E994262BE93",
+      "visible_ids": {
+        "patient": 37
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/37/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-024",
+      "owning_case": "CFE3-024",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.024"
+      ],
+      "synthetic_patient_mrn": "PORTAL-752727CB5A7840F0B24F",
+      "visible_ids": {
+        "patient": 38
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/38/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-027",
+      "owning_case": "CFE3-027",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.027"
+      ],
+      "synthetic_patient_mrn": "PORTAL-1839FE6D7C3849F58C7A",
+      "visible_ids": {
+        "patient": 39
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/39/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-019",
+      "owning_case": "CFE3-019",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.019"
+      ],
+      "synthetic_patient_mrn": "PORTAL-0817F50CF09F4025802F",
+      "visible_ids": {
+        "patient": 40
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/40/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REG-028",
+      "owning_case": "CFE3-028",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.028"
+      ],
+      "synthetic_patient_mrn": "PORTAL-A6CB47DA56FF446D9948",
+      "visible_ids": {
+        "patient": 41
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/41/"
+      ],
+      "current_state": "Created; exact username login verified; preserve record",
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "STAFF-029-phys",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.phys"
+      ],
+      "requested_role": "Physician",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/12/"
+      ],
+      "visible_ids": {
+        "application": 12
+      },
+      "current_state": "Approved v2Physician in043; deliberate browserBack replay rejected",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "Physician"
+    },
+    {
+      "fixture_key": "STAFF-029-nurse",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.nurse"
+      ],
+      "requested_role": "Nurse",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/13/"
+      ],
+      "visible_ids": {
+        "application": 13
+      },
+      "current_state": "Pending v1; correct-credential staff login denied with pending guidance; no review decision",
+      "visible_version": 1,
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "STAFF-029-front",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.front"
+      ],
+      "requested_role": "FrontDesk",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/14/"
+      ],
+      "visible_ids": {
+        "application": 14
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "FrontDesk",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-lab",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.lab"
+      ],
+      "requested_role": "Lab Staff",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/15/"
+      ],
+      "visible_ids": {
+        "application": 15
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "Lab Staff",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-pharm",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.pharm"
+      ],
+      "requested_role": "Pharmacist",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/16/"
+      ],
+      "visible_ids": {
+        "application": 16
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "Pharmacist",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-bill",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.bill"
+      ],
+      "requested_role": "BillingStaff",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/17/"
+      ],
+      "visible_ids": {
+        "application": 17
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "BillingStaff",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-rad",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.rad"
+      ],
+      "requested_role": "RadiologyStaff",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/18/"
+      ],
+      "visible_ids": {
+        "application": 18
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "RadiologyStaff",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-029-hosp",
+      "owning_case": "CFE3-029",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.029.hosp"
+      ],
+      "requested_role": "HospitalOperations",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/19/"
+      ],
+      "visible_ids": {
+        "application": 19
+      },
+      "current_state": "Approved v2 in CFE3-037; original-password login and permitted workspace verified; administrative review denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "HospitalOperations",
+      "last_observed_at": "2026-12-21T15:53:02.643167-06:00"
+    },
+    {
+      "fixture_key": "STAFF-031-valid",
+      "owning_case": "CFE3-031",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.031.valid"
+      ],
+      "requested_role": "Physician",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/20/"
+      ],
+      "visible_ids": {
+        "application": 20
+      },
+      "current_state": "Approved v2; effectiveNurse; original login/workspace verified036",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": "Nurse"
+    },
+    {
+      "fixture_key": "STAFF-031-common",
+      "owning_case": "CFE3-031",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.031.common"
+      ],
+      "requested_role": "Physician",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/21/"
+      ],
+      "visible_ids": {
+        "application": 21
+      },
+      "current_state": "Rejected v2 in038; originalcredentialstaff/patientlogin denied",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "granted_role": null
+    },
+    {
+      "fixture_key": "STAFF-033",
+      "owning_case": "CFE3-033",
+      "role_aliases_without_passwords": [
+        "cfe.c174a.033"
+      ],
+      "requested_role": "Physician",
+      "granted_role": "Physician",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/22/"
+      ],
+      "visible_ids": {
+        "application": 22
+      },
+      "current_state": "Approved v2 in041; stale rejection blocked; Physician login/workspace verified",
+      "visible_version": 2,
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "A01-PATIENT-063",
+      "owning_case": "CFE3-063",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-063",
+      "visible_ids": {
+        "patient": 42
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/42/",
+        "http://127.0.0.1:8015/app/patients/42/edit/"
+      ],
+      "current_state": "073 contact edit persisted v2, same identity/MRN, original creation audit retained; no appointments",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:15:57-06:00",
+      "continuity_journeys": [
+        "A-01"
+      ],
+      "last_observed_at": "2026-12-21T16:17:41-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-064",
+      "owning_case": "CFE3-064",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-064",
+      "visible_ids": {
+        "patient": 43
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/43/"
+      ],
+      "current_state": "Valid required identity with all optional contacts blank; no appointments",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:39:56-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-065",
+      "owning_case": "CFE3-065",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-065",
+      "visible_ids": {
+        "patient": 44
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/44/"
+      ],
+      "current_state": "Registered v1; no appointments; refreshed/reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:43:04-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-066",
+      "owning_case": "CFE3-066",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-066",
+      "visible_ids": {
+        "patient": 45
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/45/"
+      ],
+      "current_state": "Registered v1; no appointments; refreshed/reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:45:35-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-067",
+      "owning_case": "CFE3-067",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-067",
+      "visible_ids": {
+        "patient": 46
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/46/"
+      ],
+      "current_state": "Original unchanged v1 after rejected MRN collision",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:47:03-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-068",
+      "owning_case": "CFE3-068",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-068",
+      "visible_ids": {
+        "patient": 47
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/47/"
+      ],
+      "current_state": "Original unchanged v1 after rejected MRN collision",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:49:32-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-48",
+      "owning_case": "CFE3-069",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-069-A",
+      "visible_ids": {
+        "patient": 48
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/48/"
+      ],
+      "current_state": "Independent record v1, no appointments; refreshed and reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:52:25-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-49",
+      "owning_case": "CFE3-069",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-069-B",
+      "visible_ids": {
+        "patient": 49
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/49/"
+      ],
+      "current_state": "Independent record v1, no appointments; refreshed and reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:54:05-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-50",
+      "owning_case": "CFE3-070",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-070",
+      "visible_ids": {
+        "patient": 50
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/50/"
+      ],
+      "current_state": "Independent record v1, no appointments; refreshed and reopened",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T16:56:08-06:00"
+    },
+    {
+      "fixture_key": "PATIENT-075",
+      "owning_case": "CFE3-075",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo"
+      ],
+      "synthetic_patient_mrn": "CUA-C174A-075",
+      "visible_ids": {
+        "patient": 51
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/51/"
+      ],
+      "current_state": "Confirmed synthetic patient v1 with optionalcontacts; noappointments",
+      "visible_version": 1,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T17:04:36-06:00"
+    },
+    {
+      "fixture_key": "A02-APPOINTMENT-077",
+      "owning_case": "CFE3-077",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo",
+        "physician.demo",
+        "cfe.c174a.011"
+      ],
+      "synthetic_patient_mrn": "PORTAL-B9E0754E074A46199970",
+      "visible_ids": {
+        "patient": 31,
+        "appointment": 4
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/4/",
+        "http://127.0.0.1:8015/app/appointments/4/edit/",
+        "http://127.0.0.1:8015/app/patients/31/"
+      ],
+      "current_state": "Cancelledv3,19:30-20:00Dec21;rescheduled17:11:35,cancelled17:13:41;original retained",
+      "visible_version": 3,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T17:07:07-06:00",
+      "continuity_journeys": [
+        "A-02",
+        "A-03",
+        "A-09"
+      ]
+    },
+    {
+      "fixture_key": "A02-REBOOKING-088",
+      "owning_case": "CFE3-088",
+      "role_aliases_without_passwords": [
+        "frontdesk.demo",
+        "physician.demo",
+        "cfe.c174a.011"
+      ],
+      "synthetic_patient_mrn": "PORTAL-B9E0754E074A46199970",
+      "visible_ids": {
+        "patient": 31,
+        "appointment": 5
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/appointments/5/",
+        "http://127.0.0.1:8015/app/patients/31/chart/"
+      ],
+      "current_state": "Arrivedv2,19:30-20:00Dec21;checkin17:17:05FrontDesk;noencounteryet",
+      "visible_version": 2,
+      "setup_method": "CUA",
+      "created_at": "2026-12-21T17:15:22-06:00",
+      "continuity_journeys": [
+        "A-02",
+        "A-03",
+        "A-09"
+      ]
+    },
+    {
+      "fixture_key": "A03-NURSING-125-126",
+      "owning_case": "CFE3-125/CFE3-126",
+      "synthetic_patient_mrn": "PORTAL-B9E0754E074A46199970",
+      "role_aliases_without_passwords": [
+        "nurse.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "appointment": 5,
+        "assessment": 1,
+        "vitals": [
+          1,
+          2,
+          3
+        ]
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/"
+      ],
+      "current_state": "Assessment1v1Ready,observed18:14recorded18:15:09;vitals1/2/3v1,observationtimes18:16/18:15/18:14CST;allbeforeencounter",
+      "setup_method": "CUA",
+      "continuity_journeys": [
+        "A-03"
+      ]
+    },
+    {
+      "fixture_key": "A03-ENCOUNTER-1",
+      "owning_case": "CFE3-095",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "appointment": 5,
+        "encounter": 1
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/"
+      ],
+      "current_state": "In progress v1; started 18:19:37 CST; appointment5 remains Arrived v2; prior nursing retained.",
+      "evidence_paths": [
+        "evidence/CFE3-095/01-arrived-before-start.jpg",
+        "evidence/CFE3-095/02-persisted-encounter.jpg"
+      ]
+    },
+    {
+      "fixture_key": "A03-MEDICAL-HISTORY",
+      "owning_case": "CFE3-109",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "medical_history": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "object_urls": [],
+      "current_state": "Four v1 Not reviewed records: past medical, past surgical, family and social. Each persisted and reopened.",
+      "evidence_paths": [
+        "evidence/CFE3-109/01-past-medical-persisted.jpg",
+        "evidence/CFE3-109/02-surgical-persisted.jpg",
+        "evidence/CFE3-109/03-family-persisted.jpg",
+        "evidence/CFE3-109/04-social-persisted.jpg"
+      ]
+    },
+    {
+      "fixture_key": "A03-PROBLEMS",
+      "owning_case": "CFE3-111",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "problems": [
+          1,
+          2
+        ]
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/history/problems/1/",
+        "http://127.0.0.1:8015/app/patients/31/history/problems/2/"
+      ],
+      "current_state": "Problem1 coded: Active v1 -> Inactive v2 -> Resolved v3, onset2026-01-01 resolution2026-12-01. Invalid chronology112 rejected without update. Problem2 uncoded Active v1.",
+      "evidence_paths": [
+        "evidence/CFE3-111/01-active-coded.jpg",
+        "evidence/CFE3-111/02-inactive.jpg",
+        "evidence/CFE3-111/03-resolved.jpg"
+      ]
+    },
+    {
+      "fixture_key": "A03-DIAGNOSES",
+      "owning_case": "CFE3-113",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "encounter": 1,
+        "diagnoses": [
+          1,
+          2
+        ]
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/"
+      ],
+      "current_state": "Diagnosis1 Primary v1 linked to Resolved problem1; diagnosis2 Secondary v1 intentionally unlinked. Second primary114 rejected, originals unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-113/01-primary-linked.jpg",
+        "evidence/CFE3-113/02-secondary-unlinked.jpg",
+        "evidence/CFE3-113/03-two-diagnoses.jpg"
+      ]
+    },
+    {
+      "fixture_key": "A03-SOAP-1",
+      "owning_case": "CFE3-099",
+      "setup_method": "CUA",
+      "role_aliases_without_passwords": [
+        "physician.demo"
+      ],
+      "visible_ids": {
+        "patient": 31,
+        "encounter": 1,
+        "note": 1
+      },
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/note/"
+      ],
+      "current_state": "Note1 Draft v2. Created18:28:18; Plan updated18:29:37 in101. S/O/A retain099v1 markers. Consent100 blocked without save. 102 has no save, no uncertain mutation.",
+      "evidence_paths": [
+        "evidence/CFE3-099/01-draft-author-subjective.jpg",
+        "evidence/CFE3-099/02-draft-sections.jpg"
+      ]
+    }
+  ],
+  "record_fields": [
+    "fixture_key",
+    "owning_case",
+    "synthetic_patient_mrn",
+    "role_aliases_without_passwords",
+    "object_urls",
+    "visible_ids",
+    "current_state",
+    "visible_version",
+    "setup_method",
+    "created_at",
+    "last_observed_at"
+  ],
+  "run_short": "c174a",
+  "duplicate_detector_observed_fixture_rule": {
+    "observation": "Exact first name, last name and DOB match triggered visible potential duplicate in068. This sufficient trigger will be used for069; full backend algorithm is not inferred.",
+    "evidence": "evidence/CFE3-068/03-case-collision-rejected.jpg"
+  }
+}

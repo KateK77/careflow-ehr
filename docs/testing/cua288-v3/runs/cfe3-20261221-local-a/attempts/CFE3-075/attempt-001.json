@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-075",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:03:28.236499-06:00",
+  "finished_at": "2026-12-21T17:05:21.468226-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/51/"
+  ],
+  "before_state": "50patients. Fresh CUA-C174A-075 CuaConsent Retention1997-11-12Other with optional fictional contacts; omit consent then explicit correction.",
+  "after_state": "Patient51CUA-C174A-075v1,created17:04:36CST;51patients.",
+  "actual_actions": [
+    "Filled fullsyntheticidentityandcontacts.",
+    "AttemptedSavewithoutconfirmation.",
+    "Inspectedretainedvalues.",
+    "Explicitlyconfirmed andsavedonce;refreshedandreopened."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-075-AC01",
+      "status": "PASS",
+      "actual_observation": "Save with uncheckedsyntheticconfirmation remained onform and focusedcheckbox with 'Please check this box if you want to proceed.' Explicit checkthenSave producedpatient51; exactMRNqueryafterrefresh showed1record.",
+      "evidence_paths": [
+        "evidence/CFE3-075/01-consent-required-retained.jpg",
+        "evidence/CFE3-075/03-corrected-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-075-AC02",
+      "status": "PASS",
+      "actual_observation": "MRN,name,DOB,Other,genderidentity,phone,email,address,emergencycontact retained aftervalidation. Allsamevalues persisted after correction and refresh/reopening.",
+      "evidence_paths": [
+        "evidence/CFE3-075/01-consent-required-retained.jpg",
+        "evidence/CFE3-075/02-identity-retained.jpg",
+        "evidence/CFE3-075/03-corrected-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-075-AC03",
+      "status": "PASS",
+      "actual_observation": "Confirmation remained visiblyunchecked after attemptedSave, then explicitlychecked byCUA before successfulsave.",
+      "evidence_paths": [
+        "evidence/CFE3-075/01-consent-required-retained.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-075/01-consent-required-retained.jpg",
+    "evidence/CFE3-075/02-identity-retained.jpg",
+    "evidence/CFE3-075/03-corrected-persisted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "077A-02 appointment journey;076 waits eligible chart/encounter navigation fixture.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,54 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-112",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:24:30.663806-06:00",
+  "finished_at": "2026-12-21T18:25:19.790396-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/history/problems/1/"
+  ],
+  "before_state": "Problem1Resolvedv3,onset2026-01-01,resolution2026-12-01;attemptresolution2025-12-31beforeonset thenverifyoriginal.",
+  "after_state": "Problem1 unchangedResolvedv3.",
+  "actual_actions": [
+    "Submitted one invalidchronology edit.",
+    "Returnedwithoutsave,reopenedoriginalviaViewrecord,refreshed andcomparedversion/dates."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-112-AC01",
+      "status": "PASS",
+      "actual_observation": "Settingresolution2025-12-31beforeonset2026-01-01 rejected with readable End/resolution date cannot precede onset/start date.",
+      "evidence_paths": [
+        "evidence/CFE3-112/01-chronology-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-112-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened/refreshedproblem1remainsResolvedv3,onset2026-01-01,resolution2026-12-01,lasteditor18:23:22;rejecteddate didnotpersist.",
+      "evidence_paths": [
+        "evidence/CFE3-111/03-resolved.jpg",
+        "evidence/CFE3-112/02-original-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-112/01-chronology-rejected.jpg",
+    "evidence/CFE3-112/02-original-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "113 primary/secondarydiagnoses;115linkedresolvedstate.",
+  "possible_committed_action": null
+}

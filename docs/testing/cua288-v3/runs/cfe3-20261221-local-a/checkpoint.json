@@ -1,0 +1,28 @@
+{
+  "suite_id": "careflow-ehr-v3-independent-cua-288",
+  "suite_version": "1.1.0",
+  "canonical_tests_sha256": "fd130d558f151cf2191385a0501257d654cc5574eb79abfee8a51192bee95a7e",
+  "run_id": "cfe3-20261221-local-a",
+  "source_commit": "f7e171e0f25606b3635aae36fde1102493d68789",
+  "base_url": "http://127.0.0.1:8015/",
+  "instance_identity": "cfe3-local-c17488af629b",
+  "clinic_timezone": "America/Chicago",
+  "last_closed_case": "CFE3-101",
+  "next_case": "CFE3-102",
+  "pending_uncertain_commits": [],
+  "counts": {
+    "PASS": 69,
+    "FAIL": 5,
+    "NOT_RUN": 205,
+    "IN_PROGRESS": 3,
+    "BLOCKED": 6
+  },
+  "last_verified_archive_commit": null,
+  "last_saved_at": "2026-12-21T18:30:05.422910-06:00",
+  "journey_results_path": "journey_results.json",
+  "screen_inventory_path": "screen_inventory.json",
+  "last_visible_patient_count": 51,
+  "last_visible_patient_url": "http://127.0.0.1:8015/app/patients/31/",
+  "resume_note": "80 closed. CFE3-102 started but neither form was edited or saved; temporary stale tab closed, main tab returned without saving. Reconcile note1 Draft v2, Plan CFE3-101 v2, then open fresh two-tab conflict forms. Patient31/appointment5 Arrived v2/encounter1 In progress v1. Nursing precedes encounter. Create linked lab and medication orders before signing/completing encounter for A-07. No uncertain submission. 008/009 remain in progress.",
+  "pending_verifications": []
+}

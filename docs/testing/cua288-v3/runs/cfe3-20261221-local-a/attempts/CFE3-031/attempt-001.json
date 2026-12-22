@@ -1,0 +1,85 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-031",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:31:05.658630-06:00",
+  "finished_at": "2026-12-21T15:34:30.908607-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "anonymous",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/20/",
+    "http://127.0.0.1:8015/app/accounts/applications/21/"
+  ],
+  "before_state": "Eight pending029 applications; 41 patients. No031 application exists. Test each invalid variant only once; preserve any unexpected creation.",
+  "after_state": "Applications20(valid) and21(unexpected common input) Pending v1; rejected variants absent from queue. Administrator on application20.",
+  "actual_actions": [
+    "Executed the frozen consent correction sequence once.",
+    "Used fresh form visits for each credential boundary variant; no password values stored in artifacts.",
+    "Reopened administrator queue and both created031 application details."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-031-AC01",
+      "status": "PASS",
+      "actual_observation": "Mismatch plus unchecked consent and corrected matching passwords plus unchecked consent were both stopped by native checkbox validation. Only the final explicitly consented submission created cfe.c174a.031.valid, pending v1 at ID20.",
+      "evidence_paths": [
+        "evidence/CFE3-031/02-mismatch-no-consent.jpg",
+        "evidence/CFE3-031/03-matching-no-consent.jpg",
+        "evidence/CFE3-031/17-valid-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-031-AC02",
+      "status": "PASS",
+      "actual_observation": "Fresh staff signup checkbox was unchecked; it stayed unchecked through both invalid submissions.",
+      "evidence_paths": [
+        "evidence/CFE3-031/01-fresh-form.jpg",
+        "evidence/CFE3-031/03-matching-no-consent.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-031-AC03",
+      "status": "PASS",
+      "actual_observation": "Successful consented application used username, matching password and requested role with no email field or verification code.",
+      "evidence_paths": [
+        "evidence/CFE3-031/04-valid-submitted.jpg",
+        "evidence/CFE3-031/17-valid-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-031-AC04",
+      "status": "FAIL",
+      "actual_observation": "Empty username/password showed required-field validation. Two-character, exact41-character, uppercase and @ usernames were rejected. Eleven-character and all-numeric passwords were rejected. The frozen common input unexpectedly succeeded and persisted as Pending Physician ID21. Queue contained only two031 entries: valid and common, with no rejected-variant entries. An extra42-character attempt resulted from an input-length preparation error and was rejected; evidence retained separately before the exact41-character check.",
+      "evidence_paths": [
+        "evidence/CFE3-031/05-empty-username.jpg",
+        "evidence/CFE3-031/06-empty-password.jpg",
+        "evidence/CFE3-031/07-two-character.jpg",
+        "evidence/CFE3-031/08-extra-fortytwo-character.jpg",
+        "evidence/CFE3-031/09-fortyone-character.jpg",
+        "evidence/CFE3-031/10-uppercase.jpg",
+        "evidence/CFE3-031/11-invalid-symbol.jpg",
+        "evidence/CFE3-031/12-short-password.jpg",
+        "evidence/CFE3-031/13-numeric-password.jpg",
+        "evidence/CFE3-031/14-common-password-result.jpg",
+        "evidence/CFE3-031/15-persisted-queue.jpg",
+        "evidence/CFE3-031/16-common-persisted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "The exact frozen common-password variant was accepted and created a persisted Pending Physician application (ID21). Other listed invalid variants were rejected. No application code changed.",
+  "blocker_code": null,
+  "safe_next_step": "Preserve both applications; continue independent review and authentication cases.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,346 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "journeys": [
+    {
+      "journey_id": "A-01",
+      "status": "IN_PROGRESS",
+      "case_attempt_refs": [
+        "CFE3-063/attempt-001",
+        "CFE3-073/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "patient": 42,
+          "mrn": "CUA-C174A-063",
+          "url": "http://127.0.0.1:8015/app/patients/42/",
+          "versions": [
+            1,
+            2
+          ]
+        }
+      ],
+      "branch_links": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T16:15:57-06:00",
+          "action": "Clinical registration",
+          "actor": "frontdesk.demo",
+          "case": "CFE3-063"
+        },
+        {
+          "at": "2026-12-21T16:17:41-06:00",
+          "action": "Contact edit",
+          "actor": "frontdesk.demo",
+          "case": "CFE3-073"
+        }
+      ],
+      "unverified_ui_steps": [
+        "CFE3-254 fresh-session persistence",
+        "CFE3-256 full cross-role audit handoffs"
+      ],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-02",
+      "status": "FAIL_UI",
+      "case_attempt_refs": [
+        "CFE3-077/attempt-001",
+        "CFE3-081/attempt-001",
+        "CFE3-085/attempt-001",
+        "CFE3-087/attempt-001",
+        "CFE3-088/attempt-001",
+        "CFE3-089/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "patient": 31,
+          "mrn": "PORTAL-B9E0754E074A46199970",
+          "portal_account": "cfe.c174a.011",
+          "physician": "physician.demo",
+          "appointment": 4,
+          "url": "http://127.0.0.1:8015/app/appointments/4/",
+          "versions": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "patient": 31,
+          "physician": "physician.demo",
+          "appointment": 5,
+          "url": "http://127.0.0.1:8015/app/appointments/5/",
+          "versions": [
+            1,
+            2
+          ]
+        }
+      ],
+      "branch_links": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T17:07:07-06:00",
+          "action": "Appointment booked18:30-19:00CST",
+          "actor": "frontdesk.demo",
+          "case": "CFE3-077"
+        },
+        {
+          "at": "2026-12-21T17:11:35-06:00",
+          "action": "Rescheduled4to19:30-20:00;prior-timehistorydefect",
+          "actor": "frontdesk.demo",
+          "case": "CFE3-085"
+        },
+        {
+          "at": "2026-12-21T17:13:41-06:00",
+          "action": "Cancelled4withreason",
+          "actor": "frontdesk.demo",
+          "case": "CFE3-087"
+        },
+        {
+          "at": "2026-12-21T17:15:22-06:00",
+          "action": "Createddistinct5insameslot",
+          "actor": "frontdesk.demo",
+          "case": "CFE3-088"
+        },
+        {
+          "at": "2026-12-21T17:17:05-06:00",
+          "action": "Marked5Arrived",
+          "actor": "frontdesk.demo",
+          "case": "CFE3-089"
+        }
+      ],
+      "unverified_ui_steps": [
+        "084boundarybranchpending"
+      ],
+      "non_cua_limit": "",
+      "failure_detail": "085AC02priorappointmenttime missing from visiblehistory. Mainlifecycle traversed;notfulljourneypass."
+    },
+    {
+      "journey_id": "A-03",
+      "status": "IN_PROGRESS",
+      "case_attempt_refs": [
+        "CFE3-125/attempt-001",
+        "CFE3-126/attempt-001",
+        "CFE3-095/attempt-001",
+        "CFE3-109/attempt-001",
+        "CFE3-111/attempt-001",
+        "CFE3-112/attempt-001",
+        "CFE3-113/attempt-001",
+        "CFE3-114/attempt-001",
+        "CFE3-115/attempt-001",
+        "CFE3-099/attempt-001",
+        "CFE3-100/attempt-001",
+        "CFE3-101/attempt-001"
+      ],
+      "object_chain": [
+        {
+          "patient": 31,
+          "appointment": 5,
+          "assessment": 1,
+          "vitals": [
+            1,
+            2,
+            3
+          ],
+          "physician": "physician.demo",
+          "encounter": 1,
+          "medical_history": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "problems": [
+            1,
+            2
+          ],
+          "diagnoses": [
+            1,
+            2
+          ],
+          "soap_note": 1,
+          "soap_note_version": 2
+        }
+      ],
+      "branch_links": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T18:20:15.251179-06:00",
+          "action": "Encounter1In progressv1;appointment5Arrivedv2;noSOAPnote;priornursingpreserved.",
+          "actor": "physician.demo",
+          "case": "CFE3-095"
+        },
+        {
+          "at": "2026-12-21T18:22:18.671317-06:00",
+          "action": "Medicalhistory1-4v1Notreviewed;encounter1Inprogress;noSOAPnote.",
+          "actor": "physician.demo",
+          "case": "CFE3-109"
+        },
+        {
+          "at": "2026-12-21T18:24:30.538928-06:00",
+          "action": "Problem1Resolvedv3;problem2Activev1;bothsamepatient31.",
+          "actor": "physician.demo",
+          "case": "CFE3-111"
+        },
+        {
+          "at": "2026-12-21T18:25:19.790396-06:00",
+          "action": "Problem1 unchangedResolvedv3.",
+          "actor": "physician.demo",
+          "case": "CFE3-112"
+        },
+        {
+          "at": "2026-12-21T18:27:01.884886-06:00",
+          "action": "Diagnoses1Primary/2Secondaryv1;problem1Resolvedv3unchanged.",
+          "actor": "physician.demo",
+          "case": "CFE3-113"
+        },
+        {
+          "at": "2026-12-21T18:28:01.638211-06:00",
+          "action": "Originaldiagnoses1/2v1unchanged;noextraPrimary.",
+          "actor": "physician.demo",
+          "case": "CFE3-114"
+        },
+        {
+          "at": "2026-12-21T18:27:02.034932-06:00",
+          "action": "Sameproblem1Resolvedv3/diagnosis1Primaryv1.",
+          "actor": "physician.demo",
+          "case": "CFE3-115"
+        },
+        {
+          "at": "2026-12-21T18:28:45.028015-06:00",
+          "action": "SOAPnote1Draftv1,encounter1Inprogressv1,not signed.",
+          "actor": "physician.demo",
+          "case": "CFE3-099"
+        },
+        {
+          "at": "2026-12-21T18:29:29.598675-06:00",
+          "action": "Note1Draftv1unchanged.",
+          "actor": "physician.demo",
+          "case": "CFE3-100"
+        },
+        {
+          "at": "2026-12-21T18:30:05.261104-06:00",
+          "action": "Note1Draftv2,not signed;encounter1Inprogressv1.",
+          "actor": "physician.demo",
+          "case": "CFE3-101"
+        }
+      ],
+      "unverified_ui_steps": [
+        "102 stale draft conflict",
+        "103/106/107 sign/completion after linked lab/medication orders",
+        "131 latest observation branch"
+      ],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-04",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-05",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-06",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-07",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-08",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-09",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-10",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-11",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": ""
+    },
+    {
+      "journey_id": "A-12",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": "UI occupancy observations do not establish simultaneous database atomicity; technical race tests remain outside scope."
+    },
+    {
+      "journey_id": "A-13",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": "UI forms/direct URL navigation do not certify arbitrary crafted POST, CSRF internals or full backend transactional correctness."
+    },
+    {
+      "journey_id": "A-14",
+      "status": "NOT_RUN",
+      "case_attempt_refs": [],
+      "object_chain": [],
+      "branch_links": [],
+      "timeline": [],
+      "unverified_ui_steps": [],
+      "non_cua_limit": "Database-file integrity comparisons are non-CUA and excluded. Even if this UI subset passes, full A-14 and full V3-A09 must not be labeled fully verified."
+    }
+  ]
+}

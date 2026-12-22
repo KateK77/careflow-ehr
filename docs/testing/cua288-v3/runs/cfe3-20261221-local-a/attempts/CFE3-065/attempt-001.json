@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-065",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:41:05.764664-06:00",
+  "finished_at": "2026-12-21T16:43:49.684641-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/44/"
+  ],
+  "before_state": "43 patients; local date2026-12-21. Separate tagCUA-C174A-065; futureDOB2027-01-01 then valid leap day2000-02-29 (26 elapsed birthdays).",
+  "after_state": "Patient44 CUA-C174A-065 v1,created16:43:04CST;44patients.",
+  "actual_actions": [
+    "Tried future date and invalid31February using native UI.",
+    "Verified no invalid record.",
+    "Saved valid leap-day DOB once, refreshed and reopened."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-065-AC01",
+      "status": "PASS",
+      "actual_observation": "Future2027-01-01 rejected with maximum2026-12-21. Native keyboard permitted visibly invalid02/31/2001; Save rejected with date-format validation. Tagged search before valid control returned0.",
+      "evidence_paths": [
+        "evidence/CFE3-065/01-future-date-rejected.jpg",
+        "evidence/CFE3-065/02-calendar-input-state.jpg",
+        "evidence/CFE3-065/03-invalid-calendar-rejected.jpg",
+        "evidence/CFE3-065/04-no-invalid-record.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-065-AC02",
+      "status": "PASS",
+      "actual_observation": "2000-02-29 saved for CuaLeap Boundary; refreshed then reopened via unique-MRN directory result; DOB unchangedv1.",
+      "evidence_paths": [
+        "evidence/CFE3-065/05-leap-day-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-065-AC03",
+      "status": "PASS",
+      "actual_observation": "Displayed26years matches elapsed birthdays between2000-02-29 and clinic date2026-12-21. No undocumented maximum-age assertion.",
+      "evidence_paths": [
+        "evidence/CFE3-065/05-leap-day-persisted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-065/01-future-date-rejected.jpg",
+    "evidence/CFE3-065/02-calendar-input-state.jpg",
+    "evidence/CFE3-065/03-invalid-calendar-rejected.jpg",
+    "evidence/CFE3-065/04-no-invalid-record.jpg",
+    "evidence/CFE3-065/05-leap-day-persisted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "066 keyboard Unknown selection.",
+  "possible_committed_action": null
+}

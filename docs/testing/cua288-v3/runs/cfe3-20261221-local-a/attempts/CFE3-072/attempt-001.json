@@ -1,0 +1,62 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-072",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:59:25.405746-06:00",
+  "finished_at": "2026-12-21T17:00:09.825565-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/"
+  ],
+  "before_state": "50patients in authorized isolated instance. No legitimately prepared empty unfiltered directory scope; preserve existing DB. Test absentnamespace CFE3-C174A-072-ABSENT.",
+  "after_state": "Read-only50patients unchanged; empty-directory fixture missing.",
+  "actual_actions": [
+    "Searched absent namespace.",
+    "Inspected empty-search state.",
+    "Cleared and verified originalscope."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-072-AC01",
+      "status": "PASS",
+      "actual_observation": "AbsentnamespaceCFE3-C174A-072-ABSENT returned0 and 'No patients match this search. Clear filters or register a synthetic patient.' No fabricatedrows.",
+      "evidence_paths": [
+        "evidence/CFE3-072/01-no-matching-records.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-072-AC02",
+      "status": "PASS",
+      "actual_observation": "Clear restored50matchingrecords and normal navigation.",
+      "evidence_paths": [
+        "evidence/CFE3-072/02-normal-scope-restored.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-072-AC03",
+      "status": "UNVERIFIED",
+      "actual_observation": "No additional legitimately prepared empty unfiltered directory is available. Existing50patients retained. Search-no-match evidence is not substituted for true empty-directory evidence.",
+      "evidence_paths": [
+        "evidence/CFE3-072/02-normal-scope-restored.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-072/01-no-matching-records.jpg",
+    "evidence/CFE3-072/02-normal-scope-restored.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Mandatory empty unfiltered directory subcheck lacks a legitimately prepared separate empty scope. Current authorized instance contains50patients; deleting/resetting it is forbidden.",
+  "blocker_code": "BLOCKED_FIXTURE",
+  "safe_next_step": "Continue independent cases. If authorized separate preprovisioned empty scope becomes available, append a targeted attempt; do not reset this database.",
+  "possible_committed_action": null
+}

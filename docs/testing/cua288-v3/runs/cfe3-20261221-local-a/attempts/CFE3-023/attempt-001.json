@@ -1,0 +1,61 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-023",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:13:57.061678-06:00",
+  "finished_at": "2026-12-21T15:14:56.104153-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.023"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "35 last reviewer count plus one successful016 signup. Fresh023 not submitted.",
+  "after_state": "One corrected023 account persists; no extra mismatch chart.",
+  "actual_actions": [
+    "Submitted mismatched values once.",
+    "Corrected confirmation; re-entered cleared primary value; submitted once.",
+    "Authenticated, refreshed and reconciled count37."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-023-AC01",
+      "status": "PASS",
+      "actual_observation": "Two distinct valid-length private values produced The passwords do not match. Both secret fields cleared; no submitted value was echoed.",
+      "evidence_paths": [
+        "evidence/CFE3-023/01-mismatch-error.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-023-AC02",
+      "status": "PASS",
+      "actual_observation": "After correcting confirmation and re-entering the unchanged cleared primary value, signup succeeded once. Exact username authenticated and refreshed. Administrator total37 matches prior35 plus016 and corrected023 only.",
+      "evidence_paths": [
+        "evidence/CFE3-023/02-corrected-created.jpg",
+        "evidence/CFE3-023/03-login-refresh.jpg",
+        "evidence/CFE3-023/04-count-after.jpg",
+        "evidence/CFE3-026/03-count-after.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-023/01-mismatch-error.jpg",
+    "evidence/CFE3-023/02-corrected-created.jpg",
+    "evidence/CFE3-023/03-login-refresh.jpg",
+    "evidence/CFE3-023/04-count-after.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve account; do not repeat.",
+  "possible_committed_action": null
+}

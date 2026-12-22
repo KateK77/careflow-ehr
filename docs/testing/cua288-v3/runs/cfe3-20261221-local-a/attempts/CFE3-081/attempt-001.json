@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-081",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T17:09:19.267225-06:00",
+  "finished_at": "2026-12-21T17:11:04.738737-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/4/"
+  ],
+  "before_state": "A-02originalappointment4Scheduledv1 patient31physician.demo18:30-19:00Dec21CST. Plannedconflict differentpatient42 samephysician18:45-19:15.Originalknownaudit17:07:07.",
+  "after_state": "Appointment4unchangedv1; no appointmentfor42.",
+  "actual_actions": [
+    "UsedA-02existingfixture4.",
+    "Submitted one planned overlap request for differentpatient42 throughreview/finalconfirmation.",
+    "Observedclearconflict.",
+    "Refreshedagenda andoriginal4."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-081-AC01",
+      "status": "PASS",
+      "actual_observation": "Differentpatient42 attempted18:45-19:15 withsamephysician overlappingappointment4; review allowed but finalConfirm returned 'The physician is unavailable during this interval. Choose another time.'",
+      "evidence_paths": [
+        "evidence/CFE3-081/01-overlap-review.jpg",
+        "evidence/CFE3-081/02-confirmation-outcome.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-081-AC02",
+      "status": "PASS",
+      "actual_observation": "FreshDec21agenda filtered toCUA-C174A-063 returned0appointments; rejectedbooking absent.",
+      "evidence_paths": [
+        "evidence/CFE3-081/03-rejected-booking-absent.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-081-AC03",
+      "status": "PASS",
+      "actual_observation": "Reopenedappointment4 remainedScheduledv1,patient31/physician.demo18:30-19:00,originalreason and sole17:07:07bookingaudit unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-081/04-original-unchanged.jpg",
+        "evidence/CFE3-077/04-booking-audit.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-081/01-overlap-review.jpg",
+    "evidence/CFE3-081/02-confirmation-outcome.jpg",
+    "evidence/CFE3-081/03-rejected-booking-absent.jpg",
+    "evidence/CFE3-081/04-original-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "085rescheduleoriginal4toavailable19:30.",
+  "possible_committed_action": null
+}

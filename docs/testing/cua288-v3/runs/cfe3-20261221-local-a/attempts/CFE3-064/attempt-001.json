@@ -1,0 +1,72 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-064",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:36:24.168742-06:00",
+  "finished_at": "2026-12-21T16:41:05.474226-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/43/"
+  ],
+  "before_state": "42 patients; patient42 unchangedv2. New namespace CUA-C174A-064; no invalid forms submitted yet.",
+  "after_state": "Patient43 CUA-C174A-064 v1 created16:39:56CST;43 total patients.",
+  "actual_actions": [
+    "Submitted five fresh invalid forms with exactly one missing required identity field each.",
+    "Searched tag and observed zero records.",
+    "Created one valid positive control with optional contacts blank; refreshed and reopened through directory."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-064-AC01",
+      "status": "PASS",
+      "actual_observation": "Five fresh otherwise-valid forms separately omitted MRN, first name, last name, DOB and Sex. Native validation focused each missing field with 'Please fill out this field' or 'Please select one of these options'; submission stayed on registration.",
+      "evidence_paths": [
+        "evidence/CFE3-064/01-mrn-required.jpg",
+        "evidence/CFE3-064/02-first-name-required.jpg",
+        "evidence/CFE3-064/03-last-name-required.jpg",
+        "evidence/CFE3-064/04-dob-required.jpg",
+        "evidence/CFE3-064/05-sex-required.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-064-AC02",
+      "status": "PASS",
+      "actual_observation": "Positive control saved patient43 with all optional contacts and gender identity blank; refreshed and reopened summary displayed Not recorded.",
+      "evidence_paths": [
+        "evidence/CFE3-064/07-optional-contacts-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-064-AC03",
+      "status": "PASS",
+      "actual_observation": "Before positive control, directory remained42 patients and exact tagged MRN search returned0. Positive control then produced exactly1 matching record.",
+      "evidence_paths": [
+        "evidence/CFE3-064/06-no-invalid-record.jpg",
+        "evidence/CFE3-064/07-optional-contacts-persisted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-064/01-mrn-required.jpg",
+    "evidence/CFE3-064/02-first-name-required.jpg",
+    "evidence/CFE3-064/03-last-name-required.jpg",
+    "evidence/CFE3-064/04-dob-required.jpg",
+    "evidence/CFE3-064/05-sex-required.jpg",
+    "evidence/CFE3-064/06-no-invalid-record.jpg",
+    "evidence/CFE3-064/07-optional-contacts-persisted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "065 separate date-boundary fixture.",
+  "possible_committed_action": null
+}

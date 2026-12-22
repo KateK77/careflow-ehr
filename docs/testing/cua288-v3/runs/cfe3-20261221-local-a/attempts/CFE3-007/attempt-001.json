@@ -1,0 +1,81 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-007",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:56:16.103885-06:00",
+  "finished_at": "2026-12-21T15:58:41.443719-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.011"
+  ],
+  "roles": [
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/portal/",
+    "http://127.0.0.1:8015/portal/appointments/",
+    "http://127.0.0.1:8015/portal/results/",
+    "http://127.0.0.1:8015/portal/medications/",
+    "http://127.0.0.1:8015/portal/visits/",
+    "http://127.0.0.1:8015/portal/messages/",
+    "http://127.0.0.1:8015/portal/billing/",
+    "http://127.0.0.1:8015/portal/requests/"
+  ],
+  "before_state": "Registration fixture patient31 has no clinical activity or billing. Prior dashboard empty and bound Synthetic Visitor. Reuse this unchanged fixture without creating another account.",
+  "after_state": "Patient31 remains unmodified with no clinical activity; signed in on empty Messages.",
+  "actual_actions": [
+    "Signed in existing unused patient fixture without another registration.",
+    "Opened every dashboard section through observed navigation and inspected empty content.",
+    "A transient503 on Messages left Visits displayed; preserved that screenshot as tool context, then reselected Messages after checking current navigation and verified its actual empty page."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-007-AC01",
+      "status": "PASS",
+      "actual_observation": "Unused clinical fixture cfe.c174a.011 signed in as its bound Synthetic Visitor identity. Dashboard, appointment history, results, medications and visits displayed that identity; messages, billing and requests showed no foreign records.",
+      "evidence_paths": [
+        "evidence/CFE3-007/01-empty-dashboard.jpg",
+        "evidence/CFE3-007/02-empty-appointments.jpg",
+        "evidence/CFE3-007/03-empty-results.jpg",
+        "evidence/CFE3-007/04-empty-medications.jpg",
+        "evidence/CFE3-007/05-empty-visits.jpg",
+        "evidence/CFE3-007/07-empty-billing.jpg",
+        "evidence/CFE3-007/08-empty-requests.jpg",
+        "evidence/CFE3-007/09-empty-messages-verified.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-007-AC02",
+      "status": "PASS",
+      "actual_observation": "Dashboard sections and all seven navigation sections showed honest empty states: no appointments, visits, medication statements/orders, released reports, conversations, statements/coverage, or appointment requests. No invented clinical activity appeared.",
+      "evidence_paths": [
+        "evidence/CFE3-007/01-empty-dashboard.jpg",
+        "evidence/CFE3-007/02-empty-appointments.jpg",
+        "evidence/CFE3-007/03-empty-results.jpg",
+        "evidence/CFE3-007/04-empty-medications.jpg",
+        "evidence/CFE3-007/05-empty-visits.jpg",
+        "evidence/CFE3-007/07-empty-billing.jpg",
+        "evidence/CFE3-007/08-empty-requests.jpg",
+        "evidence/CFE3-007/09-empty-messages-verified.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-007/01-empty-dashboard.jpg",
+    "evidence/CFE3-007/02-empty-appointments.jpg",
+    "evidence/CFE3-007/03-empty-results.jpg",
+    "evidence/CFE3-007/04-empty-medications.jpg",
+    "evidence/CFE3-007/05-empty-visits.jpg",
+    "evidence/CFE3-007/07-empty-billing.jpg",
+    "evidence/CFE3-007/08-empty-requests.jpg",
+    "evidence/CFE3-007/09-empty-messages-verified.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Resume mobile and keyboard checks, keeping clinical journey fixtures unchanged.",
+  "possible_committed_action": null
+}

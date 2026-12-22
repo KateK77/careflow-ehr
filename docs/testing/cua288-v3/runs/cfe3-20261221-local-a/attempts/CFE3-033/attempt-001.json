@@ -1,0 +1,56 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-033",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:40:05.552243-06:00",
+  "finished_at": "2026-12-21T15:41:38.052321-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "anonymous",
+    "cfe.c174a.033"
+  ],
+  "roles": [
+    "Visitor",
+    "Applicant"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/22/"
+  ],
+  "before_state": "Ten total staff applications; new033alias unused. Administrator on existing patient31.",
+  "after_state": "Application22 Pendingv1 at3:40p.m.; no applicant staff session.",
+  "actual_actions": [
+    "Submitted one valid tagged application.",
+    "Attempted correct-password login once.",
+    "Opened protected staff directory.",
+    "Reopened/refreshed application as Administrator."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-033-AC01",
+      "status": "PASS",
+      "actual_observation": "One valid Physician application displayed staff access not active and Administrator approval instructions. Correct-password staff login displayed awaiting Administrator approval. Reopened application22 persisted Pending v1 with a registration event.",
+      "evidence_paths": [
+        "evidence/CFE3-033/01-submitted-guidance.jpg",
+        "evidence/CFE3-033/02-pending-login.jpg",
+        "evidence/CFE3-033/04-persisted-pending.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-033-AC02",
+      "status": "PASS",
+      "actual_observation": "Opening the observed protected patient directory URL after pending login redirected to /login/?next=/app/patients/ with no authenticated staff content.",
+      "evidence_paths": [
+        "evidence/CFE3-033/03-protected-redirect.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve pending fixture.",
+  "possible_committed_action": null
+}

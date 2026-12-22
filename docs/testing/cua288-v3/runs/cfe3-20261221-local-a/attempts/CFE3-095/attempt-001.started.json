@@ -1,0 +1,30 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-095",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:19:12.154580-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/5/"
+  ],
+  "before_state": "Patient31 appointment5Arrivedv2;assessment1v1Ready,vitals1/2/3v1 already recorded before encounter perA03. No encounter exists.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

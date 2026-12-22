@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-032",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:38:44.634888-06:00",
+  "finished_at": "2026-12-21T15:40:05.551341-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.011",
+    "administrator.demo"
+  ],
+  "roles": [
+    "Patient",
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/",
+    "http://127.0.0.1:8015/portal/"
+  ],
+  "before_state": "Existing patient cfe.c174a.011 owns patient31 MRNPORTAL-B9E0754E074A46199970; original private credential unchanged.",
+  "after_state": "Existing patient31/credential preserved; no new staff application.",
+  "actual_actions": [
+    "Recorded original patient login baseline.",
+    "Submitted one colliding staff application using a distinct private credential.",
+    "Verified original password login, refresh, staff denial, unchanged application queue and patient31 record."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-032-AC01",
+      "status": "PASS",
+      "actual_observation": "Staff application with the existing patient username and a different private password was rejected: This username is unavailable. Choose another. No application for the patient username appeared in the complete one-page review queue.",
+      "evidence_paths": [
+        "evidence/CFE3-032/02-duplicate-rejected.jpg",
+        "evidence/CFE3-032/05-no-new-application.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-032-AC02",
+      "status": "PASS",
+      "actual_observation": "Original patient password still signed into the same Synthetic Visitor portal and survived refresh. Baseline and after portal content matched. Original patient31 MRNPORTAL-B9E0754E074A46199970 remained v1 with its sole original registration event. Ownership verified through visible original account/chart context; no internal binding query.",
+      "evidence_paths": [
+        "evidence/CFE3-032/01-original-patient.jpg",
+        "evidence/CFE3-032/03-original-login-refresh.jpg",
+        "evidence/CFE3-032/06-original-chart-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-032-AC03",
+      "status": "PASS",
+      "actual_observation": "The original patient session opening an observed staff review URL received Staff access is required. No employee application or approval was added for that username.",
+      "evidence_paths": [
+        "evidence/CFE3-032/04-staff-access-denied.jpg",
+        "evidence/CFE3-032/05-no-new-application.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue remaining login cases.",
+  "possible_committed_action": null
+}

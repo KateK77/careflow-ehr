@@ -1,0 +1,31 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-017",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:08:53.338724-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "Cfe.c174a.017"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "Baseline34 charts; overlength case15 rejected, reviewer count reconciliation pending. Fresh uppercase username not submitted.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

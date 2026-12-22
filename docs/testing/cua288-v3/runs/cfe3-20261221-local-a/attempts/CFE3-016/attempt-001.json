@@ -1,0 +1,56 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-016",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:12:54.608242-06:00",
+  "finished_at": "2026-12-21T15:13:57.061153-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a-016_ok9"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "35 charts. Fresh allowed-character-combination username not submitted.",
+  "after_state": "New016 account authenticated and persisted.",
+  "actual_actions": [
+    "Submitted allowed-character username once.",
+    "Signed in using exact username and refreshed."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-016-AC01",
+      "status": "PASS",
+      "actual_observation": "Username cfe.c174a-016_ok9 combines lowercase letters, digits, dot, hyphen and underscore; a single consented signup succeeded.",
+      "evidence_paths": [
+        "evidence/CFE3-016/01-allowed-input.jpg",
+        "evidence/CFE3-016/02-created.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-016-AC02",
+      "status": "PASS",
+      "actual_observation": "Signing in with the exact same mixed-character username authenticated to Patient Portal and survived refresh. Portal displays Synthetic Visitor rather than login username; identity matching is verified through exact-username authentication.",
+      "evidence_paths": [
+        "evidence/CFE3-016/03-login-refresh.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-016/01-allowed-input.jpg",
+    "evidence/CFE3-016/02-created.jpg",
+    "evidence/CFE3-016/03-login-refresh.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve account; no repeat signup.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,102 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-004",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T14:53:59.563138-06:00",
+  "finished_at": "2026-12-21T16:06:56.384127-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "anonymous"
+  ],
+  "roles": [
+    "Visitor"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/",
+    "http://127.0.0.1:8015/accounts/register/patient/",
+    "http://127.0.0.1:8015/accounts/register/staff/",
+    "http://127.0.0.1:8015/login/",
+    "http://127.0.0.1:8015/app/dashboard/",
+    "http://127.0.0.1:8015/app/patients/"
+  ],
+  "before_state": "Patient signup blank and unsubmitted. Public form inspection; staff/patient shells pending login.",
+  "after_state": "Administrator in patient directory at390x844. No new registrations or demographic edits.",
+  "actual_actions": [
+    "Used keyboard-only landing/form traversal, including reverse Tab and Enter.",
+    "Activated a link and returned using browser Back.",
+    "Traversed both registration forms and toggled consent explicitly without submitting.",
+    "Used keyboard to enter original Administrator credentials, submit login, traverse staff navigation and open Patients."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-004-AC01",
+      "status": "PASS",
+      "actual_observation": "Keyboard Tab/Shift+Tab traversed landing links, login Username->Password->Sign in, staff shell skip/logo/signout/dashboard/patients, and both signup sequences. Focus outlines were visible in inspected screenshots and order matched labels.",
+      "evidence_paths": [
+        "evidence/CFE3-004/01-landing-keyboard-focus.jpg",
+        "evidence/CFE3-004/02-patient-consent-focus.jpg",
+        "evidence/CFE3-004/03-patient-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/04-staff-role-focus.jpg",
+        "evidence/CFE3-004/05-staff-consent-focus.jpg",
+        "evidence/CFE3-004/06-staff-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/07-login-button-keyboard-focus.jpg",
+        "evidence/CFE3-004/08-staff-navigation-focus.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-004-AC02",
+      "status": "PASS",
+      "actual_observation": "Enter activated patient signup; browser Back restored the originating focused link. Shift+Tab reached staff application; subsequent Tab/Enter continued to login and patient directory without a trap.",
+      "evidence_paths": [
+        "evidence/CFE3-004/01-landing-keyboard-focus.jpg",
+        "evidence/CFE3-004/06-staff-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/08-staff-navigation-focus.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-004-AC03",
+      "status": "PASS",
+      "actual_observation": "Required labels and buttons remained readable at390px width; focused controls scrolled into view.",
+      "evidence_paths": [
+        "evidence/CFE3-004/01-landing-keyboard-focus.jpg",
+        "evidence/CFE3-004/02-patient-consent-focus.jpg",
+        "evidence/CFE3-004/03-patient-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/04-staff-role-focus.jpg",
+        "evidence/CFE3-004/05-staff-consent-focus.jpg",
+        "evidence/CFE3-004/06-staff-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/07-login-button-keyboard-focus.jpg",
+        "evidence/CFE3-004/08-staff-navigation-focus.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-004-AC04",
+      "status": "PASS",
+      "actual_observation": "Both forms traversed Username, Password, Confirm password, staff role where applicable, synthetic-only checkbox and submit. End/Home selected HospitalOperations then Physician. Checkbox stayed false during traversal, became true only after Space, and was restored false with a second Space. Neither signup was submitted.",
+      "evidence_paths": [
+        "evidence/CFE3-004/02-patient-consent-focus.jpg",
+        "evidence/CFE3-004/03-patient-submit-focus-unsubmitted.jpg",
+        "evidence/CFE3-004/04-staff-role-focus.jpg",
+        "evidence/CFE3-004/05-staff-consent-focus.jpg",
+        "evidence/CFE3-004/06-staff-submit-focus-unsubmitted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-004/01-landing-keyboard-focus.jpg",
+    "evidence/CFE3-004/02-patient-consent-focus.jpg",
+    "evidence/CFE3-004/03-patient-submit-focus-unsubmitted.jpg",
+    "evidence/CFE3-004/04-staff-role-focus.jpg",
+    "evidence/CFE3-004/05-staff-consent-focus.jpg",
+    "evidence/CFE3-004/06-staff-submit-focus-unsubmitted.jpg",
+    "evidence/CFE3-004/07-login-button-keyboard-focus.jpg",
+    "evidence/CFE3-004/08-staff-navigation-focus.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Complete003 table scrolling and demographic traversal; preserve current records.",
+  "possible_committed_action": null
+}

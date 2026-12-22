@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-018",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:09:09.313106-06:00",
+  "finished_at": "2026-12-21T15:10:12.741824-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe c174a.018a",
+    "cfe@c174a.018b",
+    "cfe.c174a.018é"
+  ],
+  "roles": [
+    "Visitor",
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "Baseline34; prior negative submissions have returned validation errors. Three fresh disallowed-character names not submitted.",
+  "after_state": "Rejected signup(s), no visible chart increase; Administrator reviewing count34.",
+  "actual_actions": [
+    "Submitted case-specific invalid value(s) through visible signup controls.",
+    "Inspected and captured each validation response.",
+    "Reconciled unchanged Administrator patient count34."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-018-AC01",
+      "status": "PASS",
+      "actual_observation": "Separate fresh names cfe c174a.018a, cfe@c174a.018b and cfe.c174a.018é were each submitted with valid remaining fields and rejected with allowed-character feedback.",
+      "evidence_paths": [
+        "evidence/CFE3-018/01-space-error.jpg",
+        "evidence/CFE3-018/02-at-sign-error.jpg",
+        "evidence/CFE3-018/03-nonascii-error.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-018-AC02",
+      "status": "PASS",
+      "actual_observation": "All three subchecks returned validation rather than success. Administrator count remained34 after all negative submissions, with no new charts visible.",
+      "evidence_paths": [
+        "evidence/CFE3-018/01-space-error.jpg",
+        "evidence/CFE3-018/02-at-sign-error.jpg",
+        "evidence/CFE3-018/03-nonascii-error.jpg",
+        "evidence/CFE3-014/05-count-after.jpg",
+        "evidence/registration/negative-cases-count-34.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-018/01-space-error.jpg",
+    "evidence/CFE3-018/02-at-sign-error.jpg",
+    "evidence/CFE3-018/03-nonascii-error.jpg",
+    "evidence/registration/negative-cases-count-34.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat completed rejection variants.",
+  "possible_committed_action": null
+}

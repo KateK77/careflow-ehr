@@ -1,0 +1,62 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-049",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:53:23.130178-06:00",
+  "finished_at": "2026-12-21T15:53:59.128422-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "anonymous"
+  ],
+  "roles": [
+    "Administrator",
+    "Anonymous"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/login/?next=/app/patients/",
+    "http://127.0.0.1:8015/login/?next=/app/patients/31/chart/",
+    "http://127.0.0.1:8015/portal/login/"
+  ],
+  "before_state": "Known observed staff directory /app/patients/, patient31 chart /app/patients/31/chart/, and own portal /portal/. Current Administrator session on unchanged application13. No uncertain submissions.",
+  "after_state": "Anonymous on patient login. No records changed.",
+  "actual_actions": [
+    "Signed out genuine Administrator.",
+    "Visited three previously observed protected URLs and inspected full visible content."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-049-AC01",
+      "status": "PASS",
+      "actual_observation": "After explicit sign out, observed staff directory and patient31 chart URLs redirected to Staff sign in; /portal/ redirected to Patient Portal sign in.",
+      "evidence_paths": [
+        "evidence/CFE3-049/01-directory-login-required.jpg",
+        "evidence/CFE3-049/02-chart-login-required.jpg",
+        "evidence/CFE3-049/03-portal-login-required.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-049-AC02",
+      "status": "PASS",
+      "actual_observation": "All three responses contained only public sign-in/demo guidance. No patient names, record details or billing values appeared in the full visible DOM.",
+      "evidence_paths": [
+        "evidence/CFE3-049/01-directory-login-required.jpg",
+        "evidence/CFE3-049/02-chart-login-required.jpg",
+        "evidence/CFE3-049/03-portal-login-required.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-049/01-directory-login-required.jpg",
+    "evidence/CFE3-049/02-chart-login-required.jpg",
+    "evidence/CFE3-049/03-portal-login-required.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "CFE3-050 linked patient boundary.",
+  "possible_committed_action": null
+}

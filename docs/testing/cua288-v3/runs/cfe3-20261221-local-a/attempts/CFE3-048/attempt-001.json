@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-048",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:44:54.844257-06:00",
+  "finished_at": "2026-12-21T15:44:54.844358-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "administrator.demo"
+  ],
+  "roles": [
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/"
+  ],
+  "before_state": "Inspected local setup manifest, startup identity, supplied11role aliases, initial empty review queue and current application navigation.",
+  "after_state": "Accepted database and all roles unchanged by this case.",
+  "actual_actions": [
+    "Compared recorded local instance roles against frozen prerequisites.",
+    "Inspected actual application queue and available administrator navigation.",
+    "Stopped before attempting unavailable special-state mutation."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-048-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "No second authorized fixture Administrator or supported account-role revocation UI is exposed in the available application navigation. Cannot remove the sole reviewer's privilege through a legitimate prepared UI path.",
+      "evidence_paths": [
+        "run_metadata.json",
+        "evidence/CFE3-029/01-empty-review-queue.jpg",
+        "evidence/CFE3-043/02-initial-approved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-048-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "No second authorized fixture Administrator or supported account-role revocation UI is exposed in the available application navigation. Cannot remove the sole reviewer's privilege through a legitimate prepared UI path.",
+      "evidence_paths": [
+        "run_metadata.json",
+        "evidence/CFE3-029/01-empty-review-queue.jpg",
+        "evidence/CFE3-043/02-initial-approved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-048-AC03",
+      "status": "PASS",
+      "actual_observation": "Recorded the fixture blocker and stopped the variant. No database/DOM mutation, technical verification, self-grant or replacement database was used.",
+      "evidence_paths": [
+        "run_metadata.json",
+        "evidence/CFE3-029/01-empty-review-queue.jpg",
+        "evidence/CFE3-043/02-initial-approved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "No second authorized fixture Administrator or supported account-role revocation UI is exposed in the available application navigation. Cannot remove the sole reviewer's privilege through a legitimate prepared UI path.",
+  "blocker_code": "BLOCKED_FIXTURE",
+  "safe_next_step": "Continue independent CUA cases. Revisit only if a legitimately prepared fixture on this same accepted instance becomes available; do not reset or patch state.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-060",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:20:20.430698-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "anonymous"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Anonymous"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/42/edit/",
+    "http://127.0.0.1:8015/app/patients/42/"
+  ],
+  "before_state": "Tagged patient42 CUA-C174A-063 persistedv2, phone202-555-0116, same two audits. Load real demographic form asFrontDesk, change phone only in unsaved form, logout in second tab, test old save once and fresh protected navigation; verify originalv2.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

@@ -1,0 +1,74 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-060",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:20:20.430698-06:00",
+  "finished_at": "2026-12-21T16:36:23.891013-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "anonymous"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Anonymous"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/42/"
+  ],
+  "before_state": "Tagged patient42 CUA-C174A-063 persistedv2, phone202-555-0116, same two audits. Load real demographic form asFrontDesk, change phone only in unsaved form, logout in second tab, test old save once and fresh protected navigation; verify originalv2.",
+  "after_state": "Patient42 unchangedv2, original two audit events; FrontDesk signed in.",
+  "actual_actions": [
+    "Prepared unsaved phone change on patient42v2.",
+    "Signed out in second tab.",
+    "Clicked Save once on stale form; observed sign-in.",
+    "Recorded Back historical display separately.",
+    "Resumed read-only authentication and original record verification; did not repeat Save."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-060-AC01",
+      "status": "PASS",
+      "actual_observation": "After sign-out in a second tab, the original form Save redirected to staff sign-in. Resumed protected edit URL still required authentication.",
+      "evidence_paths": [
+        "evidence/CFE3-060/03-stale-save-denied.jpg",
+        "evidence/CFE3-060/05-resumed-auth-required.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-060-AC02",
+      "status": "PASS",
+      "actual_observation": "Read-only reinspection after FrontDesk sign-in confirmed patient42 remains v2, phone202-555-0116, and exactly the original registration and16:17:41 demographic update events. Unsaved202-555-0199 did not persist. No additional Save was issued.",
+      "evidence_paths": [
+        "evidence/CFE3-060/06-original-record-still-v2.jpg",
+        "evidence/CFE3-060/07-original-audit-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-060-AC03",
+      "status": "PASS",
+      "actual_observation": "Back displayed historical form content; this cached view was recorded separately from the fresh protected navigation which required sign-in.",
+      "evidence_paths": [
+        "evidence/CFE3-060/04-back-history-state.jpg",
+        "evidence/CFE3-060/05-resumed-auth-required.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-060/01-unsaved-tagged-form.jpg",
+    "evidence/CFE3-060/02-second-tab-logged-out.jpg",
+    "evidence/CFE3-060/03-stale-save-denied.jpg",
+    "evidence/CFE3-060/04-back-history-state.jpg",
+    "evidence/CFE3-060/05-resumed-auth-required.jpg",
+    "evidence/CFE3-060/06-original-record-still-v2.jpg",
+    "evidence/CFE3-060/07-original-audit-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue frozen patient-registration cases.",
+  "possible_committed_action": null
+}

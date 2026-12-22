@@ -1,0 +1,57 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-024",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:14:56.104749-06:00",
+  "finished_at": "2026-12-21T15:15:32.810713-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "cfe.c174a.024"
+  ],
+  "roles": [
+    "Visitor",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/accounts/register/patient/"
+  ],
+  "before_state": "37 charts; fresh password-length case not submitted.",
+  "after_state": "One024 account persists with private accepted12-character credential.",
+  "actual_actions": [
+    "Submitted11-character value once; inspected error.",
+    "Submitted distinct12-character value once.",
+    "Logged in with accepted12-character value and refreshed."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-024-AC01",
+      "status": "PASS",
+      "actual_observation": "The11-character nonnumeric private value returned explicit at-least12 password length error; no success.",
+      "evidence_paths": [
+        "evidence/CFE3-024/01-eleven-character-error.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-024-AC02",
+      "status": "PASS",
+      "actual_observation": "A distinct12-character private value was accepted. cfe.c174a.024 logged in with that value and remained authenticated after refresh.",
+      "evidence_paths": [
+        "evidence/CFE3-024/02-twelve-character-created.jpg",
+        "evidence/CFE3-024/03-login-refresh.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-024/01-eleven-character-error.jpg",
+    "evidence/CFE3-024/02-twelve-character-created.jpg",
+    "evidence/CFE3-024/03-login-refresh.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve account; no re-registration.",
+  "possible_committed_action": null
+}

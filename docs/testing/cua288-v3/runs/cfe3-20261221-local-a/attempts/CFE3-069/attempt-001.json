@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-069",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:52:03.538930-06:00",
+  "finished_at": "2026-12-21T16:55:26.503956-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/48/",
+    "http://127.0.0.1:8015/app/patients/49/"
+  ],
+  "before_state": "47patients. Observed sufficient duplicate trigger from068: samefirst,last,DOB. Dedicatedpair CuaReview Pair1995-09-10Female,MRNCUA-C174A-069-A/B. DifferentMRNs isolate identity-review gate.",
+  "after_state": "Patient48/49 independentv1,49patients.",
+  "actual_actions": [
+    "Created original48 based on documented observed exactname/DOB trigger.",
+    "Submitted distinctMRN49candidate; observed required unchecked review.",
+    "Explicitly confirmed and saved once.",
+    "Refreshed and reopened distinct records and directory."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-069-AC01",
+      "status": "PASS",
+      "actual_observation": "DistinctMRN069-B with same first/last/DOB as069-A triggered warning identifying originalpatient48 and required review. No silent merge.",
+      "evidence_paths": [
+        "evidence/CFE3-069/02-warning-review-required.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-069-AC02",
+      "status": "PASS",
+      "actual_observation": "First submission refused with review error; new duplicate-review checkbox was visibly unchecked while synthetic consent remainedchecked. Explicit check allowed subsequentsave.",
+      "evidence_paths": [
+        "evidence/CFE3-069/03-review-initially-unchecked.jpg",
+        "evidence/CFE3-069/04-confirmed-distinct-patient.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-069-AC03",
+      "status": "PASS",
+      "actual_observation": "Confirmedpatient49 retained distinct069-B and own16:54:05v1registration; directory showed exactly069-A and069-B. Original48 retained16:52:25v1 and was unchanged; refreshed/reopened both.",
+      "evidence_paths": [
+        "evidence/CFE3-069/04-confirmed-distinct-patient.jpg",
+        "evidence/CFE3-069/05-two-distinct-directory-records.jpg",
+        "evidence/CFE3-069/06-original-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-069/01-original-persisted.jpg",
+    "evidence/CFE3-069/02-warning-review-required.jpg",
+    "evidence/CFE3-069/03-review-initially-unchecked.jpg",
+    "evidence/CFE3-069/04-confirmed-distinct-patient.jpg",
+    "evidence/CFE3-069/05-two-distinct-directory-records.jpg",
+    "evidence/CFE3-069/06-original-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "070 distinct identity without duplicate gate.",
+  "possible_committed_action": null
+}

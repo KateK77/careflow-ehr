@@ -1,0 +1,73 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-071",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T16:57:07.428794-06:00",
+  "finished_at": "2026-12-21T16:59:25.232778-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/"
+  ],
+  "before_state": "50patients; knownpatient42CuaAsterJourney MRNCUA-C174A-063 DOB1990-06-15phone202-555-0116Femalev2; placeholder supports Name,MRN,DOB,phone.",
+  "after_state": "Read-only;50patients unchanged.",
+  "actual_actions": [
+    "Read supported search placeholder.",
+    "Queried each supported field againstpatient42.",
+    "Applied incompatible andmatchingsexfilters.",
+    "Cleared tofull50-recordscope."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-071-AC01",
+      "status": "PASS",
+      "actual_observation": "SeparateMRN,name,DOB,phone queries each returned patient42correct identity. AddingMale excludedFemale patient; switchingFemale restored it.",
+      "evidence_paths": [
+        "evidence/CFE3-071/01-mrn-search.jpg",
+        "evidence/CFE3-071/02-name-search.jpg",
+        "evidence/CFE3-071/03-dob-search.jpg",
+        "evidence/CFE3-071/04-phone-search.jpg",
+        "evidence/CFE3-071/05-filter-excludes-female.jpg",
+        "evidence/CFE3-071/06-filter-includes-female.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-071-AC02",
+      "status": "PASS",
+      "actual_observation": "Clear removed query and sex filter and restored50matchingrecords, page1of4.",
+      "evidence_paths": [
+        "evidence/CFE3-071/07-cleared-50-records.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-071-AC03",
+      "status": "PASS",
+      "actual_observation": "Only fields explicitly advertised by placeholder were tested: Name,MRN,dateofbirthYYYY-MM-DD,phone; no unsupported search field was assumed.",
+      "evidence_paths": [
+        "evidence/CFE3-071/07-cleared-50-records.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-071/01-mrn-search.jpg",
+    "evidence/CFE3-071/02-name-search.jpg",
+    "evidence/CFE3-071/03-dob-search.jpg",
+    "evidence/CFE3-071/04-phone-search.jpg",
+    "evidence/CFE3-071/05-filter-excludes-female.jpg",
+    "evidence/CFE3-071/06-filter-includes-female.jpg",
+    "evidence/CFE3-071/07-cleared-50-records.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "072 absent-query state; emptyunfilteredscope unavailable.",
+  "possible_committed_action": null
+}

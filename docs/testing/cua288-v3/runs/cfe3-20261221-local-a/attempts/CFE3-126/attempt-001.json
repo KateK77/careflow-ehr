@@ -1,0 +1,90 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-126",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T18:16:07.897262-06:00",
+  "finished_at": "2026-12-21T18:18:50.421261-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/vitals/1/",
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/vitals/2/",
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/vitals/3/"
+  ],
+  "before_state": "Patient31/appointment5Arrivedv2,assessment1v1Ready;no vitals. Frozen panel118/76,72,16,36.8C,98%,165cm,60kg. Inspect all offered units before saving.",
+  "after_state": "Vitals1/2/3v1;latest byobservationtime is1;assessment1v1Ready;appointment5Arrivedv2;noencounter.",
+  "actual_actions": [
+    "Inventoried rendered unit options and visible input attributes:BP/HR/RR min0;decimalmeasurements step0.01;no published maxattributes. Values are demo input,notnormalranges.",
+    "Saved metricpanel1 once.",
+    "Saved separate alternateF/in/lb panel2 once and metre panel3 once; deliberate extra panels required by frozen AC04,not retries.",
+    "Refreshed each detail; reviewed chronological flowsheet, reopened original1 via observation link."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-126-AC01",
+      "status": "PASS",
+      "actual_observation": "Three distinct panels persisted118/76mmHg,HR72beats/min,RR16breaths/min,SpO2 98%,pain2. Original panel1 has36.80C,165cm,60kg; alternate2 has98.20F,65in,132lb; alternate3 has36.80C,1.65m,60kg.",
+      "evidence_paths": [
+        "evidence/CFE3-126/02-metric-values.jpg",
+        "evidence/CFE3-126/04-alternate-values.jpg",
+        "evidence/CFE3-126/06-metre-values.jpg",
+        "evidence/CFE3-126/08-flowsheet-values.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-126-AC02",
+      "status": "PASS",
+      "actual_observation": "All link patient31/appointment5, Synthetic Nurse, v1. Observation times1=18:16,2=18:15,3=18:14CST. Recording times18:16:34/18:17:09/18:17:47. Refresh and linked flowsheet reopening retained correct provenance.",
+      "evidence_paths": [
+        "evidence/CFE3-126/01-metric-provenance.jpg",
+        "evidence/CFE3-126/03-alternate-provenance.jpg",
+        "evidence/CFE3-126/05-metre-provenance.jpg",
+        "evidence/CFE3-126/07-flowsheet-all-units.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-126-AC03",
+      "status": "PASS",
+      "actual_observation": "All source context explicitly identifies fictional fixture values; synthetic-only confirmation checked. No real measurement/treatment asserted.",
+      "evidence_paths": [
+        "evidence/CFE3-126/01-metric-provenance.jpg",
+        "evidence/CFE3-126/03-alternate-provenance.jpg",
+        "evidence/CFE3-126/05-metre-provenance.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-126-AC04",
+      "status": "PASS",
+      "actual_observation": "Rendered unit choices C/F,cm/m/in,kg/lb all exercised by separate valid-input panels. Saved values retain original units without inferred conversion. BP/HR/RR/SpO2 are single-unit controls.",
+      "evidence_paths": [
+        "evidence/CFE3-126/08-flowsheet-values.jpg",
+        "evidence/CFE3-126/02-metric-values.jpg",
+        "evidence/CFE3-126/04-alternate-values.jpg",
+        "evidence/CFE3-126/06-metre-values.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-126/01-metric-provenance.jpg",
+    "evidence/CFE3-126/02-metric-values.jpg",
+    "evidence/CFE3-126/03-alternate-provenance.jpg",
+    "evidence/CFE3-126/04-alternate-values.jpg",
+    "evidence/CFE3-126/05-metre-provenance.jpg",
+    "evidence/CFE3-126/06-metre-values.jpg",
+    "evidence/CFE3-126/07-flowsheet-all-units.jpg",
+    "evidence/CFE3-126/08-flowsheet-values.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue095 owningphysician encounter; preserve nursing sources.",
+  "possible_committed_action": null
+}

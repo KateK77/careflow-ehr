@@ -1,0 +1,31 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-047",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T15:44:13.101001-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "administrator.demo"
+  ],
+  "roles": [
+    "Administrator"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/accounts/applications/20/",
+    "http://127.0.0.1:8015/app/accounts/applications/21/"
+  ],
+  "before_state": "Two separate tagged paths already executed through CUA: application20 approvedNurse in036;21 rejected in038. Reuse actual immutable path records rather than duplicate decisions. Administrator has since logged out/in.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

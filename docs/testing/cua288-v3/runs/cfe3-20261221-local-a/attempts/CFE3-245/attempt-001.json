@@ -1,0 +1,79 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-245",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:22:07.970506-06:00",
+  "finished_at": "2026-12-22T01:28:32.823358-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "lab.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Laboratory",
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/4/"
+  ],
+  "before_state": "Patient1 encounter4 In progress v1 from imaging workflow, appointment7 Arrived v2; no SOAP4 known. Prepare case-owned submitted laboratory order and signed medication through this encounter before signing SOAP/completing it. Existing completed encounters/notes preserved.",
+  "after_state": "Patient1 encounter4 Completedv2; SOAP4Signedv2 01:24:03. Lab f94e6412...Fulfilledv8 Finalr1unreviewed/unreleased; medication2d015226...Signedv2 Approvedreviewv3 dispensed6. Appointment7Arrivedv2 unchanged.",
+  "actual_actions": [
+    "Through encounter4 UI created lab f94e6412-0359-46fc-8d6b-3caf446cb5b0 and submitted once01:22:53; created medication2d015226-7149-438f-b7a6-8d0709b6fa24 and signedv2 once01:23:30.",
+    "Created/sign SOAP4 and completed encounter once; captured exact note and appointment baselines.",
+    "Lab processing access before claim was unavailable; claimed from legitimate queue, then nurse collected using MRN/DOB confirmation, lab received matching accession3f0b470d-d843-431b-b1c8-93767061d1d0, entered24.50demo-U and publishedr1.",
+    "Pharmacist claimed, approved and recorded6-unit simulated dispense once.",
+    "Reopened lab/pharmacy, encounter and appointment; compared unchanged signed note/history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-245-AC01",
+      "status": "PASS",
+      "actual_observation": "Encounter 4 completed v2 at 01:24:10. Afterwards nurse collection 01:25:13, lab receipt 01:25:44 and Final r1 publication 24.50 demo-U at 01:26:33 succeeded. Pharmacy claim 01:27:04, approval 01:27:17 and single 6-unit dispense 01:27:30 succeeded while context remained Completed.",
+      "evidence_paths": [
+        "evidence/CFE3-245/05-collected-after-completion.jpg",
+        "evidence/CFE3-245/06-lab-completed-context.jpg",
+        "evidence/CFE3-245/07-final-lab-publication.jpg",
+        "evidence/CFE3-245/08-pharmacy-completed-context.jpg",
+        "evidence/CFE3-245/09-dispense-history.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-245-AC02",
+      "status": "PASS",
+      "actual_observation": "SOAP4 remained Signed v2, created01:23:51/updated-and-signed01:24:03, all four exact CFE3-245 S/O/A/P texts unchanged. Encounter remained Completed v2 at01:24:10. Appointment7 remained Arrived v2, Dec22 11:00-11:30, history only booking Dec21 23:55:23 and check-in Dec22 00:27:06.",
+      "evidence_paths": [
+        "evidence/CFE3-245/02-soap-version-before.jpg",
+        "evidence/CFE3-245/03-soap-text-before.jpg",
+        "evidence/CFE3-245/04-appointment-before.jpg",
+        "evidence/CFE3-245/10-soap-version-after.jpg",
+        "evidence/CFE3-245/11-soap-text-after.jpg",
+        "evidence/CFE3-245/12-appointment-after.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-245/01-medication-signed-before.jpg",
+    "evidence/CFE3-245/02-soap-version-before.jpg",
+    "evidence/CFE3-245/03-soap-text-before.jpg",
+    "evidence/CFE3-245/04-appointment-before.jpg",
+    "evidence/CFE3-245/05-collected-after-completion.jpg",
+    "evidence/CFE3-245/06-lab-completed-context.jpg",
+    "evidence/CFE3-245/07-final-lab-publication.jpg",
+    "evidence/CFE3-245/08-pharmacy-completed-context.jpg",
+    "evidence/CFE3-245/09-dispense-history.jpg",
+    "evidence/CFE3-245/10-soap-version-after.jpg",
+    "evidence/CFE3-245/11-soap-text-after.jpg",
+    "evidence/CFE3-245/12-appointment-after.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Use preserved SOAP4 baseline for downstream MAR/inpatient tests; do not recreate or resign. Lab r1 available for release/correction checks.",
+  "possible_committed_action": null
+}

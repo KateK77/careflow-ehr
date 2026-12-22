@@ -1,0 +1,33 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-243",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:18:54.061835-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "hospital.demo"
+  ],
+  "roles": [
+    "Physician",
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/8/ed/visits/2/",
+    "http://127.0.0.1:8015/app/inpatient/"
+  ],
+  "before_state": "Visit 2 Demo08 Roomed v3 Room B physician.demo; inpatient Bed A/D/E free, B/C occupied. Advance eligible provider review before Hospital Operations admission.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

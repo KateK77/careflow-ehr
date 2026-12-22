@@ -1,0 +1,33 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-247",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:37:08.646949-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "hospital.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Hospital",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+    "http://127.0.0.1:8015/app/inpatient/"
+  ],
+  "before_state": "Patient Demo01 has active encounter 5 v1, SOAP 5 Signed v2 at 2026-12-22 01:34:40 CST with four CFE3-246 synthetic sections; no inpatient stay. Existing beds A-D occupied; E free. Prepare one tagged admission and extra free destination bed through Hospital UI, then record admitted baseline.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

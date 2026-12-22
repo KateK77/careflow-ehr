@@ -912,6 +912,36 @@
       ],
       "notice_verdict": "PASS",
       "note": "Synthetic hospital operations and demo notices retained. No real treatment advice generated."
+    },
+    {
+      "page_type": "ED conflict/disposition and cross-domain preservation",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/8/ed/visits/2/",
+        "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+        "http://127.0.0.1:8015/app/patients/8/inpatient/stays/4/",
+        "http://127.0.0.1:8015/app/patients/5/inpatient/stays/5/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+        "http://127.0.0.1:8015/app/mar/tasks/4/",
+        "http://127.0.0.1:8015/app/patients/1/inpatient/stays/6/",
+        "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
+        "http://127.0.0.1:8015/portal/results/4/"
+      ],
+      "role_aliases": [
+        "hospital.demo",
+        "nurse.demo",
+        "physician.demo",
+        "pharmacist.demo",
+        "lab.demo",
+        "patient1.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-246/04-mar-correction-history.jpg",
+        "evidence/CFE3-247/01-recovered-stay-history.jpg",
+        "evidence/CFE3-249/04-r2-unreleased-patient.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Synthetic demo notices retained. CFE3-247 unsaved screenshot loss transparently recorded; read-only current-state recovery completed."
     }
   ]
 }

@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-243",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T01:18:54.061835-06:00",
+  "finished_at": "2026-12-22T01:20:13.890552-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo",
+    "hospital.demo"
+  ],
+  "roles": [
+    "Physician",
+    "HospitalOperations"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/8/ed/visits/2/",
+    "http://127.0.0.1:8015/app/inpatient/"
+  ],
+  "before_state": "Visit 2 Demo08 Roomed v3 Room B physician.demo; inpatient Bed A/D/E free, B/C occupied. Advance eligible provider review before Hospital Operations admission.",
+  "after_state": "Visit 2 Admitted v5, Room B released. Stay 4 Demo08 Admitted v1 Bed A attending physician.demo at 01:19. Beds D/E remain available.",
+  "actual_actions": [
+    "Advanced Visit 2 Roomed v3 to Provider v4 once as assigned physician.",
+    "Hospital Operations selected free Bed A and submitted ED admission once.",
+    "Reopened ED, followed its new Stay 4 link, checked capacity and all-stays/ED lists."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-243-AC01",
+      "status": "PASS",
+      "actual_observation": "Visit 2 provider-reviewed v4 admitted exactly once to Bed A; all-stays list showed one new Stay 4 for Demo08, Admitted v1 with attending physician.demo. Capacity now 2/5 available, A/B/C occupied.",
+      "evidence_paths": [
+        "evidence/CFE3-243/02-admission-form.jpg",
+        "evidence/CFE3-243/05-stay-detail.jpg",
+        "evidence/CFE3-243/06-bed-capacity.jpg",
+        "evidence/CFE3-243/07-unique-stay.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-243-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened ED Visit 2 Admitted v5 at 01:19 CST; history records hospital.demo Provider -> Admitted; ED board room is Unassigned or released.",
+      "evidence_paths": [
+        "evidence/CFE3-243/03-admitted-reopened.jpg",
+        "evidence/CFE3-243/04-ed-history-link.jpg",
+        "evidence/CFE3-243/08-ed-room-released.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-243-AC03",
+      "status": "PASS",
+      "actual_observation": "ED visit links directly to Inpatient Stay 4; both identify Demo08 Synthetic / DEMO-0008. Stay attending retained the assigned ED physician; no separate attending selector was exposed on admission form.",
+      "evidence_paths": [
+        "evidence/CFE3-243/04-ed-history-link.jpg",
+        "evidence/CFE3-243/05-stay-detail.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-243/01-provider-before.jpg",
+    "evidence/CFE3-243/02-admission-form.jpg",
+    "evidence/CFE3-243/03-admitted-reopened.jpg",
+    "evidence/CFE3-243/04-ed-history-link.jpg",
+    "evidence/CFE3-243/05-stay-detail.jpg",
+    "evidence/CFE3-243/06-bed-capacity.jpg",
+    "evidence/CFE3-243/07-unique-stay.jpg",
+    "evidence/CFE3-243/08-ed-room-released.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Prepare Visit 3 provider-reviewed in Room A for held ED admission bed race. Do not repeat Visit 2 admission.",
+  "possible_committed_action": null
+}

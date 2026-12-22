@@ -1217,7 +1217,7 @@
           "SYN-C174A-225 Bed C"
         ]
       },
-      "current_state": "Department225/InpatientWard225/Room225 preserved. AddedBedD(SYN-C174A-230) andBedE(SYN-C174A-232) throughUI. CurrentA/D/EAvailable; BOccupiedStay2Demo04; COccupiedStay3Demo06. Five configuredbeds. EmergencyWard239 andRoomA/B separately configured.",
+      "current_state": "Department225/InpatientWard225/Room225, six beds: A occupied Stay4 Demo08; B Stay2 Demo04; C Stay3 Demo06; D Stay5 Demo05; E/F available. F added once for247. Emergency239 RoomA occupied EDVisit3 Demo09 Provider v4; RoomB available.",
       "object_urls": [
         "http://127.0.0.1:8015/app/inpatient/facilities/",
         "http://127.0.0.1:8015/app/inpatient/capacity/"
@@ -1236,7 +1236,7 @@
         "request4": 4,
         "stay3": 3
       },
-      "current_state": "Request1Demo03 requested00:53, admitted00:54 Stay1v1 BedA. Request2Demo04 requested/admitted00:55 Stay2v1 BedB; competitorRequest3Demo05requested00:55 remainsPending/noStay after rejected BedB command. Request4Demo06requested00:56/admitted00:57 Stay3v1 BedC; identical replay rejectedstale, no duplicate. All successful attendingphysician.demo and actorhospital.demo. 226FAIL: pending request cannot independently save attending; attending only supplied with admit/allocate decision. Later230: Stay1movedA-to-Dv2 at01:01;232winningD-to-Av3 at01:03, staleD-to-E rejected andD/Efree.233physicianplan savedv4 at01:04.234single dischargev5 at01:05hospital.demo;Afree;235stale discharge rejected. Stay1 nowDischarged, not active. Stays2/3 remainAdmittedv1B/C. Request3 remainsPending/noStay.",
+      "current_state": "Request1Demo03 requested00:53, admitted00:54 Stay1v1 BedA. Request2Demo04 requested/admitted00:55 Stay2v1 BedB; competitorRequest3Demo05requested00:55 remainsPending/noStay after rejected BedB command. Request4Demo06requested00:56/admitted00:57 Stay3v1 BedC; identical replay rejectedstale, no duplicate. All successful attendingphysician.demo and actorhospital.demo. 226FAIL: pending request cannot independently save attending; attending only supplied with admit/allocate decision. Later230: Stay1movedA-to-Dv2 at01:01;232winningD-to-Av3 at01:03, staleD-to-E rejected andD/Efree.233physicianplan savedv4 at01:04.234single dischargev5 at01:05hospital.demo;Afree;235stale discharge rejected. Stay1 nowDischarged, not active. Stays2/3 remainAdmittedv1B/C. Request3 remainsPending/noStay. Later244: Request3 admitted once to BedD, Stay5 Demo05 Admitted v1 at01:21. Stay1 remainsDischarged v5; Stay2/3 remainAdmitted v1 B/C.",
       "object_urls": [
         "http://127.0.0.1:8015/app/inpatient/admissions/",
         "http://127.0.0.1:8015/app/patients/3/inpatient/admissions/1/",
@@ -1259,11 +1259,58 @@
         "roomA": "SYN-C174A-239 ED Room A",
         "roomB": "SYN-C174A-239 ED Room B"
       },
-      "current_state": "Single Visit1Demo07Synthetic/DEMO-0007, Waitingv1arrived01:06hospital.demoWalk-in, Triagev2DemoB01:07nurse.demo exact237synthetic observation.238missinglabel denied, no state/historychange. Roomedv3toRoomA/physician.demo01:09nurse.demo; Providerv4at01:09physician.demo. RoomAoccupied/RoomBfree. No observation/discharge/admission yet. Current physician form Move to observation selected but unchecked/unsubmitted.",
+      "current_state": "Visit1 Demo07: Provider v4 -> Observation v5 at01:17 -> Discharged v6 at01:18 physician.demo; RoomA released, no inpatient stay. Later RoomA assigned Visit3. Do not repeat transitions.",
       "object_urls": [
         "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
         "http://127.0.0.1:8015/app/ed/",
         "http://127.0.0.1:8015/app/inpatient/facilities/room/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "ED-HANDOFF-240-244",
+      "owning_case": "CFE3-240/CFE3-241/CFE3-242/CFE3-243/CFE3-244",
+      "visible_ids": {
+        "visit2": 2,
+        "visit3": 3,
+        "stay4": 4,
+        "stay5": 5
+      },
+      "current_state": "Visit2 Demo08 admitted v5 at01:19; RoomB released; Stay4 Admitted v1 BedA attending physician.demo. Visit3 Demo09 Provider v4 RoomA at01:20 remains unchanged after losing admission to BedD; no stay. Request3 won BedD, Stay5 Demo05 Admitted v1 at01:21. 241 invalid transition and244 independent-session variant BLOCKED; actual same-login stale forms denied without partial updates.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/8/ed/visits/2/",
+        "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+        "http://127.0.0.1:8015/app/patients/8/inpatient/stays/4/",
+        "http://127.0.0.1:8015/app/patients/5/inpatient/stays/5/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "CROSS-CLINICAL-245-249-251",
+      "owning_case": "CFE3-245/CFE3-246/CFE3-247/CFE3-249/CFE3-251",
+      "visible_ids": {
+        "patient": 1,
+        "encounter4": 4,
+        "soap4": 4,
+        "request": 5,
+        "appointment": 9,
+        "encounter5": 5,
+        "soap5": 5,
+        "mar_task": 4,
+        "stay6": 6,
+        "lab": "f94e6412-0359-46fc-8d6b-3caf446cb5b0",
+        "specimen": "3f0b470d-d843-431b-b1c8-93767061d1d0",
+        "med245": "2d015226-7149-438f-b7a6-8d0709b6fa24",
+        "med246": "752b5506-d6db-4c38-a18f-0072c30a5c96"
+      },
+      "current_state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+        "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+        "http://127.0.0.1:8015/app/mar/tasks/4/",
+        "http://127.0.0.1:8015/app/patients/1/inpatient/stays/6/",
+        "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
+        "http://127.0.0.1:8015/portal/results/4/"
       ],
       "setup_method": "CUA"
     }

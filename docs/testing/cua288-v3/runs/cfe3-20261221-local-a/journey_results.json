@@ -669,7 +669,8 @@
         "CFE3-133/attempt-001",
         "CFE3-134/attempt-001",
         "CFE3-139/attempt-001",
-        "CFE3-137/attempt-001"
+        "CFE3-137/attempt-001",
+        "CFE3-246/attempt-001"
       ],
       "object_chain": [
         {
@@ -704,6 +705,35 @@
             "evidence/fixtures/MAR-Appt1/03-encounter2-started.jpg",
             "evidence/CFE3-137/03-original-event-retained.jpg"
           ]
+        },
+        {
+          "fixture_key": "CROSS-CLINICAL-245-249-251",
+          "owning_case": "CFE3-245/CFE3-246/CFE3-247/CFE3-249/CFE3-251",
+          "visible_ids": {
+            "patient": 1,
+            "encounter4": 4,
+            "soap4": 4,
+            "request": 5,
+            "appointment": 9,
+            "encounter5": 5,
+            "soap5": 5,
+            "mar_task": 4,
+            "stay6": 6,
+            "lab": "f94e6412-0359-46fc-8d6b-3caf446cb5b0",
+            "specimen": "3f0b470d-d843-431b-b1c8-93767061d1d0",
+            "med245": "2d015226-7149-438f-b7a6-8d0709b6fa24",
+            "med246": "752b5506-d6db-4c38-a18f-0072c30a5c96"
+          },
+          "current_state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+            "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+            "http://127.0.0.1:8015/app/mar/tasks/4/",
+            "http://127.0.0.1:8015/app/patients/1/inpatient/stays/6/",
+            "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
+            "http://127.0.0.1:8015/portal/results/4/"
+          ],
+          "setup_method": "CUA"
         }
       ],
       "branch_links": [],
@@ -731,10 +761,17 @@
           "action": "Append-only documentation correction preserves original event",
           "actor": "nurse.demo",
           "case": "CFE3-137"
+        },
+        {
+          "at": "2026-12-22T01:37:08.645842-06:00",
+          "action": "Encounter 5 In progress v1; SOAP 5 Signed v2 unchanged. Medication 752b5506 Signed v2, pharmacy Approved review v3, six units dispensed once. MAR task 4 Administered v2 with v1 preserved.",
+          "actor": "nurse.demo/physician.demo",
+          "case": "CFE3-246"
         }
       ],
       "unverified_ui_steps": [
-        "Separate omission/refusal contexts136 and remaining ineligible/cross-patient branches135/140; no whole-journey PASS"
+        "Separate omission/refusal contexts136 and remaining ineligible/cross-patient branches135/140; no whole-journey PASS",
+        "Checkpoint184 is partial coverage. Preserve failed/blocked cases; no whole-journey PASS inferred."
       ],
       "non_cua_limit": "",
       "failure_detail": "CFE3-134 FAIL: no patient-verification control or identity-specific validation. Simulation consent is not patient verification."
@@ -752,7 +789,9 @@
         "CFE3-179/attempt-001",
         "CFE3-190/attempt-001",
         "CFE3-191/attempt-001",
-        "CFE3-192/attempt-001"
+        "CFE3-192/attempt-001",
+        "CFE3-249/attempt-001",
+        "CFE3-251/attempt-001"
       ],
       "object_chain": [
         {
@@ -821,10 +860,45 @@
             "http://127.0.0.1:8015/app/appointments/7/"
           ],
           "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "CROSS-CLINICAL-245-249-251",
+          "owning_case": "CFE3-245/CFE3-246/CFE3-247/CFE3-249/CFE3-251",
+          "visible_ids": {
+            "patient": 1,
+            "encounter4": 4,
+            "soap4": 4,
+            "request": 5,
+            "appointment": 9,
+            "encounter5": 5,
+            "soap5": 5,
+            "mar_task": 4,
+            "stay6": 6,
+            "lab": "f94e6412-0359-46fc-8d6b-3caf446cb5b0",
+            "specimen": "3f0b470d-d843-431b-b1c8-93767061d1d0",
+            "med245": "2d015226-7149-438f-b7a6-8d0709b6fa24",
+            "med246": "752b5506-d6db-4c38-a18f-0072c30a5c96"
+          },
+          "current_state": "Encounter4 Completed v2 01:24:10; SOAP4 Signed v2 01:24:03 preserved after lab/pharmacy. Med245 Signed v2, Approved reviewv3, six units dispensed01:27:30; no MAR task for completedenc4. Lab current Corrected r2 24.60 demo-U published01:42:35; r1 24.50 historical, physician ack01:40:45; r2 patient-released but review required. Specimen attempt1 collected01:25:13 nurse,received01:25:44 lab,performed01:25:57 unchanged. Portalrequest5 Approved01:30:36 -> Appointment9 Dec22 16:00-16:30 Arrivedv2 checkin01:30:52 -> Encounter5 Inprogressv1 started01:31:13. SOAP5 Signedv2 created01:34:28 signed/updated01:34:40; exact CFE3-246 four sections preserved. Med246 Signedv2 at01:35:13, pharmacy claimed01:35:25 approved01:35:31 dispensed6units01:35:42 reviewv3. MAR4 Administeredv1 recorded01:36:13 event01:36:04; one documentation correctionv2 at01:36:31 retainsv1,quantity/time. Stay6 admittedBedE01:37v1,transferredF01:38v2,physicianplanv3,discharged01:38v4; E/Ffree. Threads1/2 unchanged, original two messages each. No replay of these writes.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/patients/1/encounters/4/",
+            "http://127.0.0.1:8015/app/patients/1/encounters/5/",
+            "http://127.0.0.1:8015/app/mar/tasks/4/",
+            "http://127.0.0.1:8015/app/patients/1/inpatient/stays/6/",
+            "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
+            "http://127.0.0.1:8015/portal/results/4/"
+          ],
+          "setup_method": "CUA"
         }
       ],
       "branch_links": [],
       "timeline": [
+        {
+          "at": "2026-12-21T23:43:11.158370-06:00",
+          "action": "Thread1 contains initial patient entry and one physician reply A; stale B absent.",
+          "actor": "patient1.demo/physician.demo",
+          "case": "CFE3-186"
+        },
         {
           "at": "2026-12-21T23:44:25.558888-06:00",
           "action": "Thread1 two persisted entries; no duplicate sends.",
@@ -842,12 +916,6 @@
           "action": "Thread1 remains unchanged; patient2 sees none of patient1 conversations.",
           "actor": "patient1.demo/patient2.demo",
           "case": "CFE3-185"
-        },
-        {
-          "at": "2026-12-21T23:43:11.158370-06:00",
-          "action": "Thread1 contains initial patient entry and one physician reply A; stale B absent.",
-          "actor": "patient1.demo/physician.demo",
-          "case": "CFE3-186"
         },
         {
           "at": "2026-12-21T23:45:58.675994-06:00",
@@ -874,20 +942,33 @@
           "case": "CFE3-190"
         },
         {
+          "at": "2026-12-21T23:55:58.275055-06:00",
+          "action": "Request3 Approved by frontdesk.demo at23:55 CST; appointment7 Scheduled Dec22 11:00-11:30. Exactly one winning decision and booking. Temporary stale tab closed.",
+          "actor": "patient1.demo/frontdesk.demo",
+          "case": "CFE3-192"
+        },
+        {
           "at": "2026-12-21T23:57:49.003905-06:00",
           "action": "Request4 Approved; appointment6 Cancelled v3 Dec21 23:57:15 CST, retains Dec22 10:00 interval. Patient sees final outcome. Appointment7 unaffected.",
           "actor": "patient1.demo/frontdesk.demo",
           "case": "CFE3-191"
         },
         {
-          "at": "2026-12-21T23:55:58.275055-06:00",
-          "action": "Request3 Approved by frontdesk.demo at23:55 CST; appointment7 Scheduled Dec22 11:00-11:30. Exactly one winning decision and booking. Temporary stale tab closed.",
-          "actor": "patient1.demo/frontdesk.demo",
-          "case": "CFE3-192"
+          "at": "2026-12-22T01:34:07.007184-06:00",
+          "action": "Request 5 Approved; appointment 9 Arrived v2; encounter 5 In progress v1, started 2026-12-22 01:31:13 CST. Threads 1/2 unchanged.",
+          "actor": "patient1.demo/frontdesk.demo/physician.demo",
+          "case": "CFE3-251"
+        },
+        {
+          "at": "2026-12-22T01:44:08.346529-06:00",
+          "action": "Order f94e6412-0359-46fc-8d6b-3caf446cb5b0 Fulfilled; current Corrected r2 24.60 published 2026-12-22 01:42:35 CST, explicitly patient-released. Physician review remains required; only r1 acknowledged. Specimen attempt1 unchanged.",
+          "actor": "physician.demo/lab.demo/patient1.demo",
+          "case": "CFE3-249"
         }
       ],
       "unverified_ui_steps": [
-        "180-182 same-patient lab release fixture;189 slot-conflict variants; no full-journey PASS."
+        "180-182 same-patient lab release fixture;189 slot-conflict variants; no full-journey PASS.",
+        "Checkpoint184 is partial coverage. Preserve failed/blocked cases; no whole-journey PASS inferred."
       ],
       "non_cua_limit": "",
       "failure_detail": "190: reschedule history omits original time and request linkage."
@@ -1344,7 +1425,13 @@
         "CFE3-236/attempt-001",
         "CFE3-237/attempt-001",
         "CFE3-238/attempt-001",
-        "CFE3-239/attempt-001"
+        "CFE3-239/attempt-001",
+        "CFE3-240/attempt-001",
+        "CFE3-241/attempt-001",
+        "CFE3-242/attempt-001",
+        "CFE3-243/attempt-001",
+        "CFE3-244/attempt-001",
+        "CFE3-247/attempt-001"
       ],
       "object_chain": [
         {
@@ -1407,6 +1494,24 @@
             "http://127.0.0.1:8015/app/patients/7/ed/visits/1/",
             "http://127.0.0.1:8015/app/ed/",
             "http://127.0.0.1:8015/app/inpatient/facilities/room/"
+          ],
+          "setup_method": "CUA"
+        },
+        {
+          "fixture_key": "ED-HANDOFF-240-244",
+          "owning_case": "CFE3-240/CFE3-241/CFE3-242/CFE3-243/CFE3-244",
+          "visible_ids": {
+            "visit2": 2,
+            "visit3": 3,
+            "stay4": 4,
+            "stay5": 5
+          },
+          "current_state": "Visit2 Demo08 admitted v5 at01:19; RoomB released; Stay4 Admitted v1 BedA attending physician.demo. Visit3 Demo09 Provider v4 RoomA at01:20 remains unchanged after losing admission to BedD; no stay. Request3 won BedD, Stay5 Demo05 Admitted v1 at01:21. 241 invalid transition and244 independent-session variant BLOCKED; actual same-login stale forms denied without partial updates.",
+          "object_urls": [
+            "http://127.0.0.1:8015/app/patients/8/ed/visits/2/",
+            "http://127.0.0.1:8015/app/patients/9/ed/visits/3/",
+            "http://127.0.0.1:8015/app/patients/8/inpatient/stays/4/",
+            "http://127.0.0.1:8015/app/patients/5/inpatient/stays/5/"
           ],
           "setup_method": "CUA"
         }
@@ -1502,10 +1607,47 @@
           "action": "EDVisit1Demo07 Providerv4, DemoB triage, assigned physician.demo, ED RoomA occupied; roomB free. Last transition01:09CST. Current form Move to observation selected but unchecked/unsubmitted.",
           "actor": "hospital.demo/nurse.demo/physician.demo",
           "case": "CFE3-239"
+        },
+        {
+          "at": "2026-12-22T01:16:42.007297-06:00",
+          "action": "Visit 2 Roomed v3 in Room B; Visit 3 Triage v2 unassigned; Visit 1 Provider v4 Room A. No partial losing allocation.",
+          "actor": "hospital.demo/nurse.demo",
+          "case": "CFE3-240"
+        },
+        {
+          "at": "2026-12-22T01:17:48.100152-06:00",
+          "action": "Visit 1 Observation v5 Room A; Visit 2 remains Roomed v3 Room B. Invalid out-of-order submission remains unverified.",
+          "actor": "physician.demo/nurse.demo",
+          "case": "CFE3-241"
+        },
+        {
+          "at": "2026-12-22T01:18:54.061112-06:00",
+          "action": "Visit 1 Discharged v6 at 01:18; Room A available; no new stay. Visit 3 Triage v2 remains unmodified, with Room A selected only locally.",
+          "actor": "physician.demo/nurse.demo/hospital.demo",
+          "case": "CFE3-242"
+        },
+        {
+          "at": "2026-12-22T01:20:13.890552-06:00",
+          "action": "Visit 2 Admitted v5, Room B released. Stay 4 Demo08 Admitted v1 Bed A attending physician.demo at 01:19. Beds D/E remain available.",
+          "actor": "physician.demo/hospital.demo",
+          "case": "CFE3-243"
+        },
+        {
+          "at": "2026-12-22T01:21:52.715401-06:00",
+          "action": "Visit 3 Provider v4 Room A unchanged by denied admission. Request 3 Admitted, Stay 5 Demo05 Admitted v1 Bed D. Only Bed E remains available. Independent-session variant still unverified.",
+          "actor": "nurse.demo/physician.demo/hospital.demo",
+          "case": "CFE3-244"
+        },
+        {
+          "at": "2026-12-22T01:40:26.016080-06:00",
+          "action": "Stay 6 Discharged v4; beds E/F free. Encounter 5 In progress v1 and SOAP 5 Signed v2 unchanged.",
+          "actor": "hospital.demo/physician.demo",
+          "case": "CFE3-247"
         }
       ],
       "unverified_ui_steps": [
-        "240 onward room conflict/observation/disposition branches and254journey audit remain.226FAILretained; no whole-journey PASS."
+        "240 onward room conflict/observation/disposition branches and254journey audit remain.226FAILretained; no whole-journey PASS.",
+        "Checkpoint184 is partial coverage. Preserve failed/blocked cases; no whole-journey PASS inferred."
       ],
       "non_cua_limit": "UI occupancy observations do not establish simultaneous database atomicity; technical race tests remain outside scope."
     },

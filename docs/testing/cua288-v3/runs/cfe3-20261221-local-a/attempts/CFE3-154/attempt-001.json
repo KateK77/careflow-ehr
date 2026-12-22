@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-154",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:37:53.821640-06:00",
+  "finished_at": "2026-12-21T22:40:09.426261-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "lab.demo"
+  ],
+  "roles": [
+    "Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/processing/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Lab7c73b673 Submittedv6, attempt1 Received, assignedlab.demo, no report. Catalogr1 numeric required SYN-A only; all-types case151 remains untested.",
+  "after_state": "LaborderFulfilledv9; revision1 Final12.34demo-U; no physician acknowledgement.",
+  "actual_actions": [
+    "Opened Preview and finalize, confirmed synthetic information, and reviewed immutable-publication confirmation.",
+    "Confirmed publication once and reopened report history."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-154-AC01",
+      "status": "PASS",
+      "actual_observation": "Assigned lab.demo who created/saved report previewed actual revision1 and explicitly confirmed publication once. Reopened report Final current publication; order Fulfilledv9.",
+      "evidence_paths": [
+        "evidence/CFE3-154/02-final-confirmation.jpg",
+        "evidence/CFE3-154/03-published-revision.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-154-AC02",
+      "status": "PASS",
+      "actual_observation": "Revision1 preserves SYN-A12.34demo-U; Entered22:38:10CST bylab.demo and Published22:39:45CST bylab.demo; publication audit matches.",
+      "evidence_paths": [
+        "evidence/CFE3-154/03-published-revision.jpg",
+        "evidence/CFE3-154/04-publication-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-154-AC03",
+      "status": "PASS",
+      "actual_observation": "Same assigned staff successfully finalized through supported UI. No independent-verifier requirement was added.",
+      "evidence_paths": [
+        "evidence/CFE3-154/03-published-revision.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-154/01-preview-entry.jpg",
+    "evidence/CFE3-154/02-final-confirmation.jpg",
+    "evidence/CFE3-154/03-published-revision.jpg",
+    "evidence/CFE3-154/04-publication-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Physician acknowledges exact revision1, then preserve that acknowledgement during authorized correction.",
+  "possible_committed_action": null
+}

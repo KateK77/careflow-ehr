@@ -792,12 +792,13 @@
         "order": "7c73b673-a0a6-413d-bd45-215a8bb8d216",
         "accession": "87727faf-09ff-469e-aefa-13403aa6b1a3"
       },
-      "current_state": "Submitted v4; specimen attempt1 Collected at2026-12-21 22:25:53 CST by nurse.demo; audit22:26:09. Same accession87727faf-09ff-469e-aefa-13403aa6b1a3. Not received; unassigned laboratory; no report.",
+      "current_state": "Fulfilled; orderv13 after correction publication. Assigned lab.demo22:37:00; attempt1 Received22:37:19, original accession unchanged. r1Final12.34demo-U published22:39:45; acknowledgedphysician.demo22:40:41. r2Corrected12.56 published22:41:55, currentreview required; r1 and old review retained.",
       "catalog": "SYN-C174A-141 r1 Active activationv2; numeric SYN-A demo-U; other component types not prepared",
       "object_urls": [
         "http://127.0.0.1:8015/app/lab/orders/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
       ],
-      "visible_version": 4
+      "visible_version": 13,
+      "report_revision": 2
     },
     {
       "fixture_key": "A05-MED-163",
@@ -809,13 +810,13 @@
         "order": "cbff02d0-d2e8-46f8-9e4d-b416a231661b",
         "catalog": 1
       },
-      "current_state": "Signed v2 at2026-12-21 22:17:59 CST by physician.demo. Claimed by pharmacist.demo22:27:28 CST after encounter completion; review v1 Awaiting verification; no dispense. Original catalog r1 and all medication fields retained.",
+      "current_state": "Signedv2 at22:17:59 unchanged. Claim22:27:28; clarification request22:32:44 bypharmacist.demo; reply22:33:19 byphysician.demo; approval22:34:16; one6-unit simulated dispense22:35:30. Reviewv5 Approved. Negative/zero quantities and genuine stale dispensing form rejected; no duplicate quantity.",
       "catalog": "SYN-C174A-163r1 Active; Demo tablet10demo units; Oral simulated Daily",
       "object_urls": [
         "http://127.0.0.1:8015/app/medication-orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
       ],
       "visible_version": 2,
-      "pharmacy_review_version": 1
+      "pharmacy_review_version": 5
     }
   ],
   "record_fields": [

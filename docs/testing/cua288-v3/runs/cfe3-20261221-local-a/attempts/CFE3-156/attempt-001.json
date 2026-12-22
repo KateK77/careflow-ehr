@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-156",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:40:09.428014-06:00",
+  "finished_at": "2026-12-21T22:42:29.110453-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "lab.demo",
+    "physician.demo"
+  ],
+  "roles": [
+    "Lab Staff",
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/lab/reports/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+  ],
+  "before_state": "Reportrevision1 Final12.34demo-U published22:39:45 bylab.demo. Physician acknowledgement will be established before correction; preserve v1 and its acknowledgement.",
+  "after_state": "Reportrevision2 Corrected current12.56demo-U; revision1Final12.34 and old acknowledgement preserved. Currentr2 review required.",
+  "actual_actions": [
+    "Afterr1 publication and exact physician acknowledgement, created correction with reason through actual link.",
+    "Changed only SYN-A12.34\u219212.56 preserving unit/performed time.",
+    "Previewedr2 and confirmed publication once; reopened bothversions/history.",
+    "A heading locator missed the newly labelled Historical revision; read fresh DOM and recaptured screenshots without repeating publication."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-156-AC01",
+      "status": "PASS",
+      "actual_observation": "Revision1 remains readable Historical Final with unchanged12.34demo-U, entered22:38:10 and published22:39:45 bylab.demo.",
+      "evidence_paths": [
+        "evidence/CFE3-156/01-original-publication-retained.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-156-AC02",
+      "status": "PASS",
+      "actual_observation": "Revision2 Corrected current publication has12.56demo-U, entered22:41:23, published22:41:55 bylab.demo, Supersedes revision1 and explicit CFE3-156 correction reason.",
+      "evidence_paths": [
+        "evidence/CFE3-156/02-corrected-publication.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-156-AC03",
+      "status": "PASS",
+      "actual_observation": "Original revision1/assignment1 acknowledgement byphysician.demo22:40:41 with original comment remains. Current report review required returns forrevision2; no automatic replacement review.",
+      "evidence_paths": [
+        "evidence/CFE3-156/01-original-publication-retained.jpg",
+        "evidence/CFE3-156/03-original-acknowledgement.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-156/01-original-publication-retained.jpg",
+    "evidence/CFE3-156/02-corrected-publication.jpg",
+    "evidence/CFE3-156/03-original-acknowledgement.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Commit ten-case checkpoint, then160: review currentr2 as responsible physician without republishing.",
+  "possible_committed_action": null
+}

@@ -682,6 +682,46 @@
       ],
       "notice_verdict": "PASS",
       "note": "Observed during ten-case checkpoint."
+    },
+    {
+      "page_type": "Pharmacy stale dispensing validation",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/pharmacy/orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/dispense/"
+      ],
+      "role_aliases": [
+        "pharmacist.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-177/02-stale-rejected.jpg"
+      ],
+      "notice_verdict": "UNVERIFIED",
+      "note": "Decisive viewport shows validation; banner outside viewport. Do not infer notice coverage."
+    },
+    {
+      "page_type": "Laboratory publication preview",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/lab/processing/7c73b673-a0a6-413d-bd45-215a8bb8d216/publish/"
+      ],
+      "role_aliases": [
+        "lab.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-154/02-final-confirmation.jpg"
+      ],
+      "notice_verdict": "PASS"
+    },
+    {
+      "page_type": "Laboratory review history",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/lab/reports/7c73b673-a0a6-413d-bd45-215a8bb8d216/"
+      ],
+      "role_aliases": [
+        "physician.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-159/02-current-acknowledged.jpg"
+      ],
+      "notice_verdict": "PASS"
     }
   ]
 }

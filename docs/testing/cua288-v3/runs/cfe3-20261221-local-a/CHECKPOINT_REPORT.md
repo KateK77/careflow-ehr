@@ -1,20 +1,22 @@
-# CUA checkpoint — 94 closed
+# CUA checkpoint — 104 closed
 
-81 PASS, 6 FAIL, 7 BLOCKED, 2 IN_PROGRESS, 192 NOT_RUN = 288. Partial evaluation. 419 actual screenshots, including 37 newly archived images. Every 10 newly closed cases triggers a GitHub checkpoint; evidence is also saved per case.
+91 PASS, 6 FAIL, 7 BLOCKED, 2 IN_PROGRESS, 182 NOT_RUN = 288. Partial evaluation. 446 screenshots, including 27 new images in this ten-case checkpoint. Previous verified checkpoint: a7510464bf1d30f568e8dbe242fbd21069e06cc4.
 
-This checkpoint closes CFE3-103,104,105,106,107,108,146,165,166,171: 9 PASS and 1 BLOCKED. Original medication Draft v1 and SOAP Draft v3 were reconciled before any write. No prior effective write was replayed. Only frozen stale-form tests intentionally submitted obsolete forms.
+New cases CFE3-148,153,154,155,156,159,173,175,177,178 all PASS. Evidence is persisted per case and committed every 10 newly closed cases.
 
-- 165/166: unchecked medication signing confirmation was blocked; the original remained Draft v1. One confirmed signature produced Signed v2 at22:17:59 CST and the unclaimed pharmacy queue.
-- 103/104/105: one SOAP signature produced Signed v4 at22:19:22 CST. Genuine old edit and sign forms were denied; original text, signer, time and version remained unchanged.
-- 106 BLOCKED_EVIDENCE: unsigned encounter had no completion control. An actual unsigned completion submission/denial could not be exercised through CUA. Positive completion after signing passed; no fabricated request or invented clinical requirement.
-- 107/108: encounter1 completed once as v2 at22:23:18 CST. Appointment5 remains Arrived v2 with original FrontDesk booking/check-in history. SOAP and both v1 diagnoses remain unchanged; completed note editing and new diagnosis routes deny authoring.
-- 146: after completion, Nurse collected existing specimen attempt1 at22:25:53 CST, audited22:26:09. Original accession retained; order Submitted v4. No receipt/report yet.
-- 171: unclaimed queue/preview expose task minimums; full chart/SOAP URLs deny pharmacist access. One claim at22:27:28 CST created review v1 Awaiting verification. Reopened assigned detail/queue persisted. Exclusive two-pharmacist claiming (172) remains untested.
+- 173: pharmacist request22:32:44 and physician reply22:33:19 retained with actors and both review transitions. Signed medicationv2/time unchanged.
+- 178: -1 and0 rejected by visible required quantity min1; no max attribute. Read-only visible-control validity was saved alongside screenshots; no undocumented upper bound claimed.
+- 175/177: approval22:34:16, one6-unit simulated dispense22:35:30, reviewv5. Genuine obsolete dispensing form rejected; quantity/time/history unchanged. All actions local and explicitly simulated.
+- 148: lab.demo claimed22:37:00 and received existing accession22:37:19; assigned queue persisted; no publication implied by receipt.
+- 153/155: saved numeric12.34demo-U on unpublishedr1; obsolete99.99 form rejected. One winning save; no publication or acknowledgement until explicit later actions.
+- 154: same assignedlab.demo previewed and finalizedr1 at22:39:45; entry identity/time and publication identity/time retained; no independent verifier requirement invented.
+- 159: physician.demo acknowledged exactr1/assignment1 at22:40:41, separately from lab publication.
+- 156: correctionr2 published22:41:55 with12.56demo-U and reason. Historicalr1 remains12.34 with original times. Oldr1 acknowledgement remains; r2 now requires renewed review.
 
-Resume CFE3-173 after read-only reconciliation of existing medication Signed v2 / review v1. Preserve SOAP1 Signed v4, encounter1 Completed v2, lab specimen Collected. Do not sign, complete, collect or claim again. No uncertain application write.
+Resume CFE3-160 by reconciling existingr2 and then acknowledging that exact current revision. Do not recreate, republish, recollect or repeat dispensing. Medicationcbff02d0 remains Signedv2; pharmacyreviewv5 Approved with one6-unit event. SOAP1 remains Signedv4, encounter1 Completedv2, appointment5 Arrivedv2. No uncertain application write.
 
-The CFE3-009 screen inventory additionally records a raw 403 diagnosis-creation denial without the synthetic-data notice; 009 remains open pending its full inventory. A03/A05/A07 remain incomplete; A04 retains its earlier review-field failure. No blanket journey or full-suite PASS is claimed.
+The original frozen288 definitions are unchanged. Numeric result preparation does not establish all-type coverage for151/152. Two-pharmacist claim172, two-order decision174 and MAR250 remain untested. Existing six FAIL and seven BLOCKED records are preserved; none were relabeled. CFE3-008/009 remain IN_PROGRESS. All journeys remain subject to their remaining checks; no full-suite pass is claimed.
 
-Environment: cfe3-local-c17488af629b, source f7e171e0f25606b3635aae36fde1102493d68789, http://127.0.0.1:8015/, America/Chicago. Same accepted synthetic database; no reset, application code changes, SQL or application API execution.
+Same isolated instance cfe3-local-c17488af629b, source f7e171e0f25606b3635aae36fde1102493d68789, http://127.0.0.1:8015/, America/Chicago. CUA only for application actions. No code/database changes, application API or SQL. No credentials or database archived.
 
-Frozen package validated unchanged. Criterion evidence references were checked against the verified previous GitHub tree plus actual local images. Historical screenshots not materialized locally remain preserved in the base tree; no placeholders were generated. Private credentials, database and setup archives are excluded. This checkpoint follows verified archive 908cc990da64a613c9e508467fcc333fe610b2d2.
+New screenshot images were decoded and inspected. Every result criterion evidence path resolves against the verified previous GitHub tree or a real local artifact. Existing historical blobs are preserved through the base tree. Frozen package validation passed; full local result validation cannot read historical screenshots not materialized in the scratch workspace. No substitute evidence was generated.

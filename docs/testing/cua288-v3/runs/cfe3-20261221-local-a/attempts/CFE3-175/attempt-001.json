@@ -1,0 +1,65 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-175",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T22:33:54.640224-06:00",
+  "finished_at": "2026-12-21T22:36:25.241661-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/pharmacy/orders/cbff02d0-d2e8-46f8-9e4d-b416a231661b/"
+  ],
+  "before_state": "Existing medicationcbff02d0 Signedv2; pharmacy reviewv3 Awaiting verification after clarification. No dispense. Approval then dedicated real form validation/replay actions planned.",
+  "after_state": "Reviewv5 Approved; one6-unit simulated dispense22:35:30; signature and clarification retained.",
+  "actual_actions": [
+    "Approved assigned order through fictional confirmation once; no reason field offered.",
+    "Entered6 simulated units and confirmed one dispense.",
+    "Reopened persisted detail/history after separate stale-form rejection."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-175-AC01",
+      "status": "PASS",
+      "actual_observation": "Approval22:34:16 CST produced reviewv4; one simulated dispense22:35:30 CST by pharmacist.demo recorded6units and reviewv5. Reload and history persist actor/time/quantity.",
+      "evidence_paths": [
+        "evidence/CFE3-175/01-single-dispense.jpg",
+        "evidence/CFE3-175/02-persisted-quantity.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-175-AC02",
+      "status": "PASS",
+      "actual_observation": "Form and outcome explicitly say simulated dispensing/units and fictional medication confirmation. Original instructions state workflow-only, no real prescription or treatment.",
+      "evidence_paths": [
+        "evidence/CFE3-175/02-persisted-quantity.jpg",
+        "evidence/CFE3-177/02-stale-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-175-AC03",
+      "status": "PASS",
+      "actual_observation": "CUA workflow remained local and recorded a simulation only; no external pharmacy destination or prescription transmission action was displayed or performed. Backend transport internals remain outside CUA scope.",
+      "evidence_paths": [
+        "evidence/CFE3-175/01-single-dispense.jpg",
+        "evidence/CFE3-175/02-persisted-quantity.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-175/01-single-dispense.jpg",
+    "evidence/CFE3-175/02-persisted-quantity.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preserve dispensed order; nursing MAR handoff remains.",
+  "possible_committed_action": null
+}

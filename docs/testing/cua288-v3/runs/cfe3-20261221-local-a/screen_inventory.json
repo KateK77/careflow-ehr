@@ -811,6 +811,37 @@
       ],
       "notice_verdict": "PASS",
       "note": "Fictitious amounts and synthetic-data notice visible."
+    },
+    {
+      "page_type": "Mock claim adjudication and appeal history",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/billing/claims/1/",
+        "http://127.0.0.1:8015/app/billing/claims/2/"
+      ],
+      "role_aliases": [
+        "billing.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-202/01-full-approval-retained-history.jpg",
+        "evidence/CFE3-202/02-partial-approval-persisted.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Fictitious amounts and internal simulator notices visible."
+    },
+    {
+      "page_type": "Simulated payment ledger",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/billing/payments/1/",
+        "http://127.0.0.1:8015/app/billing/payments/2/"
+      ],
+      "role_aliases": [
+        "billing.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-210/04-ledger-preserved.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Synthetic money and no real payment details; integer cents and simulation confirmation."
     }
   ]
 }

@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-202",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:07:47.478415-06:00",
+  "finished_at": "2026-12-22T00:13:17.303761-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/claims/",
+    "http://127.0.0.1:8015/app/billing/claims/new/1/",
+    "http://127.0.0.1:8015/app/billing/claims/new/2/"
+  ],
+  "before_state": "BillingStaff mock claims worklist has no claims. Statement1 Releasedv4 patient1 total$1.00; statement2 now Finalizedv2 patient31 total$1.00 (00:07 CST UI fixture setup), no payments.",
+  "after_state": "Claim 1 Simulated approval v7, appeal 1 Denial overturned v3; claim 2 Simulated partial approval v4. No payments have been posted.",
+  "actual_actions": [
+    "Reviewed submitted appeal on claim 1 and recorded one denial-overturned full simulated approval for 100 cents.",
+    "Created fictional active policy SYN-C174A-202-P31 r1 for patient 31; used finalized statement 2 for claim 2.",
+    "Created, submitted, queued and adjudicated claim 2 once, with partial approval for 60 cents.",
+    "Reloaded claim 2 and reopened the claims worklist."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-202-AC01",
+      "status": "PASS",
+      "actual_observation": "Claim 1 is Simulated approval v7 and claim 2 is Simulated partial approval v4, with distinct outcomes also shown in the reopened worklist.",
+      "evidence_paths": [
+        "evidence/CFE3-202/03-distinct-claim-outcomes.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-202-AC02",
+      "status": "PASS",
+      "actual_observation": "Each claim totals $1.00. Full approval allocates $1.00 payer/$0.00 patient; partial approval allocates $0.60 payer/$0.40 patient. Reload retained the partial allocation.",
+      "evidence_paths": [
+        "evidence/CFE3-202/01-full-approval-retained-history.jpg",
+        "evidence/CFE3-202/02-partial-approval-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-202-AC03",
+      "status": "PASS",
+      "actual_observation": "Claim 1 retains original denial v4, appeal creation/submission, and the denial-overturned appeal v3 following the full simulated approval.",
+      "evidence_paths": [
+        "evidence/CFE3-202/01-full-approval-retained-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-202/01-full-approval-retained-history.jpg",
+    "evidence/CFE3-202/02-partial-approval-persisted.jpg",
+    "evidence/CFE3-202/03-distinct-claim-outcomes.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat either adjudication. Inspect the payment UI before testing ledger cases.",
+  "possible_committed_action": null
+}

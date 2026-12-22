@@ -1,0 +1,70 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-206",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:13:40.873228-06:00",
+  "finished_at": "2026-12-22T00:15:29.239402-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/"
+  ],
+  "before_state": "Statement 1 Released v4 total $1.00, payer balance $1.00, patient balance $0.00 after claim 1 full approval. No payment records. Integer-cent UI with explicit fictional reference format and simulation confirmation.",
+  "after_state": "Statement 1 remains unpaid at $1.00; no negative, zero, excess or fractional-cent entry exists.",
+  "actual_actions": [
+    "Attempted -1, 0 and 101 cents with distinct syntactically valid references and payer source.",
+    "Checked fractional-cent behavior with 0.5 and 1.5 cents.",
+    "Reopened original ledger without resubmitting any form."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-206-AC01",
+      "status": "PASS",
+      "actual_observation": "Negative -1 and zero cents blocked by native minimum-1 validation. 101 cents rejected by application because payer outstanding is 100 cents. No ledger post occurred.",
+      "evidence_paths": [
+        "evidence/CFE3-206/01-negative-rejected.jpg",
+        "evidence/CFE3-206/02-zero-rejected.jpg",
+        "evidence/CFE3-206/03-overbalance-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-206-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened ledger after all attempts still has no records and exactly $1.00 payer/combined balance.",
+      "evidence_paths": [
+        "evidence/CFE3-206/07-final-ledger-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-206-AC03",
+      "status": "PASS",
+      "actual_observation": "UI accepts integer cents (one-cent precision, $0.01). A 1.5-cent entry was rejected with nearest valid values 1 and 2; 0.5 cent also violated minimum 1. Native checks were not bypassed.",
+      "evidence_paths": [
+        "evidence/CFE3-206/04-subcent-minimum-rejected.jpg",
+        "evidence/CFE3-206/06-whole-cent-precision.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-206/01-negative-rejected.jpg",
+    "evidence/CFE3-206/02-zero-rejected.jpg",
+    "evidence/CFE3-206/03-overbalance-rejected.jpg",
+    "evidence/CFE3-206/04-subcent-minimum-rejected.jpg",
+    "evidence/CFE3-206/05-ledger-unchanged.jpg",
+    "evidence/CFE3-206/06-whole-cent-precision.jpg",
+    "evidence/CFE3-206/07-final-ledger-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Use statement 1 for exact 10/20/70-cent settlement with unique references.",
+  "possible_committed_action": null
+}

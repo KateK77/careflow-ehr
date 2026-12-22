@@ -1,0 +1,64 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-208",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:17:19.592603-06:00",
+  "finished_at": "2026-12-22T00:17:54.041723-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/"
+  ],
+  "before_state": "Statement 1 paid by three tagged payments: SYN-C174A-207-A $0.10, B $0.20, C $0.70; original posting and persistence evidence already captured in CFE3-207. Use the first valid tagged payment as existing immutable reversal fixture.",
+  "after_state": "Statement 1 now Partially paid, payer/combined outstanding $0.10. Four ledger rows: three original payments and reversal SYN-C174A-208-REV. No visible original-link/reason in reversal history.",
+  "actual_actions": [
+    "Used previously posted and independently reopened SYN-C174A-207-A as valid tagged payment fixture, avoiding an unnecessary duplicate payment.",
+    "Selected that original payment, entered a fresh reversal reference and explicit fictional correction reason, confirmed and submitted once.",
+    "Reloaded ledger and inspected all available columns and controls."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-208-AC01",
+      "status": "PASS",
+      "actual_observation": "Original SYN-C174A-207-A $0.10 payment remains alongside the appended reversal; all three original payment rows remain.",
+      "evidence_paths": [
+        "evidence/CFE3-208/01-reversal-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-208-AC02",
+      "status": "FAIL",
+      "actual_observation": "New SYN-C174A-208-REV $0.10 reversal persists with billing.demo and Dec22 00:17 timestamp, but the reopened ledger exposes no original-payment reference/link or reversal reason. The selection made in the form is not preserved as an observable relationship in history.",
+      "evidence_paths": [
+        "evidence/CFE3-208/01-reversal-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-208-AC03",
+      "status": "PASS",
+      "actual_observation": "Reversing the selected ten-cent payment changes payer/combined outstanding from $0.00 to exactly $0.10, patient remains $0.00.",
+      "evidence_paths": [
+        "evidence/CFE3-207/03-balance-zero.jpg",
+        "evidence/CFE3-208/01-reversal-persisted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-207/01-balance-090.jpg",
+    "evidence/CFE3-207/03-balance-zero.jpg",
+    "evidence/CFE3-208/01-reversal-persisted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Reversal history omits the original-payment relationship (and submitted reason), although its own reference/actor/time and correct amount persist.",
+  "blocker_code": null,
+  "safe_next_step": "Do not repeat this reversal. Use un-reversed payment fixtures for replay/collision checks.",
+  "possible_committed_action": null
+}

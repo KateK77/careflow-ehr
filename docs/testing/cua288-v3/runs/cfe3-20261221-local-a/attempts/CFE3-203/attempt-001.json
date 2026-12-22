@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-203",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:16:22.145827-06:00",
+  "finished_at": "2026-12-22T00:17:19.235750-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/encounters/1/",
+    "http://127.0.0.1:8015/app/billing/claims/2/"
+  ],
+  "before_state": "Statement 2 Finalized v2 total $1.00; claim 2 partial approval assigns $0.60 payer/$0.40 patient; no payments known. Will reopen and explicitly release for payment workflow if needed.",
+  "after_state": "Statement 2 Released v3, patient balance $0.30, payer $0.40, combined $0.70; two payments preserved.",
+  "actual_actions": [
+    "Reopened statement 2 Finalized v2, released it once to v3 at00:16.",
+    "Opened actual payments link and captured unpaid $1.00 baseline.",
+    "Posted a 10-cent patient payment and 20-cent payer payment, refreshing after each."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-203-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient payment SYN-C174A-203-PATIENT $0.10 and payer payment SYN-C174A-203-PAYER $0.20 persist once each with billing.demo and Dec22 00:16 timestamps.",
+      "evidence_paths": [
+        "evidence/CFE3-203/03-both-payments-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-203-AC02",
+      "status": "PASS",
+      "actual_observation": "Combined outstanding falls $1.00\u2192$0.90\u2192$0.70; patient responsibility $0.40\u2192$0.30 and payer $0.60\u2192$0.40, exactly reconciling both payments.",
+      "evidence_paths": [
+        "evidence/CFE3-203/01-released-unpaid-baseline.jpg",
+        "evidence/CFE3-203/02-patient-payment.jpg",
+        "evidence/CFE3-203/03-both-payments-persisted.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-203-AC03",
+      "status": "PASS",
+      "actual_observation": "Only local demo Simulated payments UI was used, with explicit fictitious-transactions banner and simulation checkbox. No bank/card/payer connection or external payment flow appeared. This is CUA-observable scope, not a network audit.",
+      "evidence_paths": [
+        "evidence/CFE3-203/01-released-unpaid-baseline.jpg",
+        "evidence/CFE3-203/02-patient-payment.jpg",
+        "evidence/CFE3-203/03-both-payments-persisted.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-203/01-released-unpaid-baseline.jpg",
+    "evidence/CFE3-203/02-patient-payment.jpg",
+    "evidence/CFE3-203/03-both-payments-persisted.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Use fresh references for subsequent cases, do not repost either payment.",
+  "possible_committed_action": null
+}

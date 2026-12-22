@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-210",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:18:37.751132-06:00",
+  "finished_at": "2026-12-22T00:19:21.256640-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/"
+  ],
+  "before_state": "Statement 1 payer/combined remaining $0.10 after one reversal; four prior ledger rows. Will open two same-session forms before any write, then post six cents in each with distinct fresh references.",
+  "after_state": "Statement 1 balance $0.04, five ledger rows including A once, B rejected with no entry. No stale tabs remain.",
+  "actual_actions": [
+    "Opened two actual browser tabs with the same billing session and ten-cent remaining balance.",
+    "Prepared distinct A/B references; committed six-cent A once.",
+    "Submitted held B once after A completed; observed business conflict.",
+    "Reloaded winning ledger and closed stale tab."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-210-AC01",
+      "status": "PASS",
+      "actual_observation": "Two same-session forms started at ten-cent balance. Six-cent A payment committed; stale six-cent B rejected with 'The balance changed. Reload the statement before proceeding.' No role switch or CSRF error.",
+      "evidence_paths": [
+        "evidence/CFE3-210/01-stale-form-baseline.jpg",
+        "evidence/CFE3-210/02-winning-payment.jpg",
+        "evidence/CFE3-210/03-stale-payment-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-210-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened ledger retains exactly four cents payer/combined outstanding and zero patient balance; no overpayment.",
+      "evidence_paths": [
+        "evidence/CFE3-210/04-ledger-preserved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-210-AC03",
+      "status": "PASS",
+      "actual_observation": "SYN-C174A-210-A is present once for six cents; SYN-C174A-210-B absent. Five total historical ledger rows remain.",
+      "evidence_paths": [
+        "evidence/CFE3-210/04-ledger-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-210/01-stale-form-baseline.jpg",
+    "evidence/CFE3-210/02-winning-payment.jpg",
+    "evidence/CFE3-210/03-stale-payment-rejected.jpg",
+    "evidence/CFE3-210/04-ledger-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Save the ten newly closed cases to GitHub before further tests.",
+  "possible_committed_action": null
+}

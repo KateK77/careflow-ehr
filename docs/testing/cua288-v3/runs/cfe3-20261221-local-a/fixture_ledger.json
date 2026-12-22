@@ -1024,8 +1024,8 @@
         "patient": 1,
         "policy": "SYN-C174A-193-01"
       },
-      "visible_version": 2,
-      "current_state": "r2 Synthetic payerB Group Inactive Dec22 2026-Jan31 2027; r1 payerA Individual Active Dec21-Dec31 retained. Invalid chronology r3 rejected, no saved successor.",
+      "visible_version": 3,
+      "current_state": "r3 Active Individual Synthetic CFE3-200 mock payer Dec21 2026-Jan31 2027 created for claim1. Historical r1/r2 retained; earlier invalid chronology attempt did not create a revision.",
       "object_urls": [
         "http://127.0.0.1:8015/app/billing/coverage/"
       ],
@@ -1072,7 +1072,7 @@
         ]
       },
       "visible_version": 4,
-      "current_state": "Releasedv4 Dec22 00:03 CST billing.demo after Finalizedv3 00:01. A r1qty2x20c=40c,B r1qty2x30c=60c,total/balance$1.00. No payments. Patient1 sees exact original snapshots after release.",
+      "current_state": "Releasedv4, total$1.00; full-approval allocation payer1.00/patient0.00. Payments207-A0.10,B0.20,C0.70 settled exactly0.00, then208-REV reversedA0.10, then210-A paid0.06. Current payer/combined0.04, patient0.00. Five ledger rows. Stale210-B and foreign205-GLOBAL rejected. Original snapshot unchanged.",
       "object_urls": [
         "http://127.0.0.1:8015/app/billing/encounters/2/",
         "http://127.0.0.1:8015/portal/billing/statements/1/",
@@ -1090,10 +1090,37 @@
         "statement": 2,
         "charge": 3
       },
-      "visible_version": 1,
-      "current_state": "Separate Draftv1 Dec22 00:02 CST billing.demo. A r2 revised description qty2x50c=$1.00. Not finalized/released.",
+      "visible_version": 3,
+      "current_state": "Finalizedv2 Dec22 00:07, Releasedv3 00:16. Total1.00, claim2 allocatespayer0.60/patient0.40. Payments203-PATIENT0.10,203-PAYER0.20,205-GLOBAL0.05. Current combined0.65, patient0.30,payer0.35. Three ledger rows.",
       "object_urls": [
-        "http://127.0.0.1:8015/app/billing/encounters/1/"
+        "http://127.0.0.1:8015/app/billing/encounters/1/",
+        "http://127.0.0.1:8015/app/billing/payments/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-CLAIMS-200-202",
+      "owning_case": "CFE3-200/CFE3-201/CFE3-202",
+      "visible_ids": {
+        "claim1": 1,
+        "claim2": 2,
+        "appeal1": 1,
+        "patient31_policy": "SYN-C174A-202-P31"
+      },
+      "current_state": "Claim1 statement1 coverageSYN-C174A-193-01r3: submittedv2,pendingv3,deniedv4,appeal draft/submission preserved,fullapprovalv7 at00:10. Appeal1Denialoverturnedv3. Claim2statement2coverageSYN-C174A-202-P31r1:submittedv2,pendingv3,partialapprovalv4 at00:10. Allocations1.00/0.00 vs0.60/0.40. Missing denial reason rejected without event.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/claims/1/",
+        "http://127.0.0.1:8015/app/billing/claims/2/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "BILL-LEDGER-203-210",
+      "owning_case": "CFE3-203/CFE3-204/CFE3-205/CFE3-206/CFE3-207/CFE3-208/CFE3-210",
+      "current_state": "Statement1payments SYN-C174A-207-A10c/B20c/C70c, reversalSYN-C174A-208-REV10c ofA, paymentSYN-C174A-210-A6c. Statement2payments SYN-C174A-203-PATIENT10c/PAYER20c, SYN-C174A-205-GLOBAL5c. Every listed reference already committed once. 208FAIL: no visible original-payment link/reason in history. Do not reuse references except explicit frozen collision tests.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/billing/payments/1/",
+        "http://127.0.0.1:8015/app/billing/payments/2/"
       ],
       "setup_method": "CUA"
     }

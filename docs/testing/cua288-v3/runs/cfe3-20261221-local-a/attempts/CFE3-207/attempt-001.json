@@ -1,0 +1,58 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-207",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:15:29.587311-06:00",
+  "finished_at": "2026-12-22T00:16:21.712138-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/"
+  ],
+  "before_state": "Statement 1 total/payer outstanding $1.00, patient $0.00; no payment records after invalid input checks.",
+  "after_state": "Statement 1 Released v4, Paid, combined/payer/patient $0.00, three immutable payment rows recorded by billing.demo Dec22 00:15/00:16 CST.",
+  "actual_actions": [
+    "Posted 10, 20 and 70 cent simulated payer payments once each with fresh A/B/C references.",
+    "Reloaded after each successful write and reopened statement 1."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-207-AC01",
+      "status": "PASS",
+      "actual_observation": "From $1.00 unpaid, three distinct payer payments of 10, 20 and 70 cents produced exactly $0.90, $0.70 and $0.00 after each reload. References SYN-C174A-207-A/B/C each appear once.",
+      "evidence_paths": [
+        "evidence/CFE3-207/01-balance-090.jpg",
+        "evidence/CFE3-207/02-balance-070.jpg",
+        "evidence/CFE3-207/03-balance-zero.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-207-AC02",
+      "status": "PASS",
+      "actual_observation": "Final ledger and reopened statement show $0.00 and Paid; no residual amount or Balance due label.",
+      "evidence_paths": [
+        "evidence/CFE3-207/03-balance-zero.jpg",
+        "evidence/CFE3-207/04-statement-paid.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-207/01-balance-090.jpg",
+    "evidence/CFE3-207/02-balance-070.jpg",
+    "evidence/CFE3-207/03-balance-zero.jpg",
+    "evidence/CFE3-207/04-statement-paid.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not repost these payments. Statement 2 remains available for other payment fixtures.",
+  "possible_committed_action": null
+}

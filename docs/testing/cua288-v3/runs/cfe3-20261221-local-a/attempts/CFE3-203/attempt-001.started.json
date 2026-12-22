@@ -1,0 +1,31 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-203",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T00:16:22.145827-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "billing.demo"
+  ],
+  "roles": [
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/encounters/1/",
+    "http://127.0.0.1:8015/app/billing/claims/2/"
+  ],
+  "before_state": "Statement 2 Finalized v2 total $1.00; claim 2 partial approval assigns $0.60 payer/$0.40 patient; no payments known. Will reopen and explicitly release for payment workflow if needed.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

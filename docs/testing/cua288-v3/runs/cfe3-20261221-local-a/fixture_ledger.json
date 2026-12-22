@@ -1518,6 +1518,78 @@
         "http://127.0.0.1:8015/app/appointments/12/"
       ],
       "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "NURSING-CORRECTION-130",
+      "owning_case": "CFE3-130",
+      "visible_ids": {
+        "patient": 10,
+        "appointment": 11,
+        "vital": 4
+      },
+      "current_state": "Appointment11 Arrivedv2 unchanged. Vital4 v2 observed Dec22 03:14 CST, created03:14:10 HR72/pain2 Measured, corrected03:14:39 HR74 with explicit synthetic transcription reason in source detail. Original values retained in audit. CFE3-129 unsaved HR75 abandoned; no eligibility transition, original v2 preserved.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/10/nursing/appointments/11/vitals/4/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "SEPARATE-NURSING-SOURCES-131",
+      "owning_case": "CFE3-131",
+      "visible_ids": {
+        "patient": 1,
+        "appointment_A": 9,
+        "assessment": 3,
+        "appointment_B": 13,
+        "vital": 5
+      },
+      "current_state": "Assessment3 v1 appointment9 observed03:18, created03:20:44 Dec22 CST; Ready, pain1, fictional complaint. Appointment13 created03:21:46 for Dec22 15:00\u201315:30, arrived03:21:55 v2; no encounter. Vital5 v1 appointment13 observed03:21, created03:22:13, Patient reported HR76/pain2. Physician summary labels both distinct sources. Initial assessment setup03:20 was rejected as future; reload may replay rejected POST but zero record verified. CFE3-128 attempt002 subsequently verified explicit future rule; only valid131 assessment saved once.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/9/assessment/3/",
+        "http://127.0.0.1:8015/app/appointments/13/",
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/13/vitals/5/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MAR-EXCEPTIONS-136",
+      "owning_case": "CFE3-136",
+      "visible_ids": {
+        "patient": 1,
+        "encounter": 5,
+        "omission_order": "b7dbef7b-6410-4b1b-945b-837b2f419b8c",
+        "refusal_order": "1640b260-41ba-4d34-8a24-799a8082b2cf",
+        "mar_tasks": [
+          5,
+          6
+        ]
+      },
+      "current_state": "Both dedicated orders Signedv2, Approved pharmacy reviewv3 and dispensed2 simulatedunits once. Omission order created03:23:34/signed03:23:55/claimed03:27:35/approved03:27:47/dispensed03:28:00. Refusal created03:24:01/signed03:24:14/claimed03:28:04/approved03:28:15/dispensed03:28:17. MAR5 Omitted/Not given v1 event03:28:53, recorded03:29:05; MAR6 Refused v1 event03:29:19, recorded03:29:22, both nurse.demo and explicit synthetic reasons. No quantity represented as administered. Times Dec22 CST. Prior MAR2/4 unchanged.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/medication-orders/b7dbef7b-6410-4b1b-945b-837b2f419b8c/",
+        "http://127.0.0.1:8015/app/medication-orders/1640b260-41ba-4d34-8a24-799a8082b2cf/",
+        "http://127.0.0.1:8015/app/mar/tasks/5/",
+        "http://127.0.0.1:8015/app/mar/tasks/6/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "LAB-REPEAT-REPLAY-143-145",
+      "owning_case": "CFE3-143/CFE3-145",
+      "visible_ids": {
+        "patient": 2,
+        "encounter": 6,
+        "first_order": "991ec06f-e8a7-461c-a1a1-28085dacf571",
+        "repeat_order": "4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8",
+        "first_specimen": "2877c97b-cc0c-40da-a4f2-02d5071f1130",
+        "repeat_specimen": "ed23aef8-0f01-4632-abd7-d6d27ca051bb"
+      },
+      "current_state": "Both Submittedv2, SYN-C174A-141r1, one Pending specimenattempt1 each; no collection/reports. First draft03:24:49, submitted03:25:28; real second stale-review rejected with no duplicate. Repeat draft03:26:21, unconfirmed review rejected and stayedDraftv1/no specimen; explicitly confirmed with reason and submitted03:26:50. Dec22 CST. SOAP6 Draftv1 preserved; no note actions.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+        "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+      ],
+      "setup_method": "CUA"
     }
   ],
   "record_fields": [

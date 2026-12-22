@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-130",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:09:10.510926-06:00",
+  "finished_at": "2026-12-22T03:15:23.609617-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/",
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/"
+  ],
+  "before_state": "Reconcile nursing fixtures first. Patient31 appointment5 assessment1v1 and vital panels1/2/3v1; Patient1 appointment1 assessment2v2. Patient1 appointments7/9 Arrived and encounter5 In progress; Patient2 appointments8/10 Arrived, encounter6 In progress. Patient10/11 appointments11/12 Arrivedv2 no encounters. Existing SOAP and MAR immutable unless dedicated case requires change.",
+  "after_state": "Patient10 appointment11 remainsArrivedv2. Vital4v2 HR74 pain2 Measured observed2026-12-22 03:14 CST, recorded03:14:10 corrected03:14:39. No encounter association, one observation only.",
+  "actual_actions": [
+    "Saved one new vital panel on Patient10 appointment11.",
+    "Reloaded savedv1 and opened supported Correct documentation.",
+    "Changed HR72\u219274 and recorded reason in source detail, submitted once.",
+    "Reloadedv2, expanded audit, inspectedflowsheet and reopened sameobject."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-130-AC01",
+      "status": "PASS",
+      "actual_observation": "Vital observation4 appointment11 Patient10 createdv1 HR72/pain2, then one supported correction to HR74v2. Explicit synthetic transcription reason entered in source detail because no separate reason input offered. Refreshed/reopened current detail and flowsheet show HR74.",
+      "evidence_paths": [
+        "evidence/CFE3-130/02-corrected-v2.jpg",
+        "evidence/CFE3-130/04-flowsheet-provenance.jpg",
+        "evidence/CFE3-130/05-reopened-current-values.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-130-AC02",
+      "status": "PASS",
+      "actual_observation": "Expanded correction audit shows Version1\u21922, HR72\u219274, original source detail and corrected reason; recorded03:14:10 and corrected03:14:39 CST Dec22 by SyntheticNurse. Observationtime03:14 unchanged; audit serializes same instant with UTC/localoffset.",
+      "evidence_paths": [
+        "evidence/CFE3-130/01-original-v1.jpg",
+        "evidence/CFE3-130/03-original-values-audit.jpg",
+        "evidence/CFE3-130/05-reopened-current-values.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-130/01-original-v1.jpg",
+    "evidence/CFE3-130/02-corrected-v2.jpg",
+    "evidence/CFE3-130/03-original-values-audit.jpg",
+    "evidence/CFE3-130/04-flowsheet-provenance.jpg",
+    "evidence/CFE3-130/05-reopened-current-values.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Use this saved panel as immutable baseline for CFE3-129 appointment eligibility test.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,68 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-143",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:24:34.267050-06:00",
+  "finished_at": "2026-12-22T03:27:10.558944-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/encounters/6/"
+  ],
+  "before_state": "Patient2 encounter6Inprogressv1,SOAP6Draftv1 unchanged. Previously no laboratoryorders; verify UI before newpanel. Use dedicated tagged repeatordercontexts and existing fictional141r1catalog. No repeat of historical orders.",
+  "after_state": "Patient2enc6 has2Submittedv2orders:991ec06f submitted03:25:28/specimen2877c97b;4e435ed0 submitted03:26:50/specimened23aef8. BothPendingattempt1;no collectionorresults. SOAP6Draftv1untouched.",
+  "actual_actions": [
+    "Submittedfirstdedicatedpanel991ec06f in shared145fixture.",
+    "Createddistinctsecondtaggeddraft4e435ed0 samepanel/encounter.",
+    "Reviewedwithoutrepeatconfirmationonce;rejectedandoriginaldraftinspected.",
+    "Freshreviewwithrepeatcheckboxandsyntheticreason;confirmedonce.",
+    "Refreshedsecondorderandreopenedtworowlist."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-143-AC01",
+      "status": "PASS",
+      "actual_observation": "After first order991ec06f submitted, second same-panel draft4e435ed0 warned that noncancelled sameencounter/panel exists. Review without repeatcheckbox/reason rejected: Confirm intentional repeat testing and enter a reason for this existing panel order.",
+      "evidence_paths": [
+        "evidence/CFE3-143/01-unconfirmed-repeat-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-143-AC02",
+      "status": "PASS",
+      "actual_observation": "Unconfirmed repeat remainedDraftv1, Not submitted, no specimen prepared. Existing firstSubmittedv2order unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-143/02-draft-no-specimen.jpg",
+        "evidence/CFE3-145/05-one-order-after-replay.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-143-AC03",
+      "status": "PASS",
+      "actual_observation": "Explicit repeatcheckbox/reason plus finalconfirmation produced distinctorder4e435ed0Submittedv2 at03:26:50, specimenattempt1ed23aef8-0f01-4632-abd7-d6d27ca051bb, retainedreason. Reopenedlist exactlytwoorders; original991ec06f/specimen2877c97b preserved.",
+      "evidence_paths": [
+        "evidence/CFE3-143/03-confirmed-repeat-specimen.jpg",
+        "evidence/CFE3-143/04-two-distinct-orders.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-143/01-unconfirmed-repeat-rejected.jpg",
+    "evidence/CFE3-143/02-draft-no-specimen.jpg",
+    "evidence/CFE3-143/03-confirmed-repeat-specimen.jpg",
+    "evidence/CFE3-143/04-two-distinct-orders.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Preservetheseordersforremaininglabcases; do not repeatsubmission.",
+  "possible_committed_action": null
+}

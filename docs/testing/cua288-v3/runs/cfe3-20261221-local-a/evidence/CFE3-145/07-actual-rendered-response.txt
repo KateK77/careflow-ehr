@@ -1,0 +1,230 @@
+Actual rendered UI text from the CUA tool; not source/API data. Screenshot03 captures the page context but its viewport cuts off the exact error; this original text preserves it. No submission repeated for recapture.
+
+Order submitted with one pending specimen. Continue in the laboratory workspace.
+SYNTHETIC PATIENT CHART
+Demo02 Synthetic
+DEMO-0002
+54 years · Male
+DOB 1972-03-03
+Encounter #6
+In progress
+Worklist
+Chart overview
+Demographics
+Appointments
+Encounters
+Clinical notes
+Medical history
+Problems
+Allergies
+Medications
+Medication orders
+Patient MAR
+Nursing flowsheet
+Laboratory orders
+Encounter diagnoses
+Laboratory order
+Laboratory processing
+Patient laboratory orders
+
+Order 991ec06f-e8a7-461c-a1a1-28085dacf571 · v2
+
+Panel
+CFE3-141 fictional workflow panel · SYN-C174A-141 r1
+Order status
+Submitted
+Encounter
+#6 · In progress
+Ordering Physician
+Synthetic Physician
+Priority
+Routine (demo)
+Synthetic reason
+CFE3-143 first intentional panel; CFE3-145 genuine stale-review fixture.
+Created
+2026-12-22 03:24:49 CST
+Submitted
+2026-12-22 03:25:28 CST
+
+Submission identity snapshot: Demo02 Synthetic · DEMO-0002 · DOB 1972-03-03. The patient banner shows current demographics.
+
+Cancel order
+Encounter laboratory orders
+Specimen status
+
+Attempt 1 · Pending · Mock serum
+Accession 2877c97b-cc0c-40da-a4f2-02d5071f1130
+Prepared 2026-12-22 03:25:28 CST by Synthetic Physician; no collection is implied.
+
+Open Laboratory processing for specimen and report status.
+
+Laboratory order audit history
+Laboratory order submitted
+
+Synthetic Physician · 2026-12-22 03:25:28 CST
+Changed: Identity snapshot, Status, Current review assignment, Version, Updated at, Submitted at, Pending specimen
+
+Laboratory draft created
+
+Synthetic Physician · 2026-12-22 03:24:49 CST
+Changed: Record number, Public id, Creation key, Patient, Encounter, Ordering physician, Catalog, Catalog snapshot, Identity snapshot, Reason, Priority, Status, Version, Repeat reason, Cancellation reason, Created at, Updated at
+
+Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview
+
+SYNTHETIC PATIENT CHART
+Demo02 Synthetic
+DEMO-0002
+54 years · Male
+DOB 1972-03-03
+Encounter #6
+In progress
+Worklist
+Chart overview
+Demographics
+Appointments
+Encounters
+Clinical notes
+Medical history
+Problems
+Allergies
+Medications
+Medication orders
+Patient MAR
+Nursing flowsheet
+Laboratory orders
+Encounter diagnoses
+Review laboratory order
+
+Demo02 Synthetic · DEMO-0002
+Encounter #6 · In progress
+CFE3-141 fictional workflow panel · SYN-C174A-141 r1
+Specimen: Mock serum · Routine (demo)
+
+Reason: CFE3-143 first intentional panel; CFE3-145 genuine stale-review fixture.
+
+Please review the following:
+This laboratory record changed. Reload before retrying.
+I confirm this action uses synthetic information only.
+This is intentional repeat testing for the same encounter and panel.
+Repeat-test reason:
+Review order Return to order
+Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview
+
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "CF CareFlow EHR":
+    - /url: /app/dashboard/
+    - generic: CF
+    - text: CareFlow
+    - strong: EHR
+  - generic: 3.0 Preview
+  - generic: DEMO — NOT FOR CLINICAL USE
+  - strong: Synthetic Physician
+  - generic: Physician
+  - button "Sign out"
+- complementary:
+  - generic: YOUR WORKSPACE
+  - navigation "Main navigation":
+    - generic: PATIENT ACCESS
+    - link "Dashboard":
+      - /url: /app/dashboard/
+    - link "Patients":
+      - /url: /app/patients/
+    - link "Schedule":
+      - /url: /app/schedule/
+    - link "Patient check-in":
+      - /url: /app/check-in/
+    - generic: CLINICAL CARE
+    - link "Physician workspace":
+      - /url: /app/physician/
+    - link "Laboratory catalog":
+      - /url: /app/lab/catalog/
+    - link "Medication Catalog":
+      - /url: /app/medications/catalog/
+    - generic: DIAGNOSTICS & PHARMACY
+    - link "Laboratory workspace":
+      - /url: /app/lab/workspace/
+    - link "Laboratory review":
+      - /url: /app/lab/results/
+    - generic: HOSPITAL OPERATIONS
+    - link "Inpatient Workspace":
+      - /url: /app/inpatient/
+    - link "ED Tracking Board":
+      - /url: /app/ed/
+    - generic: PATIENT COMMUNICATION
+    - link "Patient result releases":
+      - /url: /app/portal/releases/
+    - link "Patient messages":
+      - /url: /app/portal/messages/
+  - strong: Local demonstration
+  - text: Synthetic data. Real workflows.
+  - text: CareFlow EHR 3.0 preview
+- main:
+  - generic: SYNTHETIC PATIENT CHART
+  - heading "Demo02 Synthetic" [level=1]
+  - strong: DEMO-0002
+  - text: 54 years · Male
+  - text: DOB 1972-03-03
+  - text: "Encounter #6"
+  - generic: In progress
+  - navigation "Chart navigation":
+    - link "Worklist":
+      - /url: /app/physician/
+    - link "Chart overview":
+      - /url: /app/patients/2/chart/
+    - link "Demographics":
+      - /url: /app/patients/2/
+    - link "Appointments":
+      - /url: /app/patients/2/chart/#appointments
+    - link "Encounters":
+      - /url: /app/patients/2/chart/#encounters
+    - link "Clinical notes":
+      - /url: /app/patients/2/chart/#notes
+    - link "Medical history":
+      - /url: /app/patients/2/history/medical/
+    - link "Problems":
+      - /url: /app/patients/2/history/problems/
+    - link "Allergies":
+      - /url: /app/patients/2/history/allergies/
+    - link "Medications":
+      - /url: /app/patients/2/history/medications/
+    - link "Medication orders":
+      - /url: /app/patients/2/medication-orders/
+    - link "Patient MAR":
+      - /url: /app/patients/2/mar/
+    - link "Nursing flowsheet":
+      - /url: /app/patients/2/nursing/flowsheet/
+    - link "Laboratory orders":
+      - /url: /app/patients/2/lab-orders/
+    - link "Encounter diagnoses":
+      - /url: /app/patients/2/encounters/6/diagnoses/
+  - heading "Encounter laboratory orders" [level=1]
+  - link "Create lab order":
+    - /url: /app/patients/2/encounters/6/lab-orders/new/
+  - paragraph: Only orders within your role and ownership scope are shown. Open an order’s laboratory processing workflow or published report for current specimen, publication and review information.
+  - table:
+    - rowgroup:
+      - row "Panel / encounter Order / specimen preparation Ordering Physician / time Action":
+        - columnheader "Panel / encounter"
+        - columnheader "Order / specimen preparation"
+        - columnheader "Ordering Physician / time"
+        - columnheader "Action"
+    - rowgroup:
+      - 'row "CFE3-141 fictional workflow panel SYN-C174A-141 r1 Encounter #6 · In progress Submitted Specimen attempt prepared No published report Synthetic Physician 2026-12-22 03:24 CST View order"':
+        - 'cell "CFE3-141 fictional workflow panel SYN-C174A-141 r1 Encounter #6 · In progress"':
+          - text: CFE3-141 fictional workflow panel
+          - text: SYN-C174A-141 r1
+          - text: "Encounter #6 · In progress"
+        - cell "Submitted Specimen attempt prepared No published report":
+          - text: Submitted
+          - text: Specimen attempt prepared
+          - text: No published report
+        - cell "Synthetic Physician 2026-12-22 03:24 CST":
+          - text: Synthetic Physician
+          - text: 2026-12-22 03:24 CST
+        - cell "View order":
+          - link "View order":
+            - /url: /app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/
+  - navigation "Laboratory order pages": Page 1 of 1
+  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview

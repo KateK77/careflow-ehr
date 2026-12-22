@@ -1,0 +1,78 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-140",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:09:10.511487-06:00",
+  "finished_at": "2026-12-22T03:19:11.234473-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo",
+    "physician.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Nurse",
+    "Physician",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/31/nursing/appointments/5/",
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/1/assessment/2/"
+  ],
+  "before_state": "Reconcile nursing fixtures first. Patient31 appointment5 assessment1v1 and vital panels1/2/3v1; Patient1 appointment1 assessment2v2. Patient1 appointments7/9 Arrived and encounter5 In progress; Patient2 appointments8/10 Arrived, encounter6 In progress. Patient10/11 appointments11/12 Arrivedv2 no encounters. Existing SOAP and MAR immutable unless dedicated case requires change.",
+  "after_state": "All inspected records unchanged; no CFE3-140 write. Patient1MAR4v2, assessment2v2; Patient10vital4v2.",
+  "actual_actions": [
+    "Inspected MAR4 detail and correction controls without writing.",
+    "Opened Patient1appointment9 nursing form and inspected all encounter options; selected own encounter5 for screenshot only.",
+    "Returned without saving; reopened Patient10vital4 and Patient1assessment2."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-140-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient1 appointment9 nursing form Encounter selector offers only blank and own encounter5; no foreign Patient2enc6/Patient10appt11. MAR4 correction fixes Patient1/enc5/order752b5506; no patient/order/appointment selector. Patient10 existing nursing correction fixes blank encounter. No foreign association offered.",
+      "evidence_paths": [
+        "evidence/CFE3-140/01-mar-patient-order-context.jpg",
+        "evidence/CFE3-140/02-fixed-mar-form-context.jpg",
+        "evidence/CFE3-140/04-nursing-encounter-selector.jpg",
+        "evidence/CFE3-140/05-only-own-encounter-selected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-140-AC02",
+      "status": "PASS",
+      "actual_observation": "Read-only check preserves MAR4Administeredv2 event01:36:04/correction01:36:31, Patient1assessment2v2 lasteditDec21 22:58:06, Patient10vital4v2 HR74pain2 lastedit03:14:39. Returned without any form submission.",
+      "evidence_paths": [
+        "evidence/CFE3-140/03-original-mar-v2.jpg",
+        "evidence/CFE3-140/06-patient-b-vital-unchanged.jpg",
+        "evidence/CFE3-140/07-patient-a-assessment-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-140-AC03",
+      "status": "PASS",
+      "actual_observation": "Only rendered UI controls and known object links used. No forged option, cross-patient route, network request or hidden-state manipulation.",
+      "evidence_paths": [
+        "evidence/CFE3-140/02-fixed-mar-form-context.jpg",
+        "evidence/CFE3-140/05-only-own-encounter-selected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-140/01-mar-patient-order-context.jpg",
+    "evidence/CFE3-140/02-fixed-mar-form-context.jpg",
+    "evidence/CFE3-140/03-original-mar-v2.jpg",
+    "evidence/CFE3-140/04-nursing-encounter-selector.jpg",
+    "evidence/CFE3-140/05-only-own-encounter-selected.jpg",
+    "evidence/CFE3-140/06-patient-b-vital-unchanged.jpg",
+    "evidence/CFE3-140/07-patient-a-assessment-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue dedicated CFE3-131/136 preparations, preserving all originals.",
+  "possible_committed_action": null
+}

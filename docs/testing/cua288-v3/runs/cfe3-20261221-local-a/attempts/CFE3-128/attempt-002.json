@@ -1,0 +1,66 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-128",
+  "attempt_id": "attempt-002",
+  "started_at": "2026-12-22T03:20:12.493854-06:00",
+  "finished_at": "2026-12-22T03:21:12.815495-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "nurse.demo"
+  ],
+  "roles": [
+    "Nurse"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/nursing/appointments/9/"
+  ],
+  "before_state": "Targeted retest justified by new UI evidence during CFE3-131 setup: attempted03:20 while app still earlier was rejected with Observation time cannot be in the future. A subsequent browser reload of rejected form may replay the rejected POST; zero saved assessment and zero vitals confirmed. No successful write repeated. Original blocked attempt preserved. Use newly explicit rule in a fresh assessment form; future Dec23 then inspect no record.",
+  "after_state": "No assessment/vitals created by128. Subsequent separately documented131 valid assessment3v1 created03:20:44 with intended observation03:18; not a fabricated replacement.",
+  "actual_actions": [
+    "Opened fresh assessment after explicit future-time rule observed.",
+    "Entered Dec23 03:00 and fictional complaint; submitted once.",
+    "Inspected retained invalid time, returned without saving, reopened flowsheet and nursing record."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-128-AC01",
+      "status": "PASS",
+      "actual_observation": "Fresh assessment with Dec23 03:00 rejected against newly explicit UI rule Observation time cannot be in the future. One targeted submit; no reload of this rejected POST.",
+      "evidence_paths": [
+        "evidence/CFE3-128/05-attempt002-future-rejected.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-128-AC02",
+      "status": "PASS",
+      "actual_observation": "Rejected form preserves Dec23 03:00 rather than substituting now. Reopened appointment9 flowsheet empty and rooming record still absent before separate valid CFE3-131 setup.",
+      "evidence_paths": [
+        "evidence/CFE3-128/05-attempt002-future-rejected.jpg",
+        "evidence/CFE3-128/06-attempt002-empty-flowsheet.jpg",
+        "evidence/CFE3-128/07-attempt002-no-replacement-assessment.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-128-AC03",
+      "status": "PASS",
+      "actual_observation": "Original no-bound gap preserved in attempt001. New displayed error during independent131setup established the rule and justified this targeted attempt002; no guessed chronology rule used in this attempt.",
+      "evidence_paths": [
+        "evidence/CFE3-128/03-newly-observed-future-bound.jpg",
+        "evidence/CFE3-128/05-attempt002-future-rejected.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-128/05-attempt002-future-rejected.jpg",
+    "evidence/CFE3-128/06-attempt002-empty-flowsheet.jpg",
+    "evidence/CFE3-128/07-attempt002-no-replacement-assessment.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Do not rerun future rejection; retain both attempts.",
+  "possible_committed_action": null
+}

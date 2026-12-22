@@ -1029,6 +1029,34 @@
       ],
       "notice_verdict": "PASS",
       "note": "Routine application pages retain synthetic-data notice. Physician charts without treatment context return Django DEBUG 404; Nurse could read patient10 but not edit before assigned appointment. Separate context established through normal FrontDesk UI. Full inventory remains open."
+    },
+    {
+      "page_type": "Nursing validation, correction, independent sources; MAR omissions/refusals; laboratory repeat and stale review",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/10/nursing/appointments/11/vitals/4/",
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/9/assessment/3/",
+        "http://127.0.0.1:8015/app/appointments/13/",
+        "http://127.0.0.1:8015/app/patients/1/nursing/appointments/13/vitals/5/",
+        "http://127.0.0.1:8015/app/medication-orders/b7dbef7b-6410-4b1b-945b-837b2f419b8c/",
+        "http://127.0.0.1:8015/app/medication-orders/1640b260-41ba-4d34-8a24-799a8082b2cf/",
+        "http://127.0.0.1:8015/app/mar/tasks/5/",
+        "http://127.0.0.1:8015/app/mar/tasks/6/",
+        "http://127.0.0.1:8015/app/lab/orders/991ec06f-e8a7-461c-a1a1-28085dacf571/",
+        "http://127.0.0.1:8015/app/lab/orders/4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8/"
+      ],
+      "role_aliases": [
+        "physician.demo",
+        "nurse.demo",
+        "frontdesk.demo",
+        "pharmacist.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-131/06-physician-separate-sources.jpg",
+        "evidence/CFE3-136/07-distinct-outcomes-reopened.jpg",
+        "evidence/CFE3-143/01-unconfirmed-repeat-rejected.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Ordinary pages retain demo notices. Nurse access to actual unsigned medication draft returns Django DEBUG404; existing error-page inventory limitation retained. Lab submission confirmation has stale copy Collection and results are not implemented although later modules exist. Screenshot145/03 clips exact stale error; original rendered text preserved in145/07."
     }
   ]
 }

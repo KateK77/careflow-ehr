@@ -1,0 +1,67 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-145",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T03:24:34.270971-06:00",
+  "finished_at": "2026-12-22T03:26:08.658580-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/encounters/6/"
+  ],
+  "before_state": "Use first dedicated143paneldraft with two genuine submit review tabs in same authorized Physician session. Exactlyone successful submit and one intentional stale replay; no historical command reissued.",
+  "after_state": "Patient2enc6 hasoneSubmittedv2order991ec06f-e8a7-461c-a1a1-28085dacf571 created03:24:49 submitted03:25:28. Pending specimen2877c97b-cc0c-40da-a4f2-02d5071f1130attempt1. No collection/results.",
+  "actual_actions": [
+    "Createdone143/145dedicateddraftandrefreshed.",
+    "Openedtwoactualreviewpagesandadvancedbothtofinalconfirmationbeforewrite.",
+    "Confirmedfirstonce; submittedstale secondonce as frozen145requires.",
+    "InspectedreadableUIrejection;reopenedwinningorder/list/audit.",
+    "Preservedrenderedresponsetextbecausescreenshotviewportclippederror;didnotrepeatcommandforrecapture."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-145-AC01",
+      "status": "PASS",
+      "actual_observation": "Two real final-review pages opened beforemutation. Firstsubmitted991ec06f once03:25:28v2; stale second rejected This laboratory record changed. Reload before retrying. Reopenedlistcontains exactlyoneorder, one03:25:28submissionaudit. Error itself is in preservedrenderedtext; screenshot03viewportcutsofferror.",
+      "evidence_paths": [
+        "evidence/CFE3-145/02-second-real-review.jpg",
+        "evidence/CFE3-145/03-stale-response-viewport.jpg",
+        "evidence/CFE3-145/05-one-order-after-replay.jpg",
+        "evidence/CFE3-145/06-single-submission-history.jpg",
+        "evidence/CFE3-145/07-actual-rendered-response.txt"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-145-AC02",
+      "status": "PASS",
+      "actual_observation": "Sameorder991ec06f/catalogSYN-C174A-141r1 retainedv2. Exactlyonependingattempt1accession2877c97b-cc0c-40da-a4f2-02d5071f1130; no duplicatedorder or secondvisiblecatalogsnapshot after intentionalstalesubmit.",
+      "evidence_paths": [
+        "evidence/CFE3-145/01-one-draft.jpg",
+        "evidence/CFE3-145/04-one-pending-specimen.jpg",
+        "evidence/CFE3-145/05-one-order-after-replay.jpg",
+        "evidence/CFE3-145/06-single-submission-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-145/01-one-draft.jpg",
+    "evidence/CFE3-145/02-second-real-review.jpg",
+    "evidence/CFE3-145/03-stale-response-viewport.jpg",
+    "evidence/CFE3-145/04-one-pending-specimen.jpg",
+    "evidence/CFE3-145/05-one-order-after-replay.jpg",
+    "evidence/CFE3-145/06-single-submission-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "For143 createa distinctintentionalrepeatdraft; do not resubmit thisorder.",
+  "possible_committed_action": null
+}

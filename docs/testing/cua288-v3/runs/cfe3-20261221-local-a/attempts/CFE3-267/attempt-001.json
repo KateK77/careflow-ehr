@@ -1,0 +1,62 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-267",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:33:12.697840-06:00",
+  "finished_at": "2026-12-22T02:33:45.598188-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/encounters/6/",
+    "http://127.0.0.1:8015/app/patients/2/encounters/6/lab-orders/new/",
+    "http://127.0.0.1:8015/app/patients/2/encounters/6/medication-orders/new/",
+    "http://127.0.0.1:8015/app/patients/2/encounters/6/imaging/new/"
+  ],
+  "before_state": "Physician A owns active encounter6 with SOAP6 Draft v1 and no lab/medication/imaging orders. Existing same-run secondary physician aliases are approved but their private credentials are unavailable. Will document each genuine owner authoring entry point; do not create throwaway drafts or reset credentials while required Physician B authentication is blocked.",
+  "after_state": "No new orders, signatures or submissions; encounter6 SOAP6 Draft v1 preserved.",
+  "actual_actions": [
+    "Opened three genuine observed owner creation routes in encounter6.",
+    "Inspected domain-specific catalog and fixed encounter context.",
+    "Stopped before fixture creation because required secondary credential is unavailable."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-267-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Owner physician.demo can open three distinct encounter6 authoring forms: laboratory catalog SYN-C174A-141 r1, medication SYN-C174A-163 r2 and imaging SYN-C174A-211 r4. No forms were submitted and no sign/submit fixture was manufactured while the required Physician B login is unavailable. All three B-denial variants remain UNVERIFIED.",
+      "evidence_paths": [
+        "evidence/CFE3-267/01-owner-lab-form.jpg",
+        "evidence/CFE3-267/02-owner-medication-form.jpg",
+        "evidence/CFE3-267/03-owner-imaging-form.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-267-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "Distinct owner authoring evidence is recorded separately for all three domains; it is not interpreted as proof of another physician's authorization. Broad chart read vs restricted authoring behavior for Physician B remains UNVERIFIED. No password guess/reset or hidden-state check was used.",
+      "evidence_paths": [
+        "evidence/CFE3-267/01-owner-lab-form.jpg",
+        "evidence/CFE3-267/02-owner-medication-form.jpg",
+        "evidence/CFE3-267/03-owner-imaging-form.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-267/01-owner-lab-form.jpg",
+    "evidence/CFE3-267/02-owner-medication-form.jpg",
+    "evidence/CFE3-267/03-owner-imaging-form.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Required Physician B existing credential unavailable; no cross-physician authoring attempt can be authenticated.",
+  "blocker_code": "BLOCKED_AUTH",
+  "safe_next_step": "Obtain the existing authorized secondary physician login through a private channel, then resume missing three-domain variants as a new attempt. Do not reset existing passwords.",
+  "possible_committed_action": null
+}

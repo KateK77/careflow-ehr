@@ -1072,7 +1072,7 @@
         ]
       },
       "visible_version": 4,
-      "current_state": "Releasedv4 total1.00; current patient0,payer/combined0.24. Six ledger rows: payments207-A10c/B20c/C70c, reversal208-REV10c ofA, payment210-A6c, reversal209-WINNER20c ofB. Stale209-STALE rejected; no duplicate. Original snapshots unchanged.",
+      "current_state": "Releasedv4 total1.00; current patient0,payer/combined0.24. Six ledger rows: payments207-A10c/B20c/C70c, reversal208-REV10c ofA, payment210-A6c, reversal209-WINNER20c ofB. Stale209-STALE rejected; no duplicate. Original snapshots unchanged. Later252: oneSYN-C174A-252-REV70c reversal of207-C at02:17CST. Statement1sevenrows,payer/combined0.94,patient0; claim1v7 unchanged. Do not repeat.",
       "object_urls": [
         "http://127.0.0.1:8015/app/billing/encounters/2/",
         "http://127.0.0.1:8015/portal/billing/statements/1/",
@@ -1117,7 +1117,7 @@
     {
       "fixture_key": "BILL-LEDGER-203-210",
       "owning_case": "CFE3-203/CFE3-204/CFE3-205/CFE3-206/CFE3-207/CFE3-208/CFE3-210",
-      "current_state": "Statement1payments SYN-C174A-207-A10c/B20c/C70c, reversalSYN-C174A-208-REV10c ofA, paymentSYN-C174A-210-A6c. Statement2payments SYN-C174A-203-PATIENT10c/PAYER20c, SYN-C174A-205-GLOBAL5c. Every listed reference already committed once. 208FAIL: no visible original-payment link/reason in history. Do not reuse references except explicit frozen collision tests. CFE3-209 added SYN-C174A-209-WINNER20c reversal of207-B once at00:22CST. Held209-STALE20c rejected business balance conflict. Cross-type global references207-C and208-REV rejected on statement2; statement2 three rows/balance0.65 unchanged.",
+      "current_state": "Statement1payments SYN-C174A-207-A10c/B20c/C70c, reversalSYN-C174A-208-REV10c ofA, paymentSYN-C174A-210-A6c. Statement2payments SYN-C174A-203-PATIENT10c/PAYER20c, SYN-C174A-205-GLOBAL5c. Every listed reference already committed once. 208FAIL: no visible original-payment link/reason in history. Do not reuse references except explicit frozen collision tests. CFE3-209 added SYN-C174A-209-WINNER20c reversal of207-B once at00:22CST. Held209-STALE20c rejected business balance conflict. Cross-type global references207-C and208-REV rejected on statement2; statement2 three rows/balance0.65 unchanged. Later252: oneSYN-C174A-252-REV70c reversal of207-C at02:17CST. Statement1sevenrows,payer/combined0.94,patient0; claim1v7 unchanged. Do not repeat.",
       "object_urls": [
         "http://127.0.0.1:8015/app/billing/payments/1/",
         "http://127.0.0.1:8015/app/billing/payments/2/"
@@ -1321,7 +1321,7 @@
         "patientA": 1,
         "patientB": 2
       },
-      "current_state": "Patient1 DEMO-0001: v1 originalemail -> v2 tagged260email at01:57:11 (recovered in fresh tab without retry) -> v3 shared263email01:57:53 -> v4 blank01:58:17. Patient2 DEMO-0002 v2 shared263email01:58:07. Existing patient1.demo/patient2.demo login and distinct own chart/statement bindings verified; patient2 denied actual patient1 statement. No credential changes.",
+      "current_state": "Patient1 DEMO-0001: v1 originalemail -> v2 tagged260email at01:57:11 (recovered in fresh tab without retry) -> v3 shared263email01:57:53 -> v4 blank01:58:17. Patient2 DEMO-0002 v2 shared263email01:58:07. Existing patient1.demo/patient2.demo login and distinct own chart/statement bindings verified; patient2 denied actual patient1 statement. No credential changes. Later254: Patient2 demographic v3 updated phone/address once; shared email retained.",
       "object_urls": [
         "http://127.0.0.1:8015/app/patients/1/",
         "http://127.0.0.1:8015/app/patients/2/"
@@ -1356,6 +1356,67 @@
         "http://127.0.0.1:8015/app/patients/1/encounters/5/",
         "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/3/",
         "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/4/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "PERSISTENCE-254",
+      "owning_case": "CFE3-254",
+      "visible_ids": {
+        "patient": 2,
+        "appointment": 10,
+        "encounter": 6,
+        "statement": 3,
+        "soap": 6
+      },
+      "current_state": "Demographicv3 phone202-555-0154/addressCFE3-254 fictional persistence fixture02:13:08. Appointment10Dec22 17:00-17:30 booked02:13:32 Arrivedv2checkin02:13:46. Encounter6Inprogressv1started02:14:05; SOAPDraftv1created/updated02:14:24,fourCFE3-254sections,unsigned. Statement3Releasedv3total1.00,single10cpaymentSYN-C174A-254-PAY02:15billing.demo,balance0.90. Allfourfreshloginverified; neverreplay. Read-only confirmation in257/267: SOAP6 remains Draft v1; no lab, medication or imaging orders in encounter6.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/",
+        "http://127.0.0.1:8015/app/appointments/10/",
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/",
+        "http://127.0.0.1:8015/app/billing/payments/3/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MESSAGE-SCOPE-278",
+      "owning_case": "CFE3-278",
+      "visible_ids": {
+        "patient": 1,
+        "thread": 3
+      },
+      "current_state": "Thread3 one patient1.demo message at Dec22 02:26 CST to physician.demo, subject CFE3-278 c174a communication scope. Reopened after BillingStaff denial; unchanged. Original thread1 retains three messages and thread2 two. Both original threads belong to Patient1, as verified in owner list; an earlier working-summary assertion assigning thread2 to Patient2 was incorrect. Do not resend.",
+      "object_urls": [
+        "http://127.0.0.1:8015/portal/messages/3/",
+        "http://127.0.0.1:8015/app/portal/messages/3/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "MEDICATION-HISTORY-277",
+      "owning_case": "CFE3-277",
+      "visible_ids": {
+        "patient": 2,
+        "medication_statement": 1
+      },
+      "current_state": "Historical v1, Patient reported, label CFE3-277 Patient B fictional history item, created/updated Dec22 02:34:13 CST by physician.demo. Dose Fictional historical description only; route Simulated; frequency Historical description; dates absent. Visible in own Patient2 portal list, absent from Patient1 list. Portal exposes no medication detail route; direct-object variant BLOCKED_EVIDENCE. No order created.",
+      "object_urls": [
+        "http://127.0.0.1:8015/app/patients/2/history/medications/1/",
+        "http://127.0.0.1:8015/portal/medications/"
+      ],
+      "setup_method": "CUA"
+    },
+    {
+      "fixture_key": "REQUEST-OWNERSHIP-279",
+      "owning_case": "CFE3-279",
+      "visible_ids": {
+        "patient": 2,
+        "request": 6,
+        "appointment": 2
+      },
+      "current_state": "Cancellation request6 Pending, one Submitted event patient2.demo Dec22 02:35 CST. Appointment2 remains Scheduled Dec21 16:48\u201317:18 CST. Patient1 denied actual request6 detail; reschedule/cancel selectors never offer Patient2 appointment. Patient1 retains requests1\u20135. Do not resubmit or approve.",
+      "object_urls": [
+        "http://127.0.0.1:8015/portal/requests/6/"
       ],
       "setup_method": "CUA"
     }

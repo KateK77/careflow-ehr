@@ -967,6 +967,33 @@
       ],
       "notice_verdict": "PASS",
       "note": "Synthetic demo notices retained. Patient portals identify names rather than MRNs; bindings cross-checked against staff MRNs and actual own encounter/statement."
+    },
+    {
+      "page_type": "Cross-module audit/time, message recipient scope, medication and appointment-request ownership",
+      "observed_urls": [
+        "http://127.0.0.1:8015/portal/messages/3/",
+        "http://127.0.0.1:8015/app/portal/messages/3/",
+        "http://127.0.0.1:8015/app/patients/2/history/medications/1/",
+        "http://127.0.0.1:8015/portal/medications/",
+        "http://127.0.0.1:8015/portal/requests/6/"
+      ],
+      "role_aliases": [
+        "frontdesk.demo",
+        "physician.demo",
+        "nurse.demo",
+        "billing.demo",
+        "hospital.demo",
+        "patient1.demo",
+        "patient2.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-278/03-recipient-scope.jpg",
+        "evidence/CFE3-277/02-patientB-portal-populated.jpg",
+        "evidence/CFE3-279/05-patientA-foreign-request-denied.jpg",
+        "evidence/CFE3-257/06-missing-observations-have-no-time.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Routine app views retain synthetic-data notices. Nurse direct diagnosis denial returns a bare 403 page; owner records unchanged. Full inventory remains open."
     }
   ]
 }

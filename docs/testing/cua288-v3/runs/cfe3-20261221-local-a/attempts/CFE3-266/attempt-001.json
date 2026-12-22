@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-266",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:28:04.596501-06:00",
+  "finished_at": "2026-12-22T02:33:12.323873-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Nurse",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/3/",
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/4/"
+  ],
+  "before_state": "Physician A physician.demo owns patient1 encounter5 In progress v1. Diagnosis3 Secondary v2 and diagnosis4 Primary v3; original values and history from CFE3-265 retained. Nurse and FrontDesk demo logins available. Other approved physician aliases exist but their private credentials are currently unavailable; do not guess or reset passwords.",
+  "after_state": "Diagnoses unchanged: #4 Primary v3, #3 Secondary v2. No diagnosis write.",
+  "actual_actions": [
+    "Read owner diagnosis4 and actual create/edit links.",
+    "Authenticated separately as Nurse and FrontDesk; opened both known routes.",
+    "Reauthenticated owner and read diagnoses4/3 histories."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-266-AC01",
+      "status": "UNVERIFIED",
+      "actual_observation": "Owner physician.demo exposes actual create/edit forms for encounter5. Nurse receives 403 Forbidden at both observed create/edit URLs; FrontDesk receives Permission required at both, with no action form. Required other-physician variant remains UNVERIFIED because the approved secondary physician credentials are not available; no guessed password/reset was attempted.",
+      "evidence_paths": [
+        "evidence/CFE3-266/02-owner-create-form.jpg",
+        "evidence/CFE3-266/03-nurse-create-denied.jpg",
+        "evidence/CFE3-266/04-nurse-edit-denied.jpg",
+        "evidence/CFE3-266/05-frontdesk-create-denied.jpg",
+        "evidence/CFE3-266/06-frontdesk-edit-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-266-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "Executed Nurse/FrontDesk denials disclose no diagnosis content. Owner reopens diagnosis4 Primary v3 and diagnosis3 Secondary v2, same labels/comments/codes, unlinked problem and original history times. No visible record change occurred. Full all-role criterion remains UNVERIFIED pending Physician B.",
+      "evidence_paths": [
+        "evidence/CFE3-266/01-original-diagnosis.jpg",
+        "evidence/CFE3-266/07-primary-history-unchanged.jpg",
+        "evidence/CFE3-266/08-secondary-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-266/01-original-diagnosis.jpg",
+    "evidence/CFE3-266/02-owner-create-form.jpg",
+    "evidence/CFE3-266/03-nurse-create-denied.jpg",
+    "evidence/CFE3-266/04-nurse-edit-denied.jpg",
+    "evidence/CFE3-266/05-frontdesk-create-denied.jpg",
+    "evidence/CFE3-266/06-frontdesk-edit-denied.jpg",
+    "evidence/CFE3-266/07-primary-history-unchanged.jpg",
+    "evidence/CFE3-266/08-secondary-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Second physician account credential unavailable; required Physician B denial variant not executed.",
+  "blocker_code": "BLOCKED_AUTH",
+  "safe_next_step": "Resume only missing Physician B variant when its existing authorized credential is available; preserve this attempt.",
+  "possible_committed_action": null
+}

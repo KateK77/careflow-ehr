@@ -1,0 +1,34 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-252",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:17:00.179016-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "billing.demo",
+    "patient1.demo"
+  ],
+  "roles": [
+    "BillingStaff",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/",
+    "http://127.0.0.1:8015/app/billing/claims/1/",
+    "http://127.0.0.1:8015/portal/billing/statements/1/"
+  ],
+  "before_state": "Use existing statement1Releasedv4 total1.00 with approvedclaim1 and six ledgerentries, patientbalance0/payer0.24. Inspect exact currentpayment207-C70c then reverse once using newCFE252reference; compare originalclaim/snapshot and patientreleasedview.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

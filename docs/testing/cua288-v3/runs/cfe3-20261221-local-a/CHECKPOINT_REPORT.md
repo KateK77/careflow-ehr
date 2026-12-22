@@ -1,87 +1,89 @@
-# CUA checkpoint — 194 closed
+# CUA checkpoint — 204 closed
 
-173 PASS, 10 FAIL, 11 BLOCKED, 2 IN_PROGRESS, 92 NOT_RUN = 288. Partial, nonsequential coverage; not every case through286 is complete. Previous verified commit:280c24080b40a7514a3a1e60466bb09efb9bc2ae.
+179 PASS, 11 FAIL, 14 BLOCKED, 2 IN_PROGRESS, 82 NOT_RUN = 288. Partial, nonsequential coverage. Closed means PASS/FAIL/BLOCKED, not all successfully verified. Overall pass coverage 179/288 (62.15%); conclusive pass rate 179/190 (94.21%). Previous verified archive commit: 6193dfa6636baba9024008034326998fb5cff7bb.
 
-This increment closes exactly ten cases:248,253,258,259,260,262,263,264,265,286 (9 PASS,1 BLOCKED). Frozen suite unchanged. Application interaction exclusively CUA.
+This increment closes exactly ten cases:252,254,255,256,257,266,267,277,278,279 (6 PASS,1 FAIL,3 BLOCKED). Frozen suite unchanged. Application interaction exclusively CUA.
 
-## CFE3-248 — PASS
+## CFE3-252 — PASS
 
-Lab f94e6412 Fulfilledv15 current Correctedr3 24.70 published01:48:55; r1/r2historical, specimenattempt1 unchanged; r3unreleased and reviewrequired.
+Statement1 remainsReleasedv4 total1.00; sevenledgerrows withnewSYN-C174A-252-REV70c at02:17CST; payer/combined0.94,patient0. Claim1Approvedv7 andAppeal1v3 unchanged. patient1.demo signedin.
 
-- CFE3-248-AC01: PASS — One r3 correction draft created 2026-12-22 01:48:36 CST and published 01:48:55 by lab.demo. New current Corrected r3 SYN-A24.70 demo-U supersedes r2; r1/r2 preserved historical.
-- CFE3-248-AC02: PASS — Original order f94e6412 author physician.demo and initial submission01:22:53, catalog CFE3-141/SYN-C174A-141 r1, patient Demo01/encounter4 unchanged. Exactly one Received specimen attempt remains accession3f0b470d-d843-431b-b1c8-93767061d1d0, collected01:25:13 by nurse.demo, received01:25:44 by lab.demo; performed01:25:57 retained in preview. Order version12->15 reflects correction workflow, not replaced author/catalog/collection.
-- CFE3-248-AC03: PASS — Order remains Fulfilled and encounter4 Completed while report changes to r3; specimen remains Received, same one attempt. r1 acknowledgement remains historical and Current report review required persists. No new collection, order submission or acknowledgement performed.
+- CFE3-252-AC01: PASS — One70-cent payer reversal SYN-C174A-252-REV of original207-C increased payer/combinedoutstanding from0.24 to0.94. The released patient ledger shows0.94; patientresponsibility remains0.00 under approvedclaim allocation, so the statement's patientbalance correctly remains0.00.
+- CFE3-252-AC02: PASS — Released patient paymenthistory contains allsevenentries: new70-cent reversal plus original70-centpayment and allfiveother priorentries. Supported portal columns areSource/Entry/Amount/Recorded; no staff-onlyreference/recorder visibility is assumed. Existing208 defect about missing explicit original-payment linkage/reason remains unchanged.
+- CFE3-252-AC03: PASS — Statement1 retains originaltwo finalizedlines qty2x0.20 and2x0.30 total1.00, originalrelease00:03. Claim1 staysApprovedv7 coverage revision3,total1.00, payer1/patient0, priorDeniedv4 and Appeal1Denied-overturnedv3 withoriginalreason/history intact.
 
-## CFE3-253 — PASS
+## CFE3-254 — PASS
 
-Imagingorder3 Correctedrevision3 published/acknowledged01:51 CST; Finalrevision2 acknowledgement01:50 preserved. SOAP4Signedv2 and encounter4Completedv2 unchanged.
+Patient2demographicsv3; appointment10Arrivedv2; Encounter6Inprogressv1; SOAP Draftv1 created02:14:24 remainsunsigned. Statement3Releasedv3 total1.00 onepaymentSYN-C174A-254-PAY10c, balance0.90. Currentphysician.demo.
 
-- CFE3-253-AC01: PASS — Baseline publication for this case is imaging order3 Final revision2 (the first published version; revision1 was Draft). Physician acknowledged it at01:50 CST. Radiology published tagged Corrected revision3 once at01:51 with explicit reason. Old revision2 and its acknowledgement remain; revision3 offered fresh review and was separately acknowledged01:51. Reopened publication history shows both acknowledgements, no duplicate publication.
-- CFE3-253-AC02: PASS — Patient1 encounter4 remains Completedv2 and SOAP4 Signed read-only v2. Before and after, created01:23:51, updated/signed01:24:03 CST Dec22 by physician.demo. All four exact CFE3-245 S/O/A/P texts unchanged after correction and new review.
+- CFE3-254-AC01: PASS — Four tagged records persisted after explicit logout and new browser-tab authenticated sessions: patient2 demographicv3 phone202-555-0154/addressCFE3-254; appointment10 Dec22 17:00-17:30 Arrivedv2 with booking/checkin history; Encounter6 SOAP Draftv1 created/updated02:14:24 with all four exact tagged sections and creation history; statement3 single10-cent payment SYN-C174A-254-PAY bybilling.demo at02:15, patient/combinedbalance0.90. No duplicate record or extra version appeared.
+- CFE3-254-AC02: PASS — This was browser-only persistence across explicit sign-out and new login/page sessions within the connected Chrome profile. The server/database were not restarted; no server-restart durability or separate OS/browser-profile claim is made.
 
-## CFE3-258 — PASS
+## CFE3-255 — PASS
 
-Thread1 nowthree messages, latest CFE3-258 physician reply01:52. Original two and thread2 unchanged.
+No successful fixture write: appointment10 Arrived v2/day count5; stay4 BedA Admitted v1; statement1 Released v4/seven entries/balance$0.94.
 
-- CFE3-258-AC01: PASS — Reopened physician message displays literal <b>CUA literal</b> & "quoted", including angle brackets. Read-only DOM inspection of this rendered article found zero b elements, confirming text rather than active bold markup.
-- CFE3-258-AC02: PASS — Only required inert markup-like text used in a tagged synthetic message; no script, event handler, external resource or network payload.
-- CFE3-258-AC03: PASS — One physician reply recorded2026-12-22 01:52 CST in thread1 and reopened through worklist with exact full string. Prior two messages retained unchanged; no duplicate reply.
+- CFE3-255-AC01: PASS — Three invalid UI commands produced no visible success artifact: overlapping appointment Dec22 17:00 physician.demo denied with unavailable-interval error, day schedule remained five appointments and appointment10 retained two original events/v2; stay4 transfer without destination returned selected-record-unavailable and freshly reopened stay retained BedA/v1 and only admission event; 95-cent payer payment against $0.94 balance rejected, statement1 remained seven ledger entries/$0.94 and Released v4. No tagged CFE3-255 appointment, movement or payment appeared.
+- CFE3-255-AC02: PASS — Only unintended successful appointment/movement/payment artifacts were treated as failures. Legitimate failed-attempt/security logging is allowed; no claim is made that such internal logs are absent. Error-state transfer page was reloaded once while inspecting, then reopened via dashboard; no successful transfer or version change occurred.
+- CFE3-255-AC03: PASS — Internal database rollback is explicitly UNVERIFIED and outside CUA scope. PASS applies to the observed UI outcomes, not hidden transaction internals.
 
-## CFE3-259 — BLOCKED
+## CFE3-256 — FAIL
 
-Rate-limit behavior unverified; no new test accounts or throttle attempts for259.
+All existing objects unchanged: lab current r3, medication 752b5506 Signed v2/review v3, statement 1 seven ledger entries and combined balance $0.94.
 
-- CFE3-259-AC01: UNVERIFIED — Documented endpoint thresholds and owner-approved total attempt cap absent from supplied run context. Normal staff login/signup guidance provides credential rules but no throttle threshold or recovery interval. No threshold-finding login/signup attempts made.
-- CFE3-259-AC02: UNVERIFIED — No throttled state observed; no assertion about traceback/partial-account behavior at threshold. Ordinary read-only pages displayed normally.
-- CFE3-259-AC03: PASS — Applied frozen rule: unknown thresholds/cap require BLOCKED_ENV, not guessed attempt counts or PASS.
+- CFE3-256-AC01: FAIL — Read-only reconciliation confirmed FrontDesk registration/update of CUA-C174A-070, appointment 7 arrival, lab.demo publication of f94e6412 revision 3, pharmacist.demo dispense of 752b5506 and billing.demo reversal SYN-C174A-252-REV with matching actors/actions/local times/context. However the billing history exposes no original-payment linkage or entered reversal reason; the required reason cannot be audited in the available UI. This reproduces the existing CFE3-208 visibility defect without another reversal.
+- CFE3-256-AC02: UNVERIFIED — Expanded medication versions 1 and 2 retain dose, route, frequency, duration, quantity, catalog revision and instructions; laboratory report revisions 1/2/3 retain distinct values and correction reasons. Complete historical payloads for registration, appointment and billing are not exposed in these views, so preservation of their inaccessible fields is UNVERIFIED; labels alone are not treated as proof.
+- CFE3-256-AC03: PASS — Unavailable historical payload fields and the absent reversal reason/link are explicitly identified above; no database/API inspection or silent PASS inference was used.
 
-## CFE3-260 — PASS
+## CFE3-257 — PASS
 
-Patient1 demographic v2 with tagged contact email; identity and MRN unchanged. Single update audit preserved.
+All fixtures unchanged; SOAP6 Draft v1, encounter6 In progress v1. Timestamp observations agree with America/Chicago.
 
-- CFE3-260-AC01: PASS — Saved a durable pre-submit checkpoint for patient 1 / DEMO-0001 v1, submitted the tagged contact-email change exactly once, and paused without recording success. A new browser tab opened the saved object URL and recovered v2 with cfe.c174a.260@example.invalid and one Email update by Synthetic FrontDesk at 2026-12-22 01:57:11 CST. No resubmission occurred.
-- CFE3-260-AC02: PASS — The saved recovery rule requires BLOCKED_UNCERTAIN_COMMIT if current state cannot establish the outcome. Recovery was unambiguous: the unique tag, one version increment and one audit event established the committed action; no uncertain state was treated as success or retried.
-- CFE3-260-AC03: PASS — The original baseline and fresh-view recovery are separately labeled, and the durable pre-submit checkpoint remains unchanged as an audit artifact.
+- CFE3-257-AC01: PASS — Configured America/Chicago matches CST in appointment, nursing, lab and hospital UI. Appointment 7 booking Dec21 23:55:23 and arrival Dec22 00:27:06 retain the midnight date boundary; its scheduled time is Dec22 11:00. Ledger records Dec22 12:15–12:22 a.m. and 2:17 a.m. consistent with recorded local execution times, although its display omits a timezone suffix. No cross-module UTC/local date shift observed.
+- CFE3-257-AC02: PASS — Nursing observation 22:57:00 is distinguished from recorded 22:57:39 and corrected 22:58:06 on Dec21. Lab collection observed 01:25:13 differs from audit collection action 01:25:26; report entered/published times are separate (r3 01:48:36/01:48:55). Hospital admission/transfer/discharge events and ledger Recorded column identify action times.
+- CFE3-257-AC03: PASS — Patient2 encounter6 displays no rooming assessment and no vital-sign observations, without inferred observation times; real encounter and draft-note times remain separately identified. Internal timestamp storage is outside CUA scope and not claimed verified.
 
-## CFE3-262 — PASS
+## CFE3-266 — BLOCKED
 
-patient1.demo is signed in; no account or clinical object was created or changed.
+Diagnoses unchanged: #4 Primary v3, #3 Secondary v2. No diagnosis write.
 
-- CFE3-262-AC01: PASS — One wrong-password attempt for patient1.demo and one unused-username attempt both returned the generic credential error. After each, opening the known /portal/results/ page redirected to /portal/login/?next=/portal/results/ with no protected values.
-- CFE3-262-AC02: PASS — The unchanged correct credentials signed patient1.demo into the Demo01 Synthetic dashboard, with the known 16:00 portal-request encounter In progress and own medication/history rows. The application was available and the patient binding remained intact.
+- CFE3-266-AC01: UNVERIFIED — Owner physician.demo exposes actual create/edit forms for encounter5. Nurse receives 403 Forbidden at both observed create/edit URLs; FrontDesk receives Permission required at both, with no action form. Required other-physician variant remains UNVERIFIED because the approved secondary physician credentials are not available; no guessed password/reset was attempted.
+- CFE3-266-AC02: UNVERIFIED — Executed Nurse/FrontDesk denials disclose no diagnosis content. Owner reopens diagnosis4 Primary v3 and diagnosis3 Secondary v2, same labels/comments/codes, unlinked problem and original history times. No visible record change occurred. Full all-role criterion remains UNVERIFIED pending Physician B.
 
-## CFE3-263 — PASS
+## CFE3-267 — BLOCKED
 
-Patient1 demographics v4, optional email blank, three preserved Email audit events. Patient2 demographics v2, shared tagged email, one Email audit. Usernames/passwords and chart identities unchanged. patient2.demo remains signed in.
+No new orders, signatures or submissions; encounter6 SOAP6 Draft v1 preserved.
 
-- CFE3-263-AC01: PASS — The demographic form explicitly marks contact information optional. The same example.invalid email persisted on distinct patients DEMO-0001 and DEMO-0002, and clearing A's email persisted as Not recorded. No mailbox or verification code was requested.
-- CFE3-263-AC02: PASS — Both existing usernames and unchanged passwords still signed into their distinct Demo01 / Demo02 dashboards. Staff demographic pages showed DEMO-0001 and DEMO-0002 unchanged; the portal displays patient names rather than MRNs, so binding was cross-checked against each patient's known encounter and statement. A retained statement1/encounter2; B retained statement3/encounter3 and was denied A's actual statement1 URL. No account merge, credential change or cross-patient grant was observed.
+- CFE3-267-AC01: UNVERIFIED — Owner physician.demo can open three distinct encounter6 authoring forms: laboratory catalog SYN-C174A-141 r1, medication SYN-C174A-163 r2 and imaging SYN-C174A-211 r4. No forms were submitted and no sign/submit fixture was manufactured while the required Physician B login is unavailable. All three B-denial variants remain UNVERIFIED.
+- CFE3-267-AC02: UNVERIFIED — Distinct owner authoring evidence is recorded separately for all three domains; it is not interpreted as proof of another physician's authorization. Broad chart read vs restricted authoring behavior for Physician B remains UNVERIFIED. No password guess/reset or hidden-state check was used.
 
-## CFE3-264 — PASS
+## CFE3-277 — BLOCKED
 
-Patient50/CUA-C174A-070 now v2 CuaExact Original DOB1993-06-07, Male; patient46/CUA-C174A-067 remains v1, Female. Same name/DOB but separate charts.
+Patient2 history statement1 v1 Historical recorded Dec22 02:34:13 CST. Patient1 orders unchanged; no prescribing/dispensing action.
 
-- CFE3-264-AC01: PASS — Changing patient50 first/last name and DOB to patient46's exact combination triggered a potential duplicate warning linking patient46 and an initially unchecked explicit duplicate-review checkbox. A fresh read before confirmation showed patient50 still v1 with its original identity.
-- CFE3-264-AC02: PASS — After one explicit confirmation, patient50 became v2 CuaExact Original, DOB1993-06-07, retaining MRN CUA-C174A-070 and Male. The update audit at 02:00:13 CST names Synthetic FrontDesk and exactly First name, Last name, Date of birth. Patient46 remained v1 CUA-C174A-067, Female, with original registration audit; no merge or unreviewed commit occurred.
+- CFE3-277-AC01: PASS — Patient1 portal list contains six existing signed/cancelled orders whose names, dose 2 demo units and pharmacy states match authorized staff order history: three dispensed, one approved, one rejected, one cancelled. Unsigned draft f8bebadc is excluded. Patient2 has one newly recorded distinct patient-reported Historical statement at staff history1 v1 and its matching portal row; no orders fabricated. Staff-only order/audit fields were not assumed patient-visible.
+- CFE3-277-AC02: UNVERIFIED — List-level isolation observed: Patient1 does not see Patient2 CFE3-277 history, and Patient2 does not see Patient1 six orders. Both accounts use /portal/medications/ with no medication detail links or patient-specific detail route exposed. Required direct foreign patient-detail check remains UNVERIFIED; no guessed URL/generic 404 substituted as authorization proof.
 
-## CFE3-265 — PASS
+## CFE3-278 — PASS
 
-Patient1 Encounter5 remains In progressv1; SOAP5 Signedv2 unchanged. Diagnosis3 Secondaryv2, code SYN-C174A-265-P. Diagnosis4 Primaryv3, code SYN-C174A-265-S2, original author/time retained.
+New thread3 contains one patient1.demo message at Dec22 02:26 CST to physician.demo. Existing thread1 has three messages and thread2 remains in same Patient1 owner list.
 
-- CFE3-265-AC01: PASS — Owning physician edited diagnosis4 within patient1/DEMO-0001 Encounter5 In progress. Revised description, comment and mock code persisted at v2 with original author/time retained and separate update history; later classification edit persisted at v3. Correct encounter URL was recovered via chart after a mistaken shortened URL returned404; no write occurred at the invalid URL.
-- CFE3-265-AC02: PASS — Content edit retained Secondary and one existing Primary. Problem selector had no same-patient options, so optional linkage remained blank. Supported rank editing was exercised by demoting diagnosis3 first and then promoting diagnosis4, never introducing a second Primary. Final list has exactly these two records, diagnosis3 Secondaryv2 and diagnosis4 Primaryv3; signed SOAP5 remains v2 with its original timestamp/text.
+- CFE3-278-AC01: PASS — Before submission, C-33 documented authorized-physician messaging without treating-only thread-read restriction. Patient UI further states recipients come from existing appointment history and offers only physician.demo for Patient1. Sent one tagged fictional message to that option; thread3 persists with Patient1 owner and physician.demo clinician, whose staff page exposes reply authority. No unrelated physician-only restriction was invented.
+- CFE3-278-AC02: PASS — BillingStaff is outside documented clinical communication scope. It receives This page is unavailable for both existing thread1 and actual observed new staff thread3 URL, with no messages/reply form. Owner physician reopens: thread3 still one patient message and same owner/clinician; thread1 still original three messages. No unauthorized reply was offered or attempted. Threads1/2 both belong to Patient1 per actual owner list (earlier working summary calling thread2 Patient2 was corrected).
 
-## CFE3-286 — PASS
+## CFE3-279 — PASS
 
-Read-only case; no medication, encounter, note or catalog mutation. Existing f8bebadc draft remainsv1;752b5506 signedv2; Encounter5Inprogressv1.
+Request6 Pending, one Submitted event, appointment2 still Scheduled. Patient1 original requests1–5 unchanged.
 
-- CFE3-286-AC01: PASS — Reused existing medication orders: retained unsigned draft f8bebadc renders Duration 1 day and Quantity 2 simulated units; signed order752b5506 renders Duration 3 days and Quantity 6 simulated units. Singular/plural duration words agree and historical content/version remained unchanged. No new draft was needed or saved.
-- CFE3-286-AC02: PASS — In the inspected medication/encounter surfaces, completed encounter2's retained draft offers no signing/edit action, administered signed order has recorded pharmacy/MAR state, and In-progress encounter5 offers supported Create medication/lab/imaging actions. The create form describes a synthetic workflow and current catalog revision. No contradictory availability or excluded-feature claim was observed on these applicable surfaces.
+- CFE3-279-AC01: PASS — Patient2 own reschedule/cancel forms offer only its Scheduled Dec21 16:48 appointment2. Created pending cancellation request6 as an independent foreign fixture and captured actual detail URL. Patient1 receives This page is unavailable at request6; the same observed reschedule/cancel entry URLs expose empty appointment selectors, never Patient2's appointment. No genuine foreign-target action is offered, so none was forced.
+- CFE3-279-AC02: PASS — Patient1 list retains its five existing Approved requests and its own new-request form is usable with clinician/time/duration/reason controls. Reauthenticated Patient2 list has exactly its one Pending request6; detail retains one Submitted event by patient2.demo at 02:35 CST and target appointment remains Scheduled. No foreign request, approval, cancellation or scheduling change occurred.
 
 ## Resume and evidence integrity
 
-Same isolated instance cfe3-local-c17488af629b, source f7e171e0f25606b3635aae36fde1102493d68789, http://127.0.0.1:8015/, America/Chicago. App clock Dec22 about02:04; original Dec21 run ID retained. No reset/reseed. Current physician.demo at patient1 Encounter5. Next254: read-only compare committed objects across logout/login. CFE3-008/009 await inventory closure; earlier gaps remain NOT_RUN. No whole-suite or whole-journey PASS.
+Same isolated instance cfe3-local-c17488af629b, source f7e171e0f25606b3635aae36fde1102493d68789, http://127.0.0.1:8015/, America/Chicago. App clock Dec22 about02:37; original run ID retained. No reset/reseed. Current patient2.demo at request6. Next121 begins remaining history cases after baseline reconciliation. CFE3-008/009 await inventory closure. No whole-suite or whole-journey PASS.
 
-Current resume authority: fixture_ledger.json. Lab f94e6412 current Correctedr3 24.70 published01:48:55, unreleased and reviewrequired; r1/r2 and specimen provenance preserved. Imagingorder3 Correctedr3 published/acknowledged01:51; priorFinalr2 and01:50ack retained. SOAP4/5 unchanged. Thread1 nowthree messages after one harmless literal-markup reply; thread2 remains two. Patient1 emailblankv4; patient2 sharedfictionalemailv2; distinct account bindings unchanged. Patient50 identity edited once with explicit duplicate confirmation; patient46 unchanged. Diagnosis3 Secondaryv2 anddiagnosis4 Primaryv3, samepatient1/encounter5. No new medicationdraft for286: reused existing1day and3days values. Never replay these writes.
+Current resume authority: fixture_ledger.json. Patient2 demographicv3, appointment10 Arrivedv2/Dec22 17:00–17:30, encounter6 Inprogressv1, SOAP6 Draftv1 remain from254. Statement3 has one10-cent SYN-C174A-254-PAY, balance$0.90. Statement1 has seven entries after one70-cent SYN-C174A-252-REV, balance$0.94; do not repeat payment/reversal. Claim1 Approvedv7 and statement1 Releasedv4 unchanged. Invalid255 actions created no visible booking/movement/payment. Patient1 encounter5 SOAP5 Signedv2 and diagnoses3 Secondaryv2/4 Primaryv3 unchanged.
 
-CFE3-259 is BLOCKED_ENV: documented throttle thresholds and owner-approved attempt cap are absent. No rate-limit probing was attempted. The two ordinary invalid login checks belong to262. No hidden backend assertions were substituted for CUA. Prior247 screenshot-loss limitation remains in its immutable attempt; old remote blobs retained. All new screenshots saved and inspected. Credentials, databases and setup archives excluded. Evidence-only branch; no merge/deploy.
+New thread3 contains one patient message, Patient2 medication-history statement1 Historicalv1 is saved, and Patient2 cancellation request6 is Pending with appointment2 still Scheduled. Do not resend, recreate or approve these fixtures. Labf94e currentCorrectedr3/unreleased/reviewrequired and imaging3 Correctedr3/reviewed remain unchanged. CFE3-256 FAIL reflects reversal reason/original-payment linkage not exposed, consistent with prior208; inaccessible payload fields are explicitUNVERIFIED. CFE3-266/267 BLOCKED_AUTH require an existing secondary physician credential, never a password reset. CFE3-277 BLOCKED_EVIDENCE requires an actual patient medication detail route; list-level isolation was observed but no URL was invented.
+
+Prior247 screenshot-loss limitation remains in its immutable attempt; old remote evidence is preserved. All new screenshots were saved and inspected. Credentials, databases and setup archives excluded. Evidence-only branch; no merge/deploy. Technical verification remains outside this CUA-only task.

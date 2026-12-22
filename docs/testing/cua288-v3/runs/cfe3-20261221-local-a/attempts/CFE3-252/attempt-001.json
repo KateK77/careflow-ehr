@@ -1,0 +1,79 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-252",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:17:00.179016-06:00",
+  "finished_at": "2026-12-22T02:19:17.525907-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "billing.demo",
+    "patient1.demo"
+  ],
+  "roles": [
+    "BillingStaff",
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/billing/payments/1/",
+    "http://127.0.0.1:8015/app/billing/claims/1/",
+    "http://127.0.0.1:8015/portal/billing/statements/1/"
+  ],
+  "before_state": "Use existing statement1Releasedv4 total1.00 with approvedclaim1 and six ledgerentries, patientbalance0/payer0.24. Inspect exact currentpayment207-C70c then reverse once using newCFE252reference; compare originalclaim/snapshot and patientreleasedview.",
+  "after_state": "Statement1 remainsReleasedv4 total1.00; sevenledgerrows withnewSYN-C174A-252-REV70c at02:17CST; payer/combined0.94,patient0. Claim1Approvedv7 andAppeal1v3 unchanged. patient1.demo signedin.",
+  "actual_actions": [
+    "Read existing releasedstatement1, approvedclaim1 andsixledgerrows.",
+    "Reversed originalSYN-C174A-207-C70c exactlyonce withnewreference and taggedreason.",
+    "Refreshed staffledger, compared unchangedclaim/snapshots, and signedinpatient1 toread releasedstatement andfullledger."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-252-AC01",
+      "status": "PASS",
+      "actual_observation": "One70-cent payer reversal SYN-C174A-252-REV of original207-C increased payer/combinedoutstanding from0.24 to0.94. The released patient ledger shows0.94; patientresponsibility remains0.00 under approvedclaim allocation, so the statement's patientbalance correctly remains0.00.",
+      "evidence_paths": [
+        "evidence/CFE3-252/03-six-entry-ledger-before.jpg",
+        "evidence/CFE3-252/04-reversal-and-current-balance.jpg",
+        "evidence/CFE3-252/08-patient-current-balance.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-252-AC02",
+      "status": "PASS",
+      "actual_observation": "Released patient paymenthistory contains allsevenentries: new70-cent reversal plus original70-centpayment and allfiveother priorentries. Supported portal columns areSource/Entry/Amount/Recorded; no staff-onlyreference/recorder visibility is assumed. Existing208 defect about missing explicit original-payment linkage/reason remains unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-252/09-patient-seven-history-entries.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-252-AC03",
+      "status": "PASS",
+      "actual_observation": "Statement1 retains originaltwo finalizedlines qty2x0.20 and2x0.30 total1.00, originalrelease00:03. Claim1 staysApprovedv7 coverage revision3,total1.00, payer1/patient0, priorDeniedv4 and Appeal1Denied-overturnedv3 withoriginalreason/history intact.",
+      "evidence_paths": [
+        "evidence/CFE3-252/01-original-claim-v7.jpg",
+        "evidence/CFE3-252/02-original-statement-snapshot.jpg",
+        "evidence/CFE3-252/05-claim-snapshot-unchanged.jpg",
+        "evidence/CFE3-252/06-claim-appeal-history-unchanged.jpg",
+        "evidence/CFE3-252/07-released-patient-statement.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-252/01-original-claim-v7.jpg",
+    "evidence/CFE3-252/02-original-statement-snapshot.jpg",
+    "evidence/CFE3-252/03-six-entry-ledger-before.jpg",
+    "evidence/CFE3-252/04-reversal-and-current-balance.jpg",
+    "evidence/CFE3-252/05-claim-snapshot-unchanged.jpg",
+    "evidence/CFE3-252/06-claim-appeal-history-unchanged.jpg",
+    "evidence/CFE3-252/07-released-patient-statement.jpg",
+    "evidence/CFE3-252/08-patient-current-balance.jpg",
+    "evidence/CFE3-252/09-patient-seven-history-entries.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Never repeat252reversal. Continue audits against these currentbalances.",
+  "possible_committed_action": null
+}

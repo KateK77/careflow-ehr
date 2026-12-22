@@ -1,0 +1,35 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-266",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:28:04.596501-06:00",
+  "finished_at": null,
+  "status": "STARTED",
+  "actor_aliases": [
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo"
+  ],
+  "roles": [
+    "Physician",
+    "Nurse",
+    "FrontDesk"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/3/",
+    "http://127.0.0.1:8015/app/patients/1/encounters/5/diagnoses/4/"
+  ],
+  "before_state": "Physician A physician.demo owns patient1 encounter5 In progress v1. Diagnosis3 Secondary v2 and diagnosis4 Primary v3; original values and history from CFE3-265 retained. Nurse and FrontDesk demo logins available. Other approved physician aliases exist but their private credentials are currently unavailable; do not guess or reset passwords.",
+  "after_state": null,
+  "actual_actions": [],
+  "criteria": [],
+  "screenshots": [],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": null,
+  "possible_committed_action": null
+}

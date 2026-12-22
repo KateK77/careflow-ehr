@@ -1,0 +1,85 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-256",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:20:10.687652-06:00",
+  "finished_at": "2026-12-22T02:25:31.973755-06:00",
+  "status": "FAIL",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "physician.demo",
+    "billing.demo",
+    "lab.demo",
+    "pharmacist.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "Physician",
+    "BillingStaff",
+    "LabStaff",
+    "Pharmacist"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/50/",
+    "http://127.0.0.1:8015/app/appointments/10/",
+    "http://127.0.0.1:8015/app/lab/reports/f94e6412-0359-46fc-8d6b-3caf446cb5b0/",
+    "http://127.0.0.1:8015/app/medication-orders/752b5506-d6db-4c38-a18f-0072c30a5c96/",
+    "http://127.0.0.1:8015/app/billing/payments/1/"
+  ],
+  "before_state": "Use explicit existing synthetic handoffs: FrontDesk registration of patient50, appointment10 arrival; Lab currentreportf94e r3; pharmacy752b dispense; billing252reversal. Read currentUI audit/history only and preserve known208 missingreversallink/reason defect.",
+  "after_state": "All existing objects unchanged: lab current r3, medication 752b5506 Signed v2/review v3, statement 1 seven ledger entries and combined balance $0.94.",
+  "actual_actions": [
+    "Read existing registration and appointment audit views.",
+    "Read lab publication and specimen workflow history.",
+    "Expanded both medication version payloads and checked pharmacy audit.",
+    "Signed in as billing.demo and read seven-entry statement 1 ledger without submitting."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-256-AC01",
+      "status": "FAIL",
+      "actual_observation": "Read-only reconciliation confirmed FrontDesk registration/update of CUA-C174A-070, appointment 7 arrival, lab.demo publication of f94e6412 revision 3, pharmacist.demo dispense of 752b5506 and billing.demo reversal SYN-C174A-252-REV with matching actors/actions/local times/context. However the billing history exposes no original-payment linkage or entered reversal reason; the required reason cannot be audited in the available UI. This reproduces the existing CFE3-208 visibility defect without another reversal.",
+      "evidence_paths": [
+        "evidence/CFE3-256/01-registration-audit.jpg",
+        "evidence/CFE3-257/01-midnight-appointment-history.jpg",
+        "evidence/CFE3-256/02-lab-published-revisions.jpg",
+        "evidence/CFE3-256/05-pharmacy-dispense-audit.jpg",
+        "evidence/CFE3-256/06-billing-reversal-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-256-AC02",
+      "status": "UNVERIFIED",
+      "actual_observation": "Expanded medication versions 1 and 2 retain dose, route, frequency, duration, quantity, catalog revision and instructions; laboratory report revisions 1/2/3 retain distinct values and correction reasons. Complete historical payloads for registration, appointment and billing are not exposed in these views, so preservation of their inaccessible fields is UNVERIFIED; labels alone are not treated as proof.",
+      "evidence_paths": [
+        "evidence/CFE3-256/04-medication-version-payloads.jpg",
+        "evidence/CFE3-256/02-lab-published-revisions.jpg",
+        "evidence/CFE3-256/06-billing-reversal-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-256-AC03",
+      "status": "PASS",
+      "actual_observation": "Unavailable historical payload fields and the absent reversal reason/link are explicitly identified above; no database/API inspection or silent PASS inference was used.",
+      "evidence_paths": [
+        "evidence/CFE3-256/06-billing-reversal-audit.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-256/01-registration-audit.jpg",
+    "evidence/CFE3-256/02-lab-published-revisions.jpg",
+    "evidence/CFE3-256/03-lab-workflow-audit.jpg",
+    "evidence/CFE3-256/04-medication-version-payloads.jpg",
+    "evidence/CFE3-256/05-pharmacy-dispense-audit.jpg",
+    "evidence/CFE3-256/06-billing-reversal-audit.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Billing reversal audit omits entered reason and original-payment relationship; other complete historical payload fields remain UNVERIFIED.",
+  "blocker_code": null,
+  "safe_next_step": "Preserve all records; continue timezone and authorization checks. Do not replay any audited action.",
+  "possible_committed_action": null
+}

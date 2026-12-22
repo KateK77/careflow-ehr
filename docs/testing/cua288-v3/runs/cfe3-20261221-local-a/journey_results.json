@@ -6,7 +6,8 @@
       "status": "IN_PROGRESS",
       "case_attempt_refs": [
         "CFE3-063/attempt-001",
-        "CFE3-073/attempt-001"
+        "CFE3-073/attempt-001",
+        "CFE3-254/attempt-001"
       ],
       "object_chain": [
         {
@@ -32,6 +33,12 @@
           "action": "Contact edit",
           "actor": "frontdesk.demo",
           "case": "CFE3-073"
+        },
+        {
+          "at": "2026-12-22T02:17:00.177318-06:00",
+          "action": "Patient2demographicsv3; appointment10Arrivedv2; Encounter6Inprogressv1; SOAP Draftv1 created02:14:24 remainsunsigned. Statement3Releasedv3 total1.00 onepaymentSYN-C174A-254-PAY10c, balance0.90. Currentphysician.demo.",
+          "actor": "frontdesk.demo/physician.demo/billing.demo",
+          "case": "CFE3-254"
         }
       ],
       "unverified_ui_steps": [
@@ -1001,7 +1008,8 @@
         "CFE3-208/attempt-001",
         "CFE3-210/attempt-001",
         "CFE3-199/attempt-001",
-        "CFE3-209/attempt-001"
+        "CFE3-209/attempt-001",
+        "CFE3-252/attempt-001"
       ],
       "object_chain": [
         {
@@ -1238,6 +1246,12 @@
           "action": "Patient2 owns Released statement3v3 total/outstanding$1.00; no payments or claim. SOAP3Signedv2/encounter3Completedv2 retained. Foreign statement1/ledger denied; own accessible.",
           "actor": "patient1.demo/patient2.demo",
           "case": "CFE3-199"
+        },
+        {
+          "at": "2026-12-22T02:19:17.525907-06:00",
+          "action": "Statement1 remainsReleasedv4 total1.00; sevenledgerrows withnewSYN-C174A-252-REV70c at02:17CST; payer/combined0.94,patient0. Claim1Approvedv7 andAppeal1v3 unchanged. patient1.demo signedin.",
+          "actor": "billing.demo/patient1.demo",
+          "case": "CFE3-252"
         }
       ],
       "unverified_ui_steps": [
@@ -1669,7 +1683,8 @@
       "journey_id": "A-13",
       "status": "NOT_RUN",
       "case_attempt_refs": [
-        "CFE3-260/attempt-001"
+        "CFE3-260/attempt-001",
+        "CFE3-255/attempt-001"
       ],
       "object_chain": [],
       "branch_links": [],
@@ -1679,6 +1694,12 @@
           "action": "Patient1 demographic v2 with tagged contact email; identity and MRN unchanged. Single update audit preserved.",
           "actor": "frontdesk.demo",
           "case": "CFE3-260"
+        },
+        {
+          "at": "2026-12-22T02:32:11.443190-06:00",
+          "action": "No successful fixture write: appointment10 Arrived v2/day count5; stay4 BedA Admitted v1; statement1 Released v4/seven entries/balance$0.94.",
+          "actor": "frontdesk.demo/hospital.demo/billing.demo",
+          "case": "CFE3-255"
         }
       ],
       "unverified_ui_steps": [],
@@ -1688,7 +1709,8 @@
       "journey_id": "A-14",
       "status": "NOT_RUN",
       "case_attempt_refs": [
-        "CFE3-260/attempt-001"
+        "CFE3-260/attempt-001",
+        "CFE3-254/attempt-001"
       ],
       "object_chain": [],
       "branch_links": [],
@@ -1698,6 +1720,12 @@
           "action": "Patient1 demographic v2 with tagged contact email; identity and MRN unchanged. Single update audit preserved.",
           "actor": "frontdesk.demo",
           "case": "CFE3-260"
+        },
+        {
+          "at": "2026-12-22T02:17:00.177318-06:00",
+          "action": "Patient2demographicsv3; appointment10Arrivedv2; Encounter6Inprogressv1; SOAP Draftv1 created02:14:24 remainsunsigned. Statement3Releasedv3 total1.00 onepaymentSYN-C174A-254-PAY10c, balance0.90. Currentphysician.demo.",
+          "actor": "frontdesk.demo/physician.demo/billing.demo",
+          "case": "CFE3-254"
         }
       ],
       "unverified_ui_steps": [],

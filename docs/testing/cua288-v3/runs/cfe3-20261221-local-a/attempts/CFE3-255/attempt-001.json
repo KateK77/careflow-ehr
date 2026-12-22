@@ -1,0 +1,87 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-255",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:29:13.296876-06:00",
+  "finished_at": "2026-12-22T02:32:11.443190-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "frontdesk.demo",
+    "hospital.demo",
+    "billing.demo"
+  ],
+  "roles": [
+    "FrontDesk",
+    "HospitalOperations",
+    "BillingStaff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/appointments/10/",
+    "http://127.0.0.1:8015/app/billing/payments/1/"
+  ],
+  "before_state": "Use distinct tagged invalid actions against existing baselines: appointment10 Patient2 Dec22 17:00\u201317:30 physician.demo Arrived v2; stay4 Demo08 BedA Admitted v1 and occupied BedB stay2; statement1 seven entries, combined $0.94 patient $0 payer $0.94. Only failed commands are intended; no positive fixture writes.",
+  "after_state": "No successful fixture write: appointment10 Arrived v2/day count5; stay4 BedA Admitted v1; statement1 Released v4/seven entries/balance$0.94.",
+  "actual_actions": [
+    "Recorded schedule, stay and ledger baselines.",
+    "Confirmed one overlapping appointment proposal; inspected denial and reopened schedule/original history.",
+    "Applied invalid transfer without destination; inspected rejection and freshly reopened stay.",
+    "Submitted one overbalance simulated payer payment SYN-C174A-255-REJECT; navigated through statement to reopen ledger."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-255-AC01",
+      "status": "PASS",
+      "actual_observation": "Three invalid UI commands produced no visible success artifact: overlapping appointment Dec22 17:00 physician.demo denied with unavailable-interval error, day schedule remained five appointments and appointment10 retained two original events/v2; stay4 transfer without destination returned selected-record-unavailable and freshly reopened stay retained BedA/v1 and only admission event; 95-cent payer payment against $0.94 balance rejected, statement1 remained seven ledger entries/$0.94 and Released v4. No tagged CFE3-255 appointment, movement or payment appeared.",
+      "evidence_paths": [
+        "evidence/CFE3-255/03-conflict-denied.jpg",
+        "evidence/CFE3-255/05-five-appointments-unchanged.jpg",
+        "evidence/CFE3-255/06-original-appointment-history.jpg",
+        "evidence/CFE3-255/10-transfer-rejection.jpg",
+        "evidence/CFE3-255/11-stay-fresh-reopened.jpg",
+        "evidence/CFE3-255/13-payment-rejected.jpg",
+        "evidence/CFE3-255/14-ledger-reopened-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-255-AC02",
+      "status": "PASS",
+      "actual_observation": "Only unintended successful appointment/movement/payment artifacts were treated as failures. Legitimate failed-attempt/security logging is allowed; no claim is made that such internal logs are absent. Error-state transfer page was reloaded once while inspecting, then reopened via dashboard; no successful transfer or version change occurred.",
+      "evidence_paths": [
+        "evidence/CFE3-255/10-transfer-rejection.jpg",
+        "evidence/CFE3-255/11-stay-fresh-reopened.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-255-AC03",
+      "status": "PASS",
+      "actual_observation": "Internal database rollback is explicitly UNVERIFIED and outside CUA scope. PASS applies to the observed UI outcomes, not hidden transaction internals.",
+      "evidence_paths": [
+        "evidence/CFE3-255/14-ledger-reopened-unchanged.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-255/01-appointment-baseline.jpg",
+    "evidence/CFE3-255/02-conflict-review.jpg",
+    "evidence/CFE3-255/03-conflict-denied.jpg",
+    "evidence/CFE3-255/04-schedule-reopened.jpg",
+    "evidence/CFE3-255/05-five-appointments-unchanged.jpg",
+    "evidence/CFE3-255/06-original-appointment-history.jpg",
+    "evidence/CFE3-255/07-stay-baseline.jpg",
+    "evidence/CFE3-255/08-invalid-transfer-context.jpg",
+    "evidence/CFE3-255/09-stay-history-after-invalid-transfer.jpg",
+    "evidence/CFE3-255/10-transfer-rejection.jpg",
+    "evidence/CFE3-255/11-stay-fresh-reopened.jpg",
+    "evidence/CFE3-255/12-payment-baseline.jpg",
+    "evidence/CFE3-255/13-payment-rejected.jpg",
+    "evidence/CFE3-255/14-ledger-reopened-unchanged.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue remaining authorization cases. Do not retry invalid commands.",
+  "possible_committed_action": null
+}

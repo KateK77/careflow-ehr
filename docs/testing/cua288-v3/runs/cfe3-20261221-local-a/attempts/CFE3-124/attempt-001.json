@@ -1,0 +1,71 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-124",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T02:40:45.407247-06:00",
+  "finished_at": "2026-12-22T02:58:12.228263-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "physician.demo"
+  ],
+  "roles": [
+    "Physician"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/2/encounters/3/",
+    "http://127.0.0.1:8015/app/patients/2/history/medical/",
+    "http://127.0.0.1:8015/app/patients/2/history/problems/",
+    "http://127.0.0.1:8015/app/patients/2/history/allergies/",
+    "http://127.0.0.1:8015/app/patients/2/history/medications/"
+  ],
+  "before_state": "Patient2 signed SOAP3 in completed encounter3 is the immutable comparison fixture; patient2 current encounter6/unsigned SOAP6 remains separate. Capture SOAP3 exact text/version/signing time before history changes. Then perform tagged history/review, problem resolution, allergy review and medication update through UI without signing/completing anything.",
+  "after_state": "SOAP3 Signedv2 unchanged 00:24:56 CST. Patient2 problem3 Resolvedv2; history5-8 Reviewedv3; allergy1 Inactive/Confirmedv4; medication statements retained. SOAP6 Draftv1 not edited.",
+  "actual_actions": [
+    "Captured signed SOAP3 baseline before history mutations.",
+    "Performed and reopened tagged history, allergy and medication changes with individually recorded audits.",
+    "Resolved problem3 once through supported form and reloaded.",
+    "Reopened signed SOAP3 and compared exact four sections, version, author, update/signing timestamps."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-124-AC01",
+      "status": "PASS",
+      "actual_observation": "Following baseline of signed SOAP3, patient2 medical histories5-8 each created/edited/reviewed and reopened; allergy1 reviewed at02:48:47 and02:49:42 then changed to Inactive/Confirmedv4; medication statement3 reviewed/editedv3 and5 stoppedv2; problem3 resolvedv2 at02:57:14 with resolution2026-12-22. All authorized changes persisted.",
+      "evidence_paths": [
+        "evidence/CFE3-110/17-four-reviewed-categories.jpg",
+        "evidence/CFE3-118/03-original-review.jpg",
+        "evidence/CFE3-118/04-reopened-inactive-confirmed.jpg",
+        "evidence/CFE3-123/02-persisted-correction.jpg",
+        "evidence/CFE3-122/06-same-statement-stopped-v2.jpg",
+        "evidence/CFE3-124/03-problem-resolved.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-124-AC02",
+      "status": "PASS",
+      "actual_observation": "Reopened patient2 encounter3 signed SOAP3 still v2, authored/created00:24:44, updated/signed00:24:56 CST by Synthetic Physician. All four exact texts match baseline: CFE3-199 fictional billing ownership fixture; no real patient complaint. / Synthetic UI fixture only; no clinical examination performed. / Fictional encounter prepared solely for statement access testing. / Complete the synthetic workflow and prepare a fictional statement; no care instructions. Encounter3 remains Completedv2 at00:25:02.",
+      "evidence_paths": [
+        "evidence/CFE3-124/01-signed-soap-baseline.jpg",
+        "evidence/CFE3-124/02-signed-sections-baseline.jpg",
+        "evidence/CFE3-124/04-signed-soap-version-time.jpg",
+        "evidence/CFE3-124/06-signed-soap-four-sections.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-124/01-signed-soap-baseline.jpg",
+    "evidence/CFE3-124/02-signed-sections-baseline.jpg",
+    "evidence/CFE3-124/03-problem-resolved.jpg",
+    "evidence/CFE3-124/04-signed-soap-version-time.jpg",
+    "evidence/CFE3-124/05-signed-soap-upper-sections.jpg",
+    "evidence/CFE3-124/06-signed-soap-four-sections.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Finish CFE3-117 separate allergy assessment states, then archive 214-case checkpoint.",
+  "possible_committed_action": null
+}

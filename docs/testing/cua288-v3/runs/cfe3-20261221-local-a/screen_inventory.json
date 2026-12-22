@@ -994,6 +994,41 @@
       ],
       "notice_verdict": "PASS",
       "note": "Routine app views retain synthetic-data notices. Nurse direct diagnosis denial returns a bare 403 page; owner records unchanged. Full inventory remains open."
+    },
+    {
+      "page_type": "Four-category clinical history, medication statements, allergy assessments, problem selectors and signed SOAP preservation",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/2/history/medical/5/",
+        "http://127.0.0.1:8015/app/patients/2/history/medical/6/",
+        "http://127.0.0.1:8015/app/patients/2/history/medical/7/",
+        "http://127.0.0.1:8015/app/patients/2/history/medical/8/",
+        "http://127.0.0.1:8015/app/patients/2/history/medications/2/",
+        "http://127.0.0.1:8015/app/patients/2/history/medications/3/",
+        "http://127.0.0.1:8015/app/patients/2/history/medications/4/",
+        "http://127.0.0.1:8015/app/patients/2/history/medications/5/",
+        "http://127.0.0.1:8015/app/patients/2/history/allergies/1/",
+        "http://127.0.0.1:8015/app/patients/2/history/problems/3/",
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/diagnoses/5/",
+        "http://127.0.0.1:8015/app/patients/1/history/allergies/",
+        "http://127.0.0.1:8015/app/patients/2/history/allergies/",
+        "http://127.0.0.1:8015/app/patients/10/history/allergies/",
+        "http://127.0.0.1:8015/app/patients/11/history/allergies/",
+        "http://127.0.0.1:8015/app/patients/2/history/allergies/2/",
+        "http://127.0.0.1:8015/app/appointments/11/",
+        "http://127.0.0.1:8015/app/appointments/12/"
+      ],
+      "role_aliases": [
+        "physician.demo",
+        "nurse.demo",
+        "frontdesk.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-110/17-four-reviewed-categories.jpg",
+        "evidence/CFE3-120/03-stale-rejection.jpg",
+        "evidence/CFE3-124/06-signed-soap-four-sections.jpg"
+      ],
+      "notice_verdict": "PASS",
+      "note": "Routine application pages retain synthetic-data notice. Physician charts without treatment context return Django DEBUG 404; Nurse could read patient10 but not edit before assigned appointment. Separate context established through normal FrontDesk UI. Full inventory remains open."
     }
   ]
 }

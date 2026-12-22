@@ -1109,6 +1109,37 @@
       ],
       "notice_verdict": "PASS",
       "note": "Observed workflow pages and generic portal denial retained the synthetic/demo notice. Instructions field is mandatory contrary to frozen AC04. No editable specimen accession in the collection UI. Only one connected shared-authentication Chrome profile."
+    },
+    {
+      "page_type": "All nine staff shells; role denial pages; patient foreign statement denial; responsive historical report display",
+      "observed_urls": [
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/note/",
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/notes/6/sign/",
+        "http://127.0.0.1:8015/app/patients/2/chart/",
+        "http://127.0.0.1:8015/app/patients/2/edit/",
+        "http://127.0.0.1:8015/portal/billing/statements/3/"
+      ],
+      "role_aliases": [
+        "administrator.demo",
+        "physician.demo",
+        "nurse.demo",
+        "frontdesk.demo",
+        "lab.demo",
+        "pharmacist.demo",
+        "billing.demo",
+        "radiology.demo",
+        "hospital.demo",
+        "patient1.demo",
+        "patient2.demo"
+      ],
+      "evidence_paths": [
+        "evidence/CFE3-055/03-nurse-edit-denied.jpg",
+        "evidence/CFE3-056/05-full-chart-denied.jpg",
+        "evidence/CFE3-010/02-narrow-history.jpg",
+        "evidence/CFE3-052/03-patient-a-foreign-denied.jpg"
+      ],
+      "notice_verdict": "PARTIAL",
+      "note": "Normal staff/portal and styled denial pages show synthetic/demo context. Bare 403 Forbidden pages omit the demo notice and application navigation; retain this observation for CFE3-009 final inventory, without silently claiming universal notice coverage."
     }
   ]
 }

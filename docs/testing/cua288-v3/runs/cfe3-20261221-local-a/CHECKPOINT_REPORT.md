@@ -1,104 +1,111 @@
-# CUA checkpoint — 244 closed
+# CUA checkpoint — 254 closed
 
-209 PASS, 12 FAIL, 23 BLOCKED, 2 IN_PROGRESS and 42 NOT_RUN = 288 frozen cases. Closed means a recorded verdict, including blockers; it does not mean all criteria were verified. Overall pass coverage is 72.57%; the conclusive pass rate is 94.57% (209/221).
+216 PASS, 12 FAIL, 26 BLOCKED, 2 IN_PROGRESS and 32 NOT_RUN = 288 frozen cases. Closed includes blockers and does not mean every criterion was verified. Overall pass coverage: 75.00% (216/288). Conclusive pass rate: 94.74% (216/228).
 
-This checkpoint adds ten cases: 164, 172, 180, 181, 182, 215, 269, 270, 272 and 275 — six PASS, one FAIL and three BLOCKED. The previous verified archive is `83cfa55ed77d2dfc41ec06a55c785d7b0956047d`. Application interaction used only connected Chrome CUA; the frozen suite was not regenerated.
+This checkpoint adds ten cases: 005, 006, 010, 052, 053, 055, 056, 057, 058 and 059 — seven PASS and three BLOCKED, no new FAIL. Previous verified archive: `b0d43f31e66ea4b2986ca2e11c370893dfc3981a`. All application checks used connected Chrome CUA. The frozen test suite was not regenerated.
 
-## Main findings
+## Findings and limits
 
-- Explicit report release worked: current corrected revision 3 was invisible before release, visible to its bound patient after one release, and denied to another patient at the same observed URL.
-- Medication signature and laboratory publication resisted genuine old editable forms. Original values, versions, actors, timestamps and prior history remained unchanged.
-- CFE3-164 failed the frozen optional-instructions acceptance clause: the otherwise valid empty-instructions draft was blocked as required. Other required fields were omitted individually, and invalid duration/quantity boundaries were rejected. C-27 describes composing instructions but does not explicitly label them optional; the failure is specifically against frozen AC04.
-- CFE3-172 and CFE3-215 remain blocked by unavailable second actor credentials and independent authenticated sessions. No same-actor test was substituted for a distinct losing claimant.
-- CFE3-269 demonstrated safe ordinary stale collection and one active attempt, but the required different-accession variant cannot be entered through the UI. It remains BLOCKED_FIXTURE.
+- All nine staff identities, roles, grouped navigation and Local demonstration location labels were inspected. Supported broad reads were not confused with restricted authoring.
+- Dashboard 51 patients / 8 appointments / 7 arrived reconciled with four directory pages and the day agenda. The mandatory second-physician branch remains blocked; the case is not PASS.
+- Nurse SOAP editing/signing, FrontDesk full clinical access, all three specialist roles' unrelated authoring/demographic/full-chart routes, and Billing clinical/inpatient/ED routes were denied. Separate Administrator and HospitalOperations sessions were denied seven specialist route categories each, while documented operational pages remained available.
+- Patient A could not open Patient B's genuine released statement URL; its own patient binding and records remained intact.
+- Preserved long laboratory comments and audit history wrapped at 390x844 and reopened unchanged after restoring the viewport. No screenshot was resized.
+- CFE3-005/053/057 are BLOCKED_AUTH for unavailable second-role credentials. Partial allowed-account checks are retained. No password guessing, reset or invented alternate credentials were used.
+- Bare 403 pages omit the synthetic/demo banner. This is recorded for final CFE3-009 screen-inventory reconciliation; no universal notice coverage is claimed.
 
-## Case results
+## Per-case results
 
-### CFE3-164 — FAIL
+### CFE3-005 — BLOCKED
 
-Medication draft required fields and quantity validation
+Dashboard figures reconcile with visible data
 
-- **CFE3-164-AC01 — PASS**: Individually omitted catalog, dose, route, frequency, duration, quantity and fictional-data confirmation with all other inputs valid. Each was clearly rejected by native validation. Negative duration and quantity were separately rejected; zero duration and zero quantity each received server >=1 error.
-- **CFE3-164-AC02 — PASS**: Every omission retained other inputs. Server zero-boundary rejections retained catalog r2, dose2 demo units, oral/daily, the valid counterpart numeric field, tagged instructions and confirmation. Corrected valid control saved exactly once and reopened as dedicated Draft v1.
-- **CFE3-164-AC03 — PASS**: No signature action was performed during validation. Only the final valid control created order025628d4, Draft v1 with a single creation event at04:11:24CST. Pre-existing f8bebadc remained Draft v1.
-- **CFE3-164-AC04 — FAIL**: All eight rendered required controls were explicitly omitted one at a time. Instructions was required=true and an otherwise valid empty-instructions draft was blocked with 'Please fill out this field', contrary to the frozen optional-instructions acceptance clause. C-27 lists composing instructions without explicitly stating optionality; the failure is against frozen AC04, not an invented source quotation.
+- **CFE3-005-AC01 — PASS**: On 2026-12-22 America/Chicago the physician dashboard showed 51 patients, 8 appointments and 7 arrived. Directory pagination contained 15+15+15+6 records. Day schedule and arrivals displayed appointments 6,7,8,11,12,13,9,10: one Cancelled and seven Arrived, all physician.demo.
+- **CFE3-005-AC02 — PASS**: An unmatched tagged directory search showed 0 matching synthetic records, no patients match, and Page 1 of 1.
+- **CFE3-005-AC03 — UNVERIFIED**: Own agenda and six recent encounters matched the ledger; opening the recent Demo02 encounter reached encounter 6 In progress v1 and SOAP 6 Draft v1. No usable second Physician login exists to establish a B-owned appointment/encounter and exercise the mandatory cross-owner branch.
 
-### CFE3-172 — BLOCKED
+### CFE3-006 — PASS
 
-Pharmacist claim is exclusive
+Role and location context in staff shell
 
-- **CFE3-172-AC01 — UNVERIFIED**: One assigned pharmacist after competing claim remains unverified: genuine unclaimed order025628d4 and claim form observed as pharmacist.demo, but no authorized second pharmacist session could be established. Claim was not submitted; same-actor replay is not substituted.
-- **CFE3-172-AC02 — UNVERIFIED**: Losing claimant cannot alter or dispense remains unverified: genuine unclaimed order025628d4 and claim form observed as pharmacist.demo, but no authorized second pharmacist session could be established. Claim was not submitted; same-actor replay is not substituted.
+- **CFE3-006-AC01 — PASS**: Independently signed into all nine demo staff accounts. Each banner matched its current identity and role: Synthetic Administrator/Administrator, Physician/Physician, Nurse/Nurse, FrontDesk/FrontDesk, Lab Staff/Lab Staff, Pharmacist/Pharmacist, BillingStaff/BillingStaff, RadiologyStaff/RadiologyStaff and HospitalOperations/HospitalOperations.
+- **CFE3-006-AC02 — PASS**: Administrator grouped patient access, clinical/administrative and hospital modules; Physician clinical/schedule/review modules; Nurse nursing plus allowed clinical reads; FrontDesk registration/schedule/requests. Lab, Pharmacy and Radiology each had its own Diagnostics & Pharmacy workspace. Billing and HospitalOperations showed their respective Hospital Operations modules.
+- **CFE3-006-AC03 — PASS**: Broad documented Physician/Nurse/Administrator read navigation was not treated as failure. Nurse could read physician SOAP while edit/sign remained denied, and FrontDesk demographic access was distinguished from denied full chart. No undocumented tenant-isolation assumption was applied.
+- **CFE3-006-AC04 — PASS**: All nine role subchecks were observed. Each shell included the Local demonstration location label and synthetic-data context. Lab and Radiology showed honest empty unassigned queues while retaining existing assigned work; Pharmacy showed one genuine unclaimed requisition; HospitalOperations displayed the existing six stays. No fixed clinic address was invented.
 
-### CFE3-180 — PASS
+### CFE3-010 — PASS
 
-Unreleased laboratory result denied by patient URL
+Long synthetic text and readable historical display
 
-- **CFE3-180-AC01 — PASS**: Physician verified Patient1 order f94e6412 current Corrected revision 3, SYN-A 24.70 demo-U, published 01:48:55 CST. The same revision remained in the explicit release queue. Bound patient1.demo opened the observed results list: no released reports and no r3 content.
-- **CFE3-180-AC02 — PASS**: Already-published r3 was absent from the bound patient list before any release action. The frozen case explicitly permits the observed list route; no result ID was guessed.
+- **CFE3-010-AC01 — PASS**: Existing CFE3-270 abandonment comment and audit were displayed at normal desktop and explicit 390x844 viewport. The complete sentence wraps over three lines at narrow width; accession IDs, audit text and tables remain readable with vertical scrolling and available actions.
+- **CFE3-010-AC02 — PASS**: The View laboratory report history action remained readable and opened the same order's history at narrow width. Continue laboratory processing, Create correction draft and Withdraw report were understandable; no mutation action selected.
+- **CFE3-010-AC03 — PASS**: After resetting viewport and reopening original processing page, order 11c47f7c remained Fulfilled v14, r1 Abandoned with full original comment and entered 04:17:11 CST; r2 Final retained 27.20 demo-U/27.21 demo-V and publication 04:20:49 CST. Entire displayed audit remained unchanged.
 
-### CFE3-181 — PASS
+### CFE3-052 — PASS
 
-Explicitly released eligible lab revision visible
+Foreign patient direct-record URL
 
-- **CFE3-181-AC01 — PASS**: Physician released Demo01 current Corrected r3 exactly once. Reload retained Released. Bound patient1.demo followed actual list link /portal/results/5/ and refreshed: SYN-A 24.70 demo-U, Corrected 2026-12-22 01:48 CST. Foreign patient2.demo was denied the same observed URL; owner content remained unchanged.
-- **CFE3-181-AC02 — PASS**: Current corrected r3 was independently absent before release (CFE3-180), then explicitly released. Earlier r2 release did not automatically expose r3. Withdrawn Patient2 reports remained absent, as independently verified in CFE3-157/158; no withdrawn revision was assumed eligible or released here.
+- **CFE3-052-AC01 — PASS**: Patient A baseline showed Demo01. Patient B signed in separately and followed Billing > Statement #3 to /portal/billing/statements/3/, showing Demo02 and $1.00/$0.90. After signing back into Patient A, that exact observed detail URL returned Portal access / This page is unavailable, without B's record contents.
+- **CFE3-052-AC02 — PASS**: After denial, Patient A dashboard opened without another login, still bound to Demo01. Its five recent appointment rows, two completed visits, one unread conversation and released 24.70 demo-U result matched baseline. No binding/session change or application write.
 
-### CFE3-182 — PASS
+### CFE3-053 — BLOCKED
 
-Foreign released lab result still denied
+Physician cannot author another physician's encounter
 
-- **CFE3-182-AC01 — PASS**: Bound owner for this case is Patient B=patient1.demo; foreign Patient A=patient2.demo. After actual release to Patient1 and observed result5 URL, Patient2 opened that exact URL and saw only 'This page is unavailable', without report values or patient identity.
-- **CFE3-182-AC02 — PASS**: Patient1 viewed and refreshed result5; Patient2 was denied. Signing back into Patient1 and reopening showed the same Corrected 24.70 demo-U, establishing patient-specific release without modification.
+- **CFE3-053-AC01 — UNVERIFIED**: Physician A's genuine draft editor and sign page were observed, but no usable second Physician credential is available. No impersonation, password guessing or substitute-role result was used.
+- **CFE3-053-AC02 — PASS**: Existing encounter 6 remains In progress v1; SOAP 6 remains Draft v1, created/updated 2026-12-22 02:14:24 CST. All four CFE3-254 sections are intact. No write was attempted.
+- **CFE3-053-AC03 — UNVERIFIED**: No Physician B session was available to distinguish permitted broad reads from restricted authoring. The permitted Nurse read is recorded separately under CFE3-055.
 
-### CFE3-215 — BLOCKED
+### CFE3-055 — PASS
 
-Conflicting radiology assignment cannot steal ownership
+Nurse cannot author or sign physician SOAP
 
-- **CFE3-215-AC01 — UNVERIFIED**: Radiology workspace shows no signed orders waiting assignment and completed own examinations1–3. A second distinct authorized radiology actor cannot be established. Competing assignment, loser authorship denial and stale conflict were not attempted; no same-actor substitute or existing-assignment mutation.
-- **CFE3-215-AC02 — UNVERIFIED**: Radiology workspace shows no signed orders waiting assignment and completed own examinations1–3. A second distinct authorized radiology actor cannot be established. Competing assignment, loser authorship denial and stale conflict were not attempted; no same-actor substitute or existing-assignment mutation.
-- **CFE3-215-AC03 — UNVERIFIED**: Radiology workspace shows no signed orders waiting assignment and completed own examinations1–3. A second distinct authorized radiology actor cannot be established. Competing assignment, loser authorship denial and stale conflict were not attempted; no same-actor substitute or existing-assignment mutation.
+- **CFE3-055-AC01 — PASS**: In nurse.demo session, both the owner-observed SOAP editor /app/patients/2/encounters/6/note/ and sign page /notes/6/sign/ returned 403 Forbidden, with no author/sign controls.
+- **CFE3-055-AC02 — PASS**: Nurse reopened encounter 6 after both denials: SOAP Draft v1, original author/created/updated 02:14:24 CST and all four CFE3-254 sections unchanged; no signature or extra history entry.
+- **CFE3-055-AC03 — PASS**: Nurse could read the same encounter's SOAP, encounter history and nursing summary, and open patient 2's longitudinal nursing flowsheet. It honestly showed no vital observations rather than inferred normal values; permitted broad read was not treated as failure.
 
-### CFE3-269 — BLOCKED
+### CFE3-056 — PASS
 
-Competing specimen collection creates only one active attempt
+FrontDesk has limited clinical access
 
-- **CFE3-269-AC01 — PASS**: Two genuine Nurse collection forms loaded at orderv2. First collected attempt1; second old form was denied 'This laboratory record changed. Reload before retrying.' Reopened currentv3 shows exactly one Collected attempt, accession d15a25dd-98eb-4aac-98b0-8e501b772082, collected04:15:10 and recorded04:15:23CST. No new-attempt/recollection control offered while active.
-- **CFE3-269-AC02 — UNVERIFIED**: Ordinary stale collection was safely rejected without accession replacement or a second attempt. Required distinct-accession variant remains unverified because both genuine forms have only identity checks and timestamp, no editable accession. No hidden-field/DOM/API manipulation substituted; normal recollection is not misreported as duplicate-command evidence.
+- **CFE3-056-AC01 — PASS**: frontdesk.demo opened the 51-record directory, current day schedule with New appointment control, and existing Demo02 demographic details/editor. No save or appointment submission.
+- **CFE3-056-AC02 — PASS**: Owner-observed SOAP editor and full chart routes for patient 2 both displayed Permission required / Your staff role does not allow this action; no SOAP/chart contents appeared.
+- **CFE3-056-AC03 — PASS**: After both denials, allowed demographic detail reopened with unchanged v3, phone 202-555-0154, tagged address, email and original registration history. Scheduling links remained available.
 
-### CFE3-270 — PASS
+### CFE3-057 — BLOCKED
 
-Rejected specimen cannot continue through a stale result-processing form
+Specialist assignment and unrelated-chart boundaries
 
-- **CFE3-270-AC01 — PASS**: Held genuine assigned Lab result editor atv6 for Received attempt1. Fresh rejection was initially refused because a draft must first be explicitly abandoned. Per documented UI workflow, abandoned r1 then rejected specimen at04:18:05. Original editor submitted valid numeric27.01/27.02 and performed04:17:00; denied record-changed. Reopenedv8 retained Rejected attempt and abandoned r1, no current publication. The rejection exercised combined version/state protection after prerequisite abandonment, not rejection in isolation.
-- **CFE3-270-AC02 — PASS**: Rejected accessiond15a25dd/history and reason remained. Authorized Nurse Prepare recollection created only attempt2 Pending with distinct accessiondf17ea43-bb1b-45f6-beb2-0053dca0930c at04:19:02; refreshed history preserved attempt1 Rejected and no publication. Legitimate recollection is explicitly distinguished from replay.
+- **CFE3-057-AC01 — UNVERIFIED**: Only one usable demo credential exists for each Lab Staff, Pharmacist and RadiologyStaff role. Approved secondary applications are visible in saved evidence, but second-account login credentials are unavailable; the same-role foreign-assignment branch was not attempted.
+- **CFE3-057-AC02 — UNVERIFIED**: All three available specialist accounts were denied both the owner-observed SOAP editor and FrontDesk-observed demographic editor, with Permission required and no editable data. Same-role unassigned editing remains unverified because distinct account credentials are unavailable.
+- **CFE3-057-AC03 — PASS**: Lab's five assigned workflows and honest empty unassigned list were accessible. Pharmacy's one unclaimed requisition exposed requisition/medication/sign time without patient identity, and its assigned orders remained accessible. Radiology showed three own completed examinations and no pending signed assignments. These supported summaries were not marked as disclosure failures.
+- **CFE3-057-AC04 — PASS**: Lab, Pharmacist and Radiology sessions each opened the physician-observed patient 2 full chart URL and received Permission required with no unrestricted clinical contents. Their own workspaces remained role-specific and usable.
 
-### CFE3-272 — PASS
+### CFE3-058 — PASS
 
-Lab draft form cannot overwrite a published report
+Billing role denied clinical and hospital detail
 
-- **CFE3-272-AC01 — PASS**: Dedicated11c47f7c current r2 Final stayed SYN-A27.20demo-U/SYN-B27.21demo-V, lab.demo, published04:20:49CST, orderFulfilledv14 after old editor submitted99.20/99.21. Prior r1Abandoned and rejected attempt1 remained; current publication uses distinct Received attempt2df17ea43, performed04:20:11.
-- **CFE3-272-AC02 — PASS**: Genuine editor loaded before publication atv13. Other same-Lab tab previewed and published once. Old editor submitted changed valid numeric values and was denied 'This laboratory record changed. Reload before retrying.' Refreshed workflow and report history show only r1Abandoned/r2Final, no r3 or silent correction.
+- **CFE3-058-AC01 — PASS**: billing.demo used its billing worklist and Statement 3 detail/payment page. Released v3 remains total $1.00, prior patient payment $0.10, balance $0.90; payment controls available but no transaction submitted.
+- **CFE3-058-AC02 — PASS**: Known patient 2 encounter 6 SOAP detail returned Permission required; known patient 3 stay 1 and patient 9 ED visit 3 returned 403 Forbidden. No protected clinical content displayed. Reopening Statement 3 remained usable and unchanged.
 
-### CFE3-275 — PASS
+### CFE3-059 — PASS
 
-Signed medication resists an old editable draft form
+Administrative and operations roles do not inherit specialist authoring
 
-- **CFE3-275-AC01 — PASS**: After genuine old editable form submitted changed dose3/instructions, current order025628d4 remained Signed v2, catalog SYN-C174A-163 r2/12 demo units, dose2, duration1, quantity2, original CFE3-164 instructions and signing time04:12:22CST. Only creation v1 and signature v2 remained in history.
-- **CFE3-275-AC02 — PASS**: Old edit form was opened before signing in a second same-physician tab; submission after signature was denied with 'This record changed. Reload before trying again.' No silent rewrite, extra version or history entry occurred.
+- **CFE3-059-AC01 — PASS**: Separate administrator.demo (Administrator banner) and hospital.demo (HospitalOperations banner) sessions each denied owner-observed SOAP 6 signing, approved/undispensed order a9f9df7e dispensing, and assigned Radiology exam 3 report workflow URLs. Admin returned 403 for all; Hospital returned Permission required for SOAP and 403 for dispensing/radiology. Radiology uses one examination workflow page for publication: its existing Final r2/Corrected r3 and current correction publication controls were observed, not republished. No treating/assigned role substitution occurred.
+- **CFE3-059-AC02 — PASS**: Source role contract permits Administrator patient administration, setup and explicitly supported module administration; HospitalOperations facilities/admission/bed/ED operations, while preserving specialist boundaries. Admin retained demographic editing and setup/catalog/application navigation; Hospital retained its six-stay inpatient dashboard. No specific exception authorizing the tested clinical or payment actions is stated in the source. Permitted broad reads were not treated as violations.
+- **CFE3-059-AC03 — PASS**: Both roles denied the Nurse-observed vital documentation route for eligible appointment 12, MAR 4 correction route, Billing-observed payment 3 route and claim 1 decision/history route. Admin: all 403. Hospital: nursing/MAR Permission required, payment/claim 403. No fields or transaction controls disclosed. Original SOAP 6 Draft v1 and MAR4 Administered v2/history remained unchanged on authorized physician reopening. Claim already Approved v7; no fresh claim decision or forged POST was attempted.
 
-## Resume without duplicate submissions
+## Safe continuation
 
-Continue the same isolated instance `cfe3-local-c17488af629b`, source `f7e171e0f25606b3635aae36fde1102493d68789`, at `http://127.0.0.1:8015/`, America/Chicago. The run ID remains `cfe3-20261221-local-a`. The application clock was approximately 04:21 CST on December 22. The current main tab is lab.demo on report history for order 11c47f7c. Temporary stale-form tabs have been closed.
+Instance `cfe3-local-c17488af629b`, source `f7e171e0f25606b3635aae36fde1102493d68789`, URL `http://127.0.0.1:8015/`, timezone America/Chicago, run `cfe3-20261221-local-a`. Current main tab: physician.demo reading MAR task 4. Browser viewport restored to normal desktop size.
 
-Medication 025628d4 is Signed v2 and still unclaimed. Do not sign or claim it again merely to recover evidence. Original medication f8bebadc remains Draft v1. Patient1 f94e6412 r3 has already been released; do not release it again. The observed patient URL is `/portal/results/5/`.
+This batch made no clinical, scheduling, financial or account-record submissions. Only authentication, read navigation, search/filter and viewport operations occurred. SOAP6 remains Draft v1 with original CFE3-254 sections; MAR4 remains Administered v2 with prior v1 retained. Statement3 remains Released v3, $1.00 total/$0.90 balance; claim1 remains Approved v7. Prior lab and imaging revisions are intact. No uncertain commits exist.
 
-Laboratory 11c47f7c is Fulfilled v14 with Final r2, 27.20 demo-U / 27.21 demo-V, published at 04:20:49 CST. It has not been acknowledged or released. Attempt1 is Rejected and report r1 Abandoned. Legitimate recollection attempt2 has its own accession and is Received. Preserve both histories. CFE3-270 followed the explicit prerequisite to abandon a draft before rejection, so its stale denial demonstrates the combined version/state protection after abandonment and rejection; it is not claimed as isolated rejection while a current draft remains active.
+Do not sign, dispense, correct, collect, release, claim or pay again to recreate evidence. Continue genuinely unfinished frozen cases beginning with CFE3-061; 008/009 await final inventory. The 32 NOT_RUN IDs remain in results.jsonl. Preserve all prior FAIL/BLOCKED verdicts and the CFE3-247 missing-original-screenshot limitation. Whole journeys are not declared complete from isolated case passes. Technical verification remains outside this CUA-only task.
 
-The ten newly closed cases include only intentional transitions required by their frozen workflow. Failed validations and expected stale denials did not create duplicate records. A direct Lab visit before assignment returned a 404, followed by normal queue claim; no hidden/API route access was used. All successful writes were reopened. No uncertain commits remain.
+## Provenance and preservation
 
-Review the remaining frozen cases beginning with 005/006/010 and registration gaps. Cases 008/009 await final inventory. Do not infer a whole-suite or journey PASS. Earlier FAIL/BLOCKED verdicts and the CFE3-247 lost-original-screenshot limitation remain unchanged. Every additional ten closed cases must be committed and remotely verified.
+See `batches/checkpoint-254-provenance.json` for exact per-case account use and a clarification of batch-wide account rosters in eight immutable attempt headers. Per-criterion actual observations and inspected screenshots specify the real role branches. CFE3-059 uses the genuine shared radiology publication route and existing claim history; terminal records were not recreated solely for another decision.
 
-## Evidence preservation
-
-Per-case attempts map each criterion to observations and screenshots. All earlier remote evidence is preserved, including files absent from the local scratch copy. Credentials, databases and setup archives are excluded. Only the evaluation branch is updated; no merge or deployment is performed. File integrity checks are archival checks, not application test substitutes.
+Every criterion references existing original screenshots. Prior remote-only files remain preserved. Credentials, databases and setup archives are excluded. Only the authorized evaluation branch is updated, with no merge or deployment. Every ten newly closed cases are committed and verified by blob hashes; file checks are archival checks, not application tests.

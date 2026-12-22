@@ -1681,5 +1681,25 @@
   "duplicate_detector_observed_fixture_rule": {
     "observation": "Exact first name, last name and DOB match triggered visible potential duplicate in068. This sufficient trigger will be used for069; full backend algorithm is not inferred.",
     "evidence": "evidence/CFE3-068/03-case-collision-rejected.jpg"
-  }
+  },
+  "read_only_reconciliations": [
+    {
+      "checkpoint_closed": 254,
+      "cases": [
+        "CFE3-005",
+        "CFE3-006",
+        "CFE3-010",
+        "CFE3-052",
+        "CFE3-053",
+        "CFE3-055",
+        "CFE3-056",
+        "CFE3-057",
+        "CFE3-058",
+        "CFE3-059"
+      ],
+      "observed_at": "2026-12-22T04:42:06.958313-06:00",
+      "state": "Dashboard51 patients,8 Dec22 appointments including1Cancelled/7Arrived; directory15+15+15+6. Own recent encounters6. SOAP6 Draftv1 and original four sections/time02:14:24; MAR4 Administeredv2/time01:36:31 and priorv1 preserved. Statement3 Releasedv3,total1,payment.10,balance.90. Claim1Approvedv7. Lab11c47f7cFulfilledv14 r2Final27.20/27.21 unchanged; r1Abandoned retained. Radiology3Completed/currentCorrectedr3. Fourteen Admin/Hospital specialist route denials; nine Lab/Pharm/Rad unrelated route denials. Patient1 denied Patient2 /portal/billing/statements/3/; own binding Demo01 preserved. No application mutations apart from authentication and ordinary access audits.",
+      "missing_prerequisites": "Second Physician, Lab, Pharmacist and Radiology credentials unavailable; no password guessing/reset or substitute-role success claimed."
+    }
+  ]
 }

@@ -1,0 +1,79 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-005",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.148799-06:00",
+  "finished_at": "2026-12-22T04:32:40.319103-06:00",
+  "status": "BLOCKED",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo",
+    "lab.demo",
+    "pharmacist.demo",
+    "billing.demo",
+    "radiology.demo",
+    "hospital.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Authorized synthetic role sessions"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": "51/8/7 counts reconciled; six recent encounters remain owned by physician.demo. SOAP 6 Draft v1 unchanged.",
+  "actual_actions": [
+    "Read dashboard, all four patient directory pages, unmatched search, day schedule, arrivals and physician worklist; opened existing encounter 6. No application write."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-005-AC01",
+      "status": "PASS",
+      "actual_observation": "On 2026-12-22 America/Chicago the physician dashboard showed 51 patients, 8 appointments and 7 arrived. Directory pagination contained 15+15+15+6 records. Day schedule and arrivals displayed appointments 6,7,8,11,12,13,9,10: one Cancelled and seven Arrived, all physician.demo.",
+      "evidence_paths": [
+        "evidence/CFE3-005/01-dashboard-counts.jpg",
+        "evidence/CFE3-005/02-directory-page-1.jpg",
+        "evidence/CFE3-005/03-directory-page-2.jpg",
+        "evidence/CFE3-005/04-directory-page-3.jpg",
+        "evidence/CFE3-005/05-directory-page-4.jpg",
+        "evidence/CFE3-005/07-schedule-scope.jpg",
+        "evidence/CFE3-005/08-agenda.jpg",
+        "evidence/CFE3-005/10-arrivals-scope.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-005-AC02",
+      "status": "PASS",
+      "actual_observation": "An unmatched tagged directory search showed 0 matching synthetic records, no patients match, and Page 1 of 1.",
+      "evidence_paths": [
+        "evidence/CFE3-005/06-empty-directory.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-005-AC03",
+      "status": "UNVERIFIED",
+      "actual_observation": "Own agenda and six recent encounters matched the ledger; opening the recent Demo02 encounter reached encounter 6 In progress v1 and SOAP 6 Draft v1. No usable second Physician login exists to establish a B-owned appointment/encounter and exercise the mandatory cross-owner branch.",
+      "evidence_paths": [
+        "evidence/CFE3-005/09-recent-encounters.jpg",
+        "evidence/CFE3-053/01-owned-draft-baseline.jpg",
+        "evidence/CFE3-162/01-approved-secondary-account.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-005/01-dashboard-counts.jpg",
+    "evidence/CFE3-005/09-recent-encounters.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": "Second Physician credential unavailable; mandatory B-owned scope branch unverified.",
+  "blocker_code": "BLOCKED_AUTH",
+  "safe_next_step": "Resume cross-physician branch only with a separately authorized second Physician login; do not recreate existing encounters.",
+  "possible_committed_action": null
+}

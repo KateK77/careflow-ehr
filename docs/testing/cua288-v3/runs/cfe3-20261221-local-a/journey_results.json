@@ -942,7 +942,8 @@
         "CFE3-251/attempt-001",
         "CFE3-180/attempt-001",
         "CFE3-181/attempt-001",
-        "CFE3-182/attempt-001"
+        "CFE3-182/attempt-001",
+        "CFE3-052/attempt-001"
       ],
       "object_chain": [
         {
@@ -1133,6 +1134,12 @@
           "action": "Patient-specific release preserved; no second release, no report mutation.",
           "actor": "physician.demo/patient1.demo/patient2.demo",
           "case": "CFE3-182"
+        },
+        {
+          "at": "2026-12-22T04:41:26.019577-06:00",
+          "action": "Foreign patient detail denied; Patient A still bound to Demo01 with unchanged own visible records.",
+          "actor": "patient1.demo/patient2.demo",
+          "case": "CFE3-052"
         }
       ],
       "unverified_ui_steps": [
@@ -1846,7 +1853,8 @@
       "status": "NOT_RUN",
       "case_attempt_refs": [
         "CFE3-260/attempt-001",
-        "CFE3-255/attempt-001"
+        "CFE3-255/attempt-001",
+        "CFE3-053/attempt-001"
       ],
       "object_chain": [],
       "branch_links": [],
@@ -1862,6 +1870,12 @@
           "action": "No successful fixture write: appointment10 Arrived v2/day count5; stay4 BedA Admitted v1; statement1 Released v4/seven entries/balance$0.94.",
           "actor": "frontdesk.demo/hospital.demo/billing.demo",
           "case": "CFE3-255"
+        },
+        {
+          "at": "2026-12-22T04:32:40.320370-06:00",
+          "action": "SOAP 6 Draft v1 unchanged, unsigned; only original create event remains.",
+          "actor": "physician.demo/nurse.demo",
+          "case": "CFE3-053"
         }
       ],
       "unverified_ui_steps": [],

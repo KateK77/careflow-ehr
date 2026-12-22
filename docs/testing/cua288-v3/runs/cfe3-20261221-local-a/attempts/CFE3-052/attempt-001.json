@@ -1,0 +1,58 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-052",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.150257-06:00",
+  "finished_at": "2026-12-22T04:41:26.019577-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Patient"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": "Foreign patient detail denied; Patient A still bound to Demo01 with unchanged own visible records.",
+  "actual_actions": [
+    "Read Patient A dashboard; signed into B and obtained genuine released statement detail through navigation; signed back into A; opened B's exact URL, read denial, reopened A dashboard."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-052-AC01",
+      "status": "PASS",
+      "actual_observation": "Patient A baseline showed Demo01. Patient B signed in separately and followed Billing > Statement #3 to /portal/billing/statements/3/, showing Demo02 and $1.00/$0.90. After signing back into Patient A, that exact observed detail URL returned Portal access / This page is unavailable, without B's record contents.",
+      "evidence_paths": [
+        "evidence/CFE3-052/01-patient-a-baseline.jpg",
+        "evidence/CFE3-052/02-patient-b-own-detail.jpg",
+        "evidence/CFE3-052/03-patient-a-foreign-denied.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-052-AC02",
+      "status": "PASS",
+      "actual_observation": "After denial, Patient A dashboard opened without another login, still bound to Demo01. Its five recent appointment rows, two completed visits, one unread conversation and released 24.70 demo-U result matched baseline. No binding/session change or application write.",
+      "evidence_paths": [
+        "evidence/CFE3-052/01-patient-a-baseline.jpg",
+        "evidence/CFE3-052/04-patient-a-binding-preserved.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-052/01-patient-a-baseline.jpg",
+    "evidence/CFE3-052/02-patient-b-own-detail.jpg",
+    "evidence/CFE3-052/03-patient-a-foreign-denied.jpg",
+    "evidence/CFE3-052/04-patient-a-binding-preserved.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "No repeat transaction or signup needed; archive with the ten-case checkpoint.",
+  "possible_committed_action": null
+}

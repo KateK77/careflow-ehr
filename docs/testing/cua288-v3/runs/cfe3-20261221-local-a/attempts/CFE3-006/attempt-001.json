@@ -1,0 +1,113 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-006",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.149549-06:00",
+  "finished_at": "2026-12-22T04:39:12.236398-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo",
+    "lab.demo",
+    "pharmacist.demo",
+    "billing.demo",
+    "radiology.demo",
+    "hospital.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Authorized synthetic role sessions"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": "All nine shells match the provided role accounts and existing local synthetic instance. No role memberships or records changed.",
+  "actual_actions": [
+    "Signed in separately to each of nine provided staff aliases; inspected identity, role, grouped navigation, Local demonstration label and current workspace; used allowed reads only."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-006-AC01",
+      "status": "PASS",
+      "actual_observation": "Independently signed into all nine demo staff accounts. Each banner matched its current identity and role: Synthetic Administrator/Administrator, Physician/Physician, Nurse/Nurse, FrontDesk/FrontDesk, Lab Staff/Lab Staff, Pharmacist/Pharmacist, BillingStaff/BillingStaff, RadiologyStaff/RadiologyStaff and HospitalOperations/HospitalOperations.",
+      "evidence_paths": [
+        "evidence/CFE3-006/01-laboratory-shell.jpg",
+        "evidence/CFE3-006/02-physician-shell.jpg",
+        "evidence/CFE3-006/03-nurse-shell.jpg",
+        "evidence/CFE3-006/04-frontdesk-shell.jpg",
+        "evidence/CFE3-006/05-pharmacist-shell.jpg",
+        "evidence/CFE3-006/06-radiology-shell.jpg",
+        "evidence/CFE3-006/07-billing-shell.jpg",
+        "evidence/CFE3-006/08-administrator-shell.jpg",
+        "evidence/CFE3-006/09-hospital-shell.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-006-AC02",
+      "status": "PASS",
+      "actual_observation": "Administrator grouped patient access, clinical/administrative and hospital modules; Physician clinical/schedule/review modules; Nurse nursing plus allowed clinical reads; FrontDesk registration/schedule/requests. Lab, Pharmacy and Radiology each had its own Diagnostics & Pharmacy workspace. Billing and HospitalOperations showed their respective Hospital Operations modules.",
+      "evidence_paths": [
+        "evidence/CFE3-006/01-laboratory-shell.jpg",
+        "evidence/CFE3-006/02-physician-shell.jpg",
+        "evidence/CFE3-006/03-nurse-shell.jpg",
+        "evidence/CFE3-006/04-frontdesk-shell.jpg",
+        "evidence/CFE3-006/05-pharmacist-shell.jpg",
+        "evidence/CFE3-006/06-radiology-shell.jpg",
+        "evidence/CFE3-006/07-billing-shell.jpg",
+        "evidence/CFE3-006/08-administrator-shell.jpg",
+        "evidence/CFE3-006/09-hospital-shell.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-006-AC03",
+      "status": "PASS",
+      "actual_observation": "Broad documented Physician/Nurse/Administrator read navigation was not treated as failure. Nurse could read physician SOAP while edit/sign remained denied, and FrontDesk demographic access was distinguished from denied full chart. No undocumented tenant-isolation assumption was applied.",
+      "evidence_paths": [
+        "evidence/CFE3-055/05-draft-preserved.jpg",
+        "evidence/CFE3-056/06-demographics-preserved.jpg",
+        "evidence/CFE3-006/02-physician-shell.jpg",
+        "evidence/CFE3-006/03-nurse-shell.jpg",
+        "evidence/CFE3-006/04-frontdesk-shell.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-006-AC04",
+      "status": "PASS",
+      "actual_observation": "All nine role subchecks were observed. Each shell included the Local demonstration location label and synthetic-data context. Lab and Radiology showed honest empty unassigned queues while retaining existing assigned work; Pharmacy showed one genuine unclaimed requisition; HospitalOperations displayed the existing six stays. No fixed clinic address was invented.",
+      "evidence_paths": [
+        "evidence/CFE3-006/01-laboratory-shell.jpg",
+        "evidence/CFE3-006/02-physician-shell.jpg",
+        "evidence/CFE3-006/03-nurse-shell.jpg",
+        "evidence/CFE3-006/04-frontdesk-shell.jpg",
+        "evidence/CFE3-006/05-pharmacist-shell.jpg",
+        "evidence/CFE3-006/06-radiology-shell.jpg",
+        "evidence/CFE3-006/07-billing-shell.jpg",
+        "evidence/CFE3-006/08-administrator-shell.jpg",
+        "evidence/CFE3-006/09-hospital-shell.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-006/01-laboratory-shell.jpg",
+    "evidence/CFE3-006/02-physician-shell.jpg",
+    "evidence/CFE3-006/03-nurse-shell.jpg",
+    "evidence/CFE3-006/04-frontdesk-shell.jpg",
+    "evidence/CFE3-006/05-pharmacist-shell.jpg",
+    "evidence/CFE3-006/06-radiology-shell.jpg",
+    "evidence/CFE3-006/07-billing-shell.jpg",
+    "evidence/CFE3-006/08-administrator-shell.jpg",
+    "evidence/CFE3-006/09-hospital-shell.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Finish remaining access case and patient binding check, then archive ten closed cases.",
+  "possible_committed_action": null
+}

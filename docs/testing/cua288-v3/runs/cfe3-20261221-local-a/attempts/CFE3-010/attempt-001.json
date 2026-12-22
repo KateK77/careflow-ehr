@@ -1,0 +1,77 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-010",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-22T04:25:59.150025-06:00",
+  "finished_at": "2026-12-22T04:34:57.316984-06:00",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "physician.demo",
+    "nurse.demo",
+    "frontdesk.demo",
+    "lab.demo",
+    "pharmacist.demo",
+    "billing.demo",
+    "radiology.demo",
+    "hospital.demo",
+    "patient1.demo",
+    "patient2.demo"
+  ],
+  "roles": [
+    "Authorized synthetic role sessions"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/"
+  ],
+  "before_state": "Checkpoint244 remotely verified at b0d43f31e66ea4b2986ca2e11c370893dfc3981a. Reconcile actual rendered role identity and known URLs; preserve all existing records. No successful write required unless a dedicated long-text fixture is unavailable. Second staff-role credentials and independent profile not available; record unverified branches honestly.",
+  "after_state": "Original historical comment, r1 and r2 unchanged; default desktop viewport restored.",
+  "actual_actions": [
+    "Read preserved synthetic abandonment reason and workflow audit; set supported viewport to 390x844; inspected wrapping and followed history link; reset viewport and reopened original. No content edit."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-010-AC01",
+      "status": "PASS",
+      "actual_observation": "Existing CFE3-270 abandonment comment and audit were displayed at normal desktop and explicit 390x844 viewport. The complete sentence wraps over three lines at narrow width; accession IDs, audit text and tables remain readable with vertical scrolling and available actions.",
+      "evidence_paths": [
+        "evidence/CFE3-010/01-desktop-history.jpg",
+        "evidence/CFE3-010/02-narrow-history.jpg",
+        "evidence/CFE3-010/03-narrow-audit.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-010-AC02",
+      "status": "PASS",
+      "actual_observation": "The View laboratory report history action remained readable and opened the same order's history at narrow width. Continue laboratory processing, Create correction draft and Withdraw report were understandable; no mutation action selected.",
+      "evidence_paths": [
+        "evidence/CFE3-010/02-narrow-history.jpg",
+        "evidence/CFE3-010/04-narrow-action-navigation.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-010-AC03",
+      "status": "PASS",
+      "actual_observation": "After resetting viewport and reopening original processing page, order 11c47f7c remained Fulfilled v14, r1 Abandoned with full original comment and entered 04:17:11 CST; r2 Final retained 27.20 demo-U/27.21 demo-V and publication 04:20:49 CST. Entire displayed audit remained unchanged.",
+      "evidence_paths": [
+        "evidence/CFE3-010/01-desktop-history.jpg",
+        "evidence/CFE3-010/05-reopened-history.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-010/01-desktop-history.jpg",
+    "evidence/CFE3-010/02-narrow-history.jpg",
+    "evidence/CFE3-010/03-narrow-audit.jpg",
+    "evidence/CFE3-010/04-narrow-action-navigation.jpg",
+    "evidence/CFE3-010/05-reopened-history.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "safe_next_step": "Continue remaining access checks; do not republish the current report.",
+  "possible_committed_action": null
+}

@@ -1,0 +1,7 @@
+{
+  "test_id": "CFE3-287",
+  "status": "STARTED",
+  "started_at": "2026-12-22T12:29:59.436Z",
+  "source_commit": "56d557b0d0fee63ad361d11ad4973cdd0eb862ce",
+  "before_state": "Read frozen requirements and checkpoint284; preserve all original state and attempts."
+}

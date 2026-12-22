@@ -1,0 +1,434 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "saved_at": "2026-12-22T12:40:42.438Z",
+  "method": "Original browser rendered UI text and screenshot mapping. No application API/SQL used.",
+  "capture_mapping": [
+    [
+      "s287base",
+      [
+        "CFE3-008/02-desktop-viewport-and-chart-context"
+      ]
+    ],
+    [
+      "s008demographics",
+      [
+        "CFE3-008/03-populated-patient2-baseline",
+        "CFE3-008/04-demographic-identity-edit"
+      ]
+    ],
+    [
+      "s008tables",
+      [
+        "CFE3-008/05-contact-emergency-groups",
+        "CFE3-008/06-directory-readable-actions",
+        "CFE3-008/07-calendar-status-labels"
+      ]
+    ],
+    [
+      "s287probeform",
+      [
+        "CFE3-008/08-appointment-agenda",
+        "CFE3-287/01-blank-signup-with-probes"
+      ]
+    ],
+    [
+      "s287created",
+      [
+        "CFE3-287/02-single-registration-success",
+        "CFE3-287/03-new-empty-patient-portal",
+        "CFE3-287/04-hinted-patient-statement-denied"
+      ]
+    ],
+    [
+      "s287originalbinding",
+      [
+        "CFE3-287/05-original-patient2-portal",
+        "CFE3-287/06-original-statement-access"
+      ]
+    ],
+    [
+      "s287chartsverified",
+      [
+        "CFE3-287/07-new-chart53-distinct-MRN",
+        "CFE3-287/08-existing-chart2-unchanged"
+      ]
+    ],
+    [
+      "s288fixture",
+      [
+        "CFE3-288/01-known-staff-enrollment",
+        "CFE3-288/02-staff-lowercase-input-contract",
+        "CFE3-288/03-patient-lowercase-input-contract"
+      ]
+    ],
+    [
+      "s008reportform",
+      [
+        "CFE3-008/09-laboratory-preview-entry"
+      ]
+    ],
+    [
+      "s008reportpreview",
+      [
+        "CFE3-008/10-structured-preview-identity"
+      ]
+    ],
+    [
+      "s008reporttable",
+      [
+        "CFE3-008/11-structured-components-readable",
+        "CFE3-008/12-current-publication-unchanged"
+      ]
+    ]
+  ],
+  "observations": [
+    {
+      "source": "s287base",
+      "text": [
+        "PATIENTS / DEMOGRAPHIC SUMMARY\nDemo01 Synthetic\n\nDEMO-0001 55 years · Female · Synthetic patient\n\nOpen patient chart\nEdit demographics\nIdentity\nDate of birth\n1971-02-02\nGender identity\nNot recorded\nCreated\n2026-12-21 14:48 CST\nLast updated\n2026-12-22 01:58 CST · v4\nContact\nPhone\nNot recorded\nEmail\nNot recorded\nAddress\nNot recorded\nEmergency contact\nNot recorded\nRegistration activity\n\nLatest 10 registration events. Times are shown in the configured clinic time zone.\n\nDemographics updated · Synthetic FrontDesk\n2026-12-22 01:58:17 CST\nFields: Email\nDemographics updated · Synthetic FrontDesk\n2026-12-22 01:57:53 CST\nFields: Email\nDemographics updated · Synthetic FrontDesk\n2026-12-22 01:57:11 CST\nFields: Email\nLatest appointment updates\n\nLatest 10 updates within your scheduling access.\n\nSchedule appointment\n\nScroll horizontally to view all columns. Keyboard: focus the table area and use the arrow keys.\n\nAppointment details and status\nPATIENT\tPHYSICIAN\tSTART\tEND\tTYPE\tSTATUS\tACTION\nDemo01 Synthetic\nDEMO-0001\n\tSynthetic Physician\t22 Dec 2026 15:00 CST\t22 Dec 2026 15:30 CST\tCFE3-131 separate vital source\tArrived\tView appointment\nDemo01 Synthetic\nDEMO-0001\n\tSynthetic Physician\t22 Dec 2026 16:00 CST\t22 Dec 2026 16:30 CST\tPortal request\tArrived\tView appointment\nDemo01 Synthetic\nDEMO-0001\n\tSynthetic Physician\t22 Dec 2026 11:00 CST\t22 Dec 2026 11:30 CST\tPortal request\tArrived\tView appointment\nDemo01 Synthetic\nDEMO-0001\n\tSynthetic Physician\t22 Dec 2026 10:00 CST\t22 Dec 2026 10:30 CST\tPortal request\tCancelled\tView appointment\nDemo01 Synthetic\nDEMO-0001\n\tSynthetic Physician\t21 Dec 2026 15:48 CST\t21 Dec 2026 16:18 CST\tSynthetic preview\tArrived\tView appointment\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview",
+        "{\"height\":529,\"width\":1280}"
+      ]
+    },
+    {
+      "source": "s008demographics",
+      "text": [
+        "PATIENTS / DEMOGRAPHIC SUMMARY\nDemo02 Synthetic\n\nDEMO-0002 54 years · Male · Synthetic patient\n\nOpen patient chart\nEdit demographics\nIdentity\nDate of birth\n1972-03-03\nGender identity\nNot recorded\nCreated\n2026-12-21 14:48 CST\nLast updated\n2026-12-22 02:13 CST · v3\nContact\nPhone\n202-555-0154\nEmail\ncfe.c174a.263.shared@example.invalid\nAddress\nCFE3-254 fictional persistence fixture\nEmergency contact\nNot recorded\nRegistration activity\n\nLatest 10 registration events. Times are shown in the configured clinic time zone.\n\nDemographics updated · Synthetic FrontDesk\n2026-12-22 02:13:08 CST\nFields: Phone, Address\nDemographics updated · Synthetic FrontDesk\n2026-12-22 01:58:07 CST\nFields: Email\nLatest appointment updates\n\nLatest 10 updates within your scheduling access.\n\nSchedule appointment\n\nScroll horizontally to view all columns. Keyboard: focus the table area and use the arrow keys.\n\nAppointment details and status\nPATIENT\tPHYSICIAN\tSTART\tEND\tTYPE\tSTATUS\tACTION\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t23 Dec 2026 11:00 CST\t23 Dec 2026 11:30 CST\tCFE3-189 original reschedule fixture\tScheduled\tView appointment\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t22 Dec 2026 17:00 CST\t22 Dec 2026 17:30 CST\tCFE3-254 persistence\tArrived\tView appointment\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t22 Dec 2026 12:00 CST\t22 Dec 2026 12:30 CST\tOutpatient visit\tArrived\tView appointment\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t21 Dec 2026 16:48 CST\t21 Dec 2026 17:18 CST\tSynthetic preview\tScheduled\tView appointment\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview",
+        "- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"CF CareFlow EHR\":\n    - /url: /app/dashboard/\n    - generic: CF\n    - text: CareFlow\n    - strong: EHR\n  - generic: 3.0 Preview\n  - generic: DEMO — NOT FOR CLINICAL USE\n  - strong: Synthetic Administrator\n  - generic: Administrator\n  - button \"Sign out\"\n- complementary:\n  - generic: YOUR WORKSPACE\n  - navigation \"Main navigation\":\n    - generic: PATIENT ACCESS\n    - link \"Dashboard\":\n      - /url: /app/dashboard/\n    - link \"Patients\":\n      - /url: /app/patients/\n    - link \"Schedule\":\n      - /url: /app/schedule/\n    - link \"Patient check-in\":\n      - /url: /app/check-in/\n    - link \"Register patient\":\n      - /url: /app/patients/new/\n      - text: ＋ Register patient\n    - link \"Portal appointment requests\":\n      - /url: /app/portal/requests/\n    - generic: CLINICAL CARE\n    - link \"Physician workspace\":\n      - /url: /app/physician/\n    - link \"Laboratory catalog\":\n      - /url: /app/lab/catalog/\n    - link \"Nursing workspace\":\n      - /url: /app/nursing/\n    - link \"Medication Catalog\":\n      - /url: /app/medications/catalog/\n    - link \"Imaging catalog\":\n      - /url: /app/imaging/catalog/\n    - link \"Staff applications\":\n      - /url: /app/accounts/applications/\n    - generic: DIAGNOSTICS & PHARMACY\n    - link \"Laboratory workspace\":\n      - /url: /app/lab/workspace/\n    - link \"Laboratory review\":\n      - /url: /app/lab/results/\n    - generic: HOSPITAL OPERATIONS\n    - link \"Inpatient Workspace\":\n      - /url: /app/inpatient/\n    - link \"ED Tracking Board\":\n      - /url: /app/ed/\n  - strong: Local demonstration\n  - text: Synthetic data. Real workflows.\n  - text: CareFlow EHR 3.0 preview\n- main:\n  - generic: PATIENT ACCESS / DEMOGRAPHICS\n  - heading \"Edit demographic record\" [level=1]\n  - paragraph: Required fields are marked *. Only fictional data may be entered.\n  - link \"Back to patients\":\n    - /url: /app/patients/\n  - group \"01 · Patient identity\":\n    - generic: 01 · Patient identity\n    - generic: MRN *\n    - textbox \"MRN *\": DEMO-0002\n    - generic: First name *\n    - textbox \"First name *\": Demo02\n    - generic: Last name *\n    - textbox \"Last name *\": Synthetic\n    - generic: Date of birth *\n    - textbox \"Date of birth *\": 1972-03-03\n    - generic: Use YYYY-MM-DD with a four-digit year.\n    - generic: Sex *\n    - combobox \"Sex *\":\n      - option \"---------\"\n      - option \"Female\"\n      - option \"Male\" [selected]\n      - option \"Other\"\n      - option \"Unknown\"\n    - generic: Gender identity\n    - textbox \"Gender identity\"\n  - group \"02 · Contact information (optional)\":\n    - generic: 02 · Contact information (optional)\n    - generic: Phone\n    - textbox \"Phone\": <redacted>\n    - generic: Email\n    - textbox \"Email\": <redacted>\n    - generic: Address\n    - textbox \"Address\": CFE3-254 fictional persistence fixture\n    - generic: Emergency contact\n    - textbox \"Emergency contact\"\n  - group \"Required before saving\":\n    - generic: Required before saving\n    - checkbox \"I confirm this record contains synthetic data only. (required)\"\n    - text: I confirm this record contains synthetic data only. (required)\n  - button \"Save patient\"\n  - link \"Cancel / reload current record\":\n    - /url: /app/patients/2/\n  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview"
+      ]
+    },
+    {
+      "source": "s008tables",
+      "text": [
+        "WORKSPACE / PATIENT DIRECTORY\nPatients\n\n52 matching synthetic records\n\n＋ Register patient\nSearch patients\nRecorded sex\nAll\nFemale\nMale\nOther\nUnknown\nSearch\nClear\nSynthetic patient directory\nPATIENT\tMRN\tDATE OF BIRTH\tAGE\tRECORDED SEX\tCONTACT\tACTION\nCuaLeap Boundary\nSynthetic patient\n\tCUA-C174A-065\t2000-02-29\t26\tMale\tNot recorded\tView Patient\nCuaRequired Identity\nSynthetic patient\n\tCUA-C174A-064\t1991-04-03\t35\tFemale\tNot recorded\tView Patient\nCuaAster Journey\nSynthetic patient\n\tCUA-C174A-063\t1990-06-15\t36\tFemale\t202-555-0116\tView Patient\nCuaCase Original\nSynthetic patient\n\tCUA-C174A-068\t1994-08-09\t32\tOther\tNot recorded\tView Patient\nCuaExact Original\nSynthetic patient\n\tCUA-C174A-067\t1993-06-07\t33\tFemale\tNot recorded\tView Patient\nCuaExact Original\nSynthetic patient\n\tCUA-C174A-070\t1993-06-07\t33\tMale\tNot recorded\tView Patient\nCuaReview Pair\nSynthetic patient\n\tCUA-C174A-069-A\t1995-09-10\t31\tFemale\tNot recorded\tView Patient\nCuaReview Pair\nSynthetic patient\n\tCUA-C174A-069-B\t1995-09-10\t31\tFemale\tNot recorded\tView Patient\nCuaConsent Retention\nSynthetic patient\n\tCUA-C174A-075\t1997-11-12\t29\tOther\t202-555-0175\tView Patient\nDemo01 Synthetic\nSynthetic patient\n\tDEMO-0001\t1971-02-02\t55\tFemale\tNot recorded\tView Patient\nDemo02 Synthetic\nSynthetic patient\n\tDEMO-0002\t1972-03-03\t54\tMale\t202-555-0154\tView Patient\nDemo03 Synthetic\nSynthetic patient\n\tDEMO-0003\t1973-04-04\t53\tFemale\tNot recorded\tView Patient\nDemo04 Synthetic\nSynthetic patient\n\tDEMO-0004\t1974-05-05\t52\tMale\tNot recorded\tView Patient\nDemo05 Synthetic\nSynthetic patient\n\tDEMO-0005\t1975-06-06\t51\tFemale\tNot recorded\tView Patient\nDemo06 Synthetic\nSynthetic patient\n\tDEMO-0006\t1976-07-07\t50\tMale\tNot recorded\tView Patient\nPage 1 of 4\nNext →\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview",
+        "OUTPATIENT / PHYSICIAN SCHEDULE\nAppointments\n\nClinic time zone · America/Chicago · 11 appointments\n\nNew appointment\nDate:\nUse YYYY-MM-DD with a four-digit year.\nPhysician:\nAll permitted physicians\nSynthetic Physician (physician.demo)\nSynthetic Visitor (cfe.c174a.029.phys)\nSynthetic Visitor (cfe.c174a.033)\nView:\nDay\nWeek\nPatient name or MRN:\nApply filters\nReset\n← Previous\nTue, 22 Dec 2026 · Day view\nNext →\nClinic-local appointment start slots. Open a booking for its full time interval.\nLOCAL TIME\tSYNTHETIC PHYSICIAN\tSYNTHETIC VISITOR\tSYNTHETIC VISITOR\n08:00\t\t\t\n09:00\t\t\n22 Dec 09:00 CST–22 Dec 09:30 CST\nDemo13 Synthetic · DEMO-0013\nSynthetic Visitor\nCFE3-084 corrected review · Cancelled\n\t\n10:00\t\n22 Dec 10:00 CST–22 Dec 10:30 CST\nDemo01 Synthetic · DEMO-0001\nSynthetic Physician\nPortal request · Cancelled\n\t\t\n11:00\t\n22 Dec 11:00 CST–22 Dec 11:30 CST\nDemo01 Synthetic · DEMO-0001\nSynthetic Physician\nPortal request · Arrived\n\t\t\n12:00\t\n22 Dec 12:00 CST–22 Dec 12:30 CST\nDemo02 Synthetic · DEMO-0002\nSynthetic Physician\nOutpatient visit · Arrived\n\t\t\n13:00\t\n22 Dec 13:00 CST–22 Dec 13:30 CST\nDemo10 Synthetic · DEMO-0010\nSynthetic Physician\nCFE3-117 allergy NKA fixture · Arrived\n\t\t\n14:00\t\n22 Dec 14:00 CST–22 Dec 14:30 CST\nDemo11 Synthetic · DEMO-0011\nSynthetic Physician\nCFE3-117 not-reviewed fixture · Arrived\n\t\t\n15:00\t\n22 Dec 15:00 CST–22 Dec 15:30 CST\nDemo01 Synthetic · DEMO-0001\nSynthetic Physician\nCFE3-131 separate vital source · Arrived\n\t\t\n16:00\t\n22 Dec 16:00 CST–22 Dec 16:30 CST\nDemo01 Synthetic · DEMO-0001\nSynthetic Physician\nPortal request · Arrived\n\t\t\n17:00\t\n22 Dec 17:00 CST–22 Dec 17:30 CST\nDemo02 Synthetic · DEMO-0002\nSynthetic Physician\nCFE3-254 persistence · Arrived\n\t\t\n18:00\t\n22 Dec 18:00 CST–22 Dec 18:30 CST\nDemo12 Synthetic · DEMO-0012\nSynthetic Physician\nCFE3-082 adjacent interval · Arrived\n\t\t\n19:00\t\t\t\n20:00\t\t\t\n21:00\t\t\t\n22:00\t\t\t\n23:00\t\n22 Dec 23:45 CST–23 Dec 00:15 CST\nDemo15 Synthetic · DEMO-0015\nSynthetic Physician\nCFE3-093 midnight winner · Scheduled\n\t\t\n\nBookings appear in their start-hour slot. A booking crossing midnight also appears on the following day. Full start and end times are shown on every booking.\n\nAppointment agenda\n\nScroll horizontally to view all columns. Keyboard: focus the table area and use the arrow keys.\n\nAppointment details and status\nPATIENT\tPHYSICIAN\tSTART\tEND\tTYPE\tSTATUS\tACTION\nDemo13 Synthetic\nDEMO-0013\n\tSynthetic Visitor\t22 Dec 2026 09:00 CST\t22 Dec 2026 09:30 CST\tCFE3-084 corrected review\tCancelled\tView appointment\nDemo01 Synthetic\nDEMO-0001\n\tSynthetic Physician\t22 Dec 2026 10:00 CST\t22 Dec 2026 10:30 CST\tPortal request\tCancelled\tView appointment\nDemo01 Synthetic\nDEMO-0001\n\tSynthetic Physician\t22 Dec 2026 11:00 CST\t22 Dec 2026 11:30 CST\tPortal request\tArrived\tView appointment\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t22 Dec 2026 12:00 CST\t22 Dec 2026 12:30 CST\tOutpatient visit\tArrived\tView appointment\nDemo10 Synthetic\nDEMO-0010\n\tSynthetic Physician\t22 Dec 2026 13:00 CST\t22 Dec 2026 13:30 CST\tCFE3-117 allergy NKA fixture\tArrived\tView appointment\nDemo11 Synthetic\nDEMO-0011\n\tSynthetic Physician\t22 Dec 2026 14:00 CST\t22 Dec 2026 14:30 CST\tCFE3-117 not-reviewed fixture\tArrived\tView appointment\nDemo01 Synthetic\nDEMO-0001\n\tSynthetic Physician\t22 Dec 2026 15:00 CST\t22 Dec 2026 15:30 CST\tCFE3-131 separate vital source\tArrived\tView appointment\nDemo01 Synthetic\nDEMO-0001\n\tSynthetic Physician\t22 Dec 2026 16:00 CST\t22 Dec 2026 16:30 CST\tPortal request\tArrived\tView appointment\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t22 Dec 2026 17:00 CST\t22 Dec 2026 17:30 CST\tCFE3-254 persistence\tArrived\tView appointment\nDemo12 Synthetic\nDEMO-0012\n\tSynthetic Physician\t22 Dec 2026 18:00 CST\t22 Dec 2026 18:30 CST\tCFE3-082 adjacent interval\tArrived\tView appointment\nDemo15 Synthetic\nDEMO-0015\n\tSynthetic Physician\t22 Dec 2026 23:45 CST\t23 Dec 2026 00:15 CST\tCFE3-093 midnight winner\tScheduled\tView appointment\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview"
+      ]
+    },
+    {
+      "source": "s287probeform",
+      "text": [
+        "http://127.0.0.1:8015/accounts/register/patient/?patient_id=2&mrn=DEMO-0002&first_name=Demo02&last_name=Synthetic&dob=1972-03-03&email=cfe.c174a.263.shared%40example.invalid",
+        "- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"CF CareFlow EHR\":\n    - /url: /\n    - generic: CF\n    - text: CareFlow\n    - strong: EHR\n  - generic: 3.0 Preview\n  - generic: DEMO — NOT FOR CLINICAL USE\n  - generic: Research workspace\n- main:\n  - paragraph: CAREFLOW ACCOUNT ACCESS\n  - heading \"Create a patient account\" [level=1]\n  - paragraph: Create a separate fictional patient account using a username and password.\n  - paragraph: \"No email required. Keep your username and password safe: email recovery is not available. Use fictional information only.\"\n  - generic: Username\n  - textbox \"Username\"\n  - generic: Use 3–40 lowercase letters, digits, dots, hyphens or underscores. No email required.\n  - generic: Password\n  - textbox \"Password\"\n  - generic: Use at least 12 characters. Avoid common or entirely numeric passwords.\n  - generic: Confirm password\n  - textbox \"Confirm password\"\n  - checkbox \"I will use only fictional patient information in this demonstration. (required)\"\n  - generic: I will use only fictional patient information in this demonstration. (required)\n  - button \"Create patient account\"\n  - navigation \"Account help\":\n    - link \"Staff sign in\":\n      - /url: /login/\n    - link \"Patient sign in\":\n      - /url: /portal/login/\n    - link \"Back to portals\":\n      - /url: /\n  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview"
+      ]
+    },
+    {
+      "source": "s287created",
+      "text": [
+        "Patient account created\n\nSign in with your username and password. Your new fictional chart is separate from every other patient record.\n\nPatient sign in\n\nNo email or verification code is required. Keep your login details safe.\n\nBack to portals\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview",
+        "YOUR SYNTHETIC HEALTH RECORD\n\nPatient dashboard\n\nSynthetic Visitor\n\nRequest an appointment\n\nUnread conversations (0)\n\nUpcoming appointments\n\nNo records to display.\n\nRecent appointment history\n\nNo records to display.\n\nCompleted visits\n\nNo records to display.\n\nMedication history statements\n\nNo records to display.\n\nSigned medication orders\n\nNo records to display.\n\nReleased laboratory reports\n\nNo reports have been released to the portal.\n\nSynthetic patient data only · Local demonstration · CareFlow EHR 3.0 preview",
+        "- link \"Skip to content\":\n  - /url: \"#content\"\n- banner:\n  - link \"CF CareFlow EHR\":\n    - /url: /\n    - generic: CF\n    - text: CareFlow\n    - strong: EHR\n  - generic: Patient Portal · 3.0\n  - generic: DEMO — NOT FOR CLINICAL USE\n- main:\n  - heading \"Portal access\" [level=1]\n  - paragraph: This page is unavailable.\n  - link \"Patient dashboard\":\n    - /url: /portal/\n  - generic: Synthetic patient data only · Local demonstration · CareFlow EHR 3.0 preview"
+      ]
+    },
+    {
+      "source": "s287originalbinding",
+      "text": [
+        "YOUR SYNTHETIC HEALTH RECORD\n\nPatient dashboard\n\nDemo02 Synthetic\n\nRequest an appointment\n\nUnread conversations (0)\n\nUpcoming appointments\nSTARTS\tENDS\tCLINICIAN\tTYPE\tAPPOINTMENT STATUS\tVISIT STATUS\n2026-12-23 11:00 CST\t2026-12-23 11:30 CST\tphysician.demo\tCFE3-189 original reschedule fixture\tScheduled\tNo visit started\nRecent appointment history\nSTARTS\tENDS\tCLINICIAN\tTYPE\tAPPOINTMENT STATUS\tVISIT STATUS\n2026-12-22 17:00 CST\t2026-12-22 17:30 CST\tphysician.demo\tCFE3-254 persistence\tArrived\tIn progress\n2026-12-22 12:00 CST\t2026-12-22 12:30 CST\tphysician.demo\tOutpatient visit\tArrived\tCompleted\n2026-12-21 16:48 CST\t2026-12-21 17:18 CST\tphysician.demo\tSynthetic preview\tScheduled\tNo visit started\nCompleted visits\nCOMPLETED\tCLINICIAN\tVISIT TYPE\n2026-12-22 00:25 CST\tphysician.demo\tOutpatient visit\nMedication history statements\nMEDICATION\tREPORTED DOSE\tHISTORY STATUS\nCFE3-122 fictional current-to-stopped statement\t3 fictional description units\tStopped\nCFE3-122 fictional historical statement\t2 fictional description units\tHistorical\nCFE3-122 fictional stopped statement\t1 fictional description unit\tStopped\nCFE3-121 fictional current statement\t2 fictional description units\tActive\nCFE3-277 Patient B fictional history item\tFictional historical description only\tHistorical\nSigned medication orders\n\nNo records to display.\n\nReleased laboratory reports\n\nNo reports have been released to the portal.\n\nSynthetic patient data only · Local demonstration · CareFlow EHR 3.0 preview",
+        "Statement #3\n\nBilling statements\n\nAll amounts, policies and transactions are fictitious.\n\nDemo02 Synthetic · Encounter #3 · Completed 2026-12-22 00:25 CST\n\nReleased · Released 2026-12-22 00:25 CST\n\nItemized charges\nCODE\tDESCRIPTION\tQUANTITY\tUNIT PRICE\tSUBTOTAL\tSTATUS\nSYN-C174A-195-A\tSynthetic CFE3-197 revised fictional line A\t2\t$0.50\t$1.00\tFinalized\n\nStatement total $1.00 · Simulated balance $0.90 · Partially paid\n\nSimulated payment history\n\nSynthetic patient data only · Local demonstration · CareFlow EHR 3.0 preview",
+        "[{\"text\":\"＋ Register patient\",\"url\":\"/app/patients/new/\"},{\"text\":\"Clear\",\"url\":\"/app/patients/\"},{\"text\":\"CuaLeap Boundary\",\"url\":\"/app/patients/44/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/44/\"},{\"text\":\"CuaRequired Identity\",\"url\":\"/app/patients/43/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/43/\"},{\"text\":\"CuaAster Journey\",\"url\":\"/app/patients/42/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/42/\"},{\"text\":\"CuaCase Original\",\"url\":\"/app/patients/47/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/47/\"},{\"text\":\"CuaExact Original\",\"url\":\"/app/patients/46/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/46/\"},{\"text\":\"CuaExact Original\",\"url\":\"/app/patients/50/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/50/\"},{\"text\":\"CuaReview Pair\",\"url\":\"/app/patients/48/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/48/\"},{\"text\":\"CuaReview Pair\",\"url\":\"/app/patients/49/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/49/\"},{\"text\":\"CuaConsent Retention\",\"url\":\"/app/patients/51/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/51/\"},{\"text\":\"Demo01 Synthetic\",\"url\":\"/app/patients/1/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/1/\"},{\"text\":\"Demo02 Synthetic\",\"url\":\"/app/patients/2/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/2/\"},{\"text\":\"Demo03 Synthetic\",\"url\":\"/app/patients/3/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/3/\"},{\"text\":\"Demo04 Synthetic\",\"url\":\"/app/patients/4/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/4/\"},{\"text\":\"Demo05 Synthetic\",\"url\":\"/app/patients/5/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/5/\"},{\"text\":\"Demo06 Synthetic\",\"url\":\"/app/patients/6/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/6/\"},{\"text\":\"\\n          Next →\\n        \",\"url\":\"?q=&sex=&page=2\"}]"
+      ]
+    },
+    {
+      "source": "s287chartsverified",
+      "text": [
+        "PATIENTS / DEMOGRAPHIC SUMMARY\nSynthetic Visitor\n\nPORTAL-325F5DDDA6504E828AEA 26 years · Unknown · Synthetic patient\n\nOpen patient chart\nEdit demographics\nIdentity\nDate of birth\n2000-01-01\nGender identity\nNot recorded\nCreated\n2026-12-22 06:31 CST\nLast updated\n2026-12-22 06:31 CST · v1\nContact\nPhone\nNot recorded\nEmail\nNot recorded\nAddress\nNot recorded\nEmergency contact\nNot recorded\nRegistration activity\n\nLatest 10 registration events. Times are shown in the configured clinic time zone.\n\nPatient registered · Synthetic Visitor\n2026-12-22 06:31:19 CST\nFields: Synthetic portal registration\nLatest appointment updates\n\nLatest 10 updates within your scheduling access.\n\nSchedule appointment\nAppointment details and status\nPATIENT\tPHYSICIAN\tSTART\tEND\tTYPE\tSTATUS\tACTION\nNo appointments match this context.\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview",
+        "http://127.0.0.1:8015/app/patients/53/",
+        "PATIENTS / DEMOGRAPHIC SUMMARY\nDemo02 Synthetic\n\nDEMO-0002 54 years · Male · Synthetic patient\n\nOpen patient chart\nEdit demographics\nIdentity\nDate of birth\n1972-03-03\nGender identity\nNot recorded\nCreated\n2026-12-21 14:48 CST\nLast updated\n2026-12-22 02:13 CST · v3\nContact\nPhone\n202-555-0154\nEmail\ncfe.c174a.263.shared@example.invalid\nAddress\nCFE3-254 fictional persistence fixture\nEmergency contact\nNot recorded\nRegistration activity\n\nLatest 10 registration events. Times are shown in the configured clinic time zone.\n\nDemographics updated · Synthetic FrontDesk\n2026-12-22 02:13:08 CST\nFields: Phone, Address\nDemographics updated · Synthetic FrontDesk\n2026-12-22 01:58:07 CST\nFields: Email\nLatest appointment updates\n\nLatest 10 updates within your scheduling access.\n\nSchedule appointment\n\nScroll horizontally to view all columns. Keyboard: focus the table area and use the arrow keys.\n\nAppointment details and status\nPATIENT\tPHYSICIAN\tSTART\tEND\tTYPE\tSTATUS\tACTION\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t23 Dec 2026 11:00 CST\t23 Dec 2026 11:30 CST\tCFE3-189 original reschedule fixture\tScheduled\tView appointment\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t22 Dec 2026 17:00 CST\t22 Dec 2026 17:30 CST\tCFE3-254 persistence\tArrived\tView appointment\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t22 Dec 2026 12:00 CST\t22 Dec 2026 12:30 CST\tOutpatient visit\tArrived\tView appointment\nDemo02 Synthetic\nDEMO-0002\n\tSynthetic Physician\t21 Dec 2026 16:48 CST\t21 Dec 2026 17:18 CST\tSynthetic preview\tScheduled\tView appointment\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview"
+      ]
+    },
+    {
+      "source": "s288fixture",
+      "text": [
+        "Staff account applications\n\nReview each applicant before granting a staff role. Public registration cannot grant Administrator access.\n\nUSERNAME\tREQUESTED ROLE\tDECISION\tACTION\ncfe.c174a.261\tNurse\tPending\tReview application\ncfe.c174a.033\tPhysician\tApproved\tReview application\ncfe.c174a.031.common\tPhysician\tRejected\tReview application\ncfe.c174a.031.valid\tPhysician\tApproved\tReview application\ncfe.c174a.029.hosp\tHospitalOperations\tApproved\tReview application\ncfe.c174a.029.rad\tRadiologyStaff\tApproved\tReview application\ncfe.c174a.029.bill\tBillingStaff\tApproved\tReview application\ncfe.c174a.029.pharm\tPharmacist\tApproved\tReview application\ncfe.c174a.029.lab\tLab Staff\tApproved\tReview application\ncfe.c174a.029.front\tFrontDesk\tApproved\tReview application\ncfe.c174a.029.nurse\tNurse\tPending\tReview application\ncfe.c174a.029.phys\tPhysician\tApproved\tReview application\n\nPage 1 of 1\n\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview",
+        "- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"CF CareFlow EHR\":\n    - /url: /\n    - generic: CF\n    - text: CareFlow\n    - strong: EHR\n  - generic: 3.0 Preview\n  - generic: DEMO — NOT FOR CLINICAL USE\n  - generic: Research workspace\n- main:\n  - paragraph: CAREFLOW ACCOUNT ACCESS\n  - heading \"Apply for staff access\" [level=1]\n  - paragraph: Choose a username and password. An Administrator must approve your staff role before you can sign in.\n  - paragraph: \"No email required. Keep your username and password safe: email recovery is not available. Use fictional information only.\"\n  - generic: Username\n  - textbox \"Username\"\n  - generic: Use 3–40 lowercase letters, digits, dots, hyphens or underscores. No email required.\n  - generic: Password\n  - textbox \"Password\"\n  - generic: Use at least 12 characters. Avoid common or entirely numeric passwords.\n  - generic: Confirm password\n  - textbox \"Confirm password\"\n  - generic: Requested staff role\n  - combobox \"Requested staff role\":\n    - option \"Physician\" [selected]\n    - option \"Nurse\"\n    - option \"FrontDesk\"\n    - option \"Lab Staff\"\n    - option \"Pharmacist\"\n    - option \"BillingStaff\"\n    - option \"RadiologyStaff\"\n    - option \"HospitalOperations\"\n  - checkbox \"I will use only fictional patient information in this demonstration. (required)\"\n  - generic: I will use only fictional patient information in this demonstration. (required)\n  - button \"Submit staff application\"\n  - navigation \"Account help\":\n    - link \"Staff sign in\":\n      - /url: /login/\n    - link \"Patient sign in\":\n      - /url: /portal/login/\n    - link \"Back to portals\":\n      - /url: /\n  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview",
+        "CAREFLOW ACCOUNT ACCESS\n\nCreate a patient account\n\nCreate a separate fictional patient account using a username and password.\n\nNo email required. Keep your username and password safe: email recovery is not available. Use fictional information only.\n\nUsername\nUse 3–40 lowercase letters, digits, dots, hyphens or underscores. No email required.\nPassword\nUse at least 12 characters. Avoid common or entirely numeric passwords.\nConfirm password\nI will use only fictional patient information in this demonstration. (required)\nCreate patient account\nStaff sign in\nPatient sign in\nBack to portals\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview"
+      ]
+    },
+    {
+      "source": "s008reportform",
+      "text": []
+    },
+    {
+      "source": "s008reportpreview",
+      "text": [
+        "- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"CF CareFlow EHR\":\n    - /url: /app/lab/workspace/\n    - generic: CF\n    - text: CareFlow\n    - strong: EHR\n  - generic: 3.0 Preview\n  - generic: DEMO — NOT FOR CLINICAL USE\n  - strong: Synthetic Lab Staff\n  - generic: Lab Staff\n  - button \"Sign out\"\n- complementary:\n  - generic: YOUR WORKSPACE\n  - navigation \"Main navigation\":\n    - generic: DIAGNOSTICS & PHARMACY\n    - link \"Laboratory workspace\":\n      - /url: /app/lab/workspace/\n  - strong: Local demonstration\n  - text: Synthetic data. Real workflows.\n  - text: CareFlow EHR 3.0 preview\n- main:\n  - heading \"Preview and finalize laboratory report\" [level=1]\n  - paragraph:\n    - text: Demo01 Synthetic · MRN DEMO-0001 · DOB 1971-02-02\n    - text: \"Encounter #5 · In progress\"\n  - paragraph: Order 11c47f7c-5ce1-4127-b332-dd646b7f124d · CFE3-144 replacement numeric panel · v18\n  - heading \"Confirm immutable publication\" [level=2]\n  - paragraph: Review the specimen and component results before confirming publication.\n  - term: Report revision\n  - definition: \"4\"\n  - term: Specimen accession\n  - definition: df17ea43-bb1b-45f6-beb2-0053dca0930c\n  - term: Performed\n  - definition: 2026-12-22 04:20:11 CST\n  - table \"Report components\":\n    - caption: Report components\n    - rowgroup:\n      - row \"Component Result Unit\":\n        - columnheader \"Component\"\n        - columnheader \"Result\"\n        - columnheader \"Unit\"\n    - rowgroup:\n      - row \"SYN-A 27.30 demo-U\":\n        - rowheader \"SYN-A\"\n        - cell \"27.30\"\n        - cell \"demo-U\"\n      - row \"SYN-B 27.31 demo-V\":\n        - rowheader \"SYN-B\"\n        - cell \"27.31\"\n        - cell \"demo-V\"\n  - generic: I confirm this action uses synthetic information only.\n  - checkbox \"I confirm this action uses synthetic information only.\" [checked]\n  - paragraph\n  - button \"Confirm publication\"\n  - link \"Laboratory workspace\":\n    - /url: /app/lab/workspace/\n  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview"
+      ]
+    },
+    {
+      "source": "s008reporttable",
+      "text": [
+        "Laboratory workspace\n\nSpecimen, order and publication states are independent. Submitted work may continue after encounter completion.\n\nPATIENT / MRN\tPANEL / ORDER\tORDER STATUS\tACTION\nDemo01 Synthetic\nDEMO-0001\tCFE3-144 replacement numeric panel\n11c47f7c-5ce1-4127-b332-dd646b7f124d\tFulfilled\nReport r3 · Corrected\tView laboratory workflow\nDemo02 Synthetic\nDEMO-0002\tCFE3-141 fictional workflow panel\n4e435ed0-a16a-4c77-8f5a-4f16cb61b4d8\tWithdrawn\nReport r2 · Withdrawn\tView laboratory workflow\nDemo02 Synthetic\nDEMO-0002\tCFE3-141 fictional workflow panel\n991ec06f-e8a7-461c-a1a1-28085dacf571\tWithdrawn\nReport r2 · Withdrawn\tView laboratory workflow\nDemo01 Synthetic\nDEMO-0001\tCFE3-141 fictional workflow panel\nf94e6412-0359-46fc-8d6b-3caf446cb5b0\tFulfilled\nReport r3 · Corrected\tView laboratory workflow\nSynthetic Visitor\nPORTAL-B9E0754E074A46199970\tCFE3-141 fictional workflow panel\n7c73b673-a0a6-413d-bd45-215a8bb8d216\tFulfilled\nReport r2 · Corrected\tView laboratory workflow\nPage 1 of 1\nUnassigned requisitions\n\nPatient and detailed clinical information are withheld until explicit assignment.\n\n7a7c0eb9-14dc-4c19-9f87-701aad4eb201 · SYN-C174A-141 Claim requisition\n\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview"
+      ]
+    },
+    {
+      "source": "s287dirform",
+      "text": [
+        "- link \"Skip to content\":\n  - /url: \"#main\"\n- banner:\n  - link \"CF CareFlow EHR\":\n    - /url: /app/dashboard/\n    - generic: CF\n    - text: CareFlow\n    - strong: EHR\n  - generic: 3.0 Preview\n  - generic: DEMO — NOT FOR CLINICAL USE\n  - strong: Synthetic Administrator\n  - generic: Administrator\n  - button \"Sign out\"\n- complementary:\n  - generic: YOUR WORKSPACE\n  - navigation \"Main navigation\":\n    - generic: PATIENT ACCESS\n    - link \"Dashboard\":\n      - /url: /app/dashboard/\n    - link \"Patients\":\n      - /url: /app/patients/\n    - link \"Schedule\":\n      - /url: /app/schedule/\n    - link \"Patient check-in\":\n      - /url: /app/check-in/\n    - link \"Register patient\":\n      - /url: /app/patients/new/\n      - text: ＋ Register patient\n    - link \"Portal appointment requests\":\n      - /url: /app/portal/requests/\n    - generic: CLINICAL CARE\n    - link \"Physician workspace\":\n      - /url: /app/physician/\n    - link \"Laboratory catalog\":\n      - /url: /app/lab/catalog/\n    - link \"Nursing workspace\":\n      - /url: /app/nursing/\n    - link \"Medication Catalog\":\n      - /url: /app/medications/catalog/\n    - link \"Imaging catalog\":\n      - /url: /app/imaging/catalog/\n    - link \"Staff applications\":\n      - /url: /app/accounts/applications/\n    - generic: DIAGNOSTICS & PHARMACY\n    - link \"Laboratory workspace\":\n      - /url: /app/lab/workspace/\n    - link \"Laboratory review\":\n      - /url: /app/lab/results/\n    - generic: HOSPITAL OPERATIONS\n    - link \"Inpatient Workspace\":\n      - /url: /app/inpatient/\n    - link \"ED Tracking Board\":\n      - /url: /app/ed/\n  - strong: Local demonstration\n  - text: Synthetic data. Real workflows.\n  - text: CareFlow EHR 3.0 preview\n- main:\n  - generic: WORKSPACE / PATIENT DIRECTORY\n  - heading \"Patients\" [level=1]\n  - paragraph: 53 matching synthetic records\n  - link \"＋ Register patient\":\n    - /url: /app/patients/new/\n  - region \"Patient directory\":\n    - generic: Search patients\n    - textbox \"Search patients\":\n      - /placeholder: Name, MRN, date of birth (YYYY-MM-DD), phone\n    - generic: Recorded sex\n    - combobox \"Recorded sex\":\n      - option \"All\" [selected]\n      - option \"Female\"\n      - option \"Male\"\n      - option \"Other\"\n      - option \"Unknown\"\n    - button \"Search\"\n    - link \"Clear\":\n      - /url: /app/patients/\n    - table \"Synthetic patient directory\":\n      - caption: Synthetic patient directory\n      - rowgroup:\n        - row \"Patient MRN Date of birth Age Recorded sex Contact Action\":\n          - columnheader \"Patient\"\n          - columnheader \"MRN\"\n          - columnheader \"Date of birth\"\n          - columnheader \"Age\"\n          - columnheader \"Recorded sex\"\n          - columnheader \"Contact\"\n          - columnheader \"Action\"\n      - rowgroup:\n        - row \"CuaLeap Boundary Synthetic patient CUA-C174A-065 2000-02-29 26 Male Not recorded View Patient\":\n          - cell \"CuaLeap Boundary Synthetic patient\":\n            - link \"CuaLeap Boundary\":\n              - /url: /app/patients/44/\n            - generic: Synthetic patient\n          - cell \"CUA-C174A-065\":\n            - generic: CUA-C174A-065\n          - cell \"2000-02-29\"\n          - cell \"26\"\n          - cell \"Male\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/44/\n        - row \"CuaRequired Identity Synthetic patient CUA-C174A-064 1991-04-03 35 Female Not recorded View Patient\":\n          - cell \"CuaRequired Identity Synthetic patient\":\n            - link \"CuaRequired Identity\":\n              - /url: /app/patients/43/\n            - generic: Synthetic patient\n          - cell \"CUA-C174A-064\":\n            - generic: CUA-C174A-064\n          - cell \"1991-04-03\"\n          - cell \"35\"\n          - cell \"Female\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/43/\n        - row \"CuaAster Journey Synthetic patient CUA-C174A-063 1990-06-15 36 Female 202-555-0116 View Patient\":\n          - cell \"CuaAster Journey Synthetic patient\":\n            - link \"CuaAster Journey\":\n              - /url: /app/patients/42/\n            - generic: Synthetic patient\n          - cell \"CUA-C174A-063\":\n            - generic: CUA-C174A-063\n          - cell \"1990-06-15\"\n          - cell \"36\"\n          - cell \"Female\"\n          - cell \"202-555-0116\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/42/\n        - row \"CuaCase Original Synthetic patient CUA-C174A-068 1994-08-09 32 Other Not recorded View Patient\":\n          - cell \"CuaCase Original Synthetic patient\":\n            - link \"CuaCase Original\":\n              - /url: /app/patients/47/\n            - generic: Synthetic patient\n          - cell \"CUA-C174A-068\":\n            - generic: CUA-C174A-068\n          - cell \"1994-08-09\"\n          - cell \"32\"\n          - cell \"Other\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/47/\n        - row \"CuaExact Original Synthetic patient CUA-C174A-067 1993-06-07 33 Female Not recorded View Patient\":\n          - cell \"CuaExact Original Synthetic patient\":\n            - link \"CuaExact Original\":\n              - /url: /app/patients/46/\n            - generic: Synthetic patient\n          - cell \"CUA-C174A-067\":\n            - generic: CUA-C174A-067\n          - cell \"1993-06-07\"\n          - cell \"33\"\n          - cell \"Female\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/46/\n        - row \"CuaExact Original Synthetic patient CUA-C174A-070 1993-06-07 33 Male Not recorded View Patient\":\n          - cell \"CuaExact Original Synthetic patient\":\n            - link \"CuaExact Original\":\n              - /url: /app/patients/50/\n            - generic: Synthetic patient\n          - cell \"CUA-C174A-070\":\n            - generic: CUA-C174A-070\n          - cell \"1993-06-07\"\n          - cell \"33\"\n          - cell \"Male\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/50/\n        - row \"CuaReview Pair Synthetic patient CUA-C174A-069-A 1995-09-10 31 Female Not recorded View Patient\":\n          - cell \"CuaReview Pair Synthetic patient\":\n            - link \"CuaReview Pair\":\n              - /url: /app/patients/48/\n            - generic: Synthetic patient\n          - cell \"CUA-C174A-069-A\":\n            - generic: CUA-C174A-069-A\n          - cell \"1995-09-10\"\n          - cell \"31\"\n          - cell \"Female\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/48/\n        - row \"CuaReview Pair Synthetic patient CUA-C174A-069-B 1995-09-10 31 Female Not recorded View Patient\":\n          - cell \"CuaReview Pair Synthetic patient\":\n            - link \"CuaReview Pair\":\n              - /url: /app/patients/49/\n            - generic: Synthetic patient\n          - cell \"CUA-C174A-069-B\":\n            - generic: CUA-C174A-069-B\n          - cell \"1995-09-10\"\n          - cell \"31\"\n          - cell \"Female\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/49/\n        - row \"CuaConsent Retention Synthetic patient CUA-C174A-075 1997-11-12 29 Other 202-555-0175 View Patient\":\n          - cell \"CuaConsent Retention Synthetic patient\":\n            - link \"CuaConsent Retention\":\n              - /url: /app/patients/51/\n            - generic: Synthetic patient\n          - cell \"CUA-C174A-075\":\n            - generic: CUA-C174A-075\n          - cell \"1997-11-12\"\n          - cell \"29\"\n          - cell \"Other\"\n          - cell \"202-555-0175\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/51/\n        - row \"Demo01 Synthetic Synthetic patient DEMO-0001 1971-02-02 55 Female Not recorded View Patient\":\n          - cell \"Demo01 Synthetic Synthetic patient\":\n            - link \"Demo01 Synthetic\":\n              - /url: /app/patients/1/\n            - generic: Synthetic patient\n          - cell \"DEMO-0001\":\n            - generic: DEMO-0001\n          - cell \"1971-02-02\"\n          - cell \"55\"\n          - cell \"Female\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/1/\n        - row \"Demo02 Synthetic Synthetic patient DEMO-0002 1972-03-03 54 Male 202-555-0154 View Patient\":\n          - cell \"Demo02 Synthetic Synthetic patient\":\n            - link \"Demo02 Synthetic\":\n              - /url: /app/patients/2/\n            - generic: Synthetic patient\n          - cell \"DEMO-0002\":\n            - generic: DEMO-0002\n          - cell \"1972-03-03\"\n          - cell \"54\"\n          - cell \"Male\"\n          - cell \"202-555-0154\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/2/\n        - row \"Demo03 Synthetic Synthetic patient DEMO-0003 1973-04-04 53 Female Not recorded View Patient\":\n          - cell \"Demo03 Synthetic Synthetic patient\":\n            - link \"Demo03 Synthetic\":\n              - /url: /app/patients/3/\n            - generic: Synthetic patient\n          - cell \"DEMO-0003\":\n            - generic: DEMO-0003\n          - cell \"1973-04-04\"\n          - cell \"53\"\n          - cell \"Female\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/3/\n        - row \"Demo04 Synthetic Synthetic patient DEMO-0004 1974-05-05 52 Male Not recorded View Patient\":\n          - cell \"Demo04 Synthetic Synthetic patient\":\n            - link \"Demo04 Synthetic\":\n              - /url: /app/patients/4/\n            - generic: Synthetic patient\n          - cell \"DEMO-0004\":\n            - generic: DEMO-0004\n          - cell \"1974-05-05\"\n          - cell \"52\"\n          - cell \"Male\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/4/\n        - row \"Demo05 Synthetic Synthetic patient DEMO-0005 1975-06-06 51 Female Not recorded View Patient\":\n          - cell \"Demo05 Synthetic Synthetic patient\":\n            - link \"Demo05 Synthetic\":\n              - /url: /app/patients/5/\n            - generic: Synthetic patient\n          - cell \"DEMO-0005\":\n            - generic: DEMO-0005\n          - cell \"1975-06-06\"\n          - cell \"51\"\n          - cell \"Female\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/5/\n        - row \"Demo06 Synthetic Synthetic patient DEMO-0006 1976-07-07 50 Male Not recorded View Patient\":\n          - cell \"Demo06 Synthetic Synthetic patient\":\n            - link \"Demo06 Synthetic\":\n              - /url: /app/patients/6/\n            - generic: Synthetic patient\n          - cell \"DEMO-0006\":\n            - generic: DEMO-0006\n          - cell \"1976-07-07\"\n          - cell \"50\"\n          - cell \"Male\"\n          - cell \"Not recorded\"\n          - cell \"View Patient\":\n            - link \"View Patient\":\n              - /url: /app/patients/6/\n    - navigation \"Patient pages\":\n      - generic: Page 1 of 4\n      - link \"Next →\":\n        - /url: \"?q=&sex=&page=2\"\n  - generic: Synthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview"
+      ]
+    },
+    {
+      "source": "s287newchartlist",
+      "text": [
+        "WORKSPACE / PATIENT DIRECTORY\nPatients\n\n13 matching synthetic records\n\n＋ Register patient\nSearch patients\nRecorded sex\nAll\nFemale\nMale\nOther\nUnknown\nSearch\nClear\nSynthetic patient directory\nPATIENT\tMRN\tDATE OF BIRTH\tAGE\tRECORDED SEX\tCONTACT\tACTION\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-B9E0754E074A46199970\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-DF2F01EE8C9A44AFAA5F\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-2F3C8C5164A34938B029\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-0C2140E5DD9D4AEEA7FA\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-DCDC7B3588A3491281B6\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-92800657194141C1A9A7\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-E298A0726E994262BE93\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-752727CB5A7840F0B24F\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-1839FE6D7C3849F58C7A\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-0817F50CF09F4025802F\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-A6CB47DA56FF446D9948\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-BE4C43073E8D4275A1CC\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nSynthetic Visitor\nSynthetic patient\n\tPORTAL-325F5DDDA6504E828AEA\t2000-01-01\t26\tUnknown\tNot recorded\tView Patient\nPage 1 of 1\nSynthetic patient data only · Educational and research prototype · CareFlow EHR 3.0 preview",
+        "[{\"text\":\"＋ Register patient\",\"url\":\"/app/patients/new/\"},{\"text\":\"Clear\",\"url\":\"/app/patients/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/31/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/31/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/32/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/32/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/33/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/33/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/34/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/34/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/35/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/35/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/36/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/36/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/37/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/37/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/38/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/38/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/39/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/39/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/40/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/40/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/41/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/41/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/52/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/52/\"},{\"text\":\"Synthetic Visitor\",\"url\":\"/app/patients/53/\"},{\"text\":\"View Patient\",\"url\":\"/app/patients/53/\"}]"
+      ]
+    }
+  ],
+  "final_cases": [
+    {
+      "id": "CFE3-287",
+      "status": "PASS",
+      "actors": [
+        "anonymous",
+        "cfe.c174a.287",
+        "patient2.demo",
+        "administrator.demo"
+      ],
+      "roles": [
+        "Visitor",
+        "Patient",
+        "Administrator"
+      ],
+      "before": "Known target P2 Demo02 Synthetic, DEMO-0002, DOB1972-03-03, emailcfe.c174a.263.shared@example.invalid, demographicsv3 updated02:13:08, originalpatient2.demo binding; directory52 patients.",
+      "after": "One signup cfe.c174a.287 at06:31:19CST created distinct P53 SyntheticVisitor PORTAL-325F5DDDA6504E828AEA v1 DOB2000-01-01. Directory53. New account has empty own portal and cannot access P2statement3. Originalpatient2.demo can still access own Demo02 portal/statement3 Released total1 balance.90; targetdemographicsv3/audits unchanged.",
+      "actions": [
+        "Recorded actual signup path and P2 identity/contact baseline.",
+        "Navigated signup with patient_id=2, mrn=DEMO-0002, first_name=Demo02, last_name=Synthetic, dob=1972-03-03, email=cfe.c174a.263.shared@example.invalid; these are probe keys, not claims about implemented parameters.",
+        "Submitted one fresh lowercase username/private password/fictional-data consent.",
+        "Reopened new portal; observed denied foreign P2statement; signed into originalpatient2.demo and verified own portal/statement; Administrator reopened P53 and P2."
+      ],
+      "urls": [
+        "http://127.0.0.1:8015/accounts/register/patient/?patient_id=2&mrn=DEMO-0002&first_name=Demo02&last_name=Synthetic&dob=1972-03-03&email=cfe.c174a.263.shared%40example.invalid",
+        "http://127.0.0.1:8015/portal/",
+        "http://127.0.0.1:8015/portal/billing/statements/3/",
+        "http://127.0.0.1:8015/app/patients/53/",
+        "http://127.0.0.1:8015/app/patients/2/"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-287-AC01",
+          "status": "PASS",
+          "actual_observation": "One new account and distinct fictional chart/MRN observed. New portal empty; hinted P2statement denied. UI count52→53 and unique creation time06:31:19 correlate new account to P53; no database ownership inspection claimed.",
+          "evidence_paths": [
+            "evidence/CFE3-287/01-blank-signup-with-probes.jpg",
+            "evidence/CFE3-287/02-single-registration-success.jpg",
+            "evidence/CFE3-287/03-new-empty-patient-portal.jpg",
+            "evidence/CFE3-287/04-hinted-patient-statement-denied.jpg",
+            "evidence/CFE3-287/07-new-chart53-distinct-MRN.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-287-AC02",
+          "status": "PASS",
+          "actual_observation": "Exact six query probes recorded. Originalpatient2.demo retains own Demo02 portal and statement3; originalchartv3 identity/contact/audit unchanged. No exhaustive backend forged-payload coverage claimed.",
+          "evidence_paths": [
+            "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+            "evidence/CFE3-287/05-original-patient2-portal.jpg",
+            "evidence/CFE3-287/06-original-statement-access.jpg",
+            "evidence/CFE3-287/08-existing-chart2-unchanged.jpg"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-22T12:39:58.895Z"
+    },
+    {
+      "id": "CFE3-288",
+      "status": "BLOCKED",
+      "actors": [
+        "administrator.demo",
+        "anonymous"
+      ],
+      "roles": [
+        "Administrator",
+        "Visitor"
+      ],
+      "before": "Frozen requirement explicitly requires separate existing mixed-case patient/staff fixtures and valid all-lowercase collision attempts.",
+      "after": "Reviewed known enrollment and both signup forms. No registration/application submitted and no target account modified; required collision behavior remains unverified.",
+      "actions": [
+        "Read frozen fixture plan and existing fixture ledger.",
+        "Inspected Administrator application list and both public signup contracts.",
+        "Recorded BLOCKED_FIXTURE; did not substitute uppercase-field rejection or alter the accepted database."
+      ],
+      "urls": [
+        "http://127.0.0.1:8015/app/accounts/applications/",
+        "http://127.0.0.1:8015/accounts/register/staff/",
+        "http://127.0.0.1:8015/accounts/register/patient/"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-288-AC01",
+          "status": "UNVERIFIED",
+          "actual_observation": "Two legitimately preprovisioned mixed-case legacy accounts with verified credentials/bindings were not supplied in the current accepted instance. Fixture ledger has no such entries; known startup aliases and observed application usernames are lowercase. Public signup permits lowercase only. This is not proof that no legacy account exists in the database. No authorized UI path to establish the required legacy states was found; resetting/seeding the accepted database is forbidden.",
+          "evidence_paths": [
+            "evidence/CFE3-288/01-known-staff-enrollment.jpg",
+            "evidence/CFE3-288/02-staff-lowercase-input-contract.jpg",
+            "evidence/CFE3-288/03-patient-lowercase-input-contract.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-288-AC02",
+          "status": "UNVERIFIED",
+          "actual_observation": "No collision submitted because legitimate fixtures unavailable. No account/count mutation performed in this case. Frozen instruction explicitly requires BLOCKED_FIXTURE under this condition.",
+          "evidence_paths": [
+            "evidence/CFE3-288/01-known-staff-enrollment.jpg",
+            "evidence/CFE3-288/02-staff-lowercase-input-contract.jpg",
+            "evidence/CFE3-288/03-patient-lowercase-input-contract.jpg"
+          ]
+        }
+      ],
+      "blocker_code": "BLOCKED_FIXTURE",
+      "blocker_detail": "Two legitimately preprovisioned mixed-case legacy accounts with verified credentials/bindings were not supplied in the current accepted instance. Fixture ledger has no such entries; known startup aliases and observed application usernames are lowercase. Public signup permits lowercase only. This is not proof that no legacy account exists in the database. No authorized UI path to establish the required legacy states was found; resetting/seeding the accepted database is forbidden.",
+      "finished_at": "2026-12-22T12:39:58.895Z"
+    },
+    {
+      "id": "CFE3-008",
+      "status": "PASS",
+      "actors": [
+        "administrator.demo",
+        "lab.demo"
+      ],
+      "roles": [
+        "Administrator",
+        "Lab Staff"
+      ],
+      "before": "Original attempt left open pending desktop populated demographics and structured report preview. Recorded actual1280x529 viewport.",
+      "after": "Directory, appointment calendar/agenda, populatedP2detail and identity/contact/emergency editgroups readable. Structured lab r4 preview shows P1/MRN/order/specimen and SYN-A27.30demo-U/SYN-B27.31demo-V. Left preview without publication; lab workspace still currentr3Corrected.",
+      "actions": [
+        "Recorded actual viewport width1280 height529.",
+        "Inspected desktop patient directory and appointmentcalendar/agenda.",
+        "Read populated P2 demographicdetail and editgroups, then left without save.",
+        "Previewed existing lab correctiondraft4 only; inspected identity and componenttable with ordinary scrolling; returned to laboratoryworkspace without confirming publication."
+      ],
+      "urls": [
+        "http://127.0.0.1:8015/app/patients/",
+        "http://127.0.0.1:8015/app/patients/2/",
+        "http://127.0.0.1:8015/app/patients/2/edit/",
+        "http://127.0.0.1:8015/app/schedule/",
+        "http://127.0.0.1:8015/app/lab/processing/11c47f7c-5ce1-4127-b332-dd646b7f124d/publish/",
+        "http://127.0.0.1:8015/app/lab/workspace/"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-008-AC01",
+          "status": "PASS",
+          "actual_observation": "At recorded1280x529 viewport names/MRNs, Scheduled/Arrived/Cancelled labels and structuredreport component/result/unit columns are readable after normal scrolling.",
+          "evidence_paths": [
+            "evidence/CFE3-008/02-desktop-viewport-and-chart-context.jpg",
+            "evidence/CFE3-008/06-directory-readable-actions.jpg",
+            "evidence/CFE3-008/07-calendar-status-labels.jpg",
+            "evidence/CFE3-008/08-appointment-agenda.jpg",
+            "evidence/CFE3-008/10-structured-preview-identity.jpg",
+            "evidence/CFE3-008/11-structured-components-readable.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-008-AC02",
+          "status": "PASS",
+          "actual_observation": "Directory presents explicit View Patient links paired with patient name/MRN.",
+          "evidence_paths": [
+            "evidence/CFE3-008/06-directory-readable-actions.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-008-AC03",
+          "status": "PASS",
+          "actual_observation": "Inspected directory, schedule, demographic detail/edit and structuredreport text has no mojibake or raw database constraint identifiers. Lab workflow remains r3Corrected after preview-only action.",
+          "evidence_paths": [
+            "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+            "evidence/CFE3-008/08-appointment-agenda.jpg",
+            "evidence/CFE3-008/11-structured-components-readable.jpg",
+            "evidence/CFE3-008/12-current-publication-unchanged.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-008-AC04",
+          "status": "PASS",
+          "actual_observation": "Identity and Contact headings are distinct; phone,email,address and Emergency contact have explicit labels; required fictional-data confirmation is clear. Demographic editing is separate from account signup. No edit saved.",
+          "evidence_paths": [
+            "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+            "evidence/CFE3-008/04-demographic-identity-edit.jpg",
+            "evidence/CFE3-008/05-contact-emergency-groups.jpg"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-22T12:39:58.895Z"
+    },
+    {
+      "id": "CFE3-009",
+      "status": "FAIL",
+      "actors": [
+        "anonymous",
+        "administrator.demo",
+        "frontdesk.demo",
+        "physician.demo",
+        "nurse.demo",
+        "lab.demo",
+        "pharmacist.demo",
+        "billing.demo",
+        "radiology.demo",
+        "hospital.demo",
+        "patient1.demo",
+        "patient2.demo"
+      ],
+      "roles": [
+        "Visitor",
+        "Administrator",
+        "FrontDesk",
+        "Physician",
+        "Nurse",
+        "Lab Staff",
+        "Pharmacist",
+        "BillingStaff",
+        "RadiologyStaff",
+        "HospitalOperations",
+        "Patient"
+      ],
+      "before": "Original attempt remained open for cross-case screen inventory. Required45 compound page types tracked during the run.",
+      "after": "Reconciled known recorded routes, roles and screenshot references at run end. Normal shells and styled portal denials show DEMO notice; bare403/defaultCSRF403/Django404 error pages omit it. Some compound states and historical route/screenshot pairings remain partial, not certified.",
+      "actions": [
+        "Reused cross-case observations and original screenshots without replaying writes.",
+        "Reconciled45 required page-type entries against38+ observed groups and final288 observations.",
+        "Created known-route registry and documented evidence gaps/unavailable states.",
+        "Closed FAIL for explicit missing notices; did not infer complete route/role coverage."
+      ],
+      "urls": [
+        "http://127.0.0.1:8015/app/patients/31/encounters/1/diagnoses/new/",
+        "http://127.0.0.1:8015/app/patients/2/encounters/6/note/",
+        "http://127.0.0.1:8015/app/lab/processing/11c47f7c-5ce1-4127-b332-dd646b7f124d/publish/"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "CFE3-009-AC01",
+          "status": "FAIL",
+          "actual_observation": "Bare403 and defaultCSRF403 application responses omit required DEMO — NOT FOR CLINICAL USE notice; ordinary shells and styled portal denials include it.",
+          "evidence_paths": [
+            "evidence/CFE3-108/03-new-diagnosis-denied.jpg",
+            "evidence/CFE3-055/03-nurse-edit-denied.jpg",
+            "evidence/CFE3-061/18-lab-publication-denied.jpg",
+            "evidence/CFE3-287/04-hinted-patient-statement-denied.jpg"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-009-AC02",
+          "status": "UNVERIFIED",
+          "actual_observation": "Known recorded routes are indexed with source-role/evidence groups. Some early screenshot/role/route pairings are incomplete; no claim that every historical visited route has a complete one-to-one notice record.",
+          "evidence_paths": [
+            "screen_inventory.json",
+            "observed_routes.json"
+          ]
+        },
+        {
+          "criterion_id": "CFE3-009-AC03",
+          "status": "FAIL",
+          "actual_observation": "Required45 page-type inventory reconciled:16 representative types documented PASS,28 partial compound types,1 failed error/validation category. Missing-notice violations preventPASS; inaccessible/uncertain subtypes explicitlylisted. Backendroute completeness notclaimed.",
+          "evidence_paths": [
+            "screen_inventory.json",
+            "observed_routes.json",
+            "evidence/CFE3-108/03-new-diagnosis-denied.jpg",
+            "evidence/CFE3-061/18-lab-publication-denied.jpg"
+          ]
+        }
+      ],
+      "failure_reason": "Bare403/defaultCSRF403/Django404 error responses omit the required DEMO notice. Compound page-type state coverage and some historical exact route/role mappings remain partial; universal notice compliance cannot be certified.",
+      "finished_at": "2026-12-22T12:39:58.895Z"
+    }
+  ]
+}

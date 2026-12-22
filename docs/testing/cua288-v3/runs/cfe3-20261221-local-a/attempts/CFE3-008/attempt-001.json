@@ -1,0 +1,99 @@
+{
+  "run_id": "cfe3-20261221-local-a",
+  "test_id": "CFE3-008",
+  "attempt_id": "attempt-001",
+  "started_at": "2026-12-21T14:57:52.418267-06:00",
+  "resumed_at": "2026-12-22T12:29:59.436Z",
+  "finished_at": "2026-12-22T12:39:58.895Z",
+  "status": "PASS",
+  "actor_aliases": [
+    "administrator.demo",
+    "lab.demo"
+  ],
+  "roles": [
+    "Administrator",
+    "Lab Staff"
+  ],
+  "fixture_urls": [
+    "http://127.0.0.1:8015/app/patients/",
+    "http://127.0.0.1:8015/app/patients/2/",
+    "http://127.0.0.1:8015/app/patients/2/edit/",
+    "http://127.0.0.1:8015/app/schedule/",
+    "http://127.0.0.1:8015/app/lab/processing/11c47f7c-5ce1-4127-b332-dd646b7f124d/publish/",
+    "http://127.0.0.1:8015/app/lab/workspace/"
+  ],
+  "before_state": "Original attempt left open pending desktop populated demographics and structured report preview. Recorded actual1280x529 viewport.",
+  "after_state": "Directory, appointment calendar/agenda, populatedP2detail and identity/contact/emergency editgroups readable. Structured lab r4 preview shows P1/MRN/order/specimen and SYN-A27.30demo-U/SYN-B27.31demo-V. Left preview without publication; lab workspace still currentr3Corrected.",
+  "actual_actions": [
+    "Recorded actual viewport width1280 height529.",
+    "Inspected desktop patient directory and appointmentcalendar/agenda.",
+    "Read populated P2 demographicdetail and editgroups, then left without save.",
+    "Previewed existing lab correctiondraft4 only; inspected identity and componenttable with ordinary scrolling; returned to laboratoryworkspace without confirming publication."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CFE3-008-AC01",
+      "status": "PASS",
+      "actual_observation": "At recorded1280x529 viewport names/MRNs, Scheduled/Arrived/Cancelled labels and structuredreport component/result/unit columns are readable after normal scrolling.",
+      "evidence_paths": [
+        "evidence/CFE3-008/02-desktop-viewport-and-chart-context.jpg",
+        "evidence/CFE3-008/06-directory-readable-actions.jpg",
+        "evidence/CFE3-008/07-calendar-status-labels.jpg",
+        "evidence/CFE3-008/08-appointment-agenda.jpg",
+        "evidence/CFE3-008/10-structured-preview-identity.jpg",
+        "evidence/CFE3-008/11-structured-components-readable.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-008-AC02",
+      "status": "PASS",
+      "actual_observation": "Directory presents explicit View Patient links paired with patient name/MRN.",
+      "evidence_paths": [
+        "evidence/CFE3-008/06-directory-readable-actions.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-008-AC03",
+      "status": "PASS",
+      "actual_observation": "Inspected directory, schedule, demographic detail/edit and structuredreport text has no mojibake or raw database constraint identifiers. Lab workflow remains r3Corrected after preview-only action.",
+      "evidence_paths": [
+        "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+        "evidence/CFE3-008/08-appointment-agenda.jpg",
+        "evidence/CFE3-008/11-structured-components-readable.jpg",
+        "evidence/CFE3-008/12-current-publication-unchanged.jpg"
+      ]
+    },
+    {
+      "criterion_id": "CFE3-008-AC04",
+      "status": "PASS",
+      "actual_observation": "Identity and Contact headings are distinct; phone,email,address and Emergency contact have explicit labels; required fictional-data confirmation is clear. Demographic editing is separate from account signup. No edit saved.",
+      "evidence_paths": [
+        "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+        "evidence/CFE3-008/04-demographic-identity-edit.jpg",
+        "evidence/CFE3-008/05-contact-emergency-groups.jpg"
+      ]
+    }
+  ],
+  "screenshots": [
+    "evidence/CFE3-008/02-desktop-viewport-and-chart-context.jpg",
+    "evidence/CFE3-008/06-directory-readable-actions.jpg",
+    "evidence/CFE3-008/07-calendar-status-labels.jpg",
+    "evidence/CFE3-008/08-appointment-agenda.jpg",
+    "evidence/CFE3-008/10-structured-preview-identity.jpg",
+    "evidence/CFE3-008/11-structured-components-readable.jpg",
+    "evidence/CFE3-008/03-populated-patient2-baseline.jpg",
+    "evidence/CFE3-008/12-current-publication-unchanged.jpg",
+    "evidence/CFE3-008/04-demographic-identity-edit.jpg",
+    "evidence/CFE3-008/05-contact-emergency-groups.jpg"
+  ],
+  "tool_name": "mcp__codex_apps__browser_js",
+  "interaction_mode": "mixed",
+  "model_provenance": "unknown",
+  "setup_assistance": [],
+  "failure_reason": null,
+  "blocker_code": null,
+  "blocker_detail": null,
+  "safe_next_step": "Preserve current database and all successful records. Further retries require the documented missing fixture/tool capability or an explicitly tracked defect retest; no duplicate successful submission.",
+  "possible_committed_action": null,
+  "time_semantics": "UTC observation time; visible application audits America/Chicago."
+}

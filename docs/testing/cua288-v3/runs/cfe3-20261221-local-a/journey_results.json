@@ -47,6 +47,21 @@
           "case": "CFE3-062",
           "actor": "administrator/administrator.demo",
           "action": "Available username administrator registered as separate Patient account; patient portal empty synthetic chart, staff dashboard/application pages deny staff access. Original administrator.demo still logs in as Administrator and sees all prior applications; patient count52."
+        },
+        {
+          "at": "2026-12-22T12:40:42.438Z",
+          "event": "Final signup isolation probe created one distinct P53 account/chart; original P2 binding verified unchanged; required mixed-case legacy fixtures unavailable.",
+          "case_refs": [
+            "CFE3-287/attempt-001",
+            "CFE3-288/attempt-001"
+          ],
+          "object_urls": [
+            "http://127.0.0.1:8015/accounts/register/patient/?patient_id=2&mrn=DEMO-0002&first_name=Demo02&last_name=Synthetic&dob=1972-03-03&email=cfe.c174a.263.shared%40example.invalid",
+            "http://127.0.0.1:8015/portal/",
+            "http://127.0.0.1:8015/portal/billing/statements/3/",
+            "http://127.0.0.1:8015/app/patients/53/",
+            "http://127.0.0.1:8015/app/patients/2/"
+          ]
         }
       ],
       "unverified_ui_steps": [
@@ -2169,5 +2184,22 @@
       "unverified_ui_steps": [],
       "non_cua_limit": "Database-file integrity comparisons are non-CUA and excluded. Even if this UI subset passes, full A-14 and full V3-A09 must not be labeled fully verified."
     }
-  ]
+  ],
+  "final_case_classification": {
+    "at": "2026-12-22T12:40:42.438Z",
+    "counts": {
+      "PASS": 245,
+      "FAIL": 13,
+      "BLOCKED": 30,
+      "IN_PROGRESS": 0,
+      "NOT_RUN": 0
+    },
+    "scope": "The frozen288 case result matrix is closed. Existing14 cross-case journey traces retain their recorded statuses and unverified_ui_steps; closing individual cases does not certify all independent end-to-end journey branches.",
+    "final_case_refs": [
+      "attempts/CFE3-287/attempt-001.json",
+      "attempts/CFE3-288/attempt-001.json",
+      "attempts/CFE3-008/attempt-001.json",
+      "attempts/CFE3-009/attempt-001.json"
+    ]
+  }
 }

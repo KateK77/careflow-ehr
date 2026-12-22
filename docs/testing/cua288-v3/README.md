@@ -1,7 +1,7 @@
-# CareFlow EHR V3 — frozen 288 CUA evaluation
+# CareFlow EHR V3 frozen288 CUA evaluation
 
-Latest checkpoint: **284 closed — 243 PASS, 12 FAIL, 29 BLOCKED; 4 unfinished**.
+**245 PASS ·13 FAIL ·30 BLOCKED; all288 cases classified.** Blocked criteria remain unverified.1,580 originalJPEGscreenshots retained; credentials/databases excluded.
 
-[Checkpoint report](runs/cfe3-20261221-local-a/CHECKPOINT_REPORT.md) · [Results](runs/cfe3-20261221-local-a/results.jsonl) · [Evidence](runs/cfe3-20261221-local-a/evidence)
+[Final report](runs/cfe3-20261221-local-a/CHECKPOINT_REPORT.md) · [All case results](runs/cfe3-20261221-local-a/CASE_RESULTS.md) · [Evidence](runs/cfe3-20261221-local-a/evidence/)
 
-1,558 original JPEG captures. No credentials/database included. Source f7e171e0f25606b3635aae36fde1102493d68789. Preserve original attempts; do not duplicate successful submissions.
+Evaluationbranch only. Frozen suite unchanged; no successful writes replayed. See report for missing historical images, partial notice inventory, session limitations and protected-state ledger.
